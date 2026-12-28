@@ -11,7 +11,8 @@ export default defineConfig({
   retries: 0,
   reporter: [['list']],
   outputDir: '../../test-results',
-  use: { baseURL: 'http://localhost:4173/', trace: 'off' },
+  // PW_CHANNEL=chrome uses the Google Chrome installed on the machine instead of Playwright's own build.
+  use: { baseURL: 'http://localhost:4173/', trace: 'off', channel: process.env.PW_CHANNEL || undefined },
   webServer: {
     command: 'npx vite preview --outDir dist-web --port 4173 --strictPort',
     cwd: '../..',

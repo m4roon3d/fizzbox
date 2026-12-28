@@ -33,10 +33,19 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng imagemagick > /dev/null
           mkdir -p e2e-fixtures
           espeak-ng -s 140 -w e2e-fixtures/hello.wav "The weather is sunny today in Bengaluru."
-          curl -fsSL -o e2e-fixtures/sample.heic https://github.com/nokiatech/heif/raw/gh-pages/content/images/autumn_1440x960.heic || echo "::warning::No HEIC sample; the HEIC test is skipped"
-      - name: Install Chrome for Playwright
-        run: npm i --no-save @playwright/test@1.57.0 && npx playwright install --with-deps chromium
+          for url in \
+            https://raw.githubusercontent.com/strukturag/libheif/master/examples/example.heic \
+            https://raw.githubusercontent.com/flutter/flutter/master/engine/src/flutter/testing/resources/grill_chicken.heic \
+            https://raw.githubusercontent.com/flutter/engine/main/testing/resources/grill_chicken.heic; do
+            if curl -fsSL -o e2e-fixtures/sample.heic "$url"; then echo "HEIC sample from $url"; break; fi
+            rm -f e2e-fixtures/sample.heic
+          done
+          [ -s e2e-fixtures/sample.heic ] || echo "::warning::No HEIC sample; the HEIC test is skipped"
+      - name: Install Playwright (it drives the Chrome already on the runner)
+        run: npm i --no-save @playwright/test@1.66.1 && google-chrome --version
       - name: Use every new tool in Chrome
+        env:
+          PW_CHANNEL: chrome
         run: npx playwright test -c tests/e2e/playwright.config.mjs
       - name: Print the screenshots (for reviewing from the log)
         if: always()
