@@ -7,6 +7,7 @@
     "brand": "fizzbox",
     "searchPlaceholder": "すべてを検索",
     "home": "ホーム",
+    "allTools": "すべてのツール",
     "recent": "最近使ったツール",
     "favorites": "お気に入り",
     "privacy": "プライバシー",
@@ -192,7 +193,22 @@
       "sourceTitle": "Source code",
       "sourceBody": "fizzbox. is open source. See the code, report a bug or suggest a tool on GitHub.",
       "creditsTitle": "Credits",
-      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site."
+      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site.",
+      "iconsCredit": "アイコンは Lucide（lucide.dev）のもので、ISC ライセンスで使用しています。"
+    },
+    "allTools": {
+      "title": "すべてのツール",
+      "subtitle": "{categories} カテゴリに {count} 個のツール。すべてブラウザ内で動きます。",
+      "jumpLabel": "カテゴリへ移動",
+      "glanceTitle": "カテゴリ一覧",
+      "glanceIntro": "各カテゴリの内容、ツール数、最初に試したいツール。",
+      "colCategory": "カテゴリ",
+      "colCount": "ツール数",
+      "colCovers": "内容",
+      "colPicks": "おすすめ",
+      "listTitle": "すべてのツール一覧",
+      "filterPlaceholder": "{count} 個のツールを絞り込む",
+      "emptyFilter": "「{query}」に一致するツールはありません。"
     }
   },
   "toolShell": {

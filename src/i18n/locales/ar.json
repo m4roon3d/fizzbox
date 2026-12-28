@@ -7,6 +7,7 @@
     "brand": "fizzbox",
     "searchPlaceholder": "ابحث في كل شيء",
     "home": "الرئيسية",
+    "allTools": "كل الأدوات",
     "recent": "الأخيرة",
     "favorites": "المفضلة",
     "privacy": "الخصوصية",
@@ -192,7 +193,22 @@
       "sourceTitle": "Source code",
       "sourceBody": "fizzbox. is open source. See the code, report a bug or suggest a tool on GitHub.",
       "creditsTitle": "Credits",
-      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site."
+      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site.",
+      "iconsCredit": "الأيقونات من Lucide (lucide.dev)، مستخدمة بموجب رخصة ISC."
+    },
+    "allTools": {
+      "title": "كل الأدوات",
+      "subtitle": "{count} أداة في {categories} فئة. كلها تعمل هنا مباشرة في متصفحك.",
+      "jumpLabel": "انتقل إلى فئة",
+      "glanceTitle": "الفئات في لمحة",
+      "glanceIntro": "ما تحتويه كل فئة، وعدد أدواتها، وبعض الأدوات الجيدة للبدء.",
+      "colCategory": "الفئة",
+      "colCount": "الأدوات",
+      "colCovers": "المحتوى",
+      "colPicks": "للبدء",
+      "listTitle": "كل الأدوات",
+      "filterPlaceholder": "تصفية {count} أداة",
+      "emptyFilter": "لا توجد أدوات تطابق \"{query}\"."
     }
   },
   "toolShell": {

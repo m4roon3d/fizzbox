@@ -7,6 +7,7 @@
     "brand": "fizzbox",
     "searchPlaceholder": "搜索全部工具",
     "home": "首页",
+    "allTools": "全部工具",
     "recent": "最近使用",
     "favorites": "收藏夹",
     "privacy": "隐私政策",
@@ -192,7 +193,22 @@
       "sourceTitle": "Source code",
       "sourceBody": "fizzbox. is open source. See the code, report a bug or suggest a tool on GitHub.",
       "creditsTitle": "Credits",
-      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site."
+      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site.",
+      "iconsCredit": "图标来自 Lucide（lucide.dev），依据 ISC 许可使用。"
+    },
+    "allTools": {
+      "title": "全部工具",
+      "subtitle": "{categories} 个分类共 {count} 个工具，全部直接在你的浏览器中运行。",
+      "jumpLabel": "跳转到分类",
+      "glanceTitle": "分类一览",
+      "glanceIntro": "每个分类包含什么、有多少工具，以及几个推荐的入门工具。",
+      "colCategory": "分类",
+      "colCount": "工具数",
+      "colCovers": "包含内容",
+      "colPicks": "推荐从这里开始",
+      "listTitle": "全部工具列表",
+      "filterPlaceholder": "筛选 {count} 个工具",
+      "emptyFilter": "没有与“{query}”匹配的工具。"
     }
   },
   "toolShell": {

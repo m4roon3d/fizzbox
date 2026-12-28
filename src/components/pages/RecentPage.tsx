@@ -2,7 +2,7 @@ import { ArrowRight, Clock, Trash2 } from 'lucide-react';
 import { useT } from '../../i18n';
 import { clearRecents, useRecents } from '../../state/favorites-recents';
 import { getCategoryMeta, getToolBySlug } from '../../tools/registry';
-import { CategoryIcon } from '../layout/Icons';
+import { ToolIcon } from '../layout/Icons';
 
 export interface RecentPageProps {
   onNavigate: (canonicalPath: string) => void;
@@ -62,10 +62,10 @@ export function RecentPage({ onNavigate }: RecentPageProps) {
                       backgroundColor: cat.accentVar,
                       color: '#111111',
                       border: 'var(--border)',
-                      borderRadius: '5px'
+                      borderRadius: '9999px'
                     }}
                   >
-                    <CategoryIcon category={cat.id} className="w-3.5 h-3.5" />
+                    <ToolIcon slug={entry.slug} category={cat.id} className="w-3.5 h-3.5" />
                   </span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </div>

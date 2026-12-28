@@ -7,6 +7,7 @@
     "brand": "fizzbox",
     "searchPlaceholder": "Tout rechercher",
     "home": "Accueil",
+    "allTools": "Tous les outils",
     "recent": "Récents",
     "favorites": "Favoris",
     "privacy": "Confidentialité",
@@ -192,7 +193,22 @@
       "sourceTitle": "Source code",
       "sourceBody": "fizzbox. is open source. See the code, report a bug or suggest a tool on GitHub.",
       "creditsTitle": "Credits",
-      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site."
+      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site.",
+      "iconsCredit": "Icônes de Lucide (lucide.dev), utilisées sous licence ISC."
+    },
+    "allTools": {
+      "title": "Tous les outils",
+      "subtitle": "{count} outils dans {categories} catégories. Tous fonctionnent directement dans votre navigateur.",
+      "jumpLabel": "Aller à une catégorie",
+      "glanceTitle": "Les catégories en un coup d'œil",
+      "glanceIntro": "Ce que contient chaque catégorie, son nombre d'outils et quelques bons points de départ.",
+      "colCategory": "Catégorie",
+      "colCount": "Outils",
+      "colCovers": "Contenu",
+      "colPicks": "Pour commencer",
+      "listTitle": "Tous les outils",
+      "filterPlaceholder": "Filtrer {count} outils",
+      "emptyFilter": "Aucun outil ne correspond à « {query} »."
     }
   },
   "toolShell": {

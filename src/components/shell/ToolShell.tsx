@@ -14,7 +14,7 @@ import type { ToolDefinition } from '../../types/tool';
 import { useT } from '../../i18n';
 import { recordRecentTool, toggleFavorite, useFavorites } from '../../state/favorites-recents';
 import { getCategoryMeta, getRelatedTools } from '../../tools/registry';
-import { CategoryIcon } from '../layout/Icons';
+import { ToolIcon } from '../layout/Icons';
 
 export interface ToolShellContextValue {
   setStatusText: (text: string) => void;
@@ -94,10 +94,10 @@ export function ToolTopBarHeader({ tool, onNavigate }: ToolHeaderBarProps) {
           backgroundColor: catMeta.accentVar,
           color: '#111111',
           border: 'var(--border)',
-          borderRadius: 'var(--radius-sm)'
+          borderRadius: '9999px'
         }}
       >
-        <CategoryIcon category={tool.category} className="w-4 h-4" />
+        <ToolIcon slug={tool.slug} category={tool.category} className="w-4 h-4" />
       </button>
 
       <div className="min-w-0">
@@ -300,10 +300,10 @@ export function ToolShell({
                             backgroundColor: relCat.accentVar,
                             color: '#111111',
                             border: 'var(--border)',
-                            borderRadius: '5px'
+                            borderRadius: '9999px'
                           }}
                         >
-                          <CategoryIcon category={rel.category} className="w-3.5 h-3.5" />
+                          <ToolIcon slug={rel.slug} category={rel.category} className="w-3.5 h-3.5" />
                         </span>
                         <span className="font-extrabold text-sm truncate">{relMeta.name}</span>
                       </div>

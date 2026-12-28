@@ -7,6 +7,7 @@
     "brand": "fizzbox",
     "searchPlaceholder": "అన్నీ శోధించండి",
     "home": "హోమ్",
+    "allTools": "అన్ని టూల్స్",
     "recent": "ఇటీవలి",
     "favorites": "ఇష్టమైనవి",
     "privacy": "గోప్యత",
@@ -192,7 +193,22 @@
       "sourceTitle": "Source code",
       "sourceBody": "fizzbox. is open source. See the code, report a bug or suggest a tool on GitHub.",
       "creditsTitle": "Credits",
-      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site."
+      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site.",
+      "iconsCredit": "ఐకాన్లు Lucide (lucide.dev) నుండి, ISC లైసెన్స్ కింద వాడబడ్డాయి."
+    },
+    "allTools": {
+      "title": "అన్ని టూల్స్",
+      "subtitle": "{categories} విభాగాల్లో {count} టూల్స్. ప్రతిదీ మీ బ్రౌజర్‌లోనే నడుస్తుంది.",
+      "jumpLabel": "ఒక విభాగానికి వెళ్ళండి",
+      "glanceTitle": "విభాగాలు ఒక్క చూపులో",
+      "glanceIntro": "ప్రతి విభాగంలో ఏముంది, ఎన్ని టూల్స్ ఉన్నాయి, మొదలుపెట్టడానికి కొన్ని మంచి టూల్స్.",
+      "colCategory": "విభాగం",
+      "colCount": "టూల్స్",
+      "colCovers": "ఇందులో ఏముంది",
+      "colPicks": "ఇక్కడ నుండి మొదలుపెట్టండి",
+      "listTitle": "అన్ని టూల్స్ జాబితా",
+      "filterPlaceholder": "{count} టూల్స్‌లో వెతకండి",
+      "emptyFilter": "\"{query}\" కు సరిపోయే టూల్స్ లేవు."
     }
   },
   "toolShell": {

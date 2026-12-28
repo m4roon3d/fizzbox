@@ -7,6 +7,7 @@
     "brand": "fizzbox",
     "searchPlaceholder": "সবকিছু খুঁজুন",
     "home": "হোম",
+    "allTools": "সব টুল",
     "recent": "সাম্প্রতিক",
     "favorites": "পছন্দের",
     "privacy": "গোপনীয়তা",
@@ -192,7 +193,22 @@
       "sourceTitle": "Source code",
       "sourceBody": "fizzbox. is open source. See the code, report a bug or suggest a tool on GitHub.",
       "creditsTitle": "Credits",
-      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site."
+      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site.",
+      "iconsCredit": "আইকন Lucide (lucide.dev) থেকে, ISC লাইসেন্সের অধীনে ব্যবহৃত।"
+    },
+    "allTools": {
+      "title": "সব টুল",
+      "subtitle": "{categories}টি বিভাগে {count}টি টুল। প্রতিটি আপনার ব্রাউজারেই চলে।",
+      "jumpLabel": "একটি বিভাগে যান",
+      "glanceTitle": "এক নজরে বিভাগ",
+      "glanceIntro": "প্রতিটি বিভাগে কী আছে, কতগুলো টুল আছে, আর শুরু করার জন্য কয়েকটি ভালো টুল।",
+      "colCategory": "বিভাগ",
+      "colCount": "টুল",
+      "colCovers": "এতে কী আছে",
+      "colPicks": "এখান থেকে শুরু করুন",
+      "listTitle": "সব টুলের তালিকা",
+      "filterPlaceholder": "{count}টি টুলে খুঁজুন",
+      "emptyFilter": "\"{query}\" এর সাথে কোনো টুল মেলেনি।"
     }
   },
   "toolShell": {

@@ -84,6 +84,7 @@ export function parseRoutePath(rawPath: string, fallbackLocale: LocaleCode = 'en
     if (CATEGORY_SET.has(seg)) {
       return { kind: 'category', category: seg as CategoryId, locale };
     }
+    if (seg === 'tools') return { kind: 'all-tools', locale };
     if (seg === 'recent') return { kind: 'recent', locale };
     if (seg === 'favorites') return { kind: 'favorites', locale };
     if (seg === 'about') return { kind: 'about', locale };

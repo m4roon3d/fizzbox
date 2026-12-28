@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
 import { useT } from '../../i18n';
-import { CATEGORY_METAS, getCategoryMeta, searchTools } from '../../tools/registry';
-import { CategoryIcon } from '../layout/Icons';
+import { CATEGORY_METAS, getCategoryMeta, getToolBySlug, searchTools } from '../../tools/registry';
+import { CategoryIcon, ToolIcon } from '../layout/Icons';
 
 export interface CommandPaletteDialogProps {
   open: boolean;
@@ -64,6 +64,7 @@ export function CommandPaletteDialog({
 
     const staticPages: PaletteItem[] = [
       { id: 'page:home', kind: 'page', title: t('nav.home'), subtitle: '/', path: '/', accent: 'var(--accent-yellow)' },
+      { id: 'page:all-tools', kind: 'page', title: t('nav.allTools'), subtitle: '/tools/', path: '/tools/', accent: 'var(--accent-lavender)' },
       { id: 'page:recent', kind: 'page', title: t('nav.recent'), subtitle: '/recent/', path: '/recent/', accent: 'var(--accent-mint)' },
       { id: 'page:favorites', kind: 'page', title: t('nav.favorites'), subtitle: '/favorites/', path: '/favorites/', accent: 'var(--accent-yellow)' },
       { id: 'page:about', kind: 'page', title: t('nav.about'), subtitle: '/about/', path: '/about/', accent: 'var(--accent-lavender)' },
@@ -186,11 +187,17 @@ export function CommandPaletteDialog({
                         backgroundColor: item.accent,
                         color: '#111111',
                         border: 'var(--border)',
-                        borderRadius: '5px'
+                        borderRadius: '9999px'
                       }}
                     >
                       {item.id.startsWith('cat:') ? (
                         <CategoryIcon category={item.id.slice(4) as never} className="w-3.5 h-3.5" />
+                      ) : item.id.startsWith('tool:') ? (
+                        <ToolIcon
+                          slug={item.id.slice(5)}
+                          category={getToolBySlug(item.id.slice(5))?.category ?? 'utilities'}
+                          className="w-3.5 h-3.5"
+                        />
                       ) : (
                         <span className="font-mono-fz text-[10px] font-extrabold">
                           {item.kind === 'tool' ? 'T' : 'P'}

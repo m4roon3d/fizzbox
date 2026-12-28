@@ -7,6 +7,7 @@
     "brand": "fizzbox",
     "searchPlaceholder": "Cari apa saja",
     "home": "Beranda",
+    "allTools": "Semua alat",
     "recent": "Terbaru",
     "favorites": "Favorit",
     "privacy": "Privasi",
@@ -192,7 +193,22 @@
       "sourceTitle": "Source code",
       "sourceBody": "fizzbox. is open source. See the code, report a bug or suggest a tool on GitHub.",
       "creditsTitle": "Credits",
-      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site."
+      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site.",
+      "iconsCredit": "Ikon dari Lucide (lucide.dev), digunakan dengan lisensi ISC."
+    },
+    "allTools": {
+      "title": "Semua alat",
+      "subtitle": "{count} alat dalam {categories} kategori. Semuanya berjalan langsung di browser Anda.",
+      "jumpLabel": "Lompat ke kategori",
+      "glanceTitle": "Sekilas kategori",
+      "glanceIntro": "Isi setiap kategori, jumlah alatnya, dan beberapa alat yang bagus untuk memulai.",
+      "colCategory": "Kategori",
+      "colCount": "Alat",
+      "colCovers": "Isinya",
+      "colPicks": "Bagus untuk memulai",
+      "listTitle": "Semua alat",
+      "filterPlaceholder": "Saring {count} alat",
+      "emptyFilter": "Tidak ada alat yang cocok dengan \"{query}\"."
     }
   },
   "toolShell": {
