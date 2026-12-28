@@ -1,4 +1,6 @@
 // Finishes the web build: offline service worker, GitHub Pages files and a 404 fallback.
+// Lookups use ignoreVary: a precached file must still be found when a script or worker asks for it
+// with different request headers (servers that send "Vary: Origin" would otherwise miss).
 // fizzbox. uses hash routing (#/tools/...), so one index.html serves every page from any folder.
 import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
@@ -111,7 +113,7 @@ self.addEventListener('fetch', (event) => {
   if (rel.startsWith('engines/')) {
     event.respondWith(
       caches.open(ENGINE_CACHE).then((cache) =>
-        cache.match(req).then(
+        cache.match(req, { ignoreVary: true }).then(
           (cached) =>
             cached ||
             fetch(req).then((res) => {
@@ -134,7 +136,7 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(async () => (await caches.match('./index.html')) || Response.error())
+        .catch(async () => (await caches.match('./index.html', { ignoreVary: true })) || Response.error())
     );
     return;
   }
@@ -142,7 +144,7 @@ self.addEventListener('fetch', (event) => {
   const isStatic = /^(assets|pdfjs|tex|icons)\\//.test(rel) || /\\.(png|svg|ico|webmanifest|html|wasm|mjs|js|css|woff2?)$/.test(rel);
   if (!isStatic) return;
   event.respondWith(
-    caches.match(req).then((cached) => {
+    caches.match(req, { ignoreVary: true }).then((cached) => {
       if (cached) return cached;
       return fetch(req).then((res) => {
         if (res && res.ok) {
