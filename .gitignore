@@ -9,3 +9,6 @@ playwright-report
 dist-app
 # The permanent app signing key lives only in GitHub secrets, never in the repo
 *.jks
+public/engines
+public/models
+e2e-fixtures

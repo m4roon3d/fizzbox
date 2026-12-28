@@ -1,6 +1,6 @@
 {
   "meta": {
-    "homeTitle": "fizzbox — +548 أداة متصفح مجانية بدون إنترنت",
+    "homeTitle": "fizzbox — +560 أداة متصفح مجانية بدون إنترنت",
     "homeDescription": "تُعالَج الصور وملفات PDF والبيانات والأكواد والملفات وLaTeX محلياً بنسبة 100% داخل متصفحك. بلا رفع للملفات وبلا تتبع."
   },
   "nav": {
@@ -93,7 +93,7 @@
     "pasteBtn": "لصق",
     "nothingLeaves": "لا شيء يغادر هذا الجهاز",
     "statToolsLabel": "أداة",
-    "statToolsValue": "548+",
+    "statToolsValue": "560+",
     "statCategoriesLabel": "تصنيفاً",
     "statCategoriesValue": "12",
     "statUploadsLabel": "عمليات رفع",
@@ -150,7 +150,8 @@
       "storageItems": [
         "fz_theme وfz_locale وfz_sidebar_collapsed وfz_support_dismissed في localStorage لحفظ تفضيلات الواجهة.",
         "fz_favorites وfz_recents (حتى 50 أداة مفتوحة مؤخراً) في localStorage للتنقل السريع.",
-        "fizzbox-local-db في IndexedDB لمشاريع LaTeX الاختيارية متعددة الملفات وحالة الملفات الأخيرة وحزم TeX Live WASM المخزنة مؤقتاً."
+        "fizzbox-local-db في IndexedDB لمشاريع LaTeX الاختيارية متعددة الملفات وحالة الملفات الأخيرة وحزم TeX Live WASM المخزنة مؤقتاً.",
+        "transformers-cache (Cache Storage) وkeyval-store (IndexedDB) لنماذج الذكاء الاصطناعي ولغات التعرف على النص التي نزّلتها الأدوات، وfz_diagram_draft في localStorage لآخر مخطط لك."
       ],
       "manageBtn": "إدارة أو مسح البيانات المحلية في الإعدادات"
     },
@@ -231,12 +232,15 @@
       "suggestedTools": "الأدوات المحلية المطابقة",
       "noTools": "اختر ملفاً أو ألصق نصاً لاكتشاف تنسيقه.",
       "dropPrompt": "أسقط أي ملف هنا أو اختر واحداً من القرص.",
-      "pasteEmpty": "كانت الحافظة فارغة أو غير قابلة للقراءة. جرّب اللصق مباشرةً داخل الأداة المستهدفة."
+      "pasteEmpty": "كانت الحافظة فارغة أو غير قابلة للقراءة. جرّب اللصق مباشرةً داخل الأداة المستهدفة.",
+      "sharedMany": "شاركت {count} ملفات. هذا هو الأول؛ افتح البقية من داخل الأداة.",
+      "sharedTooLarge": "هذا الملف أكبر من أن يُفتح هنا (أكثر من 512 ميغابايت).",
+      "sharedUnreadable": "تعذّرت قراءة الملف المشارك. جرّب مشاركته مرة أخرى."
     }
   },
   "footer": {
     "attribution": "Free, private tools that run in your browser.",
-    "tagline": "548+ أداة محلية · 100% دون إنترنت وبخصوصية تامة"
+    "tagline": "560+ أداة محلية · 100% دون إنترنت وبخصوصية تامة"
   },
   "tools": {
     "audio-converter": {
@@ -2430,6 +2434,54 @@
     "pdf-watermark": {
       "name": "العلامة المائية لملف PDF",
       "shortDesc": "اختم علامات مائية نصية مائلة أو متمركزة أو متكررة على صفحات PDF مع تخصيص الشفافية واللون والدوران ونطاق الصفحات."
+    },
+    "sql-on-files": {
+      "name": "SQL على الملفات",
+      "shortDesc": "استعلم عن ملفات CSV وExcel وJSON وParquet بلغة SQL داخل متصفحك، واربطها وصدّر النتائج."
+    },
+    "parquet-converter": {
+      "name": "محوّل Parquet وExcel",
+      "shortDesc": "افتح ملفات Parquet وExcel وCSV وJSON، واستعرض الصفوف وحوّل بينها بأي صيغة."
+    },
+    "diagram-maker": {
+      "name": "صانع المخططات",
+      "shortDesc": "اكتب مخططًا انسيابيًا أو تسلسليًا أو ER أو Gantt كنص وصدّره بصيغة SVG أو PNG."
+    },
+    "text-from-scans": {
+      "name": "نص من المستندات الممسوحة (OCR)",
+      "shortDesc": "استخرج النص من الصور وملفات PDF الممسوحة بالإنجليزية أو الهندية أو الكنادية أو التاميلية أو التيلوغوية، وأنشئ ملفات PDF قابلة للبحث."
+    },
+    "heic-to-jpg": {
+      "name": "HEIC إلى JPG",
+      "shortDesc": "حوّل صور iPhone بصيغة HEIC إلى JPG أو PNG على جهازك، صورة صورة أو دفعة واحدة."
+    },
+    "ai-background-remover": {
+      "name": "مزيل الخلفية الذكي",
+      "shortDesc": "اقتطع الأشخاص والحيوانات الأليفة والمنتجات بنموذج ذكاء اصطناعي يعمل على الجهاز واحفظها بصيغة PNG شفافة."
+    },
+    "pdf-to-word": {
+      "name": "PDF إلى Word",
+      "shortDesc": "حوّل ملفات PDF التي تحتوي على نص حقيقي إلى ملفات Word قابلة للتحرير مع الإبقاء على العناوين والنص الغامق والقوائم."
+    },
+    "subtitle-tools": {
+      "name": "مزامن ومحوّل الترجمات",
+      "shortDesc": "أزح توقيت ملفات الترجمة SRT وWebVTT وأعد مزامنتها وأصلحها وحوّلها."
+    },
+    "speech-to-text": {
+      "name": "تحويل الكلام إلى نص",
+      "shortDesc": "حوّل التسجيلات والفيديوهات إلى نص باستخدام Whisper AI على الجهاز، ثم احفظ النص أو الترجمة."
+    },
+    "upi-qr-generator": {
+      "name": "رمز QR للدفع عبر UPI",
+      "shortDesc": "أنشئ رمز QR للدفع عبر UPI بالمسح يتضمن معرّف UPI والاسم ومبلغًا ثابتًا اختياريًا."
+    },
+    "gst-calculator": {
+      "name": "حاسبة GST (الهند)",
+      "shortDesc": "أضف ضريبة GST أو احذفها بالأسعار الحالية وقسّمها إلى CGST وSGST أو IGST."
+    },
+    "income-tax-calculator": {
+      "name": "حاسبة ضريبة الدخل (الهند)",
+      "shortDesc": "قارن بين النظامين الجديد والقديم لسنة الضريبة 2026-27 مع الشرائح والخصم والضريبة الإضافية ورسوم التعليم."
     }
   }
 }

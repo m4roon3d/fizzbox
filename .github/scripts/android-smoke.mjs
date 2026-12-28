@@ -167,6 +167,23 @@ if (!appInFront) failures.push('The back button closed the app instead of going 
 else if (hashAfterBack.includes('pdf')) failures.push('The back button did not go back a page');
 screenshot('06-after-back');
 
+// 4b. Share to fizzbox.: text shared from another app opens the tool picker
+if (appInFront) {
+  await evaluate(`location.hash = '#/'`);
+  await sleep(600);
+  adbShell('am', 'start', '-a', 'android.intent.action.SEND', '-t', 'text/plain', '--es', 'android.intent.extra.TEXT', "'city,shipments\\nBengaluru,3\\nChennai,5'", '-n', 'io.github.m4roon3d.fizzbox/.MainActivity');
+  let shared = null;
+  for (let i = 0; i < 20 && !shared?.open; i += 1) {
+    await sleep(500);
+    shared = await evaluate(`(() => { const d = document.querySelector('dialog[open]'); return { open: Boolean(d), text: d ? d.innerText.slice(0, 400) : '' }; })()`, 5000).catch(() => null);
+  }
+  screenshot('07-shared-text');
+  if (shared?.open) log(`Sharing text to fizzbox. opened the tool picker: ${shared.text.split('\n').slice(0, 3).join(' | ')}`);
+  else failures.push('Sharing text to fizzbox. did not open the tool picker');
+  await evaluate(`document.querySelector('dialog[open]')?.dispatchEvent(new Event('cancel', { cancelable: true }))`, 5000).catch(() => undefined);
+  await evaluate(`document.querySelector('dialog[open]')?.close()`, 5000).catch(() => undefined);
+}
+
 // 5. Back from the home page leaves the app
 if (appInFront && !hashAfterBack.includes('pdf')) {
   await evaluate(`location.hash = '#/'`);

@@ -78,13 +78,33 @@ function patchSiglumEnginePlugin(): Plugin {
   };
 }
 
+// ONNX Runtime Web points at its own .wasm next to the bundle as a fallback. fizzbox. always passes
+// explicit paths into engines/ort/ (src/engines/ai.worker.ts), so keep Vite from copying a second,
+// 27 MB copy into assets/, where the service worker would make every visitor download it.
+function skipOrtWasmAssetPlugin(): Plugin {
+  const pattern = /new URL\(\s*(["'])(ort-wasm[^"']*\.wasm)\1\s*,\s*import\.meta\.url\s*\)/g;
+  return {
+    name: 'fizzbox-skip-ort-wasm-asset',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!/onnxruntime-web/.test(id) || !pattern.test(code)) return null;
+      pattern.lastIndex = 0;
+      return { code: code.replace(pattern, 'new URL($1engines/ort/$2$1, self.location.href)'), map: null };
+    }
+  };
+}
+
 export default defineConfig({
   base: './',
-  plugins: [cleanOutDirPlugin(), patchSiglumEnginePlugin(), react(), tailwindcss(), copyExtFilesPlugin()],
+  plugins: [cleanOutDirPlugin(), patchSiglumEnginePlugin(), skipOrtWasmAssetPlugin(), react(), tailwindcss(), copyExtFilesPlugin()],
   resolve: {
     alias: {
       'blake3-wasm/browser.js': path.resolve(__dirname, 'src/utils/blake3-shim.ts')
     }
+  },
+  worker: {
+    format: 'es',
+    plugins: () => [skipOrtWasmAssetPlugin()]
   },
   define: {
     __BUILD_TARGET__: JSON.stringify(buildTarget)

@@ -1,6 +1,6 @@
 # fizzbox.
 
-Free, private tools for images, PDFs, data, code, text, design, files, media, business, security and social posts. All 549 tools run right in your browser: nothing is uploaded, and there are no accounts, ads or tracking.
+Free, private tools for images, PDFs, data, code, text, design, files, media, business, security and social posts. All 561 tools run right in your browser: nothing is uploaded, and there are no accounts, ads or tracking.
 
 - Works on Mac, Windows, Linux, Android and iPhone in any modern browser.
 - Install it from the browser menu (Install app / Add to Home Screen) and it opens like an app, even offline.
@@ -29,6 +29,18 @@ src/i18n/         translations for 22 languages
 specs/            tool catalog
 ```
 
+## Engines and AI models
+
+Some tools use large engines that load the first time the tool is used, then stay on the device:
+
+- **SQL on Files** uses DuckDB (WebAssembly, core build, about 8 MB to download). It never fetches DuckDB extensions: JSON, Excel and Parquet files are read by fizzbox. and handed to DuckDB as Arrow tables.
+- **Text from Scans** uses Tesseract with English, Hindi, Kannada, Tamil and Telugu (about 10 MB).
+- **Smart Background Remover** (ormbg, about 44 MB) and **Speech to Text** (Whisper base, about 80 MB) run with ONNX Runtime Web in a background worker.
+
+`npm run build:web` copies the engines from `node_modules` into `public/engines/` (`scripts/stage-engines.mjs`). The service worker caches them on first use in a cache that survives app updates. The AI models are published with the site: the Pages deploy runs `scripts/stage-models.mjs dist-web/models`, which downloads them from Hugging Face. The Android app downloads them from the published site the first time a tool needs them. For local work, `npm run stage:models` puts them in `public/models/`.
+
+The tax and GST rules in `src/engines/india-tax.ts` say which year they apply to (tax year 2026-27, GST rates from 22 Sep 2025). Update them after each Budget.
+
 ## Publishing
 
 The **Deploy to GitHub Pages** workflow only runs when started by hand from the Actions tab.
@@ -39,6 +51,7 @@ The **Deploy to GitHub Pages** workflow only runs when started by hand from the 
 
 - `npm run build:app` builds the web app, prepares `dist-app/` (`scripts/prepare-app.mjs` drops the service worker and keeps pages clear of the status bar) and copies it into `android/`.
 - Files that tools make are saved through Android's own "Save to" screen (`src/native/app-bridge.ts` and `FileSaverPlugin.java`), so the app needs no storage permission. Camera and microphone are asked for only by the tools that use them.
+- **Share to fizzbox.**: files and text shared from other apps open the tool picker (`ShareTargetPlugin.java`, `src/native/share-target.ts`). The installed web app does the same through the Web Share Target in `manifest.webmanifest`.
 - The **Build Android APK** workflow builds the app on every pull request and opens every page on a virtual phone in airplane mode. On `main` it also publishes `fizzbox.apk` as a GitHub release.
 
 ### Signing key
@@ -64,6 +77,13 @@ The web code, the Capacitor setup (`capacitor.config.json`, app id `io.github.m4
 3. Building needs a Mac with Xcode, either your own or a macOS runner on GitHub Actions.
 4. Installing on an iPhone needs a paid Apple Developer account for signing, and TestFlight or the App Store to share it with others.
 
+## Checks
+
+- **CI**: tool catalog, all 22 languages, type check, unit tests and the full build.
+- **Browser check**: builds the site with the models, then opens every newer tool at phone and desktop sizes in Chrome, uses each one, and checks they work offline (`tests/e2e/`).
+
 ## Credits
+
+Newer tools use DuckDB-Wasm (MIT), Apache Arrow (Apache-2.0), hyparquet (MIT), Mermaid (MIT), tesseract.js (Apache-2.0), Transformers.js (Apache-2.0), ONNX Runtime Web (MIT), docx (MIT), the ormbg (Apache-2.0) and Whisper base (MIT) models, and heic-to, which bundles libheif (LGPL-3.0) as a separate file loaded only by HEIC to JPG.
 
 fizzbox. is built on [ToolBox](https://github.com/jellykitsite/jellykitsite.github.io) by Vishal Arora, used under the MIT licence. It is an independent project, with its own name and design, and has no link to any other toolbox site. See [LICENSE](./LICENSE).

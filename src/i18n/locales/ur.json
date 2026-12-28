@@ -1,6 +1,6 @@
 {
   "meta": {
-    "homeTitle": "fizzbox — 548+ مفت آف لائن براؤزر ٹولز",
+    "homeTitle": "fizzbox — 560+ مفت آف لائن براؤزر ٹولز",
     "homeDescription": "تصاویر، PDFs، ڈیٹا، کوڈ، فائلیں اور LaTeX آپ کے براؤزر میں 100% مقامی طور پر پروسیس ہوتے ہیں۔ کوئی اپ لوڈ نہیں، کوئی ٹریکنگ نہیں۔"
   },
   "nav": {
@@ -93,7 +93,7 @@
     "pasteBtn": "چسپاں کریں",
     "nothingLeaves": "کچھ بھی اس ڈیوائس سے باہر نہیں جاتا",
     "statToolsLabel": "ٹولز",
-    "statToolsValue": "548+",
+    "statToolsValue": "560+",
     "statCategoriesLabel": "زمرے",
     "statCategoriesValue": "12",
     "statUploadsLabel": "اپ لوڈز",
@@ -150,7 +150,8 @@
       "storageItems": [
         "UI ترجیحات کے لیے localStorage میں fz_theme، fz_locale، fz_sidebar_collapsed اور fz_support_dismissed۔",
         "فوری نیویگیشن کے لیے localStorage میں fz_favorites اور fz_recents (زیادہ سے زیادہ 50 حالیہ سلگز)۔",
-        "اختیاری ملٹی فائل LaTeX پروجیکٹس، حالیہ فائل کی حالت اور کیش کردہ مقامی TeX Live WASM بنڈلز کے لیے IndexedDB میں fizzbox-local-db۔"
+        "اختیاری ملٹی فائل LaTeX پروجیکٹس، حالیہ فائل کی حالت اور کیش کردہ مقامی TeX Live WASM بنڈلز کے لیے IndexedDB میں fizzbox-local-db۔",
+        "ٹولز کے ڈاؤن لوڈ کیے گئے AI ماڈلز اور متن پہچان کی زبانوں کے لیے transformers-cache (Cache Storage) اور keyval-store (IndexedDB)، اور آپ کے آخری ڈایاگرام کے لیے localStorage میں fz_diagram_draft۔"
       ],
       "manageBtn": "ترتیبات میں مقامی ڈیٹا کا نظم کریں یا صاف کریں"
     },
@@ -231,12 +232,15 @@
       "suggestedTools": "مماثل مقامی ٹولز",
       "noTools": "فارمیٹ کی شناخت کے لیے کوئی فائل منتخب کریں یا متن چسپاں کریں۔",
       "dropPrompt": "کوئی بھی فائل یہاں چھوڑیں یا ڈسک سے منتخب کریں۔",
-      "pasteEmpty": "کلپ بورڈ خالی تھا یا پڑھا نہیں جا سکا۔ براہِ راست مطلوبہ ٹول کے اندر چسپاں کرنے کی کوشش کریں۔"
+      "pasteEmpty": "کلپ بورڈ خالی تھا یا پڑھا نہیں جا سکا۔ براہِ راست مطلوبہ ٹول کے اندر چسپاں کرنے کی کوشش کریں۔",
+      "sharedMany": "آپ نے {count} فائلیں شیئر کیں۔ یہ پہلی ہے؛ باقی کو ٹول کے اندر سے کھولیں۔",
+      "sharedTooLarge": "یہ فائل یہاں کھولنے کے لیے بہت بڑی ہے (512 MB سے زیادہ)۔",
+      "sharedUnreadable": "شیئر کی گئی فائل پڑھی نہیں جا سکی۔ اسے دوبارہ شیئر کر کے دیکھیں۔"
     }
   },
   "footer": {
     "attribution": "Free, private tools that run in your browser.",
-    "tagline": "548+ مقامی ٹولز · 100% آف لائن اور نجی"
+    "tagline": "560+ مقامی ٹولز · 100% آف لائن اور نجی"
   },
   "tools": {
     "audio-converter": {
@@ -2430,6 +2434,54 @@
     "pdf-watermark": {
       "name": "PDF واٹرمارک",
       "shortDesc": "حسبِ منشا شفافیت، رنگ، گھماؤ اور صفحہ رینج کے ساتھ PDF صفحات پر ترچھے، مرکز یا ٹائلڈ ٹیکسٹ واٹرمارکس لگائیں۔"
+    },
+    "sql-on-files": {
+      "name": "فائلوں پر SQL",
+      "shortDesc": "CSV، Excel، JSON اور Parquet فائلوں پر براؤزر ہی میں SQL چلائیں، انہیں جوڑیں اور نتائج برآمد کریں۔"
+    },
+    "parquet-converter": {
+      "name": "Parquet اور Excel کنورٹر",
+      "shortDesc": "Parquet، Excel، CSV اور JSON فائلیں کھولیں، قطاریں دیکھیں اور کسی بھی فارمیٹ میں بدلیں۔"
+    },
+    "diagram-maker": {
+      "name": "ڈایاگرام میکر",
+      "shortDesc": "فلوچارٹ، سیکوئنس، ER یا Gantt ڈایاگرام متن کی صورت میں لکھیں اور SVG یا PNG میں برآمد کریں۔"
+    },
+    "text-from-scans": {
+      "name": "اسکین سے متن (OCR)",
+      "shortDesc": "تصاویر اور اسکین شدہ PDF سے انگریزی، ہندی، کنڑ، تمل یا تیلگو متن نکالیں اور قابلِ تلاش PDF بنائیں۔"
+    },
+    "heic-to-jpg": {
+      "name": "HEIC سے JPG",
+      "shortDesc": "iPhone کی HEIC تصاویر کو اپنے آلے پر ہی JPG یا PNG میں بدلیں، ایک ایک کر کے یا ایک ساتھ۔"
+    },
+    "ai-background-remover": {
+      "name": "اسمارٹ بیک گراؤنڈ ریموور",
+      "shortDesc": "آلے پر چلنے والے AI ماڈل سے لوگوں، پالتو جانوروں اور مصنوعات کو الگ کریں اور شفاف PNG محفوظ کریں۔"
+    },
+    "pdf-to-word": {
+      "name": "PDF سے Word",
+      "shortDesc": "اصل متن والی PDF کو قابلِ ترمیم Word فائل میں بدلیں، سرخیاں، بولڈ متن اور فہرستیں برقرار رہتی ہیں۔"
+    },
+    "subtitle-tools": {
+      "name": "سب ٹائٹل شفٹر اور کنورٹر",
+      "shortDesc": "SRT اور WebVTT سب ٹائٹل فائلوں کا وقت کھسکائیں، دوبارہ ملائیں، درست کریں اور بدلیں۔"
+    },
+    "speech-to-text": {
+      "name": "آواز سے متن",
+      "shortDesc": "آلے پر چلنے والے Whisper AI سے ریکارڈنگز اور ویڈیوز کو تحریر میں بدلیں، پھر متن یا سب ٹائٹل محفوظ کریں۔"
+    },
+    "upi-qr-generator": {
+      "name": "UPI ادائیگی QR",
+      "shortDesc": "اپنی UPI ID، نام اور چاہیں تو مقررہ رقم کے ساتھ اسکین کر کے ادائیگی والا UPI QR کوڈ بنائیں۔"
+    },
+    "gst-calculator": {
+      "name": "GST کیلکولیٹر (بھارت)",
+      "shortDesc": "موجودہ شرحوں پر GST شامل کریں یا نکالیں اور اسے CGST، SGST یا IGST میں تقسیم کریں۔"
+    },
+    "income-tax-calculator": {
+      "name": "انکم ٹیکس کیلکولیٹر (بھارت)",
+      "shortDesc": "ٹیکس سال 2026-27 کے لیے نئے اور پرانے نظام کا موازنہ کریں، سلیب، چھوٹ، سرچارج اور سیس کے ساتھ۔"
     }
   }
 }

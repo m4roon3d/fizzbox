@@ -9,9 +9,13 @@ import App from './App';
 import { bootPreferences } from './state/preferences';
 import { isExtensionRuntime, resolveAssetUrl } from './utils/assets';
 import { installNativeBridge, isNativeApp } from './native/app-bridge';
+import { installShareTarget } from './native/share-target';
+import { collectWebShare } from './state/shared-files';
 
 bootPreferences();
 installNativeBridge();
+installShareTarget();
+void collectWebShare();
 
 if (
   import.meta.env.PROD &&

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "product": "fizzbox",
-  "totalRoutes": 568,
+  "totalRoutes": 579,
   "totalNonToolRoutes": 19,
-  "totalTools": 549,
+  "totalTools": 561,
   "milestones": {
     "M1.1": {
       "title": "Clean-Room Workspace, Build Targets & Progress Harness",
@@ -811,6 +811,26 @@
         "xlsx-to-pdf"
       ],
       "status": "done"
+    },
+    "M14.1": {
+      "title": "Data, AI, document and India tools",
+      "category": null,
+      "slugs": [
+        "sql-on-files",
+        "parquet-converter",
+        "diagram-maker",
+        "text-from-scans",
+        "heic-to-jpg",
+        "ai-background-remover",
+        "pdf-to-word",
+        "subtitle-tools",
+        "speech-to-text",
+        "upi-qr-generator",
+        "gst-calculator",
+        "income-tax-calculator"
+      ],
+      "status": "done",
+      "verifiedAt": "2026-12-28T11:32:14.000Z"
     }
   },
   "tools": {
@@ -3557,6 +3577,66 @@
     "xlsx-to-pdf": {
       "category": "pdf",
       "milestone": "M9.5",
+      "status": "done"
+    },
+    "sql-on-files": {
+      "category": "data",
+      "milestone": "M14.1",
+      "status": "done"
+    },
+    "parquet-converter": {
+      "category": "data",
+      "milestone": "M14.1",
+      "status": "done"
+    },
+    "diagram-maker": {
+      "category": "design",
+      "milestone": "M14.1",
+      "status": "done"
+    },
+    "text-from-scans": {
+      "category": "images",
+      "milestone": "M14.1",
+      "status": "done"
+    },
+    "heic-to-jpg": {
+      "category": "images",
+      "milestone": "M14.1",
+      "status": "done"
+    },
+    "ai-background-remover": {
+      "category": "images",
+      "milestone": "M14.1",
+      "status": "done"
+    },
+    "pdf-to-word": {
+      "category": "pdf",
+      "milestone": "M14.1",
+      "status": "done"
+    },
+    "subtitle-tools": {
+      "category": "media",
+      "milestone": "M14.1",
+      "status": "done"
+    },
+    "speech-to-text": {
+      "category": "media",
+      "milestone": "M14.1",
+      "status": "done"
+    },
+    "upi-qr-generator": {
+      "category": "business",
+      "milestone": "M14.1",
+      "status": "done"
+    },
+    "gst-calculator": {
+      "category": "business",
+      "milestone": "M14.1",
+      "status": "done"
+    },
+    "income-tax-calculator": {
+      "category": "business",
+      "milestone": "M14.1",
       "status": "done"
     }
   }

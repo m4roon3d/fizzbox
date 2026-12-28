@@ -1,6 +1,6 @@
 {
   "meta": {
-    "homeTitle": "fizzbox — 548+ 무료 오프라인 브라우저 도구",
+    "homeTitle": "fizzbox — 560+ 무료 오프라인 브라우저 도구",
     "homeDescription": "이미지, PDF, 데이터, 코드, 파일 및 LaTeX를 브라우저에서 100% 로컬로 처리합니다. 업로드 없음, 추적 없음."
   },
   "nav": {
@@ -93,7 +93,7 @@
     "pasteBtn": "붙여넣기",
     "nothingLeaves": "어떠한 데이터도 기기를 떠나지 않습니다",
     "statToolsLabel": "도구",
-    "statToolsValue": "548+",
+    "statToolsValue": "560+",
     "statCategoriesLabel": "카테고리",
     "statCategoriesValue": "12",
     "statUploadsLabel": "업로드",
@@ -150,7 +150,8 @@
       "storageItems": [
         "UI 환경설정을 위해 localStorage에 저장되는 fz_theme, fz_locale, fz_sidebar_collapsed 및 fz_support_dismissed.",
         "빠른 탐색을 위해 localStorage에 저장되는 fz_favorites 및 fz_recents (최대 50개의 최근 슬러그).",
-        "선택적 다중 파일 LaTeX 프로젝트, 최근 파일 상태 및 캐시된 로컬 TeX Live WASM 번들을 위해 IndexedDB에 저장되는 fizzbox-local-db."
+        "선택적 다중 파일 LaTeX 프로젝트, 최근 파일 상태 및 캐시된 로컬 TeX Live WASM 번들을 위해 IndexedDB에 저장되는 fizzbox-local-db.",
+        "도구가 내려받은 AI 모델과 문자 인식 언어를 위한 transformers-cache(Cache Storage)와 keyval-store(IndexedDB), 마지막 다이어그램을 위한 localStorage의 fz_diagram_draft."
       ],
       "manageBtn": "설정에서 로컬 데이터 관리 또는 삭제"
     },
@@ -231,12 +232,15 @@
       "suggestedTools": "일치하는 로컬 도구",
       "noTools": "형식을 감지하려면 파일을 선택하거나 텍스트를 붙여넣으세요.",
       "dropPrompt": "여기에 파일을 끌어다 놓거나 디스크에서 선택하세요.",
-      "pasteEmpty": "클립보드가 비어 있거나 읽을 수 없습니다. 대상 도구 내부에 직접 붙여넣어 보세요."
+      "pasteEmpty": "클립보드가 비어 있거나 읽을 수 없습니다. 대상 도구 내부에 직접 붙여넣어 보세요.",
+      "sharedMany": "{count}개의 파일을 공유했습니다. 이것이 첫 번째이며, 나머지는 도구 안에서 여세요.",
+      "sharedTooLarge": "이 파일은 너무 커서 여기서 열 수 없습니다(512MB 초과).",
+      "sharedUnreadable": "공유한 파일을 읽을 수 없습니다. 다시 공유해 보세요."
     }
   },
   "footer": {
     "attribution": "Free, private tools that run in your browser.",
-    "tagline": "548+ 로컬 도구 · 100% 오프라인 및 프라이빗"
+    "tagline": "560+ 로컬 도구 · 100% 오프라인 및 프라이빗"
   },
   "tools": {
     "audio-converter": {
@@ -2430,6 +2434,54 @@
     "pdf-watermark": {
       "name": "PDF 워터마크",
       "shortDesc": "사용자 지정 불투명도, 색상, 회전 및 페이지 범위로 PDF 페이지에 대각선, 가운데 또는 바둑판식 텍스트 워터마크를 찍습니다."
+    },
+    "sql-on-files": {
+      "name": "파일에 SQL",
+      "shortDesc": "CSV, Excel, JSON, Parquet 파일을 브라우저에서 바로 SQL로 조회하고 조인한 뒤 결과를 내보내세요."
+    },
+    "parquet-converter": {
+      "name": "Parquet 및 Excel 변환기",
+      "shortDesc": "Parquet, Excel, CSV, JSON 파일을 열어 행을 미리 보고 서로 다른 형식으로 변환하세요."
+    },
+    "diagram-maker": {
+      "name": "다이어그램 메이커",
+      "shortDesc": "순서도, 시퀀스, ER, 간트 다이어그램을 텍스트로 작성하고 SVG나 PNG로 내보내세요."
+    },
+    "text-from-scans": {
+      "name": "스캔에서 텍스트 (OCR)",
+      "shortDesc": "사진과 스캔한 PDF에서 영어, 힌디어, 칸나다어, 타밀어, 텔루구어 텍스트를 추출하고 검색 가능한 PDF를 만드세요."
+    },
+    "heic-to-jpg": {
+      "name": "HEIC를 JPG로",
+      "shortDesc": "iPhone HEIC 사진을 기기에서 JPG나 PNG로 변환하세요. 한 장씩 또는 한꺼번에."
+    },
+    "ai-background-remover": {
+      "name": "스마트 배경 제거",
+      "shortDesc": "기기에서 실행되는 AI 모델로 사람, 반려동물, 제품을 잘라내고 투명 PNG로 저장하세요."
+    },
+    "pdf-to-word": {
+      "name": "PDF를 Word로",
+      "shortDesc": "실제 텍스트가 있는 PDF를 편집 가능한 Word 파일로 바꾸고 제목, 굵은 글씨, 목록을 유지하세요."
+    },
+    "subtitle-tools": {
+      "name": "자막 이동 및 변환",
+      "shortDesc": "SRT와 WebVTT 자막 파일을 이동하고, 다시 맞추고, 고치고, 변환하세요."
+    },
+    "speech-to-text": {
+      "name": "음성을 텍스트로",
+      "shortDesc": "기기에서 실행되는 Whisper AI로 녹음과 동영상을 받아쓰고 텍스트나 자막으로 저장하세요."
+    },
+    "upi-qr-generator": {
+      "name": "UPI 결제 QR",
+      "shortDesc": "UPI ID, 이름, 선택적 고정 금액으로 스캔 결제용 UPI QR 코드를 만드세요."
+    },
+    "gst-calculator": {
+      "name": "GST 계산기 (인도)",
+      "shortDesc": "현재 세율로 GST를 더하거나 빼고 CGST, SGST 또는 IGST로 나누세요."
+    },
+    "income-tax-calculator": {
+      "name": "소득세 계산기 (인도)",
+      "shortDesc": "2026-27 과세연도의 신·구 제도를 세율 구간, 공제, 가산세, 교육세와 함께 비교하세요."
     }
   }
 }

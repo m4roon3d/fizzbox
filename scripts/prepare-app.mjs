@@ -21,6 +21,8 @@ if (!fs.existsSync(path.join(from, 'index.html'))) {
 fs.rmSync(to, { recursive: true, force: true });
 fs.cpSync(from, to, { recursive: true });
 fs.rmSync(path.join(to, 'sw.js'), { force: true });
+// AI models are downloaded from the published site the first time a tool needs them, not packed.
+fs.rmSync(path.join(to, 'models'), { recursive: true, force: true });
 
 const indexPath = path.join(to, 'index.html');
 const html = fs.readFileSync(indexPath, 'utf8');

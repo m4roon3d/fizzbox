@@ -1,6 +1,6 @@
 {
   "meta": {
-    "homeTitle": "fizzbox — 548+ Công Cụ Trình Duyệt Ngoại Tuyến Miễn Phí",
+    "homeTitle": "fizzbox — 560+ Công Cụ Trình Duyệt Ngoại Tuyến Miễn Phí",
     "homeDescription": "Xử lý hình ảnh, PDF, dữ liệu, mã nguồn, tệp tin và LaTeX 100% cục bộ ngay trên trình duyệt. Không tải lên, không theo dõi."
   },
   "nav": {
@@ -93,7 +93,7 @@
     "pasteBtn": "Dán",
     "nothingLeaves": "KHÔNG DỮ LIỆU NÀO RỜI KHỎI THIẾT BỊ NÀY",
     "statToolsLabel": "CÔNG CỤ",
-    "statToolsValue": "548+",
+    "statToolsValue": "560+",
     "statCategoriesLabel": "DANH MỤC",
     "statCategoriesValue": "12",
     "statUploadsLabel": "LƯỢT TẢI LÊN",
@@ -150,7 +150,8 @@
       "storageItems": [
         "fz_theme, fz_locale, fz_sidebar_collapsed và fz_support_dismissed trong localStorage cho tùy chọn giao diện.",
         "fz_favorites và fz_recents (tối đa 50 slug gần đây) trong localStorage để điều hướng nhanh.",
-        "fizzbox-local-db trong IndexedDB cho các dự án LaTeX nhiều tệp tùy chọn, trạng thái tệp gần đây và các gói TeX Live WASM cục bộ đã lưu đệm."
+        "fizzbox-local-db trong IndexedDB cho các dự án LaTeX nhiều tệp tùy chọn, trạng thái tệp gần đây và các gói TeX Live WASM cục bộ đã lưu đệm.",
+        "transformers-cache (Cache Storage) và keyval-store (IndexedDB) cho các mô hình AI và ngôn ngữ nhận dạng chữ mà công cụ đã tải về, và fz_diagram_draft trong localStorage cho sơ đồ gần nhất của bạn."
       ],
       "manageBtn": "Quản lý hoặc xóa dữ liệu cục bộ trong Cài đặt"
     },
@@ -231,12 +232,15 @@
       "suggestedTools": "Công cụ cục bộ phù hợp",
       "noTools": "Chọn một tệp hoặc dán văn bản để nhận diện định dạng.",
       "dropPrompt": "Thả bất kỳ tệp nào vào đây hoặc chọn từ thiết bị.",
-      "pasteEmpty": "Bảng nhớ tạm trống hoặc không thể đọc. Hãy thử dán trực tiếp vào trong công cụ đích."
+      "pasteEmpty": "Bảng nhớ tạm trống hoặc không thể đọc. Hãy thử dán trực tiếp vào trong công cụ đích.",
+      "sharedMany": "Bạn đã chia sẻ {count} tệp. Đây là tệp đầu tiên; hãy mở các tệp còn lại từ trong công cụ.",
+      "sharedTooLarge": "Tệp này quá lớn để mở ở đây (hơn 512 MB).",
+      "sharedUnreadable": "Không đọc được tệp đã chia sẻ. Hãy thử chia sẻ lại."
     }
   },
   "footer": {
     "attribution": "Free, private tools that run in your browser.",
-    "tagline": "548+ Công cụ cục bộ · 100% Ngoại tuyến & Riêng tư"
+    "tagline": "560+ Công cụ cục bộ · 100% Ngoại tuyến & Riêng tư"
   },
   "tools": {
     "audio-converter": {
@@ -2430,6 +2434,54 @@
     "pdf-watermark": {
       "name": "Đóng dấu bản quyền PDF (Watermark)",
       "shortDesc": "Đóng dấu chữ mờ chéo, căn giữa hoặc lặp lưới lên các trang PDF với độ mờ, màu sắc, góc xoay và phạm vi trang tùy chỉnh."
+    },
+    "sql-on-files": {
+      "name": "SQL trên tệp",
+      "shortDesc": "Truy vấn tệp CSV, Excel, JSON và Parquet bằng SQL ngay trong trình duyệt, nối chúng và xuất kết quả."
+    },
+    "parquet-converter": {
+      "name": "Trình chuyển đổi Parquet và Excel",
+      "shortDesc": "Mở tệp Parquet, Excel, CSV và JSON, xem trước các hàng và chuyển đổi qua lại giữa các định dạng."
+    },
+    "diagram-maker": {
+      "name": "Trình tạo sơ đồ",
+      "shortDesc": "Viết lưu đồ, sơ đồ tuần tự, ER hoặc Gantt dưới dạng văn bản và xuất ra SVG hoặc PNG."
+    },
+    "text-from-scans": {
+      "name": "Lấy chữ từ bản quét (OCR)",
+      "shortDesc": "Lấy chữ từ ảnh và PDF quét bằng tiếng Anh, Hindi, Kannada, Tamil hoặc Telugu, và tạo PDF tìm kiếm được."
+    },
+    "heic-to-jpg": {
+      "name": "HEIC sang JPG",
+      "shortDesc": "Chuyển ảnh HEIC của iPhone sang JPG hoặc PNG ngay trên thiết bị, từng ảnh hoặc hàng loạt."
+    },
+    "ai-background-remover": {
+      "name": "Xóa nền thông minh",
+      "shortDesc": "Tách người, thú cưng và sản phẩm bằng mô hình AI chạy trên thiết bị và lưu PNG trong suốt."
+    },
+    "pdf-to-word": {
+      "name": "PDF sang Word",
+      "shortDesc": "Biến PDF có chữ thật thành tệp Word chỉnh sửa được, giữ tiêu đề, chữ đậm và danh sách."
+    },
+    "subtitle-tools": {
+      "name": "Dịch chuyển và chuyển đổi phụ đề",
+      "shortDesc": "Dịch thời gian, đồng bộ lại, sửa và chuyển đổi phụ đề SRT và WebVTT."
+    },
+    "speech-to-text": {
+      "name": "Giọng nói thành văn bản",
+      "shortDesc": "Chép lời bản ghi âm và video bằng Whisper AI trên thiết bị, rồi lưu văn bản hoặc phụ đề."
+    },
+    "upi-qr-generator": {
+      "name": "Mã QR thanh toán UPI",
+      "shortDesc": "Tạo mã QR UPI quét để thanh toán với UPI ID, tên và số tiền cố định tùy chọn."
+    },
+    "gst-calculator": {
+      "name": "Máy tính GST (Ấn Độ)",
+      "shortDesc": "Cộng hoặc trừ GST theo thuế suất hiện hành và chia thành CGST, SGST hoặc IGST."
+    },
+    "income-tax-calculator": {
+      "name": "Máy tính thuế thu nhập (Ấn Độ)",
+      "shortDesc": "So sánh chế độ mới và cũ cho năm thuế 2026-27, với các bậc, khoản giảm, phụ thu và cess."
     }
   }
 }

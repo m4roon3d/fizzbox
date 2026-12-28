@@ -1,6 +1,6 @@
 {
   "meta": {
-    "homeTitle": "fizzbox — 548+ Gratis Offline Browsertools",
+    "homeTitle": "fizzbox — 560+ Gratis Offline Browsertools",
     "homeDescription": "Afbeeldingen, PDF's, data, code, bestanden en LaTeX 100% lokaal verwerkt in je browser. Geen uploads, geen tracking."
   },
   "nav": {
@@ -93,7 +93,7 @@
     "pasteBtn": "Plakken",
     "nothingLeaves": "NIETS VERLAAT DIT APPARAAT",
     "statToolsLabel": "TOOLS",
-    "statToolsValue": "548+",
+    "statToolsValue": "560+",
     "statCategoriesLabel": "CATEGORIEËN",
     "statCategoriesValue": "12",
     "statUploadsLabel": "UPLOADS",
@@ -150,7 +150,8 @@
       "storageItems": [
         "fz_theme, fz_locale, fz_sidebar_collapsed en fz_support_dismissed in localStorage voor UI-voorkeuren.",
         "fz_favorites en fz_recents (tot 50 recente slugs) in localStorage voor snelle navigatie.",
-        "fizzbox-local-db in IndexedDB voor optionele LaTeX-projecten met meerdere bestanden, recente bestandsstatus en lokaal gecachte TeX Live WASM-bundels."
+        "fizzbox-local-db in IndexedDB voor optionele LaTeX-projecten met meerdere bestanden, recente bestandsstatus en lokaal gecachte TeX Live WASM-bundels.",
+        "transformers-cache (Cache Storage) en keyval-store (IndexedDB) voor AI-modellen en tekstherkenningstalen die tools hebben gedownload, en fz_diagram_draft in localStorage voor je laatste diagram."
       ],
       "manageBtn": "Beheer of wis lokale gegevens in Instellingen"
     },
@@ -231,12 +232,15 @@
       "suggestedTools": "Bijpassende lokale tools",
       "noTools": "Selecteer een bestand of plak tekst om het formaat te detecteren.",
       "dropPrompt": "Sleep hier een bestand naartoe of kies er een van schijf.",
-      "pasteEmpty": "Het klembord was leeg of onleesbaar. Probeer rechtstreeks in de gewenste tool te plakken."
+      "pasteEmpty": "Het klembord was leeg of onleesbaar. Probeer rechtstreeks in de gewenste tool te plakken.",
+      "sharedMany": "Je hebt {count} bestanden gedeeld. Dit is het eerste; open de andere vanuit de tool.",
+      "sharedTooLarge": "Dat bestand is te groot om hier te openen (meer dan 512 MB).",
+      "sharedUnreadable": "Het gedeelde bestand kon niet worden gelezen. Probeer het opnieuw te delen."
     }
   },
   "footer": {
     "attribution": "Free, private tools that run in your browser.",
-    "tagline": "548+ Lokale Tools · 100% Offline & Privé"
+    "tagline": "560+ Lokale Tools · 100% Offline & Privé"
   },
   "tools": {
     "audio-converter": {
@@ -2430,6 +2434,54 @@
     "pdf-watermark": {
       "name": "PDF-watermerk",
       "shortDesc": "Stempel diagonale, gecentreerde of herhaalde tekstwatermerken op PDF-pagina's met instelbare dekking, kleur, rotatie en paginabereik."
+    },
+    "sql-on-files": {
+      "name": "SQL op bestanden",
+      "shortDesc": "Bevraag CSV-, Excel-, JSON- en Parquet-bestanden met SQL in je browser, koppel ze en exporteer de resultaten."
+    },
+    "parquet-converter": {
+      "name": "Parquet- en Excel-converter",
+      "shortDesc": "Open Parquet-, Excel-, CSV- en JSON-bestanden, bekijk de rijen en zet ze om naar elk ander formaat."
+    },
+    "diagram-maker": {
+      "name": "Diagrammenmaker",
+      "shortDesc": "Typ een stroomschema, sequentie-, ER- of Gantt-diagram als tekst en exporteer het als SVG of PNG."
+    },
+    "text-from-scans": {
+      "name": "Tekst uit scans (OCR)",
+      "shortDesc": "Haal tekst uit foto's en gescande pdf's in het Engels, Hindi, Kannada, Tamil of Telugu en maak doorzoekbare pdf's."
+    },
+    "heic-to-jpg": {
+      "name": "HEIC naar JPG",
+      "shortDesc": "Zet HEIC-foto's van je iPhone op je apparaat om naar JPG of PNG, één voor één of in bulk."
+    },
+    "ai-background-remover": {
+      "name": "Slimme achtergrondverwijderaar",
+      "shortDesc": "Knip mensen, huisdieren en producten uit met een AI-model op je apparaat en bewaar een transparante PNG."
+    },
+    "pdf-to-word": {
+      "name": "PDF naar Word",
+      "shortDesc": "Maak van pdf's met echte tekst bewerkbare Word-bestanden, met koppen, vetgedrukte tekst en lijsten."
+    },
+    "subtitle-tools": {
+      "name": "Ondertitels verschuiven en omzetten",
+      "shortDesc": "Verschuif, synchroniseer, herstel en converteer SRT- en WebVTT-ondertitels."
+    },
+    "speech-to-text": {
+      "name": "Spraak naar tekst",
+      "shortDesc": "Transcribeer opnames en video's met Whisper AI op je apparaat en bewaar de tekst of ondertitels."
+    },
+    "upi-qr-generator": {
+      "name": "UPI-betaal-QR",
+      "shortDesc": "Maak een UPI-QR-code om te betalen door te scannen, met je UPI-ID, naam en een optioneel vast bedrag."
+    },
+    "gst-calculator": {
+      "name": "GST-calculator (India)",
+      "shortDesc": "Tel GST op of haal het eraf tegen de huidige tarieven en verdeel het in CGST, SGST of IGST."
+    },
+    "income-tax-calculator": {
+      "name": "Inkomstenbelastingcalculator (India)",
+      "shortDesc": "Vergelijk het nieuwe en oude stelsel voor belastingjaar 2026-27, met schijven, korting, toeslag en cess."
     }
   }
 }

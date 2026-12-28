@@ -1,0 +1,66 @@
+name: Browser check
+
+# Every pull request: build the site with the AI models, open each newer tool at phone and
+# desktop sizes in Chrome, use it for real, and check that it works offline after a first visit.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browser-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - name: Build the site
+        run: npm run build:web:no-tex
+      - name: Add the AI models, as the Pages deploy does
+        run: node scripts/stage-models.mjs dist-web/models
+      - name: Make a test recording and fetch a test iPhone photo
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng mbrola mbrola-us1 imagemagick > /dev/null
+          mkdir -p e2e-fixtures
+          # The MBROLA voice sounds human enough for Whisper; plain eSpeak is too robotic to test with.
+          espeak-ng -v mb-us1 -s 140 -w e2e-fixtures/hello.wav "The weather is sunny today in Bengaluru."
+          for url in \
+            https://raw.githubusercontent.com/strukturag/libheif/master/examples/example.heic \
+            https://raw.githubusercontent.com/flutter/flutter/master/engine/src/flutter/testing/resources/grill_chicken.heic \
+            https://raw.githubusercontent.com/flutter/engine/main/testing/resources/grill_chicken.heic; do
+            if curl -fsSL -o e2e-fixtures/sample.heic "$url"; then echo "HEIC sample from $url"; break; fi
+            rm -f e2e-fixtures/sample.heic
+          done
+          [ -s e2e-fixtures/sample.heic ] || echo "::warning::No HEIC sample; the HEIC test is skipped"
+      - name: Install Playwright (it drives the Chrome already on the runner)
+        run: npm i --no-save @playwright/test@1.66.1 && google-chrome --version
+      - name: Use every new tool in Chrome
+        env:
+          PW_CHANNEL: chrome
+        run: npx playwright test -c tests/e2e/playwright.config.mjs
+      - name: Print the screenshots (for reviewing from the log)
+        if: always()
+        run: |
+          for f in test-results/screens/*.png; do
+            [ -e "$f" ] || continue
+            convert "$f" -resize 60% -quality 70 "${f%.png}.jpg"
+            echo "SCREENSHOT-BEGIN $(basename "${f%.png}.jpg")"
+            base64 -w 0 "${f%.png}.jpg"; echo
+            echo "SCREENSHOT-END"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-check
+          path: test-results/
+          retention-days: 14

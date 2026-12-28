@@ -1,6 +1,6 @@
 {
   "meta": {
-    "homeTitle": "fizzbox — 548+ निःशुल्क ऑफलाइन ब्राउज़र टूल",
+    "homeTitle": "fizzbox — 560+ निःशुल्क ऑफलाइन ब्राउज़र टूल",
     "homeDescription": "चित्र, PDF, डेटा, कोड, फाइल आ LaTeX सभ 100% अहाँक ब्राउज़र मे स्थानीय रूप सँ प्रोसेस होइत अछि। कोनो अपलोड नहि, कोनो ट्रैकिंग नहि।"
   },
   "nav": {
@@ -93,7 +93,7 @@
     "pasteBtn": "पेस्ट करू",
     "nothingLeaves": "एहि डिवाइस सँ किछुओ बाहर नहि जाइत अछि",
     "statToolsLabel": "टूल्स",
-    "statToolsValue": "548+",
+    "statToolsValue": "560+",
     "statCategoriesLabel": "श्रेणी",
     "statCategoriesValue": "12",
     "statUploadsLabel": "अपलोड",
@@ -150,7 +150,8 @@
       "storageItems": [
         "UI प्राथमिकताक लेल localStorage मे fz_theme, fz_locale, fz_sidebar_collapsed आ fz_support_dismissed।",
         "त्वरित नेविगेशनक लेल localStorage मे fz_favorites आ fz_recents (अधिकतम 50 हालक स्लग)।",
-        "वैकल्पिक मल्टी-फाइल LaTeX प्रोजेक्ट, हालक फाइल स्थिति आ कैश कयल लोकल TeX Live WASM बंडल लेल IndexedDB मे fizzbox-local-db।"
+        "वैकल्पिक मल्टी-फाइल LaTeX प्रोजेक्ट, हालक फाइल स्थिति आ कैश कयल लोकल TeX Live WASM बंडल लेल IndexedDB मे fizzbox-local-db।",
+        "टूल द्वारा डाउनलोड कएल AI मॉडल आ टेक्स्ट पहचान भाषा लेल transformers-cache (Cache Storage) आ keyval-store (IndexedDB), आ अहाँक पछिला डायग्राम लेल localStorage मे fz_diagram_draft।"
       ],
       "manageBtn": "सेटिंग्स मे लोकल डेटा प्रबंधित करू वा साफ करू"
     },
@@ -231,12 +232,15 @@
       "suggestedTools": "मेल खाइत लोकल टूल्स",
       "noTools": "फॉर्मेट पहचानबाक लेल कोनो फाइल चुनू वा टेक्स्ट पेस्ट करू।",
       "dropPrompt": "कोनो फाइल एतय राखू वा डिस्क सँ चुनू।",
-      "pasteEmpty": "क्लिपबोर्ड खाली छल वा पढ़ल नहि जा सकल। सीधे लक्षित टूलक भीतर पेस्ट करबाक प्रयास करू।"
+      "pasteEmpty": "क्लिपबोर्ड खाली छल वा पढ़ल नहि जा सकल। सीधे लक्षित टूलक भीतर पेस्ट करबाक प्रयास करू।",
+      "sharedMany": "अहाँ {count} फाइल साझा केलहुँ। ई पहिल अछि; बाँकीकेँ टूलक भीतरसँ खोलू।",
+      "sharedTooLarge": "ई फाइल एतय खोलबाक लेल बड्ड पैघ अछि (512 MB सँ बेसी)।",
+      "sharedUnreadable": "साझा कएल फाइल पढ़ल नहि जा सकल। फेरसँ साझा कऽ कऽ देखू।"
     }
   },
   "footer": {
     "attribution": "Free, private tools that run in your browser.",
-    "tagline": "548+ लोकल टूल · 100% ऑफलाइन आ निजी"
+    "tagline": "560+ लोकल टूल · 100% ऑफलाइन आ निजी"
   },
   "tools": {
     "audio-converter": {
@@ -2430,6 +2434,54 @@
     "pdf-watermark": {
       "name": "PDF वॉटरमार्क",
       "shortDesc": "कस्टम अपारदर्शिता, रंग, घूर्णन आ पृष्ठ सीमा संग PDF पृष्ठ पर विकर्ण, केंद्रित वा टाइल टेक्स्ट वॉटरमार्क अंकित करू।"
+    },
+    "sql-on-files": {
+      "name": "फाइल पर SQL",
+      "shortDesc": "CSV, Excel, JSON आ Parquet फाइल पर ब्राउज़रेमे SQL चलाउ, ओकरा जोड़ू आ परिणाम निर्यात करू।"
+    },
+    "parquet-converter": {
+      "name": "Parquet आ Excel कनवर्टर",
+      "shortDesc": "Parquet, Excel, CSV आ JSON फाइल खोलू, पंक्ति देखू आ कोनो रूपमे बदलू।"
+    },
+    "diagram-maker": {
+      "name": "डायग्राम मेकर",
+      "shortDesc": "फ्लोचार्ट, सीक्वेंस, ER वा Gantt डायग्राम टेक्स्टमे लिखू आ SVG वा PNG रूपमे निर्यात करू।"
+    },
+    "text-from-scans": {
+      "name": "स्कैनसँ टेक्स्ट (OCR)",
+      "shortDesc": "फोटो आ स्कैन कएल PDF सँ अंग्रेजी, हिन्दी, कन्नड़, तमिल वा तेलुगु टेक्स्ट निकालू आ खोजय योग्य PDF बनाउ।"
+    },
+    "heic-to-jpg": {
+      "name": "HEIC सँ JPG",
+      "shortDesc": "iPhone क HEIC फोटोकेँ अपन डिवाइसपर JPG वा PNG मे बदलू, एक-एक कऽ वा एकहि संग।"
+    },
+    "ai-background-remover": {
+      "name": "स्मार्ट बैकग्राउंड रिमूवर",
+      "shortDesc": "डिवाइसपर चलयवला AI मॉडलसँ लोक, पालतू जानवर आ सामानकेँ अलग करू आ पारदर्शी PNG सहेजू।"
+    },
+    "pdf-to-word": {
+      "name": "PDF सँ Word",
+      "shortDesc": "असली टेक्स्टवला PDF केँ सम्पादन योग्य Word फाइलमे बदलू, शीर्षक, बोल्ड टेक्स्ट आ सूची बनल रहत।"
+    },
+    "subtitle-tools": {
+      "name": "सबटाइटल शिफ्टर आ कनवर्टर",
+      "shortDesc": "SRT आ WebVTT सबटाइटल फाइलक समय खसकाउ, फेरसँ मिलाउ, ठीक करू आ बदलू।"
+    },
+    "speech-to-text": {
+      "name": "बोलीसँ टेक्स्ट",
+      "shortDesc": "डिवाइसपर चलयवला Whisper AI सँ रिकॉर्डिंग आ वीडियोकेँ लिखित रूपमे बदलू, फेर टेक्स्ट वा सबटाइटल सहेजू।"
+    },
+    "upi-qr-generator": {
+      "name": "UPI भुगतान QR",
+      "shortDesc": "अपन UPI ID, नाम आ चाही तँ निश्चित राशिक संग स्कैन कऽ भुगतान करयवला UPI QR कोड बनाउ।"
+    },
+    "gst-calculator": {
+      "name": "GST कैलकुलेटर (भारत)",
+      "shortDesc": "वर्तमान दरपर GST जोड़ू वा घटाउ आ ओकरा CGST, SGST वा IGST मे बाँटू।"
+    },
+    "income-tax-calculator": {
+      "name": "आयकर कैलकुलेटर (भारत)",
+      "shortDesc": "कर वर्ष 2026-27 लेल नव आ पुरान व्यवस्थाक तुलना करू, स्लैब, छूट, सरचार्ज आ सेसक संग।"
     }
   }
 }

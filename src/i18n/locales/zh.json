@@ -1,6 +1,6 @@
 {
   "meta": {
-    "homeTitle": "fizzbox — 548+ 免费离线浏览器工具",
+    "homeTitle": "fizzbox — 560+ 免费离线浏览器工具",
     "homeDescription": "图像、PDF、数据、代码、文件与 LaTeX 均在您的浏览器中 100% 本地处理。零上传，零追踪。"
   },
   "nav": {
@@ -93,7 +93,7 @@
     "pasteBtn": "粘贴",
     "nothingLeaves": "数据绝不离开此设备",
     "statToolsLabel": "工具数量",
-    "statToolsValue": "548+",
+    "statToolsValue": "560+",
     "statCategoriesLabel": "分类数量",
     "statCategoriesValue": "12",
     "statUploadsLabel": "服务器上传",
@@ -150,7 +150,8 @@
       "storageItems": [
         "在 localStorage 中保存 fz_theme、fz_locale、fz_sidebar_collapsed 和 fz_support_dismissed，用于记录界面偏好。",
         "在 localStorage 中保存 fz_favorites 和 fz_recents（最多 50 个最近工具标识），方便快速导航。",
-        "在 IndexedDB 中保存 fizzbox-local-db，用于可选的多文件 LaTeX 项目、最近文件状态及缓存的本地 TeX Live WASM 资源包。"
+        "在 IndexedDB 中保存 fizzbox-local-db，用于可选的多文件 LaTeX 项目、最近文件状态及缓存的本地 TeX Live WASM 资源包。",
+        "transformers-cache（Cache Storage）和 keyval-store（IndexedDB），用于工具下载的 AI 模型和文字识别语言；localStorage 中的 fz_diagram_draft，用于保存你最近的图表。"
       ],
       "manageBtn": "在设置中管理或清除本地数据"
     },
@@ -231,12 +232,15 @@
       "suggestedTools": "匹配的本地工具",
       "noTools": "选择文件或粘贴文本以识别其格式。",
       "dropPrompt": "将任意文件拖放到此处或从磁盘中选取。",
-      "pasteEmpty": "剪贴板为空或无法读取。请尝试直接在目标工具中粘贴。"
+      "pasteEmpty": "剪贴板为空或无法读取。请尝试直接在目标工具中粘贴。",
+      "sharedMany": "你分享了 {count} 个文件。这是第一个，其他文件请在工具中打开。",
+      "sharedTooLarge": "这个文件太大，无法在这里打开（超过 512 MB）。",
+      "sharedUnreadable": "无法读取分享的文件。请再分享一次试试。"
     }
   },
   "footer": {
     "attribution": "Free, private tools that run in your browser.",
-    "tagline": "548+ 本地工具 · 100% 离线与私密"
+    "tagline": "560+ 本地工具 · 100% 离线与私密"
   },
   "tools": {
     "camel-case": {
@@ -2430,6 +2434,54 @@
     "webcam-recorder": {
       "name": "摄像头录像机",
       "shortDesc": "直接在浏览器中录制摄像头画面与麦克风音频，支持镜像预览与 WebM 下载。"
+    },
+    "sql-on-files": {
+      "name": "文件 SQL 查询",
+      "shortDesc": "直接在浏览器中用 SQL 查询 CSV、Excel、JSON 和 Parquet 文件，进行关联并导出结果。"
+    },
+    "parquet-converter": {
+      "name": "Parquet 与 Excel 转换器",
+      "shortDesc": "打开 Parquet、Excel、CSV 和 JSON 文件，预览数据行并在这些格式之间互相转换。"
+    },
+    "diagram-maker": {
+      "name": "图表制作器",
+      "shortDesc": "用文本编写流程图、时序图、ER 图或甘特图，并导出为 SVG 或 PNG。"
+    },
+    "text-from-scans": {
+      "name": "扫描件识字 (OCR)",
+      "shortDesc": "从照片和扫描版 PDF 中提取英语、印地语、卡纳达语、泰米尔语或泰卢固语文字，并生成可搜索的 PDF。"
+    },
+    "heic-to-jpg": {
+      "name": "HEIC 转 JPG",
+      "shortDesc": "在设备上将 iPhone 的 HEIC 照片转换为 JPG 或 PNG，可单张或批量处理。"
+    },
+    "ai-background-remover": {
+      "name": "智能抠图",
+      "shortDesc": "使用在设备上运行的 AI 模型抠出人物、宠物和商品，并保存为透明 PNG。"
+    },
+    "pdf-to-word": {
+      "name": "PDF 转 Word",
+      "shortDesc": "将含真实文字的 PDF 转为可编辑的 Word 文件，保留标题、粗体和列表。"
+    },
+    "subtitle-tools": {
+      "name": "字幕平移与转换",
+      "shortDesc": "平移、重新对时、修复并转换 SRT 和 WebVTT 字幕文件。"
+    },
+    "speech-to-text": {
+      "name": "语音转文字",
+      "shortDesc": "使用在设备上运行的 Whisper AI 转写录音和视频，然后保存为文本或字幕。"
+    },
+    "upi-qr-generator": {
+      "name": "UPI 收款二维码",
+      "shortDesc": "用你的 UPI ID、姓名和可选的固定金额生成扫码付款的 UPI 二维码。"
+    },
+    "gst-calculator": {
+      "name": "GST 计算器（印度）",
+      "shortDesc": "按现行税率加上或扣除 GST，并拆分为 CGST、SGST 或 IGST。"
+    },
+    "income-tax-calculator": {
+      "name": "所得税计算器（印度）",
+      "shortDesc": "比较 2026-27 税年的新旧税制，包含税级、减免、附加税和教育税。"
     }
   }
 }

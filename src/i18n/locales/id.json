@@ -1,6 +1,6 @@
 {
   "meta": {
-    "homeTitle": "fizzbox — 548+ Alat Browser Offline Gratis",
+    "homeTitle": "fizzbox — 560+ Alat Browser Offline Gratis",
     "homeDescription": "Gambar, PDF, data, kode, file, dan LaTeX diproses 100% secara lokal di browser Anda. Tanpa unggahan, tanpa pelacakan."
   },
   "nav": {
@@ -93,7 +93,7 @@
     "pasteBtn": "Tempel",
     "nothingLeaves": "TIDAK ADA YANG MENINGGALKAN PERANGKAT INI",
     "statToolsLabel": "ALAT",
-    "statToolsValue": "548+",
+    "statToolsValue": "560+",
     "statCategoriesLabel": "KATEGORI",
     "statCategoriesValue": "12",
     "statUploadsLabel": "UNGGAHAN",
@@ -150,7 +150,8 @@
       "storageItems": [
         "fz_theme, fz_locale, fz_sidebar_collapsed, dan fz_support_dismissed di localStorage untuk preferensi antarmuka.",
         "fz_favorites dan fz_recents (hingga 50 slug terbaru) di localStorage untuk navigasi cepat.",
-        "fizzbox-local-db di IndexedDB untuk proyek LaTeX multi-file opsional, status file terbaru, dan bundel TeX Live WASM lokal yang di-cache."
+        "fizzbox-local-db di IndexedDB untuk proyek LaTeX multi-file opsional, status file terbaru, dan bundel TeX Live WASM lokal yang di-cache.",
+        "transformers-cache (Cache Storage) dan keyval-store (IndexedDB) untuk model AI dan bahasa pengenalan teks yang diunduh alat, serta fz_diagram_draft di localStorage untuk diagram terakhir Anda."
       ],
       "manageBtn": "Kelola atau hapus data lokal di Pengaturan"
     },
@@ -231,12 +232,15 @@
       "suggestedTools": "Alat lokal yang cocok",
       "noTools": "Pilih file atau tempel teks untuk mendeteksi formatnya.",
       "dropPrompt": "Lepas file apa saja di sini atau pilih dari disk.",
-      "pasteEmpty": "Papan klip kosong atau tidak dapat dibaca. Coba tempel langsung di dalam alat tujuan."
+      "pasteEmpty": "Papan klip kosong atau tidak dapat dibaca. Coba tempel langsung di dalam alat tujuan.",
+      "sharedMany": "Anda membagikan {count} file. Ini yang pertama; buka yang lain dari dalam alat.",
+      "sharedTooLarge": "File itu terlalu besar untuk dibuka di sini (lebih dari 512 MB).",
+      "sharedUnreadable": "File yang dibagikan tidak bisa dibaca. Coba bagikan lagi."
     }
   },
   "footer": {
     "attribution": "Free, private tools that run in your browser.",
-    "tagline": "548+ Alat Lokal · 100% Offline & Privat"
+    "tagline": "560+ Alat Lokal · 100% Offline & Privat"
   },
   "tools": {
     "audio-converter": {
@@ -2430,6 +2434,54 @@
     "pdf-watermark": {
       "name": "Tanda Air PDF",
       "shortDesc": "Cap tanda air teks diagonal, terpusat, atau berubin ke halaman PDF dengan opasitas, warna, rotasi, dan rentang halaman khusus."
+    },
+    "sql-on-files": {
+      "name": "SQL pada File",
+      "shortDesc": "Kueri file CSV, Excel, JSON, dan Parquet dengan SQL langsung di browser, gabungkan, lalu ekspor hasilnya."
+    },
+    "parquet-converter": {
+      "name": "Konverter Parquet dan Excel",
+      "shortDesc": "Buka file Parquet, Excel, CSV, dan JSON, lihat barisnya, lalu ubah ke format mana pun."
+    },
+    "diagram-maker": {
+      "name": "Pembuat Diagram",
+      "shortDesc": "Tulis diagram alir, sekuens, ER, atau Gantt sebagai teks dan ekspor sebagai SVG atau PNG."
+    },
+    "text-from-scans": {
+      "name": "Teks dari Pindaian (OCR)",
+      "shortDesc": "Ambil teks dari foto dan PDF hasil pindai dalam bahasa Inggris, Hindi, Kannada, Tamil, atau Telugu, dan buat PDF yang bisa dicari."
+    },
+    "heic-to-jpg": {
+      "name": "HEIC ke JPG",
+      "shortDesc": "Ubah foto HEIC iPhone ke JPG atau PNG di perangkat Anda, satu per satu atau sekaligus."
+    },
+    "ai-background-remover": {
+      "name": "Penghapus Latar Pintar",
+      "shortDesc": "Potong orang, hewan peliharaan, dan produk dengan model AI di perangkat dan simpan PNG transparan."
+    },
+    "pdf-to-word": {
+      "name": "PDF ke Word",
+      "shortDesc": "Ubah PDF berteks asli menjadi file Word yang bisa diedit, dengan judul, teks tebal, dan daftar tetap terjaga."
+    },
+    "subtitle-tools": {
+      "name": "Penggeser dan Konverter Subtitle",
+      "shortDesc": "Geser, sinkronkan ulang, perbaiki, dan konversi file subtitle SRT dan WebVTT."
+    },
+    "speech-to-text": {
+      "name": "Ucapan ke Teks",
+      "shortDesc": "Transkripsikan rekaman dan video dengan Whisper AI di perangkat, lalu simpan teks atau subtitle."
+    },
+    "upi-qr-generator": {
+      "name": "QR Pembayaran UPI",
+      "shortDesc": "Buat kode QR UPI pindai-untuk-bayar dengan ID UPI, nama, dan jumlah tetap opsional."
+    },
+    "gst-calculator": {
+      "name": "Kalkulator GST (India)",
+      "shortDesc": "Tambahkan atau keluarkan GST dengan tarif saat ini dan bagi menjadi CGST, SGST, atau IGST."
+    },
+    "income-tax-calculator": {
+      "name": "Kalkulator Pajak Penghasilan (India)",
+      "shortDesc": "Bandingkan rezim baru dan lama untuk tahun pajak 2026-27, dengan lapisan, rabat, biaya tambahan, dan cess."
     }
   }
 }
