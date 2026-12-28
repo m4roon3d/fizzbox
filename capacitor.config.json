@@ -1,0 +1,8 @@
+{
+  "appId": "io.github.m4roon3d.fizzbox",
+  "appName": "fizzbox.",
+  "webDir": "dist-app",
+  "android": {
+    "allowMixedContent": false
+  }
+}

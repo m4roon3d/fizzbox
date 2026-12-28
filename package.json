@@ -13,9 +13,13 @@
     "check:i18n": "node scripts/generate-i18n-check.mjs",
     "test:unit": "vitest run",
     "build:web:no-tex": "node scripts/stage-pdfjs-assets.mjs && BUILD_TARGET=web vite build && node scripts/build-pwa.mjs",
+    "build:app": "npm run build:web && node scripts/prepare-app.mjs && npx cap sync android",
+    "build:app:no-tex": "npm run build:web:no-tex && node scripts/prepare-app.mjs && npx cap sync android",
     "preview": "vite preview --outDir dist-web"
   },
   "dependencies": {
+    "@capacitor/android": "8.7.2",
+    "@capacitor/core": "8.7.2",
     "@fontsource-variable/inter": "6.0.1",
     "@fontsource-variable/jetbrains-mono": "latest",
     "@fontsource-variable/noto-sans": "latest",
@@ -48,6 +52,7 @@
     "upng-js": "latest"
   },
   "devDependencies": {
+    "@capacitor/cli": "8.7.2",
     "@tailwindcss/vite": "latest",
     "@types/diff": "latest",
     "@types/dompurify": "latest",
