@@ -213,6 +213,7 @@ export function baseName(name: string): string {
 }
 
 export function formatMb(bytes: number): string {
+  if (bytes < 1048576) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
   return `${(bytes / 1048576).toFixed(bytes > 10 * 1048576 ? 0 : 1)} MB`;
 }
 
@@ -247,7 +248,7 @@ export function CopyBtn({ text, label = 'Copy' }: { text: string; label?: string
 
 /** A model or engine download notice with the size and a privacy note. */
 export function DownloadNote({ mb, what, cached }: { mb: number; what: string; cached: boolean }) {
-  if (cached) return <Notice tone="ok">{what} is saved on this device, so this tool works offline.</Notice>;
+  if (cached) return <Notice tone="ok">{what.charAt(0).toUpperCase() + what.slice(1)} is saved on this device, so this tool works offline.</Notice>;
   return (
     <Notice>
       The first run downloads {what} (about {mb} MB) from fizzbox.'s own site. It then stays on this device and works offline. Your files are never uploaded.
