@@ -31,7 +31,7 @@ export function RandomBase64View() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-3">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-3">
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>Random Bytes:</span>
           <input
@@ -41,7 +41,7 @@ export function RandomBase64View() {
             aria-label="Random byte length"
             value={byteLength}
             onChange={(e) => setByteLength(Math.max(4, Math.min(512, Number(e.target.value) || 32)))}
-            className="jk-input py-1 px-2 text-xs w-24 font-mono-jk"
+            className="fz-input py-1 px-2 text-xs w-24 font-mono-fz"
           />
         </label>
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
@@ -53,7 +53,7 @@ export function RandomBase64View() {
             aria-label="Token count"
             value={count}
             onChange={(e) => setCount(Math.max(1, Math.min(50, Number(e.target.value) || 5)))}
-            className="jk-input py-1 px-2 text-xs w-20 font-mono-jk"
+            className="fz-input py-1 px-2 text-xs w-20 font-mono-fz"
           />
         </label>
         <label className="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer">
@@ -92,7 +92,7 @@ export function RandomHexView() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-3">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-3">
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>Random Bytes:</span>
           <input
@@ -102,7 +102,7 @@ export function RandomHexView() {
             aria-label="Hex byte length"
             value={byteLength}
             onChange={(e) => setByteLength(Math.max(2, Math.min(512, Number(e.target.value) || 32)))}
-            className="jk-input py-1 px-2 text-xs w-24 font-mono-jk"
+            className="fz-input py-1 px-2 text-xs w-24 font-mono-fz"
           />
         </label>
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
@@ -114,7 +114,7 @@ export function RandomHexView() {
             aria-label="Hex count"
             value={count}
             onChange={(e) => setCount(Math.max(1, Math.min(50, Number(e.target.value) || 5)))}
-            className="jk-input py-1 px-2 text-xs w-20 font-mono-jk"
+            className="fz-input py-1 px-2 text-xs w-20 font-mono-fz"
           />
         </label>
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
@@ -123,7 +123,7 @@ export function RandomHexView() {
             aria-label="Hex delimiter"
             value={delimiter}
             onChange={(e) => setDelimiter(e.target.value as HexDelimiter)}
-            className="jk-select py-1 text-xs"
+            className="fz-select py-1 text-xs"
           >
             <option value="none">None</option>
             <option value="colon">Colon (:)</option>
@@ -174,7 +174,7 @@ export function RandomStringView() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface space-y-3">
+      <div className="p-3 sm:p-4 fz-surface space-y-3">
         <div className="flex flex-wrap items-center gap-3">
           <label className="inline-flex items-center gap-1.5 text-xs font-bold">
             <span>Length:</span>
@@ -185,7 +185,7 @@ export function RandomStringView() {
               aria-label="String length"
               value={length}
               onChange={(e) => setLength(Math.max(1, Math.min(512, Number(e.target.value) || 24)))}
-              className="jk-input py-1 px-2 text-xs w-20 font-mono-jk"
+              className="fz-input py-1 px-2 text-xs w-20 font-mono-fz"
             />
           </label>
           <label className="inline-flex items-center gap-1.5 text-xs font-bold">
@@ -197,7 +197,7 @@ export function RandomStringView() {
               aria-label="String count"
               value={count}
               onChange={(e) => setCount(Math.max(1, Math.min(50, Number(e.target.value) || 5)))}
-              className="jk-input py-1 px-2 text-xs w-20 font-mono-jk"
+              className="fz-input py-1 px-2 text-xs w-20 font-mono-fz"
             />
           </label>
           <label className="inline-flex items-center gap-1.5 text-xs font-bold">
@@ -206,7 +206,7 @@ export function RandomStringView() {
               aria-label="Character set preset"
               value={preset}
               onChange={(e) => setPreset(e.target.value as RandomStringPreset)}
-              className="jk-select py-1 text-xs"
+              className="fz-select py-1 text-xs"
             >
               {Object.keys(RANDOM_STRING_PRESETS).map((k) => (
                 <option key={k} value={k}>
@@ -230,7 +230,7 @@ export function RandomStringView() {
               aria-label="Custom alphabet"
               value={customCharset}
               onChange={(e) => setCustomCharset(e.target.value)}
-              className="jk-input py-1 font-mono-jk text-xs flex-1"
+              className="fz-input py-1 font-mono-fz text-xs flex-1"
             />
           </label>
         )}
@@ -268,14 +268,14 @@ export function SecretGeneratorView() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-3">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-3">
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>Secret Type:</span>
           <select
             aria-label="Secret preset"
             value={preset}
             onChange={(e) => setPreset(e.target.value as SecretPreset)}
-            className="jk-select py-1 text-xs"
+            className="fz-select py-1 text-xs"
           >
             <option value="api-key">API Key (Prefixed)</option>
             <option value="jwt-secret">JWT HMAC Secret (Base64URL)</option>
@@ -294,7 +294,7 @@ export function SecretGeneratorView() {
               aria-label="API key prefix"
               value={prefix}
               onChange={(e) => setPrefix(e.target.value)}
-              className="jk-input py-1 px-2 text-xs w-28 font-mono-jk"
+              className="fz-input py-1 px-2 text-xs w-28 font-mono-fz"
             />
           </label>
         )}
@@ -309,7 +309,7 @@ export function SecretGeneratorView() {
               aria-label="Secret byte length"
               value={byteLength}
               onChange={(e) => setByteLength(Math.max(16, Math.min(128, Number(e.target.value) || 32)))}
-              className="jk-input py-1 px-2 text-xs w-20 font-mono-jk"
+              className="fz-input py-1 px-2 text-xs w-20 font-mono-fz"
             />
           </label>
         )}
@@ -324,7 +324,7 @@ export function SecretGeneratorView() {
               aria-label="Secret count"
               value={count}
               onChange={(e) => setCount(Math.max(1, Math.min(20, Number(e.target.value) || 3)))}
-              className="jk-input py-1 px-2 text-xs w-20 font-mono-jk"
+              className="fz-input py-1 px-2 text-xs w-20 font-mono-fz"
             />
           </label>
         )}

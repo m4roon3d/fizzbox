@@ -1,24 +1,22 @@
 {
   "meta": {
-    "homeTitle": "ToolBox — 548+ Gratis Offline Browsertools",
+    "homeTitle": "fizzbox — 548+ Gratis Offline Browsertools",
     "homeDescription": "Afbeeldingen, PDF's, data, code, bestanden en LaTeX 100% lokaal verwerkt in je browser. Geen uploads, geen tracking."
   },
   "nav": {
-    "brand": "ToolBox",
+    "brand": "fizzbox",
     "searchPlaceholder": "Alles doorzoeken",
     "home": "Home",
     "recent": "Recent",
     "favorites": "Favorieten",
-    "career": "Carrière",
-    "contact": "Contact",
     "privacy": "Privacy",
     "settings": "Instellingen",
     "toolsHeading": "TOOLS",
-    "followOnX": "Volg me op X",
     "collapseSidebar": "Zijbalk inklappen",
     "expandSidebar": "Zijbalk uitklappen",
     "allCount": "ALLE {count} →",
-    "openCategory": "Open {name} →"
+    "openCategory": "Open {name} →",
+    "about": "Over"
   },
   "topBar": {
     "dashboard": "DASHBOARD",
@@ -82,17 +80,13 @@
     }
   },
   "home": {
-    "eyebrow": "ToolBox · DRAAIT IN JE BROWSER",
-    "usersBadge": "3.0000000+ GEBRUIKERS",
+    "eyebrow": "DRAAIT IN JE BROWSER",
     "headlinePart1": "ALLES WAT JE NODIG HEBT.",
     "headlinePart2": "GEWOON IN JE",
     "headlineHighlight": "BROWSER.",
     "subcopyPrefix": "Afbeeldingen. PDF's. Data. Code. Bestanden.",
     "subcopyBold": "Alles wordt direct in je browser verwerkt,",
     "subcopySuffix": "je bestanden verlaten dit apparaat nooit.",
-    "ctaFollowX": "Geen serverkosten — Volg me op X",
-    "ctaContact": "Contact",
-    "dropBadge": "UNIVERSELE DROP",
     "dropTitle": "SLEEP ALLES HIERHEEN",
     "dropSubtitle": "Wij zoeken uit wat het is.",
     "chooseFile": "Bestand kiezen",
@@ -104,17 +98,10 @@
     "statCategoriesValue": "12",
     "statUploadsLabel": "UPLOADS",
     "statUploadsValue": "0",
-    "sponsoredBy": "GESPONSORD DOOR",
-    "sponsorSlots": "SPONSORPLEKKEN",
-    "sponsorAvailable": "SPONSORPLEK BESCHIKBAAR",
-    "sponsorTitle": "Mail wickedcroc voor een plek",
-    "sponsorTitleUpper": "MAIL WICKEDCROC VOOR EEN PLEK",
-    "sponsorSub": "wickedcroc@gmail.com · 3.0000000+ gebruikers →",
-    "sponsorEmailArrow": "wickedcroc@gmail.com →",
-    "sponsorReach": "Bereik 3.0000000+ gebruikers op ToolBox",
     "categoriesHeading": "Blader door 12 lokale categorieën",
     "categoriesSub": "Elke tool draait offline in je browsertabblad.",
-    "popularHeading": "Uitgelichte lokale tools"
+    "popularHeading": "Uitgelichte lokale tools",
+    "offlineChip": "Works offline"
   },
   "pages": {
     "category": {
@@ -137,36 +124,16 @@
       "emptyTitle": "Nog geen favorieten",
       "emptyDesc": "Klik op het sterpictogram bij een toolkop of -kaart om deze lokaal op te slaan."
     },
-    "career": {
-      "title": "Carrière & Sponsors",
-      "subtitle": "Sponsor ToolBox of werk samen aan browsersoftware zonder servers.",
-      "reachBadge": "3.0000000+ gebruikers · 548+ lokale tools · 100% offline & privé",
-      "sponsorCardTitle": "Sponsorplek beschikbaar",
-      "sponsorCardBody": "ToolBox draait zonder backend-servers en zonder tracking. Bereik ontwikkelaars, ontwerpers, schrijvers en privacybewuste gebruikers rechtstreeks op het dashboard.",
-      "sponsorCta": "Mail wickedcroc voor een plek",
-      "collabTitle": "Open Source & Vakmanschap",
-      "collabBody": "Gebouwd door Vishal Arora (@arorabuilds). Interesse in het sponsoren van een plek, het voorstellen van een lokale tool-integratie of samenwerken? Neem rechtstreeks contact op via e-mail of op X."
-    },
-    "contact": {
-      "title": "Contact",
-      "subtitle": "Vragen, bugmeldingen, sponsorverzoeken of suggesties voor nieuwe tools.",
-      "emailTitle": "Direct e-mailen",
-      "emailDesc": "De snelste manier om Vishal Arora te bereiken voor sponsoring, feedback of privacyvragen.",
-      "xTitle": "Volgen op X",
-      "xDesc": "Updates, nieuwe offline browsertools en build-in-public-berichten van @arorabuilds.",
-      "githubTitle": "GitHub-repository",
-      "githubDesc": "Bekijk de clean-room broncode, dien issues in of volg nieuwe releases."
-    },
     "privacy": {
       "title": "Privacybeleid",
       "subtitle": "100% client-side uitvoering. Geen uploads, geen analyses, geen tracking.",
       "promiseTitle": "Je bestanden verlaten dit apparaat nooit",
-      "promiseBody": "ToolBox verwerkt afbeeldingen, PDF's, audio, video, CSV/JSON-data, cryptografie en LaTeX-documenten uitsluitend binnen je browsertabblad met behulp van Web API's en WebAssembly.",
+      "promiseBody": "fizzbox verwerkt afbeeldingen, PDF's, audio, video, CSV/JSON-data, cryptografie en LaTeX-documenten uitsluitend binnen je browsertabblad met behulp van Web API's en WebAssembly.",
       "storageTitle": "Wat lokaal op je apparaat wordt opgeslagen",
       "storageItems": [
-        "jk_theme, jk_locale, jk_sidebar_collapsed en jk_support_dismissed in localStorage voor UI-voorkeuren.",
-        "jk_favorites en jk_recents (tot 50 recente slugs) in localStorage voor snelle navigatie.",
-        "jellykit-local-db in IndexedDB voor optionele LaTeX-projecten met meerdere bestanden, recente bestandsstatus en lokaal gecachte TeX Live WASM-bundels."
+        "fz_theme, fz_locale, fz_sidebar_collapsed en fz_support_dismissed in localStorage voor UI-voorkeuren.",
+        "fz_favorites en fz_recents (tot 50 recente slugs) in localStorage voor snelle navigatie.",
+        "fizzbox-local-db in IndexedDB voor optionele LaTeX-projecten met meerdere bestanden, recente bestandsstatus en lokaal gecachte TeX Live WASM-bundels."
       ],
       "manageBtn": "Beheer of wis lokale gegevens in Instellingen"
     },
@@ -181,10 +148,8 @@
       "languageHint": "Inclusief automatische RTL-spiegeling voor Arabisch (ar) en Urdu (ur).",
       "workspaceTitle": "Werkruimtevoorkeuren",
       "sidebarLabel": "Compacte ingeklapte zijbalk op desktop",
-      "supportResetLabel": "Herinneringsdialoog voor volgen op X tonen",
-      "supportResetBtn": "Herinnering nu openen",
       "dataTitle": "Lokale browsergegevens",
-      "dataDesc": "Wist alle jk_* localStorage-sleutels en verwijdert de IndexedDB-database jellykit-local-db.",
+      "dataDesc": "Wist alle fz_* localStorage-sleutels en verwijdert de IndexedDB-database fizzbox-local-db.",
       "clearDataBtn": "Alle lokale gegevens wissen",
       "clearedNotice": "Alle lokale voorkeuren, favorieten, recente items en IndexedDB-gegevens zijn gewist."
     },
@@ -193,6 +158,17 @@
       "desc": "De opgevraagde route is niet geregistreerd in deze werkruimte.",
       "backHome": "Terug naar dashboard",
       "openSearch": "Tools zoeken (⌘K)"
+    },
+    "about": {
+      "subtitle": "Your own toolbox of {count} free tools for images, PDFs, data, code, text and more. Everything runs right here in your browser.",
+      "privateTitle": "Private by design",
+      "privateBody": "Files are opened and processed on your device. Nothing is uploaded, and there are no accounts, ads or tracking.",
+      "offlineTitle": "Works offline",
+      "offlineBody": "Install fizzbox. from your browser menu and it opens like an app on your phone or computer, even with no internet.",
+      "sourceTitle": "Source code",
+      "sourceBody": "fizzbox. is open source. See the code, report a bug or suggest a tool on GitHub.",
+      "creditsTitle": "Credits",
+      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site."
     }
   },
   "toolShell": {
@@ -209,7 +185,7 @@
     "statusReady": "Gereed · lokale uitvoering",
     "loadingTool": "Lokale toolmodule laden...",
     "toolUnavailableTitle": "Toolmodule wacht op batch-lading",
-    "toolUnavailableDesc": "Deze toolroute is gereserveerd in de ToolBox-catalogus en wordt geactiveerd zodra het categoriepakket geladen is.",
+    "toolUnavailableDesc": "Deze toolroute is gereserveerd in de fizzbox-catalogus en wordt geactiveerd zodra het categoriepakket geladen is.",
     "favoriteAdd": "Toevoegen aan favorieten",
     "favoriteRemove": "Verwijderen uit favorieten"
   },
@@ -233,21 +209,11 @@
       "noTools": "Selecteer een bestand of plak tekst om het formaat te detecteren.",
       "dropPrompt": "Sleep hier een bestand naartoe of kies er een van schijf.",
       "pasteEmpty": "Het klembord was leeg of onleesbaar. Probeer rechtstreeks in de gewenste tool te plakken."
-    },
-    "support": {
-      "badge": "GEEN SERVERKOSTEN",
-      "title": "Steun ToolBox",
-      "message": "Ik heb geen serverkosten, dus koop geen kop koffie voor me — volg me in plaats daarvan op X!",
-      "cta": "Volg @arorabuilds op X",
-      "later": "Misschien later",
-      "dismiss": "Niet meer tonen"
     }
   },
   "footer": {
-    "attribution": "Vibe Coded door Vishal Arora",
-    "handle": "@arorabuilds",
-    "email": "wickedcroc@gmail.com",
-    "tagline": "548+ Lokale Tools · 100% Offline & Privé · 3.0000000+ gebruikers"
+    "attribution": "Free, private tools that run in your browser.",
+    "tagline": "548+ Lokale Tools · 100% Offline & Privé"
   },
   "tools": {
     "audio-converter": {
@@ -1528,7 +1494,7 @@
     },
     "decrypt-file": {
       "name": "Bestand ontsleutelen",
-      "shortDesc": "Ontsleutel binaire .jkenc-archieven lokaal met AES-256-GCM en PBKDF2-SHA256 met herstel van de oorspronkelijke bestandsnaam."
+      "shortDesc": "Ontsleutel binaire .fzenc-archieven lokaal met AES-256-GCM en PBKDF2-SHA256 met herstel van de oorspronkelijke bestandsnaam."
     },
     "decrypt-text": {
       "name": "Tekst ontsleutelen",
@@ -1536,7 +1502,7 @@
     },
     "encrypt-file": {
       "name": "Bestand versleutelen",
-      "shortDesc": "Versleutel elk lokaal bestand in een zelfbeschrijvend .jkenc-archief met AES-256-GCM en 250.000 PBKDF2-SHA256-ronden."
+      "shortDesc": "Versleutel elk lokaal bestand in een zelfbeschrijvend .fzenc-archief met AES-256-GCM en 250.000 PBKDF2-SHA256-ronden."
     },
     "encrypt-text": {
       "name": "Tekst versleutelen",

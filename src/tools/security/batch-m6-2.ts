@@ -7,8 +7,8 @@ const TOOLS: readonly ToolDefinition[] = [
     slug: 'decrypt-file',
     category: 'security',
     milestone: 'M6.2',
-    accepts: { extensions: ['.jkenc', '.enc', '.bin'], kinds: ['binary'] },
-    keywords: ['decrypt', 'file', 'aes', 'aes-256-gcm', 'pbkdf2', 'jkenc', 'unlock'],
+    accepts: { extensions: ['.fzenc', '.enc', '.bin'], kinds: ['binary'] },
+    keywords: ['decrypt', 'file', 'aes', 'aes-256-gcm', 'pbkdf2', 'fzenc', 'unlock'],
     load: loadUi
   },
   {
@@ -27,7 +27,7 @@ const TOOLS: readonly ToolDefinition[] = [
       extensions: ['.txt', '.pdf', '.png', '.jpg', '.json', '.csv', '.zip', '.bin'],
       kinds: ['binary', 'text', 'pdf', 'png', 'jpeg', 'json', 'csv', 'zip']
     },
-    keywords: ['encrypt', 'file', 'aes', 'aes-256-gcm', 'pbkdf2', 'jkenc', 'vault'],
+    keywords: ['encrypt', 'file', 'aes', 'aes-256-gcm', 'pbkdf2', 'fzenc', 'vault'],
     featured: true,
     load: loadUi
   },

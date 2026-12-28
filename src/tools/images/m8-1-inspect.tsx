@@ -88,19 +88,19 @@ export function ImageViewerTool({
         }}
       />
 
-      <div className="p-3.5 jk-surface flex flex-wrap items-center gap-2.5">
+      <div className="p-3.5 fz-surface flex flex-wrap items-center gap-2.5">
         <button
           type="button"
           onClick={() => setZoom((z) => Math.max(0.25, Number((z - 0.25).toFixed(2))))}
           aria-label="Zoom out"
-          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <ZoomOut className="w-3.5 h-3.5" aria-hidden="true" />
           <span>−</span>
         </button>
 
-        <span data-testid="viewer-zoom-level" className="font-mono-jk text-xs font-extrabold px-2">
+        <span data-testid="viewer-zoom-level" className="font-mono-fz text-xs font-extrabold px-2">
           {Math.round(zoom * 100)}%
         </span>
 
@@ -108,7 +108,7 @@ export function ImageViewerTool({
           type="button"
           onClick={() => setZoom((z) => Math.min(4, Number((z + 0.25).toFixed(2))))}
           aria-label="Zoom in"
-          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
@@ -118,7 +118,7 @@ export function ImageViewerTool({
         <button
           type="button"
           onClick={resetView}
-          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -131,7 +131,7 @@ export function ImageViewerTool({
             aria-label="Viewer backdrop"
             value={backdrop}
             onChange={(e) => setBackdrop(e.target.value as typeof backdrop)}
-            className="jk-select py-1 text-xs"
+            className="fz-select py-1 text-xs"
           >
             <option value="checker">Checkerboard (Transparency)</option>
             <option value="light">Light (#FFFFFF)</option>
@@ -140,14 +140,14 @@ export function ImageViewerTool({
         </label>
 
         {image && (
-          <span className="ms-auto font-mono-jk text-xs text-[var(--ink-muted)]">
+          <span className="ms-auto font-mono-fz text-xs text-[var(--ink-muted)]">
             {image.header.format} · {image.header.colorDepthLabel} · {formatBytes(image.bytes.length)}
           </span>
         )}
       </div>
 
       {error && (
-        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border-2 border-[#111111]">
+        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border border-[var(--line)]">
           {error}
         </div>
       )}
@@ -158,7 +158,7 @@ export function ImageViewerTool({
         onPointerMove={handlePointerMove}
         onPointerUp={() => setDragging(false)}
         onPointerCancel={() => setDragging(false)}
-        className="jk-surface h-[420px] flex items-center justify-center overflow-hidden select-none cursor-grab active:cursor-grabbing relative"
+        className="fz-surface h-[420px] flex items-center justify-center overflow-hidden select-none cursor-grab active:cursor-grabbing relative"
         style={stageStyle}
       >
         {image ? (
@@ -245,22 +245,22 @@ export function ImageDimensionsTool({
       />
 
       {error && (
-        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border-2 border-[#111111]">
+        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border border-[var(--line)]">
           {error}
         </div>
       )}
 
       {info && image ? (
         <div data-testid="dimensions-report" className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div className="jk-surface p-4 flex flex-col gap-3">
-            <div className="font-mono-jk text-xs font-bold uppercase">Preview</div>
-            <div className="flex-1 min-h-[200px] flex items-center justify-center rounded border-2 border-[var(--ink)] p-2" style={CHECKERBOARD_STYLE}>
+          <div className="fz-surface p-4 flex flex-col gap-3">
+            <div className="font-mono-fz text-xs font-bold">Preview</div>
+            <div className="flex-1 min-h-[200px] flex items-center justify-center rounded border border-[var(--line)] p-2" style={CHECKERBOARD_STYLE}>
               <img src={image.previewUrl} alt={info.filename} className="max-h-56 max-w-full object-contain" />
             </div>
             <button
               type="button"
               onClick={() => void copyJson()}
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               {copied ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
@@ -268,7 +268,7 @@ export function ImageDimensionsTool({
             </button>
           </div>
 
-          <div className="lg:col-span-2 jk-surface p-4 grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div className="lg:col-span-2 fz-surface p-4 grid grid-cols-2 sm:grid-cols-3 gap-3">
             {[
               { label: 'Dimensions', value: `${info.width} × ${info.height} px` },
               { label: 'Aspect Ratio', value: info.aspectRatio },
@@ -280,17 +280,17 @@ export function ImageDimensionsTool({
               { label: 'Frames', value: String(info.frameCount) },
               { label: 'Parser Notes', value: info.notes }
             ].map((card) => (
-              <div key={card.label} className="p-3 bg-[var(--bg-subtle)] rounded border border-[var(--ink)] space-y-1">
-                <div className="font-mono-jk text-[10px] font-bold uppercase text-[var(--ink-muted)]">
+              <div key={card.label} className="p-3 bg-[var(--bg-subtle)] rounded border border-[var(--line)] space-y-1">
+                <div className="font-mono-fz text-[10px] font-bold text-[var(--ink-muted)]">
                   {card.label}
                 </div>
-                <div className="font-mono-jk text-xs font-extrabold break-words">{card.value}</div>
+                <div className="font-mono-fz text-xs font-extrabold break-words">{card.value}</div>
               </div>
             ))}
           </div>
         </div>
       ) : (
-        <div data-testid="dimensions-report" className="jk-surface p-8 text-center text-xs text-[var(--ink-muted)]">
+        <div data-testid="dimensions-report" className="fz-surface p-8 text-center text-xs text-[var(--ink-muted)]">
           Choose an image or click Load Sample Image to inspect exact dimensions, aspect ratio, megapixels, and color depth.
         </div>
       )}
@@ -365,7 +365,7 @@ export function ImageSplitTool({
         }}
       />
 
-      <div className="p-4 jk-surface flex flex-wrap items-center gap-4">
+      <div className="p-4 fz-surface flex flex-wrap items-center gap-4">
         <span className="inline-flex items-center gap-1.5 text-xs font-extrabold">
           <Grid className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Grid:</span>
@@ -379,7 +379,7 @@ export function ImageSplitTool({
             max={12}
             value={rows}
             onChange={(e) => setRows(Math.max(1, Math.min(12, Number(e.target.value) || 1)))}
-            className="jk-input py-1 px-2 text-xs w-16 font-mono-jk"
+            className="fz-input py-1 px-2 text-xs w-16 font-mono-fz"
           />
         </label>
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
@@ -391,7 +391,7 @@ export function ImageSplitTool({
             max={12}
             value={cols}
             onChange={(e) => setCols(Math.max(1, Math.min(12, Number(e.target.value) || 1)))}
-            className="jk-input py-1 px-2 text-xs w-16 font-mono-jk"
+            className="fz-input py-1 px-2 text-xs w-16 font-mono-fz"
           />
         </label>
 
@@ -405,7 +405,7 @@ export function ImageSplitTool({
                 'application/zip'
               )
             }
-            className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -415,12 +415,12 @@ export function ImageSplitTool({
       </div>
 
       {error && (
-        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border-2 border-[#111111]">
+        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border border-[var(--line)]">
           {error}
         </div>
       )}
 
-      <div data-testid="split-tiles-grid" className="jk-surface p-4">
+      <div data-testid="split-tiles-grid" className="fz-surface p-4">
         {tiles.length > 0 ? (
           <div
             className="grid gap-3"
@@ -429,17 +429,17 @@ export function ImageSplitTool({
             {tiles.map((t) => (
               <div
                 key={t.filename}
-                className="p-2.5 bg-[var(--bg-subtle)] rounded border border-[var(--ink)] space-y-2"
+                className="p-2.5 bg-[var(--bg-subtle)] rounded border border-[var(--line)] space-y-2"
               >
-                <div className="h-28 flex items-center justify-center rounded border border-[var(--ink)] p-1" style={CHECKERBOARD_STYLE}>
+                <div className="h-28 flex items-center justify-center rounded border border-[var(--line)] p-1" style={CHECKERBOARD_STYLE}>
                   <img src={t.previewUrl} alt={t.filename} className="max-h-24 max-w-full object-contain" />
                 </div>
-                <div className="flex items-center justify-between gap-2 font-mono-jk text-[11px]">
+                <div className="flex items-center justify-between gap-2 font-mono-fz text-[11px]">
                   <span className="truncate font-bold">{t.filename}</span>
                   <button
                     type="button"
                     onClick={() => triggerDownloadBytes(t.bytes, t.filename, 'image/png')}
-                    className="px-2 py-0.5 bg-[var(--surface)] jk-tactile-sm cursor-pointer font-bold shrink-0"
+                    className="px-2 py-0.5 bg-[var(--surface)] fz-tactile-sm cursor-pointer font-bold shrink-0"
                     style={{ borderRadius: 'var(--radius-sm)' }}
                   >
                     PNG

@@ -25,7 +25,7 @@ export function AddCaptionTool({
 }) {
   const { setStatusText } = useToolShell();
   const imgState = useImageInput(initialFile, onClearInitialFile, 'photo');
-  const [caption, setCaption] = useState('Captured locally in Jellykit Site');
+  const [caption, setCaption] = useState('Captured locally in fizzbox');
   const [position, setPosition] = useState<'bottom' | 'top'>('bottom');
   const [bgColor, setBgColor] = useState('#111111');
   const [textColor, setTextColor] = useState('#ffd84d');
@@ -81,10 +81,10 @@ export function AddCaptionTool({
         />
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-4">
-          <div className="p-4 bg-[var(--bg-subtle)] jk-surface flex items-center justify-center">
-            <canvas ref={canvasRef} data-testid="caption-canvas" className="max-w-full max-h-[520px] border-2 border-[#111111]" />
+          <div className="p-4 bg-[var(--bg-subtle)] fz-surface flex items-center justify-center">
+            <canvas ref={canvasRef} data-testid="caption-canvas" className="max-w-full max-h-[520px] border border-[var(--line)]" />
           </div>
-          <aside className="p-4 bg-[var(--surface)] jk-surface space-y-3 text-xs">
+          <aside className="p-4 bg-[var(--surface)] fz-surface space-y-3 text-xs">
             <label className="block space-y-1">
               <span className="font-bold">Caption Text</span>
               <input
@@ -92,7 +92,7 @@ export function AddCaptionTool({
                 type="text"
                 value={caption}
                 onChange={(e) => setCaption(e.target.value)}
-                className="jk-input text-xs"
+                className="fz-input text-xs"
               />
             </label>
             <div className="grid grid-cols-2 gap-2">
@@ -101,7 +101,7 @@ export function AddCaptionTool({
                   key={pos}
                   type="button"
                   onClick={() => setPosition(pos)}
-                  className={`py-1.5 font-bold uppercase cursor-pointer ${
+                  className={`py-1.5 font-bold cursor-pointer ${
                     position === pos ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--bg-subtle)]'
                   }`}
                   style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}
@@ -145,7 +145,7 @@ export function AddTextToImageTool({
   const { setStatusText } = useToolShell();
   const imgState = useImageInput(initialFile, onClearInitialFile, 'photo');
   const [layers, setLayers] = useState<PhotoTextAnnotation[]>([
-    { id: 't1', text: 'JELLYKIT STUDIO', x: 0.5, y: 0.16, size: 42, color: '#111111', bgColor: '#ffd84d' }
+    { id: 't1', text: 'FIZZBOX STUDIO', x: 0.5, y: 0.16, size: 42, color: '#111111', bgColor: '#ffd84d' }
   ]);
   const [format, setFormat] = useState<ImageExportFormat>('image/png');
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -183,10 +183,10 @@ export function AddTextToImageTool({
         />
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-4">
-          <div className="p-4 bg-[var(--bg-subtle)] jk-surface flex items-center justify-center">
-            <canvas ref={canvasRef} data-testid="add-text-canvas" className="max-w-full max-h-[520px] border-2 border-[#111111]" />
+          <div className="p-4 bg-[var(--bg-subtle)] fz-surface flex items-center justify-center">
+            <canvas ref={canvasRef} data-testid="add-text-canvas" className="max-w-full max-h-[520px] border border-[var(--line)]" />
           </div>
-          <aside className="p-4 bg-[var(--surface)] jk-surface space-y-3 text-xs">
+          <aside className="p-4 bg-[var(--surface)] fz-surface space-y-3 text-xs">
             <button
               type="button"
               onClick={() =>
@@ -195,7 +195,7 @@ export function AddTextToImageTool({
                   { id: `t-${Date.now()}`, text: 'New Label', x: 0.5, y: 0.5, size: 32, color: '#ffffff', bgColor: '#111111' }
                 ])
               }
-              className="w-full inline-flex items-center justify-center gap-1.5 py-2 font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-1.5 py-2 font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <Plus className="w-4 h-4" aria-hidden="true" /> Add Text Layer
@@ -208,7 +208,7 @@ export function AddTextToImageTool({
                   style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono-jk font-bold">Layer #{idx + 1}</span>
+                    <span className="font-mono-fz font-bold">Layer #{idx + 1}</span>
                     <button
                       type="button"
                       onClick={() => setLayers((prev) => prev.filter((l) => l.id !== layer.id))}
@@ -224,7 +224,7 @@ export function AddTextToImageTool({
                     onChange={(e) =>
                       setLayers((prev) => prev.map((l) => (l.id === layer.id ? { ...l, text: e.target.value } : l)))
                     }
-                    className="jk-input text-xs"
+                    className="fz-input text-xs"
                   />
                   <div className="grid grid-cols-2 gap-2">
                     <label className="block">
@@ -353,17 +353,17 @@ export function MemeGeneratorTool({
         />
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-4">
-          <div className="p-4 bg-[var(--bg-subtle)] jk-surface flex items-center justify-center">
-            <canvas ref={canvasRef} data-testid="meme-canvas" className="max-w-full max-h-[520px] border-2 border-[#111111]" />
+          <div className="p-4 bg-[var(--bg-subtle)] fz-surface flex items-center justify-center">
+            <canvas ref={canvasRef} data-testid="meme-canvas" className="max-w-full max-h-[520px] border border-[var(--line)]" />
           </div>
-          <aside className="p-4 bg-[var(--surface)] jk-surface space-y-3 text-xs">
+          <aside className="p-4 bg-[var(--surface)] fz-surface space-y-3 text-xs">
             <label className="block space-y-1">
               <span className="font-bold">Top Text</span>
-              <input aria-label="Top text" type="text" value={topText} onChange={(e) => setTopText(e.target.value)} className="jk-input text-xs" />
+              <input aria-label="Top text" type="text" value={topText} onChange={(e) => setTopText(e.target.value)} className="fz-input text-xs" />
             </label>
             <label className="block space-y-1">
               <span className="font-bold">Bottom Text</span>
-              <input aria-label="Bottom text" type="text" value={bottomText} onChange={(e) => setBottomText(e.target.value)} className="jk-input text-xs" />
+              <input aria-label="Bottom text" type="text" value={bottomText} onChange={(e) => setBottomText(e.target.value)} className="fz-input text-xs" />
             </label>
             <label className="block space-y-1">
               <span className="font-bold">Font Size ({fontSize}px)</span>

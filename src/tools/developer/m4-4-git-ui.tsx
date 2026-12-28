@@ -52,11 +52,11 @@ export function ConventionalCommitView() {
 
   return (
     <div className="max-w-6xl mx-auto space-y-4">
-      <div className="p-3 jk-surface flex flex-wrap items-center gap-2">
+      <div className="p-3 fz-surface flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={() => setMode('build')}
-          className={`px-3 py-1.5 text-xs font-extrabold jk-tactile-sm cursor-pointer ${mode === 'build' ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--surface)]'}`}
+          className={`px-3 py-1.5 text-xs font-extrabold fz-tactile-sm cursor-pointer ${mode === 'build' ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--surface)]'}`}
           style={SM_RADIUS}
         >
           Commit Builder
@@ -64,7 +64,7 @@ export function ConventionalCommitView() {
         <button
           type="button"
           onClick={() => setMode('parse')}
-          className={`px-3 py-1.5 text-xs font-extrabold jk-tactile-sm cursor-pointer ${mode === 'parse' ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--surface)]'}`}
+          className={`px-3 py-1.5 text-xs font-extrabold fz-tactile-sm cursor-pointer ${mode === 'parse' ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--surface)]'}`}
           style={SM_RADIUS}
         >
           Validate / Parse Existing
@@ -73,11 +73,11 @@ export function ConventionalCommitView() {
 
       {mode === 'build' ? (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div className="p-4 jk-surface space-y-3">
+          <div className="p-4 fz-surface space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label className="block space-y-1 text-xs font-bold">
                 <span>Type</span>
-                <select aria-label="Commit type" value={type} onChange={(e) => setType(e.target.value)} className="jk-select w-full text-xs">
+                <select aria-label="Commit type" value={type} onChange={(e) => setType(e.target.value)} className="fz-select w-full text-xs">
                   {CONVENTIONAL_COMMIT_TYPES.map((t) => (
                     <option key={t.type} value={t.type}>{t.type} — {t.label}</option>
                   ))}
@@ -85,13 +85,13 @@ export function ConventionalCommitView() {
               </label>
               <label className="block space-y-1 text-xs font-bold">
                 <span>Scope (optional)</span>
-                <input type="text" aria-label="Commit scope" value={scope} onChange={(e) => setScope(e.target.value)} placeholder="api, ui, core..." className="jk-input py-1.5 font-mono-jk text-xs" />
+                <input type="text" aria-label="Commit scope" value={scope} onChange={(e) => setScope(e.target.value)} placeholder="api, ui, core..." className="fz-input py-1.5 font-mono-fz text-xs" />
               </label>
             </div>
 
             <label className="block space-y-1 text-xs font-bold">
               <span>Subject Description</span>
-              <input type="text" aria-label="Commit description" value={description} onChange={(e) => setDescription(e.target.value)} className="jk-input py-1.5 font-mono-jk text-xs" />
+              <input type="text" aria-label="Commit description" value={description} onChange={(e) => setDescription(e.target.value)} className="fz-input py-1.5 font-mono-fz text-xs" />
             </label>
 
             <label className="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
@@ -102,38 +102,38 @@ export function ConventionalCommitView() {
             {breaking && (
               <label className="block space-y-1 text-xs font-bold">
                 <span>BREAKING CHANGE Explanation</span>
-                <input type="text" aria-label="Breaking change explanation" value={breakingDesc} onChange={(e) => setBreakingDesc(e.target.value)} className="jk-input py-1.5 font-mono-jk text-xs" />
+                <input type="text" aria-label="Breaking change explanation" value={breakingDesc} onChange={(e) => setBreakingDesc(e.target.value)} className="fz-input py-1.5 font-mono-fz text-xs" />
               </label>
             )}
 
             <label className="block space-y-1 text-xs font-bold">
               <span>Body (optional)</span>
-              <textarea aria-label="Commit body" value={body} onChange={(e) => setBody(e.target.value)} rows={3} className="jk-input font-mono-jk text-xs" />
+              <textarea aria-label="Commit body" value={body} onChange={(e) => setBody(e.target.value)} rows={3} className="fz-input font-mono-fz text-xs" />
             </label>
 
             <label className="block space-y-1 text-xs font-bold">
               <span>Footers (optional)</span>
-              <input type="text" aria-label="Commit footers" value={footers} onChange={(e) => setFooters(e.target.value)} className="jk-input py-1.5 font-mono-jk text-xs" />
+              <input type="text" aria-label="Commit footers" value={footers} onChange={(e) => setFooters(e.target.value)} className="fz-input py-1.5 font-mono-fz text-xs" />
             </label>
           </div>
 
-          <div className="p-4 jk-surface space-y-3">
+          <div className="p-4 fz-surface space-y-3">
             {built.error ? (
               <ErrorBanner message={built.error} />
             ) : built.data ? (
               <>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="jk-pill jk-pill-mint">SemVer Bump: {built.data.semverBump}</span>
+                  <span className="fz-pill fz-pill-mint">SemVer Bump: {built.data.semverBump}</span>
                   <CopyButton text={built.data.message} label="Copy Message" />
                 </div>
-                <pre data-testid="commit-output" className="p-3 bg-[var(--bg-subtle)] font-mono-jk text-xs whitespace-pre-wrap break-words" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
+                <pre data-testid="commit-output" className="p-3 bg-[var(--bg-subtle)] font-mono-fz text-xs whitespace-pre-wrap break-words" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
                   {built.data.message}
                 </pre>
                 <div className="flex items-center justify-between gap-2 pt-2">
-                  <span className="text-xs font-extrabold uppercase">CLI Command</span>
+                  <span className="text-xs font-extrabold">CLI Command</span>
                   <CopyButton text={built.data.gitCommand} label="Copy Command" />
                 </div>
-                <pre className="p-3 bg-[var(--bg-subtle)] font-mono-jk text-xs whitespace-pre-wrap break-all" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
+                <pre className="p-3 bg-[var(--bg-subtle)] font-mono-fz text-xs whitespace-pre-wrap break-all" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
                   {built.data.gitCommand}
                 </pre>
                 {built.data.warnings.map((w) => (
@@ -145,22 +145,22 @@ export function ConventionalCommitView() {
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div className="jk-surface overflow-hidden">
-            <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase" style={{ borderBlockEnd: 'var(--border)' }}>
+          <div className="fz-surface overflow-hidden">
+            <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-fz text-xs font-extrabold" style={{ borderBlockEnd: 'var(--border)' }}>
               Commit Message to Validate
             </div>
-            <textarea aria-label="Raw commit message" value={rawInput} onChange={(e) => setRawInput(e.target.value)} rows={8} className="w-full p-3 font-mono-jk text-xs bg-[var(--surface)] focus:outline-none" />
+            <textarea aria-label="Raw commit message" value={rawInput} onChange={(e) => setRawInput(e.target.value)} rows={8} className="w-full p-3 font-mono-fz text-xs bg-[var(--surface)] focus:outline-none" />
           </div>
-          <div className="p-4 jk-surface space-y-2.5" data-testid="commit-parse-output">
+          <div className="p-4 fz-surface space-y-2.5" data-testid="commit-parse-output">
             <div className="flex items-center gap-2">
-              <span className={`jk-pill ${parsed.valid ? 'jk-pill-mint' : 'bg-[var(--accent-coral)] text-[#111111]'}`}>
+              <span className={`fz-pill ${parsed.valid ? 'fz-pill-mint' : 'bg-[var(--accent-coral)] text-[#111111]'}`}>
                 {parsed.valid ? 'Valid Conventional Commit' : 'Invalid Format'}
               </span>
-              <span className="jk-pill jk-pill-yellow">Bump: {parsed.semverBump}</span>
+              <span className="fz-pill fz-pill-yellow">Bump: {parsed.semverBump}</span>
             </div>
             {parsed.errors.map((e) => <ErrorBanner key={e} message={e} />)}
             {parsed.valid && (
-              <div className="font-mono-jk text-xs space-y-1">
+              <div className="font-mono-fz text-xs space-y-1">
                 <div><strong>Type:</strong> {parsed.type}</div>
                 <div><strong>Scope:</strong> {parsed.scope ?? 'none'}</div>
                 <div><strong>Breaking:</strong> {parsed.breaking ? 'Yes' : 'No'}</div>
@@ -194,34 +194,34 @@ export function GitBranchNameView() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-4">
-      <div className="p-4 jk-surface space-y-3">
+      <div className="p-4 fz-surface space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <label className="block space-y-1 text-xs font-bold">
             <span>Prefix / Type</span>
-            <select aria-label="Branch type" value={type} onChange={(e) => setType(e.target.value)} className="jk-select w-full text-xs">
+            <select aria-label="Branch type" value={type} onChange={(e) => setType(e.target.value)} className="fz-select w-full text-xs">
               <option value="">(no prefix)</option>
               {GIT_BRANCH_TYPES.map((t) => <option key={t} value={t}>{t}/</option>)}
             </select>
           </label>
           <label className="block space-y-1 text-xs font-bold">
             <span>Ticket / Issue ID</span>
-            <input type="text" aria-label="Ticket ID" value={ticket} onChange={(e) => setTicket(e.target.value)} className="jk-input py-1.5 font-mono-jk text-xs" />
+            <input type="text" aria-label="Ticket ID" value={ticket} onChange={(e) => setTicket(e.target.value)} className="fz-input py-1.5 font-mono-fz text-xs" />
           </label>
           <label className="block space-y-1 text-xs font-bold">
             <span>Separator &amp; Max Length</span>
             <div className="flex items-center gap-2">
-              <select aria-label="Separator" value={separator} onChange={(e) => setSeparator(e.target.value as '-' | '_')} className="jk-select text-xs">
+              <select aria-label="Separator" value={separator} onChange={(e) => setSeparator(e.target.value as '-' | '_')} className="fz-select text-xs">
                 <option value="-">Hyphen (-)</option>
                 <option value="_">Underscore (_)</option>
               </select>
-              <input type="number" min={16} max={120} aria-label="Max length" value={maxLength} onChange={(e) => setMaxLength(Number(e.target.value) || 64)} className="jk-input py-1.5 w-20 font-mono-jk text-xs" />
+              <input type="number" min={16} max={120} aria-label="Max length" value={maxLength} onChange={(e) => setMaxLength(Number(e.target.value) || 64)} className="fz-input py-1.5 w-20 font-mono-fz text-xs" />
             </div>
           </label>
         </div>
 
         <label className="block space-y-1 text-xs font-bold">
           <span>Task Description</span>
-          <input type="text" aria-label="Branch description" value={description} onChange={(e) => setDescription(e.target.value)} className="jk-input font-mono-jk text-xs" />
+          <input type="text" aria-label="Branch description" value={description} onChange={(e) => setDescription(e.target.value)} className="fz-input font-mono-fz text-xs" />
         </label>
 
         <label className="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer">
@@ -230,9 +230,9 @@ export function GitBranchNameView() {
         </label>
       </div>
 
-      <div className="p-4 jk-surface space-y-3">
+      <div className="p-4 fz-surface space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 font-mono-jk text-sm font-extrabold">
+          <div className="flex items-center gap-2 font-mono-fz text-sm font-extrabold">
             <GitBranch className="w-4 h-4" aria-hidden="true" />
             <span data-testid="branch-name-output">{res.branchName}</span>
           </div>
@@ -244,7 +244,7 @@ export function GitBranchNameView() {
             ['git checkout', res.checkoutCmd]
           ].map(([lbl, cmd]) => (
             <div key={lbl} className="p-2.5 bg-[var(--bg-subtle)] flex items-center justify-between gap-2" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
-              <code className="font-mono-jk text-xs break-all">{cmd}</code>
+              <code className="font-mono-fz text-xs break-all">{cmd}</code>
               <CopyButton text={cmd} />
             </div>
           ))}
@@ -293,7 +293,7 @@ export function GitCommandsView() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface space-y-3">
+      <div className="p-3 sm:p-4 fz-surface space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative flex-1 min-w-[220px]">
             <Search className="w-4 h-4 absolute top-1/2 -translate-y-1/2 start-3 text-[var(--ink-muted)]" aria-hidden="true" />
@@ -303,10 +303,10 @@ export function GitCommandsView() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search rebase, stash, reset, switch, reflog..."
-              className="jk-input ps-9 py-1.5 text-xs"
+              className="fz-input ps-9 py-1.5 text-xs"
             />
           </div>
-          <select aria-label="Git command category" value={category} onChange={(e) => setCategory(e.target.value)} className="jk-select text-xs">
+          <select aria-label="Git command category" value={category} onChange={(e) => setCategory(e.target.value)} className="fz-select text-xs">
             {categories.map((cat) => <option key={cat} value={cat}>{cat}</option>)}
           </select>
         </div>
@@ -314,13 +314,13 @@ export function GitCommandsView() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {(['branch', 'file', 'commit', 'message'] as const).map((k) => (
             <label key={k} className="block text-[11px] font-bold">
-              <span className="uppercase text-[var(--ink-muted)]">{`{${k}}`}</span>
+              <span className="text-[var(--ink-muted)]">{`{${k}}`}</span>
               <input
                 type="text"
                 aria-label={`Placeholder ${k}`}
                 value={vars[k]}
                 onChange={(e) => setVars((prev) => ({ ...prev, [k]: e.target.value }))}
-                className="jk-input py-1 px-2 text-xs font-mono-jk mt-0.5"
+                className="fz-input py-1 px-2 text-xs font-mono-fz mt-0.5"
               />
             </label>
           ))}
@@ -331,24 +331,24 @@ export function GitCommandsView() {
         {filtered.map((entry) => {
           const rendered = renderGitCommand(entry.template, vars);
           return (
-            <div key={entry.id} className="p-3.5 jk-surface flex flex-col justify-between gap-2.5">
+            <div key={entry.id} className="p-3.5 fz-surface flex flex-col justify-between gap-2.5">
               <div className="space-y-1">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-extrabold text-sm">{entry.title}</span>
                   <div className="flex items-center gap-1">
                     {entry.caution && (
-                      <span className="jk-pill bg-[var(--accent-coral)] text-[#111111] py-0.5 text-[10px]">
+                      <span className="fz-pill bg-[var(--accent-coral)] text-[#111111] py-0.5 text-[10px]">
                         <AlertTriangle className="w-3 h-3" aria-hidden="true" />
                         <span>Caution</span>
                       </span>
                     )}
-                    <span className="jk-pill jk-pill-yellow py-0.5 text-[10px]">{entry.category}</span>
+                    <span className="fz-pill fz-pill-yellow py-0.5 text-[10px]">{entry.category}</span>
                   </div>
                 </div>
                 <p className="text-xs text-[var(--ink-muted)]">{entry.description}</p>
               </div>
               <div className="p-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
-                <code className="font-mono-jk text-xs break-all">{rendered}</code>
+                <code className="font-mono-fz text-xs break-all">{rendered}</code>
                 <CopyButton text={rendered} />
               </div>
             </div>
@@ -376,8 +376,8 @@ export function GitignoreGeneratorView() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-4">
-      <div className="p-4 jk-surface space-y-3">
-        <div className="text-xs font-extrabold uppercase">Select Languages, Frameworks, OS &amp; IDEs</div>
+      <div className="p-4 fz-surface space-y-3">
+        <div className="text-xs font-extrabold">Select Languages, Frameworks, OS &amp; IDEs</div>
         <div className="flex flex-wrap gap-2">
           {GITIGNORE_TEMPLATES.map((tpl) => {
             const active = selected.includes(tpl.id);
@@ -387,7 +387,7 @@ export function GitignoreGeneratorView() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => toggle(tpl.id)}
-                className={`px-2.5 py-1.5 text-xs font-bold jk-tactile-sm cursor-pointer ${
+                className={`px-2.5 py-1.5 text-xs font-bold fz-tactile-sm cursor-pointer ${
                   active ? 'bg-[var(--accent-mint)] text-[#111111]' : 'bg-[var(--surface)]'
                 }`}
                 style={SM_RADIUS}
@@ -399,13 +399,13 @@ export function GitignoreGeneratorView() {
         </div>
         <label className="block space-y-1 text-xs font-bold">
           <span>Custom Ignore Rules (one per line)</span>
-          <textarea aria-label="Custom gitignore rules" value={custom} onChange={(e) => setCustom(e.target.value)} rows={2} className="jk-input font-mono-jk text-xs" />
+          <textarea aria-label="Custom gitignore rules" value={custom} onChange={(e) => setCustom(e.target.value)} rows={2} className="fz-input font-mono-fz text-xs" />
         </label>
       </div>
 
-      <div className="jk-surface overflow-hidden">
+      <div className="fz-surface overflow-hidden">
         <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2" style={{ borderBlockEnd: 'var(--border)' }}>
-          <span className="font-mono-jk text-xs font-extrabold uppercase">.gitignore Preview</span>
+          <span className="font-mono-fz text-xs font-extrabold">.gitignore Preview</span>
           <div className="flex items-center gap-1.5">
             <CopyButton text={output} />
             <DownloadButton filename=".gitignore" content={output} />
@@ -417,7 +417,7 @@ export function GitignoreGeneratorView() {
           readOnly
           value={output}
           rows={14}
-          className="w-full p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] focus:outline-none"
+          className="w-full p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] focus:outline-none"
         />
       </div>
     </div>
@@ -426,8 +426,8 @@ export function GitignoreGeneratorView() {
 
 export function DiffCheckerView({ initialFile, onClearInitialFile }: ToolComponentProps) {
   const { setStatusText } = useToolShell();
-  const [left, setLeft] = useState('name: Jellykit\nversion: 1.0.0\nmode: online\nfeature: basic');
-  const [right, setRight] = useState('name: Jellykit Site\nversion: 1.1.0\nmode: offline\nfeature: local-first\nprivacy: zero-upload');
+  const [left, setLeft] = useState('name: fizzbox\nversion: 1.0.0\nmode: online\nfeature: basic');
+  const [right, setRight] = useState('name: fizzbox\nversion: 1.1.0\nmode: offline\nfeature: local-first\nprivacy: zero-upload');
   const [mode, setMode] = useState<DiffMode>('lines');
   const [ignoreWhitespace, setIgnoreWhitespace] = useState(false);
   const [ignoreCase, setIgnoreCase] = useState(false);
@@ -457,10 +457,10 @@ export function DiffCheckerView({ initialFile, onClearInitialFile }: ToolCompone
 
   return (
     <div className="max-w-7xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-3">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-3">
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>Granularity:</span>
-          <select aria-label="Diff granularity" value={mode} onChange={(e) => setMode(e.target.value as DiffMode)} className="jk-select py-1 text-xs">
+          <select aria-label="Diff granularity" value={mode} onChange={(e) => setMode(e.target.value as DiffMode)} className="fz-select py-1 text-xs">
             <option value="lines">Lines</option>
             <option value="words">Words</option>
             <option value="chars">Characters</option>
@@ -468,7 +468,7 @@ export function DiffCheckerView({ initialFile, onClearInitialFile }: ToolCompone
         </label>
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>View:</span>
-          <select aria-label="Diff view" value={view} onChange={(e) => setView(e.target.value as 'split' | 'unified' | 'inline')} className="jk-select py-1 text-xs">
+          <select aria-label="Diff view" value={view} onChange={(e) => setView(e.target.value as 'split' | 'unified' | 'inline')} className="fz-select py-1 text-xs">
             <option value="split">Side-by-Side</option>
             <option value="inline">Inline Highlight</option>
             <option value="unified">Unified Patch</option>
@@ -483,38 +483,38 @@ export function DiffCheckerView({ initialFile, onClearInitialFile }: ToolCompone
           <span>Ignore case</span>
         </label>
         <div className="ms-auto flex items-center gap-2">
-          <span className="jk-pill jk-pill-mint">+{diff.stats.added}</span>
-          <span className="jk-pill bg-[var(--accent-coral)] text-[#111111]">-{diff.stats.removed}</span>
+          <span className="fz-pill fz-pill-mint">+{diff.stats.added}</span>
+          <span className="fz-pill bg-[var(--accent-coral)] text-[#111111]">-{diff.stats.removed}</span>
           <CopyButton text={diff.unifiedPatch} label="Copy Patch" />
           <DownloadButton filename="changes.patch" content={diff.unifiedPatch} />
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface overflow-hidden">
-          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase" style={{ borderBlockEnd: 'var(--border)' }}>
+        <div className="fz-surface overflow-hidden">
+          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-fz text-xs font-extrabold" style={{ borderBlockEnd: 'var(--border)' }}>
             Original Text
           </div>
-          <textarea aria-label="Original text" value={left} onChange={(e) => setLeft(e.target.value)} rows={8} className="w-full p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none" />
+          <textarea aria-label="Original text" value={left} onChange={(e) => setLeft(e.target.value)} rows={8} className="w-full p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none" />
         </div>
-        <div className="jk-surface overflow-hidden">
-          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase" style={{ borderBlockEnd: 'var(--border)' }}>
+        <div className="fz-surface overflow-hidden">
+          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-fz text-xs font-extrabold" style={{ borderBlockEnd: 'var(--border)' }}>
             Modified Text
           </div>
-          <textarea aria-label="Modified text" value={right} onChange={(e) => setRight(e.target.value)} rows={8} className="w-full p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none" />
+          <textarea aria-label="Modified text" value={right} onChange={(e) => setRight(e.target.value)} rows={8} className="w-full p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none" />
         </div>
       </div>
 
-      <div className="jk-surface overflow-hidden" data-testid="diff-output">
-        <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center gap-2 font-mono-jk text-xs font-extrabold uppercase" style={{ borderBlockEnd: 'var(--border)' }}>
+      <div className="fz-surface overflow-hidden" data-testid="diff-output">
+        <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center gap-2 font-mono-fz text-xs font-extrabold" style={{ borderBlockEnd: 'var(--border)' }}>
           <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
           <span>Comparison Result</span>
         </div>
 
         {view === 'unified' ? (
-          <pre className="p-3 font-mono-jk text-xs leading-6 overflow-auto whitespace-pre-wrap">{diff.unifiedPatch}</pre>
+          <pre className="p-3 font-mono-fz text-xs leading-6 overflow-auto whitespace-pre-wrap">{diff.unifiedPatch}</pre>
         ) : view === 'inline' ? (
-          <div className="p-3 font-mono-jk text-xs leading-6 whitespace-pre-wrap break-words">
+          <div className="p-3 font-mono-fz text-xs leading-6 whitespace-pre-wrap break-words">
             {diff.changes.map((part, i) => (
               <span
                 key={i}
@@ -532,7 +532,7 @@ export function DiffCheckerView({ initialFile, onClearInitialFile }: ToolCompone
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse font-mono-jk text-xs">
+            <table className="w-full border-collapse font-mono-fz text-xs">
               <tbody>
                 {diff.sideBySide.map((row, idx) => (
                   <tr key={idx} style={{ borderBlockStart: '1px solid var(--bg-subtle)' }}>

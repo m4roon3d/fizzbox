@@ -23,7 +23,7 @@ export function ErrorAlert({ message }: ErrorAlertProps) {
   return (
     <div
       role="alert"
-      className="p-3 bg-[var(--accent-coral)] text-[#111111] jk-surface flex items-center gap-2 text-xs font-bold"
+      className="p-3 bg-[var(--accent-coral)] text-[#111111] fz-surface flex items-center gap-2 text-xs font-bold"
     >
       <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
       <span>{message}</span>
@@ -53,10 +53,10 @@ export function StatCard({ label, value, sublabel, accent = 'none' }: StatCardPr
   const mutedClass = accent === 'none' ? 'text-[var(--ink-muted)]' : 'opacity-80';
 
   return (
-    <div className={`p-4 jk-surface ${accentClass}`}>
-      <div className={`font-mono-jk text-[11px] font-extrabold uppercase ${mutedClass}`}>{label}</div>
-      <div className="text-xl sm:text-2xl font-extrabold font-mono-jk mt-1 break-words">{value}</div>
-      {sublabel && <div className={`font-mono-jk text-xs mt-1 ${mutedClass}`}>{sublabel}</div>}
+    <div className={`p-4 fz-surface ${accentClass}`}>
+      <div className={`font-mono-fz text-[11px] font-extrabold ${mutedClass}`}>{label}</div>
+      <div className="text-xl sm:text-2xl font-extrabold font-mono-fz mt-1 break-words">{value}</div>
+      {sublabel && <div className={`font-mono-fz text-xs mt-1 ${mutedClass}`}>{sublabel}</div>}
     </div>
   );
 }
@@ -130,11 +130,11 @@ export function ScheduleTableCard({
   }
 
   return (
-    <div data-testid="m53-schedule-card" className="p-4 jk-surface space-y-3">
+    <div data-testid="m53-schedule-card" className="p-4 fz-surface space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Calendar className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <h2 className="font-mono-jk text-xs font-extrabold uppercase">
+          <h2 className="font-mono-fz text-xs font-extrabold">
             {title} ({activeRows.length} {granularity === 'monthly' ? 'periods' : 'years'})
           </h2>
         </div>
@@ -148,7 +148,7 @@ export function ScheduleTableCard({
                   setGranularity('yearly');
                   setShowAll(false);
                 }}
-                className={`px-2.5 py-1 text-[11px] font-mono-jk font-extrabold uppercase jk-tactile-sm cursor-pointer ${
+                className={`px-2.5 py-1 text-[11px] font-mono-fz font-extrabold fz-tactile-sm cursor-pointer ${
                   granularity === 'yearly'
                     ? 'bg-[var(--accent-yellow)] text-[#111111]'
                     : 'bg-[var(--surface)] text-[var(--ink)]'
@@ -163,7 +163,7 @@ export function ScheduleTableCard({
                   setGranularity('monthly');
                   setShowAll(false);
                 }}
-                className={`px-2.5 py-1 text-[11px] font-mono-jk font-extrabold uppercase jk-tactile-sm cursor-pointer ${
+                className={`px-2.5 py-1 text-[11px] font-mono-fz font-extrabold fz-tactile-sm cursor-pointer ${
                   granularity === 'monthly'
                     ? 'bg-[var(--accent-yellow)] text-[#111111]'
                     : 'bg-[var(--surface)] text-[var(--ink)]'
@@ -178,7 +178,7 @@ export function ScheduleTableCard({
           <button
             type="button"
             onClick={() => void handleCopyCsv()}
-            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             {copiedCsv ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
@@ -189,7 +189,7 @@ export function ScheduleTableCard({
             type="button"
             onClick={handleDownloadCsv}
             data-testid="m53-export-csv"
-            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -199,7 +199,7 @@ export function ScheduleTableCard({
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full text-start border-collapse font-mono-jk text-xs">
+        <table className="w-full text-start border-collapse font-mono-fz text-xs">
           <thead>
             <tr className="bg-[var(--bg-subtle)]" style={{ borderBlockEnd: 'var(--border)' }}>
               <th className="p-2 text-start font-extrabold">Period</th>
@@ -227,13 +227,13 @@ export function ScheduleTableCard({
 
       {activeRows.length > 24 && (
         <div className="flex items-center justify-between pt-1">
-          <span className="font-mono-jk text-[11px] text-[var(--ink-muted)]">
+          <span className="font-mono-fz text-[11px] text-[var(--ink-muted)]">
             Showing {visibleRows.length} of {activeRows.length} rows
           </span>
           <button
             type="button"
             onClick={() => setShowAll((prev) => !prev)}
-            className="px-3 py-1 text-xs font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
+            className="px-3 py-1 text-xs font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             {showAll ? 'Show first 24 rows' : `Show all ${activeRows.length} rows`}

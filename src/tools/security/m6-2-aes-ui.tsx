@@ -8,10 +8,10 @@ import {
   decryptText,
   encryptFileBytes,
   encryptText,
-  inspectJkencEnvelope,
+  inspectFzencEnvelope,
   type FileDecryptResult,
   type FileEncryptResult,
-  type JkencEnvelopeInfo,
+  type FzencEnvelopeInfo,
   type TextDecryptResult,
   type TextEncryptResult
 } from '../../engines/security-crypto';
@@ -27,25 +27,25 @@ import {
   readFileText
 } from './m6-2-shared';
 
-function EnvelopeBadges({ envelope }: { envelope: JkencEnvelopeInfo }) {
+function EnvelopeBadges({ envelope }: { envelope: FzencEnvelopeInfo }) {
   return (
-    <div className="flex flex-wrap items-center gap-2 font-mono-jk text-[11px]">
-      <span className="jk-pill jk-pill-mint">
+    <div className="flex flex-wrap items-center gap-2 font-mono-fz text-[11px]">
+      <span className="fz-pill fz-pill-mint">
         <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
         <span>{envelope.algorithm}</span>
       </span>
-      <span className="jk-pill bg-[var(--bg-subtle)]">
+      <span className="fz-pill bg-[var(--bg-subtle)]">
         {envelope.iterations.toLocaleString()} PBKDF2 rounds
       </span>
-      <span className="jk-pill bg-[var(--bg-subtle)]">Salt: {envelope.saltHex.slice(0, 12)}…</span>
-      <span className="jk-pill bg-[var(--bg-subtle)]">IV: {envelope.ivHex.slice(0, 12)}…</span>
+      <span className="fz-pill bg-[var(--bg-subtle)]">Salt: {envelope.saltHex.slice(0, 12)}…</span>
+      <span className="fz-pill bg-[var(--bg-subtle)]">IV: {envelope.ivHex.slice(0, 12)}…</span>
     </div>
   );
 }
 
 export function EncryptTextView({ initialFile, onClearInitialFile }: ToolComponentProps) {
   const { setStatusText } = useToolShell();
-  const [plaintext, setPlaintext] = useState('Confidential API token: jk_demo_local_secret');
+  const [plaintext, setPlaintext] = useState('Confidential API token: fz_demo_local_secret');
   const [password, setPassword] = useState('');
   const [armor, setArmor] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -87,9 +87,9 @@ export function EncryptTextView({ initialFile, onClearInitialFile }: ToolCompone
 
   return (
     <div className="max-w-6xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-3">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-3">
         <div className="flex items-center gap-2 flex-1 min-w-[240px]">
-          <span className="text-xs font-extrabold uppercase whitespace-nowrap">Passphrase:</span>
+          <span className="text-xs font-extrabold whitespace-nowrap">Passphrase:</span>
           <PasswordInput
             id="encrypt-text-password"
             ariaLabel="Encryption password"
@@ -129,9 +129,9 @@ export function EncryptTextView({ initialFile, onClearInitialFile }: ToolCompone
       {error && <ErrorBanner title="Encryption Error" message={error} />}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface overflow-hidden">
+        <div className="fz-surface overflow-hidden">
           <div
-            className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase"
+            className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-fz text-xs font-extrabold"
             style={{ borderBlockEnd: 'var(--border)' }}
           >
             Plaintext Input
@@ -142,17 +142,17 @@ export function EncryptTextView({ initialFile, onClearInitialFile }: ToolCompone
             onChange={(e) => setPlaintext(e.target.value)}
             rows={9}
             placeholder="Enter sensitive text to encrypt locally..."
-            className="w-full p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
+            className="w-full p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
           />
         </div>
 
-        <div className="jk-surface overflow-hidden flex flex-col">
+        <div className="fz-surface overflow-hidden flex flex-col">
           <div
             className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2"
             style={{ borderBlockEnd: 'var(--border)' }}
           >
-            <span className="font-mono-jk text-xs font-extrabold uppercase">
-              Encrypted JKENC Envelope (Base64)
+            <span className="font-mono-fz text-xs font-extrabold">
+              Encrypted FZENC Envelope (Base64)
             </span>
             <div className="flex items-center gap-1.5">
               <CopyButton text={result?.ciphertext ?? ''} label="Copy" />
@@ -170,7 +170,7 @@ export function EncryptTextView({ initialFile, onClearInitialFile }: ToolCompone
             value={result?.ciphertext ?? ''}
             rows={9}
             placeholder="Click Encrypt Text to generate an AES-256-GCM envelope..."
-            className="w-full p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] break-all resize-y focus:outline-none"
+            className="w-full p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] break-all resize-y focus:outline-none"
           />
         </div>
       </div>
@@ -219,9 +219,9 @@ export function DecryptTextView({ initialFile, onClearInitialFile }: ToolCompone
 
   return (
     <div className="max-w-6xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-3">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-3">
         <div className="flex items-center gap-2 flex-1 min-w-[240px]">
-          <span className="text-xs font-extrabold uppercase whitespace-nowrap">Passphrase:</span>
+          <span className="text-xs font-extrabold whitespace-nowrap">Passphrase:</span>
           <PasswordInput
             id="decrypt-text-password"
             ariaLabel="Decryption password"
@@ -253,29 +253,29 @@ export function DecryptTextView({ initialFile, onClearInitialFile }: ToolCompone
       {error && <ErrorBanner title="Decryption Failed" message={error} />}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface overflow-hidden">
+        <div className="fz-surface overflow-hidden">
           <div
-            className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase"
+            className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-fz text-xs font-extrabold"
             style={{ borderBlockEnd: 'var(--border)' }}
           >
-            Encrypted Input (Base64 or Armored JKENC)
+            Encrypted Input (Base64 or Armored FZENC)
           </div>
           <textarea
             aria-label="Encrypted ciphertext to decrypt"
             value={ciphertext}
             onChange={(e) => setCiphertext(e.target.value)}
             rows={9}
-            placeholder="Paste Base64 JKENC envelope or -----BEGIN JELLYKIT ENCRYPTED MESSAGE----- block..."
-            className="w-full p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] break-all resize-y focus:outline-none"
+            placeholder="Paste Base64 FZENC envelope or -----BEGIN FIZZBOX ENCRYPTED MESSAGE----- block..."
+            className="w-full p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] break-all resize-y focus:outline-none"
           />
         </div>
 
-        <div className="jk-surface overflow-hidden flex flex-col">
+        <div className="fz-surface overflow-hidden flex flex-col">
           <div
             className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2"
             style={{ borderBlockEnd: 'var(--border)' }}
           >
-            <span className="font-mono-jk text-xs font-extrabold uppercase">Decrypted Plaintext</span>
+            <span className="font-mono-fz text-xs font-extrabold">Decrypted Plaintext</span>
             <div className="flex items-center gap-1.5">
               <CopyButton text={result?.plaintext ?? ''} label="Copy" />
               <DownloadTextBtn
@@ -292,7 +292,7 @@ export function DecryptTextView({ initialFile, onClearInitialFile }: ToolCompone
             value={result?.plaintext ?? ''}
             rows={9}
             placeholder="Decrypted message appears here after verification..."
-            className="w-full p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
+            className="w-full p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
           />
         </div>
       </div>
@@ -366,14 +366,14 @@ export function EncryptFileView({ initialFile, onClearInitialFile }: ToolCompone
         }}
       />
 
-      <div className="p-4 jk-surface space-y-3">
+      <div className="p-4 fz-surface space-y-3">
         <div className="flex flex-wrap items-center gap-3">
           <ActionBtn onClick={() => fileRef.current?.click()} bg="bg-[var(--accent-yellow)]">
             <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Choose File</span>
           </ActionBtn>
           <div className="flex items-center gap-2 flex-1 min-w-[220px]">
-            <span className="text-xs font-extrabold uppercase whitespace-nowrap">Password:</span>
+            <span className="text-xs font-extrabold whitespace-nowrap">Password:</span>
             <PasswordInput
               ariaLabel="File encryption password"
               value={password}
@@ -386,12 +386,12 @@ export function EncryptFileView({ initialFile, onClearInitialFile }: ToolCompone
             bg="bg-[var(--accent-mint)]"
           >
             <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{busy ? 'Encrypting…' : 'Encrypt to .jkenc'}</span>
+            <span>{busy ? 'Encrypting…' : 'Encrypt to .fzenc'}</span>
           </ActionBtn>
         </div>
 
         {selectedFile && (
-          <div className="p-3 bg-[var(--bg-subtle)] font-mono-jk text-xs flex flex-wrap items-center justify-between gap-2" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
+          <div className="p-3 bg-[var(--bg-subtle)] font-mono-fz text-xs flex flex-wrap items-center justify-between gap-2" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
             <span>
               Selected: <strong>{selectedFile.name}</strong> ({formatBytes(selectedFile.bytes.length)})
             </span>
@@ -403,11 +403,11 @@ export function EncryptFileView({ initialFile, onClearInitialFile }: ToolCompone
       {error && <ErrorBanner title="File Encryption Error" message={error} />}
 
       {result && (
-        <div data-testid="encrypt-file-result" className="p-4 jk-surface space-y-3 bg-[var(--surface-raised)]">
+        <div data-testid="encrypt-file-result" className="p-4 fz-surface space-y-3 bg-[var(--surface-raised)]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div className="text-sm font-extrabold uppercase">Encrypted Archive Ready</div>
-              <div className="font-mono-jk text-xs text-[var(--ink-muted)]">
+              <div className="text-sm font-extrabold">Encrypted Archive Ready</div>
+              <div className="font-mono-fz text-xs text-[var(--ink-muted)]">
                 {result.suggestedName} · {formatBytes(result.encryptedBytes.length)}
               </div>
             </div>
@@ -432,7 +432,7 @@ export function DecryptFileView({ initialFile, onClearInitialFile }: ToolCompone
   const [selectedFile, setSelectedFile] = useState<{
     name: string;
     bytes: Uint8Array;
-    headerInfo: JkencEnvelopeInfo | null;
+    headerInfo: FzencEnvelopeInfo | null;
   } | null>(null);
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -443,11 +443,11 @@ export function DecryptFileView({ initialFile, onClearInitialFile }: ToolCompone
     setError(null);
     setResult(null);
     const bytes = await readFileBytes(file);
-    let headerInfo: JkencEnvelopeInfo | null = null;
+    let headerInfo: FzencEnvelopeInfo | null = null;
     try {
-      headerInfo = inspectJkencEnvelope(bytes);
+      headerInfo = inspectFzencEnvelope(bytes);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Not a valid .jkenc file.');
+      setError(err instanceof Error ? err.message : 'Not a valid .fzenc file.');
     }
     setSelectedFile({ name: file.name, bytes, headerInfo });
     setStatusText(`Loaded ${file.name} (${formatBytes(bytes.length)})`);
@@ -479,8 +479,8 @@ export function DecryptFileView({ initialFile, onClearInitialFile }: ToolCompone
       <input
         ref={fileRef}
         type="file"
-        accept=".jkenc,.enc,.bin"
-        aria-label="Choose .jkenc file to decrypt"
+        accept=".fzenc,.enc,.bin"
+        aria-label="Choose .fzenc file to decrypt"
         className="sr-only"
         onChange={(e) => {
           const f = e.target.files?.[0];
@@ -489,14 +489,14 @@ export function DecryptFileView({ initialFile, onClearInitialFile }: ToolCompone
         }}
       />
 
-      <div className="p-4 jk-surface space-y-3">
+      <div className="p-4 fz-surface space-y-3">
         <div className="flex flex-wrap items-center gap-3">
           <ActionBtn onClick={() => fileRef.current?.click()} bg="bg-[var(--accent-yellow)]">
             <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Open .jkenc File</span>
+            <span>Open .fzenc File</span>
           </ActionBtn>
           <div className="flex items-center gap-2 flex-1 min-w-[220px]">
-            <span className="text-xs font-extrabold uppercase whitespace-nowrap">Password:</span>
+            <span className="text-xs font-extrabold whitespace-nowrap">Password:</span>
             <PasswordInput
               ariaLabel="File decryption password"
               value={password}
@@ -515,7 +515,7 @@ export function DecryptFileView({ initialFile, onClearInitialFile }: ToolCompone
 
         {selectedFile && (
           <div className="space-y-2">
-            <div className="p-3 bg-[var(--bg-subtle)] font-mono-jk text-xs" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
+            <div className="p-3 bg-[var(--bg-subtle)] font-mono-fz text-xs" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
               Loaded: <strong>{selectedFile.name}</strong> ({formatBytes(selectedFile.bytes.length)})
             </div>
             {selectedFile.headerInfo && <EnvelopeBadges envelope={selectedFile.headerInfo} />}
@@ -526,11 +526,11 @@ export function DecryptFileView({ initialFile, onClearInitialFile }: ToolCompone
       {error && <ErrorBanner title="File Decryption Error" message={error} />}
 
       {result && (
-        <div data-testid="decrypt-file-result" className="p-4 jk-surface space-y-3 bg-[var(--surface-raised)]">
+        <div data-testid="decrypt-file-result" className="p-4 fz-surface space-y-3 bg-[var(--surface-raised)]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div className="text-sm font-extrabold uppercase">File Decrypted & Verified</div>
-              <div className="font-mono-jk text-xs text-[var(--ink-muted)]">
+              <div className="text-sm font-extrabold">File Decrypted & Verified</div>
+              <div className="font-mono-fz text-xs text-[var(--ink-muted)]">
                 Restored: {result.fileName} · {formatBytes(result.bytes.length)} · {result.mimeType}
               </div>
             </div>

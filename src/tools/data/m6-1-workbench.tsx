@@ -27,7 +27,7 @@ type JsonTab = 'raw' | 'tree' | 'table' | 'schema' | 'yaml' | 'csv';
 type CsvTab = 'raw' | 'table' | 'json' | 'schema' | 'profile';
 
 const SAMPLE_JSON = `{
-  "app": "Jellykit Site",
+  "app": "fizzbox",
   "offline": true,
   "version": 1,
   "users": [
@@ -259,7 +259,7 @@ export function WorkbenchM61({ tool, initialFile, onClearInitialFile }: ToolComp
       />
 
       <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_308px] gap-4 items-start">
-        <div className="jk-surface flex flex-col overflow-hidden min-h-[540px]">
+        <div className="fz-surface flex flex-col overflow-hidden min-h-[540px]">
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex flex-wrap items-center justify-between gap-2" style={{ borderBlockEnd: 'var(--border)' }}>
             <div role="tablist" aria-label="Workbench view modes" className="flex flex-wrap items-center gap-1">
               {(isCsvStudio
@@ -287,7 +287,7 @@ export function WorkbenchM61({ tool, initialFile, onClearInitialFile }: ToolComp
                     type="button"
                     aria-selected={active}
                     onClick={() => (isCsvStudio ? setCsvTab(tab.id as CsvTab) : setJsonTab(tab.id as JsonTab))}
-                    className={`px-2.5 py-1 text-xs font-extrabold uppercase cursor-pointer transition-colors ${
+                    className={`px-2.5 py-1 text-xs font-extrabold cursor-pointer transition-colors ${
                       active
                         ? 'bg-[var(--ink)] text-[var(--surface)]'
                         : 'bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--accent-yellow)] hover:text-[#111111]'
@@ -301,15 +301,15 @@ export function WorkbenchM61({ tool, initialFile, onClearInitialFile }: ToolComp
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
-              <button type="button" onClick={() => fileInputRef.current?.click()} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
+              <button type="button" onClick={() => fileInputRef.current?.click()} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
                 <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Open</span>
               </button>
-              <button type="button" onClick={() => setInput(isCsvStudio ? SAMPLE_CSV : SAMPLE_JSON)} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-lavender)] text-[#111111] jk-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
+              <button type="button" onClick={() => setInput(isCsvStudio ? SAMPLE_CSV : SAMPLE_JSON)} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-lavender)] text-[#111111] fz-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
                 <Play className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Sample</span>
               </button>
-              <button type="button" onClick={() => setInput('')} disabled={!input} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer disabled:opacity-45" style={{ borderRadius: 'var(--radius-sm)' }}>
+              <button type="button" onClick={() => setInput('')} disabled={!input} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer disabled:opacity-45" style={{ borderRadius: 'var(--radius-sm)' }}>
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Clear</span>
               </button>
@@ -320,16 +320,16 @@ export function WorkbenchM61({ tool, initialFile, onClearInitialFile }: ToolComp
             {((!isCsvStudio && jsonTab === 'raw') || (isCsvStudio && csvTab === 'raw')) && (
               <div className="flex-1 flex flex-col overflow-hidden">
                 {!isCsvStudio && (
-                  <div className="px-3 py-1.5 bg-[var(--bg-subtle)]/60 flex items-center justify-between gap-2 text-[11px] font-mono-jk" style={{ borderBlockEnd: '1px solid var(--bg-subtle)' }}>
+                  <div className="px-3 py-1.5 bg-[var(--bg-subtle)]/60 flex items-center justify-between gap-2 text-[11px] font-mono-fz" style={{ borderBlockEnd: '1px solid var(--bg-subtle)' }}>
                     <span>{jsonCheck?.valid ? 'Syntax valid' : jsonCheck?.error ? `Error L${jsonCheck.error.line}:${jsonCheck.error.column} — ${jsonCheck.error.message}` : ''}</span>
-                    <button type="button" onClick={() => setRawHighlight((v) => !v)} className="px-2 py-0.5 font-bold bg-[var(--surface)] border border-[var(--ink)] rounded cursor-pointer">
+                    <button type="button" onClick={() => setRawHighlight((v) => !v)} className="px-2 py-0.5 font-bold bg-[var(--surface)] border border-[var(--line)] rounded cursor-pointer">
                       {rawHighlight ? 'Edit Text' : 'Syntax View'}
                     </button>
                   </div>
                 )}
 
                 {!isCsvStudio && rawHighlight && jsonFormatted && !jsonFormatted.error ? (
-                  <div data-testid="m61-output" className="flex-1 overflow-auto p-2 font-mono-jk text-xs leading-6">
+                  <div data-testid="m61-output" className="flex-1 overflow-auto p-2 font-mono-fz text-xs leading-6">
                     {jsonFormatted.output.split('\n').map((line, i) => (
                       <div key={i} className="flex px-1 hover:bg-[var(--bg-subtle)]/50">
                         <span className="select-none w-10 pe-3 text-end text-[var(--ink-muted)] shrink-0">{i + 1}</span>
@@ -343,7 +343,7 @@ export function WorkbenchM61({ tool, initialFile, onClearInitialFile }: ToolComp
                   </div>
                 ) : (
                   <div className="flex flex-1 overflow-auto">
-                    <div aria-hidden="true" className="select-none py-3 px-2.5 text-end font-mono-jk text-xs leading-6 text-[var(--ink-muted)] bg-[var(--bg-subtle)] shrink-0" style={{ borderInlineEnd: '1px solid var(--bg-subtle)' }}>
+                    <div aria-hidden="true" className="select-none py-3 px-2.5 text-end font-mono-fz text-xs leading-6 text-[var(--ink-muted)] bg-[var(--bg-subtle)] shrink-0" style={{ borderInlineEnd: '1px solid var(--bg-subtle)' }}>
                       {rawLines.map((_, i) => (<div key={i}>{i + 1}</div>))}
                     </div>
                     <textarea
@@ -353,7 +353,7 @@ export function WorkbenchM61({ tool, initialFile, onClearInitialFile }: ToolComp
                       onChange={(e) => setInput(e.target.value)}
                       spellCheck={false}
                       placeholder={isCsvStudio ? 'Paste CSV or TSV data...' : 'Paste JSON payload...'}
-                      className="flex-1 w-full min-h-[440px] p-3 font-mono-jk text-xs leading-6 bg-transparent text-[var(--ink)] resize-none focus:outline-none"
+                      className="flex-1 w-full min-h-[440px] p-3 font-mono-fz text-xs leading-6 bg-transparent text-[var(--ink)] resize-none focus:outline-none"
                     />
                   </div>
                 )}
@@ -364,14 +364,14 @@ export function WorkbenchM61({ tool, initialFile, onClearInitialFile }: ToolComp
               <div className="flex-1 flex flex-col overflow-hidden">
                 <div className="px-3 py-2 bg-[var(--surface)] flex items-center gap-2" style={{ borderBlockEnd: '1px solid var(--bg-subtle)' }}>
                   <Search className="w-3.5 h-3.5 text-[var(--ink-muted)]" aria-hidden="true" />
-                  <input type="search" aria-label="Filter JSON tree" value={treeSearch} onChange={(e) => setTreeSearch(e.target.value)} placeholder="Filter keys or values..." className="jk-input py-1 px-2 text-xs font-mono-jk" />
+                  <input type="search" aria-label="Filter JSON tree" value={treeSearch} onChange={(e) => setTreeSearch(e.target.value)} placeholder="Filter keys or values..." className="fz-input py-1 px-2 text-xs font-mono-fz" />
                 </div>
                 {jsonCheck?.valid ? (
                   <div data-testid="m61-output" className="flex-1 overflow-hidden flex flex-col">
                     <JsonTreeView data={jsonCheck.value} searchQuery={treeSearch} />
                   </div>
                 ) : (
-                  <div className="p-4 m-4 bg-[var(--accent-coral)] text-[#111111] jk-surface text-xs font-bold">
+                  <div className="p-4 m-4 bg-[var(--accent-coral)] text-[#111111] fz-surface text-xs font-bold">
                     Fix JSON syntax error to inspect tree: {jsonCheck?.error?.message}
                   </div>
                 )}
@@ -385,18 +385,18 @@ export function WorkbenchM61({ tool, initialFile, onClearInitialFile }: ToolComp
                   const rows = isCsvStudio ? (csvParsed?.rows ?? []) : jsonTableData.rows;
                   if (headers.length === 0) return <div className="text-xs text-[var(--ink-muted)] p-4">No tabular rows detected yet.</div>;
                   return (
-                    <table className="w-full border-collapse font-mono-jk text-xs">
+                    <table className="w-full border-collapse font-mono-fz text-xs">
                       <thead>
                         <tr className="bg-[var(--bg-subtle)]">
-                          <th className="p-2 text-start border border-[var(--ink)] text-[var(--ink-muted)] w-10">#</th>
-                          {headers.map((h, i) => (<th key={i} className="p-2 text-start border border-[var(--ink)] font-extrabold whitespace-nowrap">{h}</th>))}
+                          <th className="p-2 text-start border border-[var(--line)] text-[var(--ink-muted)] w-10">#</th>
+                          {headers.map((h, i) => (<th key={i} className="p-2 text-start border border-[var(--line)] font-extrabold whitespace-nowrap">{h}</th>))}
                         </tr>
                       </thead>
                       <tbody>
                         {rows.slice(0, 250).map((row, rIdx) => (
                           <tr key={rIdx} className="hover:bg-[var(--bg-subtle)]/50">
-                            <td className="p-2 border border-[var(--ink)]/30 text-[var(--ink-muted)]">{rIdx + 1}</td>
-                            {headers.map((_, cIdx) => (<td key={cIdx} className="p-2 border border-[var(--ink)]/30 whitespace-nowrap max-w-[280px] truncate">{row[cIdx] ?? ''}</td>))}
+                            <td className="p-2 border border-[var(--line)]/30 text-[var(--ink-muted)]">{rIdx + 1}</td>
+                            {headers.map((_, cIdx) => (<td key={cIdx} className="p-2 border border-[var(--line)]/30 whitespace-nowrap max-w-[280px] truncate">{row[cIdx] ?? ''}</td>))}
                           </tr>
                         ))}
                       </tbody>
@@ -409,53 +409,53 @@ export function WorkbenchM61({ tool, initialFile, onClearInitialFile }: ToolComp
             {((!isCsvStudio && jsonTab === 'schema') || (isCsvStudio && csvTab === 'schema')) && (
               <div className="flex-1 flex flex-col overflow-hidden">
                 <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center gap-2 text-xs" style={{ borderBlockEnd: 'var(--border)' }}>
-                  <span className="font-bold uppercase">Inferred JSON Schema</span>
-                  <select aria-label="JSON Schema draft" value={schemaDraft} onChange={(e) => setSchemaDraft(e.target.value as '2020-12' | 'draft-07')} className="jk-select py-0.5 text-xs ms-auto">
+                  <span className="font-bold">Inferred JSON Schema</span>
+                  <select aria-label="JSON Schema draft" value={schemaDraft} onChange={(e) => setSchemaDraft(e.target.value as '2020-12' | 'draft-07')} className="fz-select py-0.5 text-xs ms-auto">
                     <option value="2020-12">Draft 2020-12</option>
                     <option value="draft-07">Draft-07</option>
                   </select>
                 </div>
-                <pre data-testid="m61-output" className="flex-1 overflow-auto p-3 font-mono-jk text-xs leading-6 whitespace-pre">
+                <pre data-testid="m61-output" className="flex-1 overflow-auto p-3 font-mono-fz text-xs leading-6 whitespace-pre">
                   {isCsvStudio ? (csvSchema?.schemaText || csvSchema?.error) : (jsonSchema?.schemaText || jsonSchema?.error)}
                 </pre>
               </div>
             )}
 
             {!isCsvStudio && jsonTab === 'yaml' && (
-              <pre data-testid="m61-output" className="flex-1 overflow-auto p-3 font-mono-jk text-xs leading-6 whitespace-pre">
+              <pre data-testid="m61-output" className="flex-1 overflow-auto p-3 font-mono-fz text-xs leading-6 whitespace-pre">
                 {jsonYaml?.error ? `Error: ${jsonYaml.error}` : jsonYaml?.output}
               </pre>
             )}
             {!isCsvStudio && jsonTab === 'csv' && (
-              <pre data-testid="m61-output" className="flex-1 overflow-auto p-3 font-mono-jk text-xs leading-6 whitespace-pre">
+              <pre data-testid="m61-output" className="flex-1 overflow-auto p-3 font-mono-fz text-xs leading-6 whitespace-pre">
                 {jsonCsv?.error ? `Error: ${jsonCsv.error}` : jsonCsv?.output}
               </pre>
             )}
             {isCsvStudio && csvTab === 'json' && (
-              <pre data-testid="m61-output" className="flex-1 overflow-auto p-3 font-mono-jk text-xs leading-6 whitespace-pre">
+              <pre data-testid="m61-output" className="flex-1 overflow-auto p-3 font-mono-fz text-xs leading-6 whitespace-pre">
                 {csvJson?.output}
               </pre>
             )}
             {isCsvStudio && csvTab === 'profile' && csvProfile && (
               <div data-testid="m61-output" className="flex-1 overflow-auto p-3">
-                <table className="w-full border-collapse font-mono-jk text-xs">
+                <table className="w-full border-collapse font-mono-fz text-xs">
                   <thead>
                     <tr className="bg-[var(--bg-subtle)]">
-                      <th className="p-2 text-start border border-[var(--ink)]">Column</th>
-                      <th className="p-2 text-start border border-[var(--ink)]">Type</th>
-                      <th className="p-2 text-end border border-[var(--ink)]">Non-Null</th>
-                      <th className="p-2 text-end border border-[var(--ink)]">Unique</th>
-                      <th className="p-2 text-start border border-[var(--ink)]">Range / Mean</th>
+                      <th className="p-2 text-start border border-[var(--line)]">Column</th>
+                      <th className="p-2 text-start border border-[var(--line)]">Type</th>
+                      <th className="p-2 text-end border border-[var(--line)]">Non-Null</th>
+                      <th className="p-2 text-end border border-[var(--line)]">Unique</th>
+                      <th className="p-2 text-start border border-[var(--line)]">Range / Mean</th>
                     </tr>
                   </thead>
                   <tbody>
                     {csvProfile.columns.map((col) => (
                       <tr key={col.index}>
-                        <td className="p-2 border border-[var(--ink)]/30 font-bold">{col.name}</td>
-                        <td className="p-2 border border-[var(--ink)]/30"><span className="px-1.5 py-0.5 bg-[var(--accent-sky)] text-[#111111] font-bold rounded">{col.inferredType}</span></td>
-                        <td className="p-2 border border-[var(--ink)]/30 text-end">{col.nonNullCount} ({(100 - col.nullPct).toFixed(0)}%)</td>
-                        <td className="p-2 border border-[var(--ink)]/30 text-end">{col.uniqueCount}</td>
-                        <td className="p-2 border border-[var(--ink)]/30">
+                        <td className="p-2 border border-[var(--line)]/30 font-bold">{col.name}</td>
+                        <td className="p-2 border border-[var(--line)]/30"><span className="px-1.5 py-0.5 bg-[var(--accent-sky)] text-[#111111] font-bold rounded">{col.inferredType}</span></td>
+                        <td className="p-2 border border-[var(--line)]/30 text-end">{col.nonNullCount} ({(100 - col.nullPct).toFixed(0)}%)</td>
+                        <td className="p-2 border border-[var(--line)]/30 text-end">{col.uniqueCount}</td>
+                        <td className="p-2 border border-[var(--line)]/30">
                           {col.numericMean !== undefined ? `${col.numericMin} .. ${col.numericMax} (μ=${col.numericMean.toFixed(2)})` : `len ${col.minLength}..${col.maxLength}`}
                         </td>
                       </tr>

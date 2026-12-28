@@ -85,7 +85,7 @@ export function UniversalFileDialog({
     <dialog
       ref={dialogRef}
       aria-label={t('dialogs.universalFile.title')}
-      className="jk-dialog"
+      className="fz-dialog"
       {...({ closedby: 'any' } as Record<string, string>)}
       onCancel={(e) => {
         e.preventDefault();
@@ -101,13 +101,13 @@ export function UniversalFileDialog({
           style={{
             backgroundColor: 'var(--accent-yellow)',
             color: '#111111',
-            borderBlockEnd: '2px solid #111111'
+            borderBlockEnd: 'var(--border)'
           }}
         >
           <div className="flex items-center gap-2.5 min-w-0">
             <Sparkles className="w-5 h-5 shrink-0" aria-hidden="true" />
             <div className="min-w-0">
-              <h2 className="text-base font-extrabold uppercase tracking-tight truncate">
+              <h2 className="text-base font-extrabold tracking-tight truncate">
                 {t('dialogs.universalFile.title')}
               </h2>
               <p className="text-xs font-medium opacity-85 truncate">
@@ -119,13 +119,13 @@ export function UniversalFileDialog({
             type="button"
             onClick={onClose}
             aria-label="Close file router"
-            className="p-1.5 bg-white text-[#111111] border-2 border-[#111111] rounded cursor-pointer"
+            className="p-1.5 bg-white text-[#111111] border border-[var(--line)] rounded cursor-pointer"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="p-5 space-y-4 overflow-y-auto jk-scroll-area">
+        <div className="p-5 space-y-4 overflow-y-auto fz-scroll-area">
           {notice && (
             <div
               className="px-3 py-2 text-xs font-semibold bg-[var(--bg-subtle)]"
@@ -154,14 +154,14 @@ export function UniversalFileDialog({
                 const dropped = e.dataTransfer.files?.[0];
                 if (dropped) onSelectFile(dropped, 'drop');
               }}
-              className="p-6 text-center space-y-3 jk-dropzone-striped"
+              className="p-6 text-center space-y-3 fz-dropzone-striped"
             >
               <FileUp className="w-8 h-8 mx-auto" aria-hidden="true" />
               <p className="text-sm font-bold">{t('dialogs.universalFile.dropPrompt')}</p>
               <button
                 type="button"
                 onClick={() => inputRef.current?.click()}
-                className="px-4 py-2 text-xs font-extrabold bg-[#111111] text-white rounded cursor-pointer jk-tactile-sm"
+                className="px-4 py-2 text-xs font-extrabold bg-[var(--brand-2)] text-white rounded cursor-pointer fz-tactile-sm"
               >
                 {t('home.chooseFile')}
               </button>
@@ -174,8 +174,8 @@ export function UniversalFileDialog({
               >
                 <div className="min-w-0 space-y-1">
                   <div className="font-bold text-sm truncate">{file.name}</div>
-                  <div className="flex flex-wrap items-center gap-2 font-mono-jk text-xs text-[var(--ink-muted)]">
-                    <span className="jk-pill jk-pill-yellow">
+                  <div className="flex flex-wrap items-center gap-2 font-mono-fz text-xs text-[var(--ink-muted)]">
+                    <span className="fz-pill fz-pill-yellow">
                       {detected.kind.toUpperCase()} · {detected.confidence}
                     </span>
                     <span>{formatBytes(file.size)}</span>
@@ -185,7 +185,7 @@ export function UniversalFileDialog({
                 <button
                   type="button"
                   onClick={() => inputRef.current?.click()}
-                  className="px-3 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+                  className="px-3 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   {t('dialogs.universalFile.chooseAnother')}
@@ -193,7 +193,7 @@ export function UniversalFileDialog({
               </div>
 
               <div className="space-y-2">
-                <div className="font-mono-jk text-xs font-bold uppercase text-[var(--ink-muted)]">
+                <div className="font-mono-fz text-xs font-bold text-[var(--ink-muted)]">
                   {t('dialogs.universalFile.suggestedTools')}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -205,7 +205,7 @@ export function UniversalFileDialog({
                         key={item.slug}
                         type="button"
                         onClick={() => handleOpenInTool(item.slug)}
-                        className="flex items-center justify-between gap-2 p-3 text-start bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+                        className="flex items-center justify-between gap-2 p-3 text-start bg-[var(--surface)] fz-tactile-sm cursor-pointer"
                         style={{ borderRadius: 'var(--radius-sm)' }}
                       >
                         <div className="min-w-0">

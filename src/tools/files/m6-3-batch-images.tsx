@@ -142,11 +142,11 @@ export function BatchImagesTool({ initialFile, onClearInitialFile }: { initialFi
         }}
       />
 
-      <div className="p-4 jk-surface flex flex-wrap items-center gap-2.5">
+      <div className="p-4 fz-surface flex flex-wrap items-center gap-2.5">
         <button
           type="button"
           onClick={() => fileRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <ImageIcon className="w-3.5 h-3.5" aria-hidden="true" />
@@ -156,7 +156,7 @@ export function BatchImagesTool({ initialFile, onClearInitialFile }: { initialFi
         <button
           type="button"
           onClick={() => void loadSampleImages()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -165,7 +165,7 @@ export function BatchImagesTool({ initialFile, onClearInitialFile }: { initialFi
 
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>Format:</span>
-          <select aria-label="Output image format" value={format} onChange={(e) => setFormat(e.target.value as typeof format)} className="jk-select py-1 text-xs">
+          <select aria-label="Output image format" value={format} onChange={(e) => setFormat(e.target.value as typeof format)} className="fz-select py-1 text-xs">
             <option value="image/webp">WebP</option>
             <option value="image/png">PNG</option>
             <option value="image/jpeg">JPEG</option>
@@ -174,7 +174,7 @@ export function BatchImagesTool({ initialFile, onClearInitialFile }: { initialFi
 
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>Resize:</span>
-          <select aria-label="Resize mode" value={resizeMode} onChange={(e) => setResizeMode(e.target.value as typeof resizeMode)} className="jk-select py-1 text-xs">
+          <select aria-label="Resize mode" value={resizeMode} onChange={(e) => setResizeMode(e.target.value as typeof resizeMode)} className="fz-select py-1 text-xs">
             <option value="keep">Keep original</option>
             <option value="max-width">Max width</option>
             <option value="exact">Exact px</option>
@@ -183,13 +183,13 @@ export function BatchImagesTool({ initialFile, onClearInitialFile }: { initialFi
         </label>
 
         {(resizeMode === 'max-width' || resizeMode === 'exact') && (
-          <input type="number" aria-label="Target width" value={targetWidth} onChange={(e) => setTargetWidth(Number(e.target.value) || 800)} className="jk-input py-1 px-2 text-xs w-20 font-mono-jk" />
+          <input type="number" aria-label="Target width" value={targetWidth} onChange={(e) => setTargetWidth(Number(e.target.value) || 800)} className="fz-input py-1 px-2 text-xs w-20 font-mono-fz" />
         )}
         {resizeMode === 'exact' && !keepAspect && (
-          <input type="number" aria-label="Target height" value={targetHeight} onChange={(e) => setTargetHeight(Number(e.target.value) || 600)} className="jk-input py-1 px-2 text-xs w-20 font-mono-jk" />
+          <input type="number" aria-label="Target height" value={targetHeight} onChange={(e) => setTargetHeight(Number(e.target.value) || 600)} className="fz-input py-1 px-2 text-xs w-20 font-mono-fz" />
         )}
         {resizeMode === 'percent' && (
-          <input type="number" aria-label="Scale percentage" value={scalePercent} onChange={(e) => setScalePercent(Number(e.target.value) || 50)} className="jk-input py-1 px-2 text-xs w-20 font-mono-jk" />
+          <input type="number" aria-label="Scale percentage" value={scalePercent} onChange={(e) => setScalePercent(Number(e.target.value) || 50)} className="fz-input py-1 px-2 text-xs w-20 font-mono-fz" />
         )}
         {resizeMode === 'exact' && (
           <label className="inline-flex items-center gap-1 text-xs font-bold cursor-pointer">
@@ -207,7 +207,7 @@ export function BatchImagesTool({ initialFile, onClearInitialFile }: { initialFi
           type="button"
           disabled={sourceFiles.length === 0 || busy}
           onClick={() => void processAll()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-45"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-45"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -218,7 +218,7 @@ export function BatchImagesTool({ initialFile, onClearInitialFile }: { initialFi
           <button
             type="button"
             onClick={() => triggerDownload(createZipArchive(results.map((r) => ({ path: r.outputName, data: r.outBytes })), 6), 'batch-images.zip', 'application/zip')}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer ms-auto"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer ms-auto"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -227,7 +227,7 @@ export function BatchImagesTool({ initialFile, onClearInitialFile }: { initialFi
         )}
       </div>
 
-      <div data-testid="batch-images-results" className="jk-surface p-4">
+      <div data-testid="batch-images-results" className="fz-surface p-4">
         {results.length === 0 ? (
           <div className="p-6 text-center text-xs text-[var(--ink-muted)]">
             {sourceFiles.length === 0
@@ -237,13 +237,13 @@ export function BatchImagesTool({ initialFile, onClearInitialFile }: { initialFi
         ) : (
           <div className="space-y-2">
             {results.map((r) => (
-              <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-[var(--bg-subtle)] rounded font-mono-jk text-xs">
+              <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-[var(--bg-subtle)] rounded font-mono-fz text-xs">
                 <span className="font-bold">{r.originalName} → {r.outputName}</span>
                 <span>{r.srcWidth}×{r.srcHeight} → {r.outWidth}×{r.outHeight} · {formatBytes(r.origSize)} → {formatBytes(r.outBytes.length)}</span>
                 <button
                   type="button"
                   onClick={() => triggerDownload(r.outBytes, r.outputName, r.mime)}
-                  className="px-2.5 py-1 bg-[var(--surface)] jk-tactile-sm cursor-pointer font-bold"
+                  className="px-2.5 py-1 bg-[var(--surface)] fz-tactile-sm cursor-pointer font-bold"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   Download

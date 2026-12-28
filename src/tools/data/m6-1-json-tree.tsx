@@ -63,7 +63,7 @@ function TreeNode({
   };
 
   return (
-    <div className="font-mono-jk text-xs leading-6">
+    <div className="font-mono-fz text-xs leading-6">
       <div className="group flex items-center gap-1.5 px-2 py-0.5 rounded hover:bg-[var(--bg-subtle)]">
         {isBranch ? (
           <button
@@ -95,7 +95,7 @@ function TreeNode({
           type="button"
           onClick={() => onCopyPath(path)}
           title={`Copy path ${path}`}
-          className="ms-auto opacity-0 group-hover:opacity-100 focus:opacity-100 inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-bold bg-[var(--surface)] border border-[var(--ink)] rounded cursor-pointer"
+          className="ms-auto opacity-0 group-hover:opacity-100 focus:opacity-100 inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-bold bg-[var(--surface)] border border-[var(--line)] rounded cursor-pointer"
         >
           {copiedPath === path ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
           <span>{copiedPath === path ? 'Copied' : path}</span>
@@ -155,7 +155,7 @@ export function JsonTreeView({ data, searchQuery = '' }: JsonTreeViewProps) {
             setDefaultOpenDepth(10);
             setTreeResetKey((k) => k + 1);
           }}
-          className="px-2 py-1 text-[11px] font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+          className="px-2 py-1 text-[11px] font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           Expand All
@@ -166,12 +166,12 @@ export function JsonTreeView({ data, searchQuery = '' }: JsonTreeViewProps) {
             setDefaultOpenDepth(1);
             setTreeResetKey((k) => k + 1);
           }}
-          className="px-2 py-1 text-[11px] font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+          className="px-2 py-1 text-[11px] font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           Collapse All
         </button>
-        <span className="font-mono-jk text-[11px] text-[var(--ink-muted)] ms-auto">
+        <span className="font-mono-fz text-[11px] text-[var(--ink-muted)] ms-auto">
           Hover any node to copy JSONPath
         </span>
       </div>

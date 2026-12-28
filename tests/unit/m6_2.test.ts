@@ -36,7 +36,7 @@ import {
   generateSshKeyPair,
   generateTotpCode,
   inspectImageMetadata,
-  inspectJkencEnvelope,
+  inspectFzencEnvelope,
   inspectJwtSecurity,
   redactText,
   renderTotpQrSvg,
@@ -149,7 +149,7 @@ function buildTestPngWithMetadata(): Uint8Array {
   const sig = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   const ihdr = makePngChunk('IHDR', new Uint8Array(13));
   const exif = makePngChunk('eXIf', new Uint8Array([0x49, 0x49, 0x2a, 0x00]));
-  const text = makePngChunk('tEXt', new TextEncoder().encode('Author\0Vishal'));
+  const text = makePngChunk('tEXt', new TextEncoder().encode('Author\0Alex'));
   const ztxt = makePngChunk('zTXt', new Uint8Array([0x41, 0x00, 0x00, 0x78]));
   const itxt = makePngChunk('iTXt', new TextEncoder().encode('Comment\0\0\0\0hello'));
   const idat = makePngChunk('IDAT', new Uint8Array([0x08, 0xd7, 0x63, 0x00, 0x00]));
@@ -191,7 +191,7 @@ describe('M6.2 AES-256-GCM + PBKDF2-SHA256 Text & File Encryption', () => {
     expect(enc1.envelope.iterations).toBe(DEFAULT_PBKDF2_ITERATIONS);
     expect(enc1.envelope.saltHex).not.toBe(enc2.envelope.saltHex);
     expect(enc1.envelope.ivHex).not.toBe(enc2.envelope.ivHex);
-    expect(enc2.ciphertext).toContain('-----BEGIN JELLYKIT ENCRYPTED MESSAGE-----');
+    expect(enc2.ciphertext).toContain('-----BEGIN FIZZBOX ENCRYPTED MESSAGE-----');
 
     const dec1 = await decryptText(enc1.ciphertext, 'hunter2-strong');
     const dec2 = await decryptText(enc2.ciphertext, 'hunter2-strong');
@@ -201,16 +201,16 @@ describe('M6.2 AES-256-GCM + PBKDF2-SHA256 Text & File Encryption', () => {
     await expect(decryptText(enc1.ciphertext, 'wrong-password')).rejects.toThrow(/Decryption failed/);
   });
 
-  it('encrypts and decrypts binary .jkenc files preserving magic header, filename, MIME, and exact bytes', async () => {
+  it('encrypts and decrypts binary .fzenc files preserving magic header, filename, MIME, and exact bytes', async () => {
     const originalBytes = new Uint8Array([0, 1, 2, 127, 128, 254, 255, 42, 99]);
     const enc = await encryptFileBytes(originalBytes, 'file-vault-pw', {
       fileName: 'backup.bin',
       mimeType: 'application/octet-stream'
     });
-    expect(enc.suggestedName).toBe('backup.bin.jkenc');
-    expect(new TextDecoder().decode(enc.encryptedBytes.subarray(0, 5))).toBe('JKENC');
+    expect(enc.suggestedName).toBe('backup.bin.fzenc');
+    expect(new TextDecoder().decode(enc.encryptedBytes.subarray(0, 5))).toBe('FZENC');
 
-    const info = inspectJkencEnvelope(enc.encryptedBytes);
+    const info = inspectFzencEnvelope(enc.encryptedBytes);
     expect(info.kind).toBe('file');
     expect(info.iterations).toBe(250_000);
 
@@ -229,12 +229,12 @@ describe('M6.2 Asymmetric Key Pair, RSA, and SSH Generators', () => {
       algorithm: 'RSA-PSS',
       modulusBits: 2048,
       hash: 'SHA-256',
-      comment: 'ci@jellykit.local'
+      comment: 'ci@fizzbox.local'
     });
     expect(rsa.supported).toBe(true);
     expect(rsa.publicKeyPem).toContain('-----BEGIN PUBLIC KEY-----');
     expect(rsa.privateKeyPem).toContain('-----BEGIN PRIVATE KEY-----');
-    expect(rsa.sshPublicKey).toMatch(/^ssh-rsa AAAA.+ ci@jellykit\.local$/);
+    expect(rsa.sshPublicKey).toMatch(/^ssh-rsa AAAA.+ ci@fizzbox\.local$/);
     expect(rsa.sshPrivateKey).toContain('-----BEGIN OPENSSH PRIVATE KEY-----');
     expect(rsa.fingerprintSha256).toMatch(/^SHA256:[A-Za-z0-9+/]+$/);
     expect(rsa.publicKeyJwk?.kty).toBe('RSA');

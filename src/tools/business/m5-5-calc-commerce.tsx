@@ -179,7 +179,7 @@ export function M55CalcCommercePanel({
     ]);
     return (
       <div className="space-y-4">
-        <div className="p-4 jk-surface grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="p-4 fz-surface grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <NumField id="m55-be-fixed" label={`Fixed Costs (${currencySymbol})`} value={beFixed} onChange={setBeFixed} />
           <NumField id="m55-be-var" label={`Variable Cost / Unit (${currencySymbol})`} value={beVar} onChange={setBeVar} />
           <NumField id="m55-be-price" label={`Selling Price / Unit (${currencySymbol})`} value={bePrice} onChange={setBePrice} />
@@ -230,7 +230,7 @@ export function M55CalcCommercePanel({
     ]);
     return (
       <div className="space-y-4">
-        <div className="p-4 jk-surface grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="p-4 fz-surface grid grid-cols-1 sm:grid-cols-3 gap-3">
           <NumField id="m55-pm-cost" label={`Cost / COGS (${currencySymbol})`} value={pmCost} onChange={setPmCost} />
           <NumField id="m55-pm-rev" label={`Selling Price / Revenue (${currencySymbol})`} value={pmRevenue} onChange={setPmRevenue} />
           <NumField id="m55-pm-opex" label={`Operating Expenses (${currencySymbol})`} value={pmOpex} onChange={setPmOpex} />
@@ -271,7 +271,7 @@ export function M55CalcCommercePanel({
     ]);
     return (
       <div className="space-y-4">
-        <div className="p-4 jk-surface space-y-3">
+        <div className="p-4 fz-surface space-y-3">
           <div className="flex flex-wrap gap-2">
             {[
               { id: 'by-markup' as const, label: 'Calculate Price from Markup %' },
@@ -281,7 +281,7 @@ export function M55CalcCommercePanel({
                 key={tab.id}
                 type="button"
                 onClick={() => setMkMode(tab.id)}
-                className={`px-3 py-1.5 text-xs font-extrabold jk-tactile-sm cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-extrabold fz-tactile-sm cursor-pointer ${
                   mkMode === tab.id ? 'bg-[var(--ink)] text-[var(--surface)]' : 'bg-[var(--bg-subtle)] text-[var(--ink)]'
                 }`}
                 style={{ borderRadius: 'var(--radius-sm)' }}
@@ -331,20 +331,20 @@ export function M55CalcCommercePanel({
     ]);
     return (
       <div className="space-y-4">
-        <div className="p-4 jk-surface grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div className="p-4 fz-surface grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <NumField id="m55-rev-price" label={`Unit Price (${currencySymbol})`} value={revPrice} onChange={setRevPrice} />
           <NumField id="m55-rev-units" label="Units Sold" value={revUnits} onChange={setRevUnits} />
           <NumField id="m55-rev-disc" label="Discount (%)" value={revDisc} onChange={setRevDisc} />
           <NumField id="m55-rev-tax" label="Sales Tax (%)" value={revTax} onChange={setRevTax} />
           <div className="space-y-1">
-            <label htmlFor="m55-rev-period" className="block text-xs font-extrabold uppercase">
+            <label htmlFor="m55-rev-period" className="block text-xs font-extrabold">
               Billing Period
             </label>
             <select
               id="m55-rev-period"
               value={revPeriod}
               onChange={(e) => setRevPeriod(e.target.value as 'monthly' | 'quarterly' | 'annual')}
-              className="jk-select w-full"
+              className="fz-select w-full"
             >
               <option value="monthly">Monthly</option>
               <option value="quarterly">Quarterly</option>
@@ -384,7 +384,7 @@ export function M55CalcCommercePanel({
   ]);
   return (
     <div className="space-y-4">
-      <div className="p-4 jk-surface grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="p-4 fz-surface grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <NumField id="m55-roi-init" label={`Initial Investment (${currencySymbol})`} value={roiInit} onChange={setRoiInit} />
         <NumField id="m55-roi-final" label={`Final / Current Value (${currencySymbol})`} value={roiFinal} onChange={setRoiFinal} />
         <NumField id="m55-roi-extra" label={`Additional Costs (${currencySymbol})`} value={roiExtra} onChange={setRoiExtra} />

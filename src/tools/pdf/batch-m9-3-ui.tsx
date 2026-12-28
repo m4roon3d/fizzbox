@@ -70,7 +70,7 @@ export default function BatchM93Ui({
       return <PdfWordCounterTool {...props} />;
     default:
       return (
-        <div className="p-6 jk-surface text-xs font-bold">
+        <div className="p-6 fz-surface text-xs font-bold">
           Unknown M9.3 tool slug: {tool.slug}
         </div>
       );

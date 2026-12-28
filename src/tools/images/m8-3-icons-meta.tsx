@@ -46,8 +46,8 @@ export function IconPackGeneratorTool({
 }) {
   const { setStatusText } = useToolShell();
   const imgState = useImageInput(initialFile, onClearInitialFile, 'portrait');
-  const [appName, setAppName] = useState('Jellykit App');
-  const [shortName, setShortName] = useState('Jellykit');
+  const [appName, setAppName] = useState('fizzbox App');
+  const [shortName, setShortName] = useState('fizzbox');
   const [themeColor, setThemeColor] = useState('#ffd84d');
   const [bgColor, setBgColor] = useState('#f4f0e8');
   const [radiusPct, setRadiusPct] = useState(mode === 'app-icon' ? 18 : 10);
@@ -121,7 +121,7 @@ export function IconPackGeneratorTool({
             type="button"
             disabled={!imgState.img || busy}
             onClick={handleDownloadZip}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-50"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Package className="w-4 h-4" aria-hidden="true" />
@@ -139,8 +139,8 @@ export function IconPackGeneratorTool({
         />
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-4">
-          <div className="p-4 bg-[var(--surface)] jk-surface space-y-4">
-            <div className="font-mono-jk text-xs font-bold uppercase">Size Previews</div>
+          <div className="p-4 bg-[var(--surface)] fz-surface space-y-4">
+            <div className="font-mono-fz text-xs font-bold">Size Previews</div>
             <div data-testid="icon-pack-previews" className="flex flex-wrap items-end gap-4">
               {[16, 32, 48, 64, 128, 192].map((sz) => (
                 <div key={sz} className="flex flex-col items-center gap-1.5">
@@ -151,22 +151,22 @@ export function IconPackGeneratorTool({
                       width: Math.min(96, Math.max(20, sz)),
                       height: Math.min(96, Math.max(20, sz)),
                       borderRadius: `${radiusPct}%`,
-                      border: '2px solid #111111',
+                      border: 'var(--border)',
                       objectFit: 'cover'
                     }}
                   />
-                  <span className="font-mono-jk text-[11px] font-bold">{sz}px</span>
+                  <span className="font-mono-fz text-[11px] font-bold">{sz}px</span>
                 </div>
               ))}
             </div>
 
             <div className="space-y-2 pt-2">
               <div className="flex items-center justify-between">
-                <span className="font-mono-jk text-xs font-bold uppercase">HTML &lt;head&gt; Tags</span>
+                <span className="font-mono-fz text-xs font-bold">HTML &lt;head&gt; Tags</span>
                 <button
                   type="button"
                   onClick={() => void navigator.clipboard?.writeText(htmlTags)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   <Copy className="w-3 h-3" aria-hidden="true" /> Copy HTML
@@ -174,21 +174,21 @@ export function IconPackGeneratorTool({
               </div>
               <pre
                 data-testid="favicon-html-snippet"
-                className="p-3 bg-[var(--bg-subtle)] font-mono-jk text-xs overflow-x-auto border-2 border-[#111111]"
+                className="p-3 bg-[var(--bg-subtle)] font-mono-fz text-xs overflow-x-auto border border-[var(--line)]"
               >
                 {htmlTags}
               </pre>
             </div>
           </div>
 
-          <aside className="p-4 bg-[var(--surface)] jk-surface space-y-3 text-xs">
+          <aside className="p-4 bg-[var(--surface)] fz-surface space-y-3 text-xs">
             <label className="block space-y-1">
               <span className="font-bold">App Name</span>
               <input
                 type="text"
                 value={appName}
                 onChange={(e) => setAppName(e.target.value)}
-                className="jk-input text-xs"
+                className="fz-input text-xs"
               />
             </label>
             <label className="block space-y-1">
@@ -197,7 +197,7 @@ export function IconPackGeneratorTool({
                 type="text"
                 value={shortName}
                 onChange={(e) => setShortName(e.target.value)}
-                className="jk-input text-xs"
+                className="fz-input text-xs"
               />
             </label>
             <div className="grid grid-cols-2 gap-2">
@@ -231,7 +231,7 @@ export function IconPackGeneratorTool({
 export function TextFaviconTool() {
   const { setStatusText } = useToolShell();
   const [opts, setOpts] = useState<TextFaviconOptions>({
-    text: 'JK',
+    text: 'FZ',
     bgColor: '#ffd84d',
     textColor: '#111111',
     shape: 'rounded',
@@ -270,10 +270,10 @@ export function TextFaviconTool() {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-4">
-      <div className="p-6 bg-[var(--surface)] jk-surface flex flex-col items-center justify-center gap-5">
+      <div className="p-6 bg-[var(--surface)] fz-surface flex flex-col items-center justify-center gap-5">
         <div
           data-testid="text-favicon-preview"
-          className="w-44 h-44 flex items-center justify-center p-2 bg-[var(--bg-subtle)] border-2 border-[#111111]"
+          className="w-44 h-44 flex items-center justify-center p-2 bg-[var(--bg-subtle)] border border-[var(--line)]"
         >
           <img
             src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgString)}`}
@@ -285,7 +285,7 @@ export function TextFaviconTool() {
           <button
             type="button"
             onClick={() => downloadTextFile(svgString, 'favicon.svg', 'image/svg+xml')}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" /> Download SVG
@@ -293,7 +293,7 @@ export function TextFaviconTool() {
           <button
             type="button"
             onClick={() => void exportPng(512)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" /> Download PNG (512px)
@@ -301,7 +301,7 @@ export function TextFaviconTool() {
           <button
             type="button"
             onClick={() => void exportIco()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" /> Download ICO
@@ -309,7 +309,7 @@ export function TextFaviconTool() {
         </div>
       </div>
 
-      <aside className="p-4 bg-[var(--surface)] jk-surface space-y-3 text-xs">
+      <aside className="p-4 bg-[var(--surface)] fz-surface space-y-3 text-xs">
         <label className="block space-y-1">
           <span className="font-bold">Text or Emoji (up to 4 chars)</span>
           <input
@@ -318,7 +318,7 @@ export function TextFaviconTool() {
             maxLength={4}
             value={opts.text}
             onChange={(e) => setOpts({ ...opts, text: e.target.value })}
-            className="jk-input text-sm font-bold"
+            className="fz-input text-sm font-bold"
           />
         </label>
         <div className="grid grid-cols-3 gap-1.5">
@@ -327,7 +327,7 @@ export function TextFaviconTool() {
               key={shape}
               type="button"
               onClick={() => setOpts({ ...opts, shape })}
-              className={`py-1.5 font-bold uppercase cursor-pointer ${
+              className={`py-1.5 font-bold cursor-pointer ${
                 opts.shape === shape ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--bg-subtle)]'
               }`}
               style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}

@@ -1,8 +1,7 @@
 [
   "/",
+  "/about/",
   "/business/",
-  "/career/",
-  "/contact/",
   "/data/",
   "/design/",
   "/developer/",
@@ -556,6 +555,7 @@
   "/tools/world-clock/",
   "/tools/x-header-image/",
   "/tools/x-post-image/",
+  "/tools/xlsx-to-pdf/",
   "/tools/xml-formatter/",
   "/tools/xml-validator/",
   "/tools/yaml-formatter/",
@@ -565,6 +565,5 @@
   "/tools/zip-browser/",
   "/tools/zip-create/",
   "/tools/zip-tool/",
-  "/tools/xlsx-to-pdf/",
   "/utilities/"
 ]

@@ -29,7 +29,7 @@ const PERM_LABELS: Array<{ key: keyof PdfPermissionsOptions; label: string }> = 
   { key: 'allowAssembly', label: 'Page Assembly' }
 ];
 
-const BTN_PRIMARY = 'inline-flex items-center gap-1.5 px-4 py-2 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-50';
+const BTN_PRIMARY = 'inline-flex items-center gap-1.5 px-4 py-2 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-50';
 const SM = { borderRadius: 'var(--radius-sm)' } as const;
 const deriveName = (fileName: string, suffix: string) => `${(fileName || 'document.pdf').replace(/\.pdf$/i, '')}-${suffix}.pdf`;
 
@@ -44,7 +44,7 @@ function CopyTextButton({ text, label = 'Copy Summary' }: { text: string; label?
           window.setTimeout(() => setCopied(false), 1500);
         });
       }}
-      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--bg-subtle)] text-[var(--ink)] jk-tactile-sm cursor-pointer"
+      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--bg-subtle)] text-[var(--ink)] fz-tactile-sm cursor-pointer"
       style={SM}
     >
       {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
@@ -59,10 +59,10 @@ function PasswordInput({ id, label, value, onChange, placeholder }: {
   const [show, setShow] = useState(false);
   return (
     <div className="space-y-1">
-      <label htmlFor={id} className="block font-mono-jk text-[11px] font-bold uppercase">{label}</label>
+      <label htmlFor={id} className="block font-mono-fz text-[11px] font-bold">{label}</label>
       <div className="flex gap-1.5">
-        <input id={id} type={show ? 'text' : 'password'} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="jk-input text-xs flex-1" />
-        <button type="button" onClick={() => setShow((s) => !s)} aria-label={show ? `Hide ${label}` : `Show ${label}`} className="px-2.5 bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer" style={SM}>
+        <input id={id} type={show ? 'text' : 'password'} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="fz-input text-xs flex-1" />
+        <button type="button" onClick={() => setShow((s) => !s)} aria-label={show ? `Hide ${label}` : `Show ${label}`} className="px-2.5 bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer" style={SM}>
           {show ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
         </button>
       </div>
@@ -75,7 +75,7 @@ function PermissionGrid({ perms, onChange }: { perms: PdfPermissionsOptions; onC
     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
       {PERM_LABELS.map(({ key, label }) => (
         <label key={key} className="flex items-center gap-2 p-2 bg-[var(--bg-subtle)] text-xs font-bold cursor-pointer select-none" style={{ border: 'var(--border)', ...SM }}>
-          <input type="checkbox" checked={perms[key]} onChange={(e) => onChange({ ...perms, [key]: e.target.checked })} className="w-3.5 h-3.5 accent-[#111111]" />
+          <input type="checkbox" checked={perms[key]} onChange={(e) => onChange({ ...perms, [key]: e.target.checked })} className="w-3.5 h-3.5 accent-[var(--brand-2)]" />
           <span className="truncate">{label}</span>
         </label>
       ))}
@@ -90,9 +90,9 @@ function MetricRow({ items, cols = 'grid-cols-1 sm:grid-cols-3' }: {
   return (
     <div className={`grid ${cols} gap-3`}>
       {items.map((m) => (
-        <div key={m.label} className="p-3 jk-surface" style={m.accent ? { backgroundColor: m.accent, color: '#111111' } : undefined}>
-          <div className="font-mono-jk text-[10px] font-bold uppercase opacity-75">{m.label}</div>
-          <div className="text-sm font-extrabold font-mono-jk truncate mt-0.5">{m.value}</div>
+        <div key={m.label} className="p-3 fz-surface" style={m.accent ? { backgroundColor: m.accent, color: '#111111' } : undefined}>
+          <div className="font-mono-fz text-[10px] font-bold opacity-75">{m.label}</div>
+          <div className="text-sm font-extrabold font-mono-fz truncate mt-0.5">{m.value}</div>
         </div>
       ))}
     </div>
@@ -154,7 +154,7 @@ function CryptoShell({
         onDownload={onDownload}
         downloadLabel={downloadLabel}
       />
-      {pdf.error && <div className="p-3 bg-[var(--accent-coral)] text-[#111111] jk-surface text-xs font-bold">{pdf.error}</div>}
+      {pdf.error && <div className="p-3 bg-[var(--accent-coral)] text-[#111111] fz-surface text-xs font-bold">{pdf.error}</div>}
       {!activeBytes ? (
         <EmptyPdfDropPrompt
           onPickFile={pdf.loadFromFile}
@@ -171,7 +171,7 @@ export function PdfProtectTool({ initialFile, onClearInitialFile }: PdfToolProps
   const { setStatusText } = useToolShell();
   const pdf = usePdfInput(initialFile, onClearInitialFile);
   const { busy, run } = useAsyncOp(pdf);
-  const [userPw, setUserPw] = useState('jellykit');
+  const [userPw, setUserPw] = useState('fizzbox');
   const [ownerPw, setOwnerPw] = useState('');
   const [perms, setPerms] = useState<PdfPermissionsOptions>({ ...DEFAULT_PDF_PERMISSIONS });
   const [outBytes, setOutBytes] = useState<Uint8Array | null>(null);
@@ -182,7 +182,7 @@ export function PdfProtectTool({ initialFile, onClearInitialFile }: PdfToolProps
   return (
     <CryptoShell pdf={pdf} title="Encrypt any PDF locally with RC4 128-bit user & owner passwords" onDownload={outBytes ? () => downloadBytes(outBytes, outName) : undefined} downloadLabel="Download Protected PDF">
       <div className="space-y-4">
-        <div className="p-4 bg-[var(--surface)] jk-surface space-y-4">
+        <div className="p-4 bg-[var(--surface)] fz-surface space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <PasswordInput id="protect-user-pw" label="User Open Password (Required)" value={userPw} onChange={setUserPw} placeholder="Password required to open PDF" />
             <PasswordInput id="protect-owner-pw" label="Owner Permissions Password (Optional)" value={ownerPw} onChange={setOwnerPw} placeholder="Optional owner password" />
@@ -218,7 +218,7 @@ export function PdfRestrictTool({ initialFile, onClearInitialFile }: PdfToolProp
   const { setStatusText } = useToolShell();
   const pdf = usePdfInput(initialFile, onClearInitialFile);
   const { busy, run } = useAsyncOp(pdf);
-  const [ownerPw, setOwnerPw] = useState('jellykit-owner');
+  const [ownerPw, setOwnerPw] = useState('fizzbox-owner');
   const [perms, setPerms] = useState<PdfPermissionsOptions>({
     ...DEFAULT_PDF_PERMISSIONS, allowModifying: false, allowCopying: false, allowAnnotating: false, allowAssembly: false
   });
@@ -235,12 +235,12 @@ export function PdfRestrictTool({ initialFile, onClearInitialFile }: PdfToolProp
   return (
     <CryptoShell pdf={pdf} title="Lock down printing, copying, or editing permissions with an owner password" onDownload={outBytes ? () => downloadBytes(outBytes, outName) : undefined} downloadLabel="Download Restricted PDF">
       <div className="space-y-4">
-        <div className="p-4 bg-[var(--surface)] jk-surface space-y-4">
+        <div className="p-4 bg-[var(--surface)] fz-surface space-y-4">
           <PasswordInput id="restrict-owner-pw" label="Owner Password (Required to Change Permissions)" value={ownerPw} onChange={setOwnerPw} placeholder="Enter owner password" />
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono-jk text-[11px] font-bold uppercase">Presets:</span>
+            <span className="font-mono-fz text-[11px] font-bold">Presets:</span>
             {([['readonly', 'Read-Only'], ['printonly', 'Print Only'], ['formsonly', 'Forms + Print']] as const).map(([id, text]) => (
-              <button key={id} type="button" onClick={() => applyPreset(id)} className="px-2.5 py-1 text-xs font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer" style={SM}>{text}</button>
+              <button key={id} type="button" onClick={() => applyPreset(id)} className="px-2.5 py-1 text-xs font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer" style={SM}>{text}</button>
             ))}
           </div>
           <PermissionGrid perms={perms} onChange={setPerms} />
@@ -270,7 +270,7 @@ export function PdfUnlockTool({ initialFile, onClearInitialFile }: PdfToolProps)
   const { setStatusText } = useToolShell();
   const pdf = usePdfInput(initialFile, onClearInitialFile);
   const { busy, run } = useAsyncOp(pdf);
-  const [password, setPassword] = useState('jellykit');
+  const [password, setPassword] = useState('fizzbox');
   const [scale, setScale] = useState(2);
   const [result, setResult] = useState<{ bytes: Uint8Array; wasEncrypted: boolean; pageCount: number } | null>(null);
 
@@ -280,12 +280,12 @@ export function PdfUnlockTool({ initialFile, onClearInitialFile }: PdfToolProps)
   return (
     <CryptoShell pdf={pdf} withEncryptedSample title="Unlock a password-protected PDF locally in browser memory" onDownload={result ? () => downloadBytes(result.bytes, outName) : undefined} downloadLabel="Download Unlocked PDF">
       <div className="space-y-4">
-        <div className="p-4 bg-[var(--surface)] jk-surface space-y-4">
+        <div className="p-4 bg-[var(--surface)] fz-surface space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-[1fr_180px] gap-3">
-            <PasswordInput id="unlock-pw" label="PDF Password (Sample encrypted: jellykit)" value={password} onChange={setPassword} placeholder="User or owner password" />
+            <PasswordInput id="unlock-pw" label="PDF Password (Sample encrypted: fizzbox)" value={password} onChange={setPassword} placeholder="User or owner password" />
             <div className="space-y-1">
-              <label htmlFor="unlock-scale" className="block font-mono-jk text-[11px] font-bold uppercase">Decrypt Render Scale</label>
-              <select id="unlock-scale" value={scale} onChange={(e) => setScale(Number(e.target.value))} className="jk-select w-full">
+              <label htmlFor="unlock-scale" className="block font-mono-fz text-[11px] font-bold">Decrypt Render Scale</label>
+              <select id="unlock-scale" value={scale} onChange={(e) => setScale(Number(e.target.value))} className="fz-select w-full">
                 <option value={1}>1x (Fast / 72 DPI)</option>
                 <option value={1.5}>1.5x (Balanced)</option>
                 <option value={2}>2x (Sharp / 144 DPI)</option>
@@ -317,7 +317,7 @@ export function PdfChangePasswordTool({ initialFile, onClearInitialFile }: PdfTo
   const { setStatusText } = useToolShell();
   const pdf = usePdfInput(initialFile, onClearInitialFile);
   const { busy, run } = useAsyncOp(pdf);
-  const [oldPw, setOldPw] = useState('jellykit');
+  const [oldPw, setOldPw] = useState('fizzbox');
   const [newUserPw, setNewUserPw] = useState('new-secret-2026');
   const [newOwnerPw, setNewOwnerPw] = useState('');
   const [perms, setPerms] = useState<PdfPermissionsOptions>({ ...DEFAULT_PDF_PERMISSIONS });
@@ -329,9 +329,9 @@ export function PdfChangePasswordTool({ initialFile, onClearInitialFile }: PdfTo
   return (
     <CryptoShell pdf={pdf} withEncryptedSample title="Replace or add user & owner passwords on any PDF locally" onDownload={result ? () => downloadBytes(result.bytes, outName) : undefined} downloadLabel="Download Re-encrypted PDF">
       <div className="space-y-4">
-        <div className="p-4 bg-[var(--surface)] jk-surface space-y-4">
+        <div className="p-4 bg-[var(--surface)] fz-surface space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <PasswordInput id="chg-old-pw" label="Current Password" value={oldPw} onChange={setOldPw} placeholder="jellykit" />
+            <PasswordInput id="chg-old-pw" label="Current Password" value={oldPw} onChange={setOldPw} placeholder="fizzbox" />
             <PasswordInput id="chg-new-user" label="New User Password" value={newUserPw} onChange={setNewUserPw} placeholder="New open password" />
             <PasswordInput id="chg-new-owner" label="New Owner Password" value={newOwnerPw} onChange={setNewOwnerPw} placeholder="Optional" />
           </div>
@@ -379,28 +379,28 @@ export function PdfCompressTool({ initialFile, onClearInitialFile }: PdfToolProp
   return (
     <CryptoShell pdf={pdf} title="Compress PDFs with Lossless object streams or 72/150 DPI optimization" onDownload={result ? () => downloadBytes(result.bytes, outName) : undefined} downloadLabel="Download Compressed PDF">
       <div className="space-y-4">
-        <div className="p-4 bg-[var(--surface)] jk-surface space-y-4">
+        <div className="p-4 bg-[var(--surface)] fz-surface space-y-4">
           <div className="flex flex-wrap gap-2">
             {([['lossless', 'Lossless (Object Streams)'], ['ebook', 'eBook (150 DPI)'], ['screen', 'Screen (72 DPI)']] as const).map(([id, label]) => (
-              <button key={id} type="button" onClick={() => selectPreset(id)} className={`px-3 py-1.5 text-xs font-extrabold jk-tactile-sm cursor-pointer ${preset === id ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--bg-subtle)]'}`} style={SM}>
+              <button key={id} type="button" onClick={() => selectPreset(id)} className={`px-3 py-1.5 text-xs font-extrabold fz-tactile-sm cursor-pointer ${preset === id ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--bg-subtle)]'}`} style={SM}>
                 {label}
               </button>
             ))}
           </div>
           {preset === 'lossless' ? (
             <label className="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
-              <input type="checkbox" checked={pruneMetadata} onChange={(e) => setPruneMetadata(e.target.checked)} className="w-4 h-4 accent-[#111111]" />
+              <input type="checkbox" checked={pruneMetadata} onChange={(e) => setPruneMetadata(e.target.checked)} className="w-4 h-4 accent-[var(--brand-2)]" />
               <span>Prune XMP /Metadata stream for extra savings</span>
             </label>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <label className="space-y-1 text-xs font-bold">
-                <div className="flex justify-between font-mono-jk"><span>Target DPI</span><span>{dpi} DPI</span></div>
-                <input type="range" min={60} max={240} step={6} value={dpi} onChange={(e) => setDpi(Number(e.target.value))} className="w-full accent-[#111111]" />
+                <div className="flex justify-between font-mono-fz"><span>Target DPI</span><span>{dpi} DPI</span></div>
+                <input type="range" min={60} max={240} step={6} value={dpi} onChange={(e) => setDpi(Number(e.target.value))} className="w-full accent-[var(--brand-2)]" />
               </label>
               <label className="space-y-1 text-xs font-bold">
-                <div className="flex justify-between font-mono-jk"><span>JPEG Quality</span><span>{Math.round(quality * 100)}%</span></div>
-                <input type="range" min={0.3} max={0.95} step={0.05} value={quality} onChange={(e) => setQuality(Number(e.target.value))} className="w-full accent-[#111111]" />
+                <div className="flex justify-between font-mono-fz"><span>JPEG Quality</span><span>{Math.round(quality * 100)}%</span></div>
+                <input type="range" min={0.3} max={0.95} step={0.05} value={quality} onChange={(e) => setQuality(Number(e.target.value))} className="w-full accent-[var(--brand-2)]" />
               </label>
             </div>
           )}
@@ -450,7 +450,7 @@ export function PdfRemoveMetadataTool({ initialFile, onClearInitialFile }: PdfTo
   return (
     <CryptoShell pdf={pdf} sampleVariant="metadata" title="Strip Info dictionary & XMP XML metadata streams from any PDF" onDownload={cleanResult ? () => downloadBytes(cleanResult.bytes, outName) : undefined} downloadLabel="Download Cleaned PDF">
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 p-4 bg-[var(--surface)] jk-surface">
+        <div className="flex flex-wrap items-center justify-between gap-2 p-4 bg-[var(--surface)] fz-surface">
           <ActionRow
             busy={busy}
             busyLabel="Stripping..."
@@ -459,7 +459,7 @@ export function PdfRemoveMetadataTool({ initialFile, onClearInitialFile }: PdfTo
             onRun={() => void run(() => removePdfMetadata(pdf.bytes!), (res) => { setCleanResult(res); setCurrentMeta(res.after); setStatusText(`Removed ${res.removedFields.length} metadata field(s)`); }, 'Failed to strip metadata.')}
             copyText={cleanResult ? JSON.stringify({ removedFields: cleanResult.removedFields, before: cleanResult.before, after: cleanResult.after }, null, 2) : undefined}
           />
-          {cleanResult && <span className="jk-pill jk-pill-mint">Stripped {cleanResult.removedFields.length} field(s) · {formatBytes(cleanResult.bytes.byteLength)}</span>}
+          {cleanResult && <span className="fz-pill fz-pill-mint">Stripped {cleanResult.removedFields.length} field(s) · {formatBytes(cleanResult.bytes.byteLength)}</span>}
         </div>
         {displayMeta && (
           <MetricRow
@@ -510,10 +510,10 @@ export function PdfAttachmentsTool({ initialFile, onClearInitialFile }: PdfToolP
   return (
     <CryptoShell pdf={pdf} overrideBytes={workingBytes} title="Inspect, extract, or embed files inside a PDF's /EmbeddedFiles tree" onDownload={workingBytes ? () => downloadBytes(workingBytes, outName) : undefined} downloadLabel="Download PDF">
       <div className="space-y-4">
-        <div className="p-4 bg-[var(--surface)] jk-surface flex flex-wrap items-end justify-between gap-3">
+        <div className="p-4 bg-[var(--surface)] fz-surface flex flex-wrap items-end justify-between gap-3">
           <div className="flex-1 min-w-[220px] space-y-1">
-            <label htmlFor="attach-desc" className="block font-mono-jk text-[11px] font-bold uppercase">Embed New Attachment (Optional Description)</label>
-            <input id="attach-desc" type="text" value={attachDesc} onChange={(e) => setAttachDesc(e.target.value)} placeholder="e.g. Supporting CSV dataset" className="jk-input text-xs" />
+            <label htmlFor="attach-desc" className="block font-mono-fz text-[11px] font-bold">Embed New Attachment (Optional Description)</label>
+            <input id="attach-desc" type="text" value={attachDesc} onChange={(e) => setAttachDesc(e.target.value)} placeholder="e.g. Supporting CSV dataset" className="fz-input text-xs" />
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <label className={BTN_PRIMARY} style={SM}>
@@ -529,19 +529,19 @@ export function PdfAttachmentsTool({ initialFile, onClearInitialFile }: PdfToolP
           </div>
         </div>
         {items.length === 0 ? (
-          <div className="p-6 text-center bg-[var(--bg-subtle)] jk-surface text-xs font-bold">No embedded files found in this PDF. Use "Attach File to PDF" above to embed one.</div>
+          <div className="p-6 text-center bg-[var(--bg-subtle)] fz-surface text-xs font-bold">No embedded files found in this PDF. Use "Attach File to PDF" above to embed one.</div>
         ) : (
           <div className="space-y-2">
             {items.map((item, idx) => (
-              <div key={`${item.name}-${idx}`} className="p-3 bg-[var(--surface)] jk-surface flex flex-wrap items-center justify-between gap-3">
+              <div key={`${item.name}-${idx}`} className="p-3 bg-[var(--surface)] fz-surface flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <Paperclip className="w-4 h-4 shrink-0" />
                   <div className="min-w-0">
                     <div className="text-xs font-extrabold truncate">{item.name}</div>
-                    <div className="font-mono-jk text-[11px] text-[var(--ink-muted)]">{item.mimeType} · {formatBytes(item.sizeBytes)}{item.description ? ` · ${item.description}` : ''}</div>
+                    <div className="font-mono-fz text-[11px] text-[var(--ink-muted)]">{item.mimeType} · {formatBytes(item.sizeBytes)}{item.description ? ` · ${item.description}` : ''}</div>
                   </div>
                 </div>
-                <button type="button" onClick={() => downloadBytes(item.bytes, item.name, item.mimeType)} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer" style={SM}>
+                <button type="button" onClick={() => downloadBytes(item.bytes, item.name, item.mimeType)} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer" style={SM}>
                   <Download className="w-3.5 h-3.5" /><span>Extract</span>
                 </button>
               </div>

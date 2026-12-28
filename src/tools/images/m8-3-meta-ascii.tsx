@@ -49,7 +49,7 @@ export function ImageMetadataTool({
             <button
               type="button"
               onClick={() => downloadTextFile(JSON.stringify(meta, null, 2), `${meta.fileName}-metadata.json`, 'application/json')}
-              className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               Export JSON
@@ -66,9 +66,9 @@ export function ImageMetadataTool({
         />
       ) : (
         <div data-testid="metadata-report" className="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-4">
-          <div className="p-4 bg-[var(--surface)] jk-surface space-y-3">
-            <img src={imgState.dataUrl} alt="Inspected preview" className="w-full max-h-56 object-contain border-2 border-[#111111]" />
-            <div className="font-mono-jk text-xs space-y-1">
+          <div className="p-4 bg-[var(--surface)] fz-surface space-y-3">
+            <img src={imgState.dataUrl} alt="Inspected preview" className="w-full max-h-56 object-contain border border-[var(--line)]" />
+            <div className="font-mono-fz text-xs space-y-1">
               <div><strong>Format:</strong> {meta.format}</div>
               <div><strong>Dimensions:</strong> {meta.width ?? '—'} × {meta.height ?? '—'}</div>
               <div><strong>Aspect:</strong> {meta.aspectRatio ?? '—'}</div>
@@ -76,20 +76,20 @@ export function ImageMetadataTool({
             </div>
           </div>
 
-          <div className="p-4 bg-[var(--surface)] jk-surface space-y-4">
+          <div className="p-4 bg-[var(--surface)] fz-surface space-y-4">
             {meta.sections.length === 0 ? (
-              <p className="text-sm text-[var(--ink-muted)] font-mono-jk">
+              <p className="text-sm text-[var(--ink-muted)] font-mono-fz">
                 No embedded EXIF/XMP/IPTC tags found in this image.
               </p>
             ) : (
               meta.sections.map((sec) => (
                 <div key={sec.group} className="space-y-2">
-                  <h3 className="font-mono-jk text-xs font-extrabold uppercase">{sec.group}</h3>
+                  <h3 className="font-mono-fz text-xs font-extrabold">{sec.group}</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
                     {sec.entries.map((entry) => (
                       <div
                         key={entry.key}
-                        className="p-2 bg-[var(--bg-subtle)] font-mono-jk flex justify-between gap-2"
+                        className="p-2 bg-[var(--bg-subtle)] font-mono-fz flex justify-between gap-2"
                         style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}
                       >
                         <span className="font-bold truncate">{entry.key}</span>
@@ -163,11 +163,11 @@ export function RemoveMetadataTool({
           title="Strip EXIF, GPS, camera serial numbers, and text chunks locally"
         />
       ) : (
-        <div data-testid="remove-metadata-report" className="p-5 bg-[var(--surface)] jk-surface space-y-3">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono-jk text-xs">
+        <div data-testid="remove-metadata-report" className="p-5 bg-[var(--surface)] fz-surface space-y-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono-fz text-xs">
             <div className="p-3 bg-[var(--bg-subtle)]" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
               <div className="text-[var(--ink-muted)]">FORMAT</div>
-              <div className="text-sm font-extrabold uppercase">{stripResult.format}</div>
+              <div className="text-sm font-extrabold">{stripResult.format}</div>
             </div>
             <div className="p-3 bg-[var(--bg-subtle)]" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
               <div className="text-[var(--ink-muted)]">ORIGINAL</div>
@@ -182,7 +182,7 @@ export function RemoveMetadataTool({
               <div className="text-sm font-extrabold">{stripResult.removedChunks.length}</div>
             </div>
           </div>
-          <p className="text-xs font-mono-jk text-[var(--ink-muted)]">
+          <p className="text-xs font-mono-fz text-[var(--ink-muted)]">
             {stripResult.removedChunks.length > 0
               ? `Removed chunks: ${stripResult.removedChunks.join(', ')}`
               : 'Image already clean — ready to download verified zero-metadata copy.'}
@@ -245,7 +245,7 @@ export function ImageToAsciiTool({
               <button
                 type="button"
                 onClick={() => void navigator.clipboard?.writeText(ascii.text)}
-                className="px-3 py-1.5 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+                className="px-3 py-1.5 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 Copy ASCII
@@ -253,7 +253,7 @@ export function ImageToAsciiTool({
               <button
                 type="button"
                 onClick={() => downloadTextFile(ascii.text, 'ascii-art.txt')}
-                className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+                className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 Download .TXT
@@ -273,12 +273,12 @@ export function ImageToAsciiTool({
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-4">
           <pre
             data-testid="ascii-output"
-            className="p-4 bg-[#111111] text-[#6ee7b7] font-mono-jk text-[9px] leading-[1.05] overflow-auto border-2 border-[#111111] max-h-[540px]"
+            className="p-4 bg-[var(--brand-2)] text-[#6ee7b7] font-mono-fz text-[9px] leading-[1.05] overflow-auto border border-[var(--line)] max-h-[540px]"
           >
             {ascii.text}
           </pre>
 
-          <aside className="p-4 bg-[var(--surface)] jk-surface space-y-3 text-xs">
+          <aside className="p-4 bg-[var(--surface)] fz-surface space-y-3 text-xs">
             <label className="block space-y-1">
               <span className="font-bold">Columns ({cols})</span>
               <input
@@ -295,7 +295,7 @@ export function ImageToAsciiTool({
               <select
                 value={preset}
                 onChange={(e) => setPreset(e.target.value as keyof typeof ASCII_CHARSETS)}
-                className="jk-select w-full text-xs"
+                className="fz-select w-full text-xs"
               >
                 <option value="standard">Standard (10 chars)</option>
                 <option value="detailed">Detailed (70 chars)</option>
@@ -345,18 +345,18 @@ export function PlaceholderImageTool() {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-4">
-      <div className="p-4 bg-[var(--bg-subtle)] jk-surface flex flex-col items-center justify-center gap-4">
+      <div className="p-4 bg-[var(--bg-subtle)] fz-surface flex flex-col items-center justify-center gap-4">
         <img
           data-testid="placeholder-preview"
           src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`}
           alt="Placeholder graphic preview"
-          className="max-w-full max-h-[460px] border-2 border-[#111111]"
+          className="max-w-full max-h-[460px] border border-[var(--line)]"
         />
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => downloadTextFile(svg, `placeholder-${width}x${height}.svg`, 'image/svg+xml')}
-            className="px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             Download SVG
@@ -364,7 +364,7 @@ export function PlaceholderImageTool() {
           <button
             type="button"
             onClick={() => void downloadPng()}
-            className="px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             Download PNG
@@ -372,7 +372,7 @@ export function PlaceholderImageTool() {
           <button
             type="button"
             onClick={() => void navigator.clipboard?.writeText(svg)}
-            className="px-3.5 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+            className="px-3.5 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             Copy SVG
@@ -380,7 +380,7 @@ export function PlaceholderImageTool() {
         </div>
       </div>
 
-      <aside className="p-4 bg-[var(--surface)] jk-surface space-y-3 text-xs">
+      <aside className="p-4 bg-[var(--surface)] fz-surface space-y-3 text-xs">
         <div className="grid grid-cols-2 gap-2">
           <label className="block space-y-1">
             <span className="font-bold">Width</span>
@@ -391,7 +391,7 @@ export function PlaceholderImageTool() {
               max={4096}
               value={width}
               onChange={(e) => setWidth(Number(e.target.value) || 16)}
-              className="jk-input text-xs"
+              className="fz-input text-xs"
             />
           </label>
           <label className="block space-y-1">
@@ -403,7 +403,7 @@ export function PlaceholderImageTool() {
               max={4096}
               value={height}
               onChange={(e) => setHeight(Number(e.target.value) || 16)}
-              className="jk-input text-xs"
+              className="fz-input text-xs"
             />
           </label>
         </div>
@@ -415,7 +415,7 @@ export function PlaceholderImageTool() {
             placeholder={`${width} × ${height}`}
             value={label}
             onChange={(e) => setLabel(e.target.value)}
-            className="jk-input text-xs"
+            className="fz-input text-xs"
           />
         </label>
         <label className="block space-y-1">
@@ -423,7 +423,7 @@ export function PlaceholderImageTool() {
           <select
             value={pattern}
             onChange={(e) => setPattern(e.target.value as typeof pattern)}
-            className="jk-select w-full text-xs"
+            className="fz-select w-full text-xs"
           >
             <option value="solid">Solid</option>
             <option value="grid">Grid</option>

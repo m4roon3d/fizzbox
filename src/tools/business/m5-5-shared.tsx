@@ -51,7 +51,7 @@ export function NumField({
 }) {
   return (
     <div className="space-y-1">
-      <label htmlFor={id} className="block text-xs font-extrabold uppercase tracking-wide">
+      <label htmlFor={id} className="block text-xs font-extrabold tracking-wide">
         {label}
       </label>
       <input
@@ -64,7 +64,7 @@ export function NumField({
           const parsed = parseFloat(e.target.value);
           onChange(Number.isFinite(parsed) ? parsed : 0);
         }}
-        className="jk-input font-mono-jk"
+        className="fz-input font-mono-fz"
       />
       {hint && <p className="text-[11px] text-[var(--ink-muted)]">{hint}</p>}
     </div>
@@ -87,16 +87,16 @@ export function MetricCard({
   return (
     <div
       data-testid={primary ? 'm55-primary-output' : undefined}
-      className="p-3.5 jk-surface space-y-1"
+      className="p-3.5 fz-surface space-y-1"
       style={accent ? { backgroundColor: accent, color: '#111111', border: 'var(--border-on-accent)' } : undefined}
     >
       <div
-        className="font-mono-jk text-[11px] font-extrabold uppercase tracking-wide"
+        className="font-mono-fz text-[11px] font-extrabold tracking-wide"
         style={accent ? { color: '#111111', opacity: 0.78 } : { color: 'var(--ink-muted)' }}
       >
         {label}
       </div>
-      <div className="text-xl sm:text-2xl font-extrabold font-mono-jk tracking-tight break-words">
+      <div className="text-xl sm:text-2xl font-extrabold font-mono-fz tracking-tight break-words">
         {value}
       </div>
       {sub && (
@@ -125,19 +125,19 @@ export function ScenarioTable({
   extraActions?: ReactNode;
 }) {
   return (
-    <div data-testid="m55-scenario-table" className="jk-surface overflow-hidden">
+    <div data-testid="m55-scenario-table" className="fz-surface overflow-hidden">
       <div
         className="px-4 py-2.5 bg-[var(--bg-subtle)] flex flex-wrap items-center justify-between gap-2"
         style={{ borderBlockEnd: 'var(--border)' }}
       >
-        <h3 className="text-xs font-extrabold uppercase tracking-wider font-mono-jk">{title}</h3>
+        <h3 className="text-xs font-extrabold tracking-wider font-mono-fz">{title}</h3>
         <div className="flex items-center gap-2">
           {extraActions}
           <button
             type="button"
             data-testid="m55-export-csv"
             onClick={onExportCsv}
-            className="px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             Export CSV
@@ -149,7 +149,7 @@ export function ScenarioTable({
           <thead>
             <tr className="bg-[var(--surface-raised)]" style={{ borderBlockEnd: 'var(--border)' }}>
               {headers.map((h) => (
-                <th key={h} className="px-3 py-2 text-start font-mono-jk text-[11px] font-extrabold uppercase">
+                <th key={h} className="px-3 py-2 text-start font-mono-fz text-[11px] font-extrabold">
                   {h}
                 </th>
               ))}
@@ -163,7 +163,7 @@ export function ScenarioTable({
                 style={{ borderBlockEnd: '1px solid var(--ink-muted)' }}
               >
                 {row.map((cell, cIdx) => (
-                  <td key={cIdx} className="px-3 py-2 font-mono-jk font-semibold whitespace-nowrap">
+                  <td key={cIdx} className="px-3 py-2 font-mono-fz font-semibold whitespace-nowrap">
                     {cell}
                   </td>
                 ))}

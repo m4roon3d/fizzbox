@@ -161,12 +161,12 @@ export function PdfMergeTool({
         }}
       />
 
-      <div className="p-4 jk-surface flex flex-wrap items-center gap-2.5">
+      <div className="p-4 fz-surface flex flex-wrap items-center gap-2.5">
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={busy}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FilePlus2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -177,7 +177,7 @@ export function PdfMergeTool({
           type="button"
           onClick={() => void loadSamplePair()}
           disabled={busy}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -189,7 +189,7 @@ export function PdfMergeTool({
             type="button"
             onClick={() => void runMerge()}
             disabled={busy}
-            className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-coral)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-coral)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Combine className="w-3.5 h-3.5" aria-hidden="true" />
@@ -199,23 +199,23 @@ export function PdfMergeTool({
       </div>
 
       {error && (
-        <div role="alert" className="p-3 bg-[var(--accent-coral)] text-[#111111] font-mono-jk text-xs font-bold border-2 border-[#111111] rounded">
+        <div role="alert" className="p-3 bg-[var(--accent-coral)] text-[#111111] font-mono-fz text-xs font-bold border border-[var(--line)] rounded">
           {error}
         </div>
       )}
 
       {items.length > 0 ? (
-        <div data-testid="pdf-merge-queue" className="jk-surface divide-y-2 divide-[var(--ink)]">
+        <div data-testid="pdf-merge-queue" className="fz-surface divide-y-2 divide-[var(--ink)]">
           {items.map((item, idx) => (
             <div key={item.id} className="p-3 flex flex-wrap items-center gap-3">
-              <span className="jk-pill bg-[var(--accent-yellow)] text-[#111111]">#{idx + 1}</span>
+              <span className="fz-pill bg-[var(--accent-yellow)] text-[#111111]">#{idx + 1}</span>
               <div className="min-w-0 flex-1">
                 <div className="text-sm font-extrabold truncate">{item.name}</div>
-                <div className="font-mono-jk text-xs text-[var(--ink-muted)]">
+                <div className="font-mono-fz text-xs text-[var(--ink-muted)]">
                   {item.pageCount} pages · {formatPdfBytes(item.bytes.byteLength)}
                 </div>
               </div>
-              <label className="flex items-center gap-1.5 text-xs font-mono-jk">
+              <label className="flex items-center gap-1.5 text-xs font-mono-fz">
                 <span>Pages:</span>
                 <input
                   type="text"
@@ -226,7 +226,7 @@ export function PdfMergeTool({
                     setItems((prev) => prev.map((it) => (it.id === item.id ? { ...it, pageRange: val } : it)));
                   }}
                   placeholder="all or 1-2"
-                  className="jk-input !w-28 !py-1 !text-xs font-mono-jk"
+                  className="fz-input !w-28 !py-1 !text-xs font-mono-fz"
                 />
               </label>
               <div className="flex items-center gap-1">
@@ -235,7 +235,7 @@ export function PdfMergeTool({
                   aria-label={`Move ${item.name} up`}
                   onClick={() => moveItem(idx, -1)}
                   disabled={idx === 0}
-                  className="p-1.5 bg-[var(--surface)] jk-tactile-sm cursor-pointer disabled:opacity-40"
+                  className="p-1.5 bg-[var(--surface)] fz-tactile-sm cursor-pointer disabled:opacity-40"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -245,7 +245,7 @@ export function PdfMergeTool({
                   aria-label={`Move ${item.name} down`}
                   onClick={() => moveItem(idx, 1)}
                   disabled={idx === items.length - 1}
-                  className="p-1.5 bg-[var(--surface)] jk-tactile-sm cursor-pointer disabled:opacity-40"
+                  className="p-1.5 bg-[var(--surface)] fz-tactile-sm cursor-pointer disabled:opacity-40"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
@@ -254,7 +254,7 @@ export function PdfMergeTool({
                   type="button"
                   aria-label={`Remove ${item.name}`}
                   onClick={() => setItems((prev) => prev.filter((it) => it.id !== item.id))}
-                  className="p-1.5 bg-[var(--accent-coral)] text-[#111111] jk-tactile-sm cursor-pointer"
+                  className="p-1.5 bg-[var(--accent-coral)] text-[#111111] fz-tactile-sm cursor-pointer"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -264,7 +264,7 @@ export function PdfMergeTool({
           ))}
         </div>
       ) : (
-        <div className="p-8 jk-surface text-center text-sm text-[var(--ink-muted)]">
+        <div className="p-8 fz-surface text-center text-sm text-[var(--ink-muted)]">
           Add two or more PDF files or click Load Sample PDFs to reorder, filter page ranges, and combine into a single PDF.
         </div>
       )}
@@ -334,7 +334,7 @@ export function PdfSplitTool({
       />
 
       {session && (
-        <div className="p-4 jk-surface space-y-4">
+        <div className="p-4 fz-surface space-y-4">
           <div className="flex flex-wrap items-center gap-2">
             {(
               [
@@ -347,7 +347,7 @@ export function PdfSplitTool({
                 key={val}
                 type="button"
                 onClick={() => setMode(val)}
-                className={`px-3 py-1.5 text-xs font-extrabold jk-tactile-sm cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-extrabold fz-tactile-sm cursor-pointer ${
                   mode === val ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--surface)]'
                 }`}
                 style={{ borderRadius: 'var(--radius-sm)' }}
@@ -365,7 +365,7 @@ export function PdfSplitTool({
                   max={session.meta.pageCount}
                   value={everyN}
                   onChange={(e) => setEveryN(Math.max(1, Number(e.target.value) || 1))}
-                  className="jk-input !w-20 !py-1 font-mono-jk"
+                  className="fz-input !w-20 !py-1 font-mono-fz"
                 />
               </label>
             )}
@@ -378,7 +378,7 @@ export function PdfSplitTool({
                   value={rangesText}
                   onChange={(e) => setRangesText(e.target.value)}
                   placeholder="1-2, 3-4"
-                  className="jk-input !py-1 font-mono-jk"
+                  className="fz-input !py-1 font-mono-fz"
                 />
               </label>
             )}
@@ -387,7 +387,7 @@ export function PdfSplitTool({
               type="button"
               onClick={() => void runSplit()}
               disabled={busy}
-              className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <Scissors className="w-3.5 h-3.5" aria-hidden="true" />
@@ -398,13 +398,13 @@ export function PdfSplitTool({
           {outputs.length > 0 && (
             <div data-testid="pdf-split-results" className="space-y-2.5 pt-2" style={{ borderBlockStart: 'var(--border)' }}>
               <div className="flex items-center justify-between">
-                <span className="font-mono-jk text-xs font-extrabold uppercase">
+                <span className="font-mono-fz text-xs font-extrabold">
                   Generated {outputs.length} PDF files
                 </span>
                 <button
                   type="button"
                   onClick={downloadZip}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   <Archive className="w-3.5 h-3.5" aria-hidden="true" />
@@ -420,14 +420,14 @@ export function PdfSplitTool({
                   >
                     <div className="min-w-0">
                       <div className="text-xs font-extrabold truncate">{out.name}</div>
-                      <div className="font-mono-jk text-[11px] text-[var(--ink-muted)]">
+                      <div className="font-mono-fz text-[11px] text-[var(--ink-muted)]">
                         {out.pageCount} page(s) · {formatPdfBytes(out.bytes.byteLength)}
                       </div>
                     </div>
                     <button
                       type="button"
                       onClick={() => downloadPdfBytes(out.name, out.bytes)}
-                      className="p-1.5 bg-[var(--surface)] jk-tactile-sm cursor-pointer shrink-0"
+                      className="p-1.5 bg-[var(--surface)] fz-tactile-sm cursor-pointer shrink-0"
                       style={{ borderRadius: 'var(--radius-sm)' }}
                       aria-label={`Download ${out.name}`}
                     >
@@ -549,12 +549,12 @@ export function PdfInterleaveTool({
         }}
       />
 
-      <div className="p-4 jk-surface flex flex-wrap items-center gap-2.5">
+      <div className="p-4 fz-surface flex flex-wrap items-center gap-2.5">
         <button
           type="button"
           onClick={() => void loadSamples()}
           disabled={busy}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -566,7 +566,7 @@ export function PdfInterleaveTool({
             type="checkbox"
             checked={reverseB}
             onChange={(e) => setReverseB(e.target.checked)}
-            className="w-4 h-4 accent-[#111111]"
+            className="w-4 h-4 accent-[var(--brand-2)]"
           />
           <span>Reverse PDF B (duplex scan order)</span>
         </label>
@@ -576,7 +576,7 @@ export function PdfInterleaveTool({
             type="button"
             onClick={() => void runInterleave()}
             disabled={busy}
-            className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <ArrowLeftRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -586,7 +586,7 @@ export function PdfInterleaveTool({
       </div>
 
       {error && (
-        <div role="alert" className="p-3 bg-[var(--accent-coral)] text-[#111111] font-mono-jk text-xs font-bold border-2 border-[#111111] rounded">
+        <div role="alert" className="p-3 bg-[var(--accent-coral)] text-[#111111] font-mono-fz text-xs font-bold border border-[var(--line)] rounded">
           {error}
         </div>
       )}
@@ -596,20 +596,20 @@ export function PdfInterleaveTool({
           { label: 'Stream A (Odd / Front Pages)', slot: 'A' as const, data: fileA, inputRef: refA },
           { label: 'Stream B (Even / Back Pages)', slot: 'B' as const, data: fileB, inputRef: refB }
         ].map((card) => (
-          <div key={card.slot} className="p-4 jk-surface space-y-3">
+          <div key={card.slot} className="p-4 fz-surface space-y-3">
             <div className="flex items-center justify-between">
-              <span className="font-mono-jk text-xs font-extrabold uppercase">{card.label}</span>
+              <span className="font-mono-fz text-xs font-extrabold">{card.label}</span>
               <button
                 type="button"
                 onClick={() => card.inputRef.current?.click()}
-                className="px-2.5 py-1 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+                className="px-2.5 py-1 text-xs font-extrabold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 Choose PDF {card.slot}
               </button>
             </div>
             {card.data ? (
-              <div className="p-3 bg-[var(--bg-subtle)] rounded border border-[var(--ink)] font-mono-jk text-xs">
+              <div className="p-3 bg-[var(--bg-subtle)] rounded border border-[var(--line)] font-mono-fz text-xs">
                 <div className="font-bold truncate">{card.data.name}</div>
                 <div className="text-[var(--ink-muted)]">
                   {card.data.pages} pages · {formatPdfBytes(card.data.bytes.byteLength)}

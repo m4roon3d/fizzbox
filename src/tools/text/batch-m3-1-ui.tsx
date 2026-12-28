@@ -80,9 +80,9 @@ function getDefaultSample(slug: TextToolSlug): string {
     case 'title-case':
       return 'a guide to building fast offline tools in the browser';
     case 'uppercase':
-      return 'Hello Jellykit! Everything runs locally.';
+      return 'Hello fizzbox! Everything runs locally.';
     case 'lowercase':
-      return 'HELLO JELLYKIT! EVERYTHING RUNS LOCALLY.';
+      return 'HELLO FIZZBOX! EVERYTHING RUNS LOCALLY.';
     case 'camel-case':
     case 'pascal-case':
     case 'snake-case':
@@ -93,7 +93,7 @@ function getDefaultSample(slug: TextToolSlug): string {
     case 'case-converter':
       return 'userProfile_settings\nAPI response parser\nget-http-status-code';
     default:
-      return 'Jellykit Site — 100% Offline Text Lab 2026!';
+      return 'fizzbox — 100% Offline Text Lab 2026!';
   }
 }
 
@@ -189,7 +189,7 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] text-[var(--ink)] jk-tactile-sm rounded-[var(--radius-sm)] cursor-pointer"
+          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] text-[var(--ink)] fz-tactile-sm rounded-[var(--radius-sm)] cursor-pointer"
         >
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
           <span className="hidden sm:inline">Load .txt</span>
@@ -200,7 +200,7 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
             setInput(getDefaultSample(slug));
             setLoadedFileName(null);
           }}
-          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm rounded-[var(--radius-sm)] cursor-pointer"
+          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm rounded-[var(--radius-sm)] cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           <span className="hidden sm:inline">Sample</span>
@@ -211,14 +211,14 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
   }, [setHeaderActions, slug]);
 
   const pillCls = (active: boolean) =>
-    `px-2.5 py-1 text-xs font-bold cursor-pointer jk-tactile-sm rounded-[var(--radius-sm)] ${
+    `px-2.5 py-1 text-xs font-bold cursor-pointer fz-tactile-sm rounded-[var(--radius-sm)] ${
       active
         ? 'bg-[var(--accent-yellow)] text-[#111111]'
         : 'bg-[var(--surface)] text-[var(--ink)]'
     }`;
 
   const renderToggle = (label: string, checked: boolean, onChange: (v: boolean) => void) => (
-    <label className="inline-flex items-center gap-2 px-2.5 py-1 text-xs font-bold bg-[var(--bg-subtle)] rounded cursor-pointer border border-[var(--ink)]">
+    <label className="inline-flex items-center gap-2 px-2.5 py-1 text-xs font-bold bg-[var(--bg-subtle)] rounded cursor-pointer border border-[var(--line)]">
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
       <span>{label}</span>
     </label>
@@ -245,7 +245,7 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
       type="button"
       onClick={() => void copyText(text, id)}
       disabled={!text}
-      className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold jk-tactile-sm rounded-[var(--radius-sm)] cursor-pointer disabled:opacity-50 shrink-0 ${
+      className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold fz-tactile-sm rounded-[var(--radius-sm)] cursor-pointer disabled:opacity-50 shrink-0 ${
         accent
           ? 'bg-[var(--accent-yellow)] text-[#111111]'
           : 'bg-[var(--surface)] text-[var(--ink)]'
@@ -295,7 +295,7 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
       />
 
       {/* Contextual Options Bar */}
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-2">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-2">
         {slug === 'case-converter' &&
           renderPills(CASE_MODES, options.caseMode ?? 'title', (id) =>
             setOptions((o) => ({ ...o, caseMode: id }))
@@ -308,7 +308,7 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
 
         {slug === 'slug-generator' && (
           <>
-            <span className="font-mono-jk text-xs font-bold">Separator:</span>
+            <span className="font-mono-fz text-xs font-bold">Separator:</span>
             {renderPills(
               [
                 { id: '-', label: 'Hyphen (-)' },
@@ -334,7 +334,7 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
                     slugMaxLength: Math.max(0, Number(e.target.value) || 0)
                   }))
                 }
-                className="w-16 px-2 py-0.5 text-xs font-mono-jk bg-[var(--surface)] text-[var(--ink)] border-2 border-[var(--ink)] rounded"
+                className="w-16 px-2 py-0.5 text-xs font-mono-fz bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded"
               />
             </label>
           </>
@@ -421,7 +421,7 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
               onChange={(e) =>
                 setOptions((o) => ({ ...o, fancyStyle: e.target.value as FancyStyleId }))
               }
-              className="jk-select text-xs"
+              className="fz-select text-xs"
             >
               {FANCY_STYLES.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -450,17 +450,17 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
           slug === 'uppercase' ||
           slug === 'sentence-case' ||
           slug === 'title-case') && (
-          <span className="jk-pill jk-pill-yellow">Live · Instant {slug.replace(/-/g, ' ')}</span>
+          <span className="fz-pill fz-pill-yellow">Live · Instant {slug.replace(/-/g, ' ')}</span>
         )}
       </div>
 
       {/* Dual-Pane Input / Output Workspace */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="p-4 jk-surface flex flex-col gap-3">
+        <div className="p-4 fz-surface flex flex-col gap-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="font-mono-jk text-xs font-extrabold uppercase">Input</span>
-              <span className="jk-pill bg-[var(--bg-subtle)]">
+              <span className="font-mono-fz text-xs font-extrabold">Input</span>
+              <span className="fz-pill bg-[var(--bg-subtle)]">
                 {inStats.chars} chars · {inStats.words} words
               </span>
             </div>
@@ -471,7 +471,7 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
                 setLoadedFileName(null);
               }}
               disabled={!input}
-              className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-[var(--surface)] text-[var(--ink)] jk-tactile-sm rounded-[var(--radius-sm)] cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-[var(--surface)] text-[var(--ink)] fz-tactile-sm rounded-[var(--radius-sm)] cursor-pointer disabled:opacity-50"
             >
               <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Clear</span>
@@ -483,15 +483,15 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
             onChange={(e) => setInput(e.target.value)}
             rows={10}
             placeholder="Type or paste text here, or drop a .txt file..."
-            className="jk-input font-mono-jk text-sm leading-relaxed min-h-[220px] resize-y"
+            className="fz-input font-mono-fz text-sm leading-relaxed min-h-[220px] resize-y"
           />
         </div>
 
-        <div className="p-4 jk-surface flex flex-col gap-3">
+        <div className="p-4 fz-surface flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="font-mono-jk text-xs font-extrabold uppercase">Output</span>
-              <span className="jk-pill jk-pill-mint">
+              <span className="font-mono-fz text-xs font-extrabold">Output</span>
+              <span className="fz-pill fz-pill-mint">
                 {outStats.chars} chars · {outStats.words} words
               </span>
             </div>
@@ -501,7 +501,7 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
                 onClick={() => setInput(output)}
                 disabled={!output}
                 title="Move output into input for chaining"
-                className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-[var(--surface)] text-[var(--ink)] jk-tactile-sm rounded-[var(--radius-sm)] cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-[var(--surface)] text-[var(--ink)] fz-tactile-sm rounded-[var(--radius-sm)] cursor-pointer disabled:opacity-50"
               >
                 <ArrowLeftRight className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Use as Input</span>
@@ -511,7 +511,7 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
                 type="button"
                 onClick={downloadOutput}
                 disabled={!output}
-                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm rounded-[var(--radius-sm)] cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm rounded-[var(--radius-sm)] cursor-pointer disabled:opacity-50"
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>.txt</span>
@@ -524,7 +524,7 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
             value={output}
             rows={10}
             placeholder="Transformed text appears here instantly..."
-            className="jk-input font-mono-jk text-sm leading-relaxed min-h-[220px] resize-y bg-[var(--bg-subtle)]"
+            className="fz-input font-mono-fz text-sm leading-relaxed min-h-[220px] resize-y bg-[var(--bg-subtle)]"
           />
         </div>
       </div>
@@ -537,15 +537,15 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
               ? 'All Unicode styles preview'
               : 'All case formats preview'
           }
-          className="p-4 jk-surface space-y-3"
+          className="p-4 fz-surface space-y-3"
         >
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-extrabold uppercase tracking-tight">
+            <h2 className="text-sm font-extrabold tracking-tight">
               {slug === 'fancy-text-generator'
                 ? `All ${galleryItems.length} Unicode Styles`
                 : `All ${galleryItems.length} Case Formats`}
             </h2>
-            <span className="font-mono-jk text-xs text-[var(--ink-muted)]">
+            <span className="font-mono-fz text-xs text-[var(--ink-muted)]">
               Instant side-by-side preview
             </span>
           </div>
@@ -557,10 +557,10 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
                 style={{ border: 'var(--border)' }}
               >
                 <div className="min-w-0 flex-1">
-                  <div className="font-mono-jk text-[11px] font-bold uppercase text-[var(--ink-muted)]">
+                  <div className="font-mono-fz text-[11px] font-bold text-[var(--ink-muted)]">
                     {item.label}
                   </div>
-                  <div className="font-mono-jk text-xs font-semibold truncate select-all">
+                  <div className="font-mono-fz text-xs font-semibold truncate select-all">
                     {item.output || '—'}
                   </div>
                 </div>

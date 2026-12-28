@@ -91,7 +91,7 @@ export function usePdfBytesSource(options: {
     setError(null);
     try {
       const bytes = await createSamplePdfBytes();
-      await loadBytes(bytes, 'jellykit-sample.pdf');
+      await loadBytes(bytes, 'fizzbox-sample.pdf');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to generate sample PDF.');
       setLoading(false);
@@ -113,7 +113,7 @@ export function ErrorAlertBanner({ error }: { error: string | null }) {
   return (
     <div
       role="alert"
-      className="p-3 bg-[var(--accent-coral)] text-[#111111] font-mono-jk text-xs font-bold flex items-center gap-2"
+      className="p-3 bg-[var(--accent-coral)] text-[#111111] font-mono-fz text-xs font-bold flex items-center gap-2"
       style={{ border: 'var(--border-on-accent)', borderRadius: 'var(--radius-sm)' }}
     >
       <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -154,12 +154,12 @@ export function FromPdfToolbar({
         }}
       />
 
-      <div className="p-4 jk-surface flex flex-wrap items-center gap-2.5">
+      <div className="p-4 fz-surface flex flex-wrap items-center gap-2.5">
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={loading}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-60"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -170,7 +170,7 @@ export function FromPdfToolbar({
           type="button"
           onClick={onLoadSample}
           disabled={loading}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-60"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -180,7 +180,7 @@ export function FromPdfToolbar({
         {doc && (
           <span
             data-testid="pdf-source-meta"
-            className="jk-pill bg-[var(--bg-subtle)] text-[var(--ink)]"
+            className="fz-pill bg-[var(--bg-subtle)] text-[var(--ink)]"
           >
             {doc.fileName} · {formatFileBytes(doc.bytes.byteLength)}
           </span>
@@ -225,14 +225,14 @@ export function EmptyDropPrompt({
         const file = e.dataTransfer.files?.[0];
         if (file) onPickFile(file);
       }}
-      className="p-8 jk-dropzone-striped text-center space-y-3"
+      className="p-8 fz-dropzone-striped text-center space-y-3"
     >
       <p className="text-base font-extrabold">{title}</p>
-      <p className="font-mono-jk text-xs">{subtitle}</p>
+      <p className="font-mono-fz text-xs">{subtitle}</p>
       <button
         type="button"
         onClick={onLoadSample}
-        className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-extrabold bg-white text-[#111111] jk-tactile-sm cursor-pointer"
+        className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-extrabold bg-white text-[#111111] fz-tactile-sm cursor-pointer"
         style={{ borderRadius: 'var(--radius-sm)' }}
       >
         <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -248,13 +248,13 @@ export function PdfOutputSection({ preview }: { preview: BuiltPdfPreview | null 
     <div className="space-y-3">
       <div
         data-testid="pdf-result-summary"
-        className="p-4 jk-surface bg-[var(--surface-raised)] flex flex-wrap items-center justify-between gap-3"
+        className="p-4 fz-surface bg-[var(--surface-raised)] flex flex-wrap items-center justify-between gap-3"
       >
         <div className="flex items-start gap-2.5">
           <CheckCircle2 className="w-5 h-5 shrink-0 text-[#047857] mt-0.5" aria-hidden="true" />
           <div className="space-y-0.5">
             <div className="text-sm font-extrabold">{preview.fileName}</div>
-            <div className="font-mono-jk text-xs text-[var(--ink-muted)]">
+            <div className="font-mono-fz text-xs text-[var(--ink-muted)]">
               {preview.summary} · {preview.pageCount} {preview.pageCount === 1 ? 'page' : 'pages'} ·{' '}
               {formatFileBytes(preview.bytes.byteLength)}
             </div>
@@ -263,7 +263,7 @@ export function PdfOutputSection({ preview }: { preview: BuiltPdfPreview | null 
         <button
           type="button"
           onClick={() => downloadPdfBytes(preview.fileName, preview.bytes, 'application/pdf')}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -277,14 +277,14 @@ export function PdfOutputSection({ preview }: { preview: BuiltPdfPreview | null 
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
         >
           {preview.thumbs.map((t) => (
-            <div key={t.pageNumber} className="p-2.5 jk-surface space-y-1.5">
-              <div className="flex items-center justify-between font-mono-jk text-[11px] font-bold">
+            <div key={t.pageNumber} className="p-2.5 fz-surface space-y-1.5">
+              <div className="flex items-center justify-between font-mono-fz text-[11px] font-bold">
                 <span>Page {t.pageNumber}</span>
                 <span className="text-[var(--ink-muted)]">
                   {t.width}×{t.height}
                 </span>
               </div>
-              <div className="bg-[var(--bg-subtle)] border-2 border-[#111111] rounded p-1.5 flex items-center justify-center">
+              <div className="bg-[var(--bg-subtle)] border border-[var(--line)] rounded p-1.5 flex items-center justify-center">
                 <img
                   src={t.previewUrl}
                   alt={`PDF preview page ${t.pageNumber}`}

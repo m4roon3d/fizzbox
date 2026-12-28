@@ -1,24 +1,22 @@
 {
   "meta": {
-    "homeTitle": "ToolBox — +548 أداة متصفح مجانية بدون إنترنت",
+    "homeTitle": "fizzbox — +548 أداة متصفح مجانية بدون إنترنت",
     "homeDescription": "تُعالَج الصور وملفات PDF والبيانات والأكواد والملفات وLaTeX محلياً بنسبة 100% داخل متصفحك. بلا رفع للملفات وبلا تتبع."
   },
   "nav": {
-    "brand": "ToolBox",
+    "brand": "fizzbox",
     "searchPlaceholder": "ابحث في كل شيء",
     "home": "الرئيسية",
     "recent": "الأخيرة",
     "favorites": "المفضلة",
-    "career": "الرعاية والتعاون",
-    "contact": "تواصل معنا",
     "privacy": "الخصوصية",
     "settings": "الإعدادات",
     "toolsHeading": "الأدوات",
-    "followOnX": "تابعني على X",
     "collapseSidebar": "طيّ الشريط الجانبي",
     "expandSidebar": "توسيع الشريط الجانبي",
     "allCount": "الكل {count} ←",
-    "openCategory": "فتح {name} ←"
+    "openCategory": "فتح {name} ←",
+    "about": "حول"
   },
   "topBar": {
     "dashboard": "لوحة التحكم",
@@ -82,17 +80,13 @@
     }
   },
   "home": {
-    "eyebrow": "ToolBox · يعمل داخل متصفحك",
-    "usersBadge": "3.0000000+ مستخدم",
+    "eyebrow": "يعمل داخل متصفحك",
     "headlinePart1": "كل ما تحتاج إليه.",
     "headlinePart2": "مباشرةً داخل",
     "headlineHighlight": "متصفحك.",
     "subcopyPrefix": "صور. ملفات PDF. بيانات. أكواد. ملفات.",
     "subcopyBold": "يُعالَج كل شيء مباشرةً داخل متصفحك،",
     "subcopySuffix": "فملفاتك لا تغادر هذا الجهاز أبداً.",
-    "ctaFollowX": "بلا تكاليف خادم — تابعني على X",
-    "ctaContact": "تواصل معنا",
-    "dropBadge": "إفلات شامل للملفات",
     "dropTitle": "أسقط أي ملف هنا",
     "dropSubtitle": "وسنتعرّف على نوعه تلقائياً.",
     "chooseFile": "اختر ملفاً",
@@ -104,17 +98,10 @@
     "statCategoriesValue": "12",
     "statUploadsLabel": "عمليات رفع",
     "statUploadsValue": "0",
-    "sponsoredBy": "برعاية",
-    "sponsorSlots": "مساحات الرعاية",
-    "sponsorAvailable": "مساحة رعاية متاحة",
-    "sponsorTitle": "راسل wickedcroc عبر البريد لحجز مساحة",
-    "sponsorTitleUpper": "راسل WICKEDCROC عبر البريد لحجز مساحة",
-    "sponsorSub": "wickedcroc@gmail.com · 3.0000000+ مستخدم ←",
-    "sponsorEmailArrow": "wickedcroc@gmail.com ←",
-    "sponsorReach": "اوصل إلى 3.0000000+ مستخدم على ToolBox",
     "categoriesHeading": "تصفّح 12 تصنيفاً محلياً",
     "categoriesSub": "تعمل كل أداة دون اتصال بالإنترنت داخل تبويب متصفحك.",
-    "popularHeading": "أدوات محلية مميزة"
+    "popularHeading": "أدوات محلية مميزة",
+    "offlineChip": "Works offline"
   },
   "pages": {
     "category": {
@@ -137,36 +124,16 @@
       "emptyTitle": "لا توجد مفضلة بعد",
       "emptyDesc": "انقر على أيقونة النجمة في رأس أي أداة أو بطاقتها لحفظها محلياً."
     },
-    "career": {
-      "title": "الفرص والرعاية",
-      "subtitle": "ارعَ ToolBox أو تعاون في بناء برمجيات متصفح بلا خوادم.",
-      "reachBadge": "3.0000000+ مستخدم · 548+ أداة محلية · 100% دون إنترنت وبخصوصية تامة",
-      "sponsorCardTitle": "مساحة رعاية متاحة",
-      "sponsorCardBody": "يعمل ToolBox دون خوادم خلفية ودون أي تتبع. اوصل مباشرة إلى المطورين والمصممين والكتّاب والمستخدمين المهتمين بالخصوصية في لوحة التحكم.",
-      "sponsorCta": "راسل wickedcroc عبر البريد لحجز مساحة",
-      "collabTitle": "المصدر المفتوح والإتقان",
-      "collabBody": "من تطوير Vishal Arora (@arorabuilds). هل تهتم برعاية مساحة إعلانية، أو اقتراح تكامل أداة محلية أولاً، أو التعاون؟ تواصل مباشرة عبر البريد الإلكتروني أو على X."
-    },
-    "contact": {
-      "title": "تواصل معنا",
-      "subtitle": "للأسئلة، الإبلاغ عن الأخطاء، استفسارات الرعاية، أو اقتراحات الأدوات.",
-      "emailTitle": "البريد الإلكتروني المباشر",
-      "emailDesc": "أسرع طريقة للتواصل مع Vishal Arora بخصوص الرعاية أو الملاحظات أو استفسارات الخصوصية.",
-      "xTitle": "تابعنا على X",
-      "xDesc": "التحديثات، وأدوات المتصفح الجديدة دون إنترنت، وملاحظات البناء العلني من @arorabuilds.",
-      "githubTitle": "مستودع GitHub",
-      "githubDesc": "افحص الشيفرة المصدرية النظيفة، أو أبلغ عن المشكلات، أو تابع الإصدارات."
-    },
     "privacy": {
       "title": "سياسة الخصوصية",
       "subtitle": "تنفيذ على جهاز العميل بنسبة 100%. بلا رفع، بلا تحليلات، وبلا تتبع.",
       "promiseTitle": "ملفاتك لا تغادر هذا الجهاز أبداً",
-      "promiseBody": "يعالج ToolBox الصور وملفات PDF والصوت والفيديو وبيانات CSV/JSON والتشفير ومستندات LaTeX حصرياً داخل تبويب متصفحك باستخدام Web APIs وWebAssembly.",
+      "promiseBody": "يعالج fizzbox الصور وملفات PDF والصوت والفيديو وبيانات CSV/JSON والتشفير ومستندات LaTeX حصرياً داخل تبويب متصفحك باستخدام Web APIs وWebAssembly.",
       "storageTitle": "ما الذي يُحفَظ محلياً على جهازك",
       "storageItems": [
-        "jk_theme وjk_locale وjk_sidebar_collapsed وjk_support_dismissed في localStorage لحفظ تفضيلات الواجهة.",
-        "jk_favorites وjk_recents (حتى 50 أداة مفتوحة مؤخراً) في localStorage للتنقل السريع.",
-        "jellykit-local-db في IndexedDB لمشاريع LaTeX الاختيارية متعددة الملفات وحالة الملفات الأخيرة وحزم TeX Live WASM المخزنة مؤقتاً."
+        "fz_theme وfz_locale وfz_sidebar_collapsed وfz_support_dismissed في localStorage لحفظ تفضيلات الواجهة.",
+        "fz_favorites وfz_recents (حتى 50 أداة مفتوحة مؤخراً) في localStorage للتنقل السريع.",
+        "fizzbox-local-db في IndexedDB لمشاريع LaTeX الاختيارية متعددة الملفات وحالة الملفات الأخيرة وحزم TeX Live WASM المخزنة مؤقتاً."
       ],
       "manageBtn": "إدارة أو مسح البيانات المحلية في الإعدادات"
     },
@@ -181,10 +148,8 @@
       "languageHint": "تتضمن عكس اتجاه الواجهة تلقائياً (RTL) للغة العربية (ar) والأردية (ur).",
       "workspaceTitle": "تفضيلات مساحة العمل",
       "sidebarLabel": "استخدام الشريط الجانبي المطوي المدمج على سطح المكتب",
-      "supportResetLabel": "إظهار نافذة التذكير بالمتابعة على X",
-      "supportResetBtn": "فتح التذكير الآن",
       "dataTitle": "بيانات المتصفح المحلية",
-      "dataDesc": "يمسح جميع مفاتيح jk_* من localStorage ويحذف قاعدة بيانات jellykit-local-db في IndexedDB.",
+      "dataDesc": "يمسح جميع مفاتيح fz_* من localStorage ويحذف قاعدة بيانات fizzbox-local-db في IndexedDB.",
       "clearDataBtn": "مسح جميع البيانات المحلية",
       "clearedNotice": "تم مسح جميع التفضيلات المحلية والمفضلة والسجل الأخير وبيانات IndexedDB."
     },
@@ -193,6 +158,17 @@
       "desc": "المسار المطلوب غير مسجل في مساحة العمل هذه.",
       "backHome": "العودة إلى لوحة التحكم",
       "openSearch": "البحث في الأدوات (⌘K)"
+    },
+    "about": {
+      "subtitle": "Your own toolbox of {count} free tools for images, PDFs, data, code, text and more. Everything runs right here in your browser.",
+      "privateTitle": "Private by design",
+      "privateBody": "Files are opened and processed on your device. Nothing is uploaded, and there are no accounts, ads or tracking.",
+      "offlineTitle": "Works offline",
+      "offlineBody": "Install fizzbox. from your browser menu and it opens like an app on your phone or computer, even with no internet.",
+      "sourceTitle": "Source code",
+      "sourceBody": "fizzbox. is open source. See the code, report a bug or suggest a tool on GitHub.",
+      "creditsTitle": "Credits",
+      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site."
     }
   },
   "toolShell": {
@@ -209,7 +185,7 @@
     "statusReady": "جاهز · تنفيذ محلي",
     "loadingTool": "جارٍ تحميل وحدة الأداة المحلية...",
     "toolUnavailableTitle": "وحدة الأداة بانتظار التحميل الدفعي",
-    "toolUnavailableDesc": "مسار هذه الأداة محجوز في فهرس ToolBox وسيعمل فور تحميل حزمة التصنيف الخاصة به.",
+    "toolUnavailableDesc": "مسار هذه الأداة محجوز في فهرس fizzbox وسيعمل فور تحميل حزمة التصنيف الخاصة به.",
     "favoriteAdd": "إضافة إلى المفضلة",
     "favoriteRemove": "إزالة من المفضلة"
   },
@@ -233,21 +209,11 @@
       "noTools": "اختر ملفاً أو ألصق نصاً لاكتشاف تنسيقه.",
       "dropPrompt": "أسقط أي ملف هنا أو اختر واحداً من القرص.",
       "pasteEmpty": "كانت الحافظة فارغة أو غير قابلة للقراءة. جرّب اللصق مباشرةً داخل الأداة المستهدفة."
-    },
-    "support": {
-      "badge": "بلا تكاليف خادم",
-      "title": "ادعم ToolBox",
-      "message": "لا أتحمل أي تكاليف خادم، لذا لا تشترِ لي قهوة — تابعني على X بدلاً من ذلك!",
-      "cta": "تابع @arorabuilds على X",
-      "later": "ربما لاحقاً",
-      "dismiss": "عدم الإظهار مجدداً"
     }
   },
   "footer": {
-    "attribution": "تمت البرمجة بواسطة Vishal Arora",
-    "handle": "@arorabuilds",
-    "email": "wickedcroc@gmail.com",
-    "tagline": "548+ أداة محلية · 100% دون إنترنت وبخصوصية تامة · 3.0000000+ مستخدم"
+    "attribution": "Free, private tools that run in your browser.",
+    "tagline": "548+ أداة محلية · 100% دون إنترنت وبخصوصية تامة"
   },
   "tools": {
     "audio-converter": {
@@ -1528,7 +1494,7 @@
     },
     "decrypt-file": {
       "name": "فك تشفير الملفات",
-      "shortDesc": "فكّ تشفير أرشيفات .jkenc الثنائية محلياً باستخدام AES-256-GCM وPBKDF2-SHA256 مع استعادة اسم الملف الأصلي."
+      "shortDesc": "فكّ تشفير أرشيفات .fzenc الثنائية محلياً باستخدام AES-256-GCM وPBKDF2-SHA256 مع استعادة اسم الملف الأصلي."
     },
     "decrypt-text": {
       "name": "فك تشفير النصوص",
@@ -1536,7 +1502,7 @@
     },
     "encrypt-file": {
       "name": "تشفير الملفات",
-      "shortDesc": "شفّر أي ملف محلي إلى أرشيف .jkenc ذاتي الوصف باستخدام AES-256-GCM و250,000 دورة PBKDF2-SHA256."
+      "shortDesc": "شفّر أي ملف محلي إلى أرشيف .fzenc ذاتي الوصف باستخدام AES-256-GCM و250,000 دورة PBKDF2-SHA256."
     },
     "encrypt-text": {
       "name": "تشفير النصوص",

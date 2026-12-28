@@ -60,12 +60,12 @@ export function ExifViewerView({ initialFile, onClearInitialFile }: ToolComponen
         }}
       />
 
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-2.5">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-2.5">
         <ActionBtn onClick={() => fileRef.current?.click()} bg="bg-[var(--accent-yellow)]">
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Choose Photo / Image</span>
         </ActionBtn>
-        {fileName && <span className="font-mono-jk text-xs font-bold">{fileName}</span>}
+        {fileName && <span className="font-mono-fz text-xs font-bold">{fileName}</span>}
         <div className="ms-auto flex items-center gap-1.5">
           <CopyButton text={jsonExport} label="Copy JSON" />
           <DownloadTextBtn
@@ -79,17 +79,17 @@ export function ExifViewerView({ initialFile, onClearInitialFile }: ToolComponen
       {error && <ErrorBanner title="EXIF Inspection Error" message={error} />}
 
       {!result ? (
-        <div className="p-8 jk-surface text-center font-mono-jk text-xs text-[var(--ink-muted)]">
+        <div className="p-8 fz-surface text-center font-mono-fz text-xs text-[var(--ink-muted)]">
           Select a JPEG, PNG, TIFF, or WebP image to inspect embedded EXIF, GPS, IPTC, and XMP tags offline.
         </div>
       ) : (
         <div data-testid="exif-viewer-results" className="space-y-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="jk-pill jk-pill-yellow">{result.format}</span>
-            <span className="jk-pill bg-[var(--bg-subtle)]">{formatBytes(result.byteLength)}</span>
-            <span className="jk-pill jk-pill-mint">{result.totalTags} tags</span>
+            <span className="fz-pill fz-pill-yellow">{result.format}</span>
+            <span className="fz-pill bg-[var(--bg-subtle)]">{formatBytes(result.byteLength)}</span>
+            <span className="fz-pill fz-pill-mint">{result.totalTags} tags</span>
             {result.gps && (
-              <span data-testid="exif-gps-badge" className="jk-pill bg-[var(--accent-coral)] text-[#111111]">
+              <span data-testid="exif-gps-badge" className="fz-pill bg-[var(--accent-coral)] text-[#111111]">
                 <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>
                   GPS: {result.gps.latitude.toFixed(5)}, {result.gps.longitude.toFixed(5)}
@@ -99,20 +99,20 @@ export function ExifViewerView({ initialFile, onClearInitialFile }: ToolComponen
           </div>
 
           {!result.hasMetadata ? (
-            <div className="p-5 jk-surface font-mono-jk text-xs">
+            <div className="p-5 fz-surface font-mono-fz text-xs">
               No EXIF, GPS, IPTC, or XMP metadata tags were detected in this file.
             </div>
           ) : (
             <div className="space-y-3">
               {result.sections.map((section) => (
-                <div key={section.name} className="jk-surface overflow-x-auto">
+                <div key={section.name} className="fz-surface overflow-x-auto">
                   <div
-                    className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase"
+                    className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-fz text-xs font-extrabold"
                     style={{ borderBlockEnd: 'var(--border)' }}
                   >
                     {section.name} ({section.entries.length})
                   </div>
-                  <table className="w-full text-start border-collapse font-mono-jk text-xs">
+                  <table className="w-full text-start border-collapse font-mono-fz text-xs">
                     <tbody>
                       {section.entries.map((entry) => (
                         <tr key={entry.key} style={{ borderBlockStart: '1px solid var(--bg-subtle)' }}>
@@ -184,7 +184,7 @@ export function ExifRemoverView({ initialFile, onClearInitialFile }: ToolCompone
         }}
       />
 
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-3">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-3">
         <ActionBtn onClick={() => fileRef.current?.click()} bg="bg-[var(--accent-yellow)]">
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Choose JPEG or PNG</span>
@@ -221,30 +221,30 @@ export function ExifRemoverView({ initialFile, onClearInitialFile }: ToolCompone
       {error && <ErrorBanner title="EXIF Removal Error" message={error} />}
 
       {!result ? (
-        <div className="p-8 jk-surface text-center font-mono-jk text-xs text-[var(--ink-muted)]">
+        <div className="p-8 fz-surface text-center font-mono-fz text-xs text-[var(--ink-muted)]">
           Binary segment/chunk parser removes JPEG APP1–APP15 & COM segments and PNG eXIf, tEXt, zTXt, and iTXt chunks with zero re-compression.
         </div>
       ) : (
-        <div data-testid="exif-remover-results" className="p-4 jk-surface space-y-3">
+        <div data-testid="exif-remover-results" className="p-4 fz-surface space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="jk-pill jk-pill-mint">Lossless {result.format}</span>
-            <span className="jk-pill bg-[var(--bg-subtle)]">
+            <span className="fz-pill fz-pill-mint">Lossless {result.format}</span>
+            <span className="fz-pill bg-[var(--bg-subtle)]">
               Original: {formatBytes(result.originalSize)}
             </span>
-            <span className="jk-pill bg-[var(--bg-subtle)]">
+            <span className="fz-pill bg-[var(--bg-subtle)]">
               Cleaned: {formatBytes(result.cleanedSize)}
             </span>
-            <span className="jk-pill jk-pill-yellow">
+            <span className="fz-pill fz-pill-yellow">
               Removed: {formatBytes(result.bytesRemoved)}
             </span>
           </div>
 
           {result.removedItems.length === 0 ? (
-            <div className="font-mono-jk text-xs text-[var(--ink-muted)]">
+            <div className="font-mono-fz text-xs text-[var(--ink-muted)]">
               No metadata segments/chunks found — image was already clean.
             </div>
           ) : (
-            <ul className="space-y-1.5 font-mono-jk text-xs">
+            <ul className="space-y-1.5 font-mono-fz text-xs">
               {result.removedItems.map((item, idx) => (
                 <li
                   key={`${item.name}-${idx}`}

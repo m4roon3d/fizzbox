@@ -37,7 +37,7 @@ function CopyBtn({ text, label = 'Copy' }: { text: string; label?: string }) {
           window.setTimeout(() => setCopied(false), 1500);
         });
       }}
-      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--bg-subtle)] text-[var(--ink)] jk-tactile-sm cursor-pointer"
+      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--bg-subtle)] text-[var(--ink)] fz-tactile-sm cursor-pointer"
       style={SM}
     >
       {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
@@ -53,9 +53,9 @@ function StatRow({ items, cols = 'grid-cols-2 sm:grid-cols-4' }: {
   return (
     <div className={`grid ${cols} gap-2.5`}>
       {items.map((s) => (
-        <div key={s.label} className="p-3 jk-surface" style={s.accent ? { backgroundColor: s.accent, color: '#111111' } : undefined}>
-          <div className="font-mono-jk text-[10px] font-bold uppercase opacity-75">{s.label}</div>
-          <div className="text-sm font-extrabold font-mono-jk truncate mt-0.5">{s.value}</div>
+        <div key={s.label} className="p-3 fz-surface" style={s.accent ? { backgroundColor: s.accent, color: '#111111' } : undefined}>
+          <div className="font-mono-fz text-[10px] font-bold opacity-75">{s.label}</div>
+          <div className="text-sm font-extrabold font-mono-fz truncate mt-0.5">{s.value}</div>
         </div>
       ))}
     </div>
@@ -64,14 +64,14 @@ function StatRow({ items, cols = 'grid-cols-2 sm:grid-cols-4' }: {
 
 function DataTable({ headers, rows }: { headers: string[]; rows: string[][] }) {
   return (
-    <div className="overflow-x-auto jk-surface bg-[var(--surface)]">
+    <div className="overflow-x-auto fz-surface bg-[var(--surface)]">
       <table className="w-full text-xs text-start">
-        <thead className="bg-[var(--bg-subtle)] font-mono-jk uppercase">
+        <thead className="bg-[var(--bg-subtle)] font-mono-fz">
           <tr>{headers.map((h) => <th key={h} className="p-2.5 text-start">{h}</th>)}</tr>
         </thead>
         <tbody>
           {rows.map((cells, rIdx) => (
-            <tr key={rIdx} className="border-t border-[var(--bg-subtle)] font-mono-jk">
+            <tr key={rIdx} className="border-t border-[var(--bg-subtle)] font-mono-fz">
               {cells.map((c, cIdx) => (
                 <td key={cIdx} className={`p-2.5 ${cIdx === 0 ? 'font-extrabold' : ''}`}>{c}</td>
               ))}
@@ -93,7 +93,7 @@ function PillTabs<T extends string>({ items, value, onChange, activeBg = 'var(--
           key={item.id}
           type="button"
           onClick={() => onChange(item.id)}
-          className="px-3 py-1 text-xs font-extrabold uppercase jk-tactile-sm cursor-pointer"
+          className="px-3 py-1 text-xs font-extrabold fz-tactile-sm cursor-pointer"
           style={{ ...SM, backgroundColor: value === item.id ? activeBg : 'var(--bg-subtle)', color: value === item.id ? '#111111' : 'var(--ink)' }}
         >
           {item.label}
@@ -136,9 +136,9 @@ function InspectShell({ pdf, title, downloadName, reportText, reportMime = 'appl
         onDownload={pdf.bytes && reportText ? () => downloadText(downloadName, reportText, reportMime) : undefined}
         downloadLabel="Download Report" extraActions={pdf.bytes && reportText ? <CopyBtn text={reportText} label={copyLabel} /> : null}
       />
-      {(pdf.error || error) && <div className="p-3 bg-[var(--accent-coral)] text-[#111111] jk-surface text-xs font-bold">{pdf.error || error}</div>}
+      {(pdf.error || error) && <div className="p-3 bg-[var(--accent-coral)] text-[#111111] fz-surface text-xs font-bold">{pdf.error || error}</div>}
       {!pdf.bytes ? <EmptyPdfDropPrompt onPickFile={pdf.loadFromFile} onLoadSample={() => void pdf.loadSample('report')} title={title} />
-        : busy ? <div className="p-6 jk-surface font-mono-jk text-xs">Analyzing {pdf.fileName}...</div> : children}
+        : busy ? <div className="p-6 fz-surface font-mono-fz text-xs">Analyzing {pdf.fileName}...</div> : children}
     </div>
   );
 }
@@ -233,7 +233,7 @@ export function PdfPageDimensionsTool({ initialFile, onClearInitialFile }: PdfTo
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <PillTabs value={unit} onChange={setUnit} items={[{ id: 'mm', label: 'mm' }, { id: 'in', label: 'in' }, { id: 'pt', label: 'pt' }]} />
-            <select aria-label="Filter paper format" value={formatFilter} onChange={(e) => setFormatFilter(e.target.value)} className="jk-select text-xs">
+            <select aria-label="Filter paper format" value={formatFilter} onChange={(e) => setFormatFilter(e.target.value)} className="fz-select text-xs">
               {formats.map((f) => <option key={f} value={f}>{f}</option>)}
             </select>
           </div>
@@ -263,15 +263,15 @@ export function PdfWordCounterTool({ initialFile, onClearInitialFile }: PdfToolP
       {data && (
         <div className="space-y-4">
           <StatRow cols="grid-cols-2 sm:grid-cols-5" items={[st('Words', String(data.totalWords), 'var(--accent-yellow)'), st('Characters', String(data.totalCharacters)), st('No Spaces', String(data.totalCharactersNoSpaces)), st('Lines', String(data.totalLines)), st(`Read Time (${wpm} WPM)`, readingLabel, 'var(--accent-mint)')]} />
-          <div className="p-3 bg-[var(--surface)] jk-surface flex flex-wrap items-center justify-between gap-3">
-            <label className="flex items-center gap-2 text-xs font-bold"><span>WPM: {wpm}</span><input type="range" min={120} max={350} step={10} value={wpm} onChange={(e) => setWpm(Number(e.target.value))} className="accent-[#111111]" /></label>
-            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Filter pages by text..." aria-label="Filter pages by text" className="jk-input text-xs max-w-xs" />
-            <button type="button" onClick={() => setShowText((s) => !s)} className="px-3 py-1 text-xs font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer" style={SM}>{showText ? 'Hide Excerpts' : 'Show Excerpts'}</button>
+          <div className="p-3 bg-[var(--surface)] fz-surface flex flex-wrap items-center justify-between gap-3">
+            <label className="flex items-center gap-2 text-xs font-bold"><span>WPM: {wpm}</span><input type="range" min={120} max={350} step={10} value={wpm} onChange={(e) => setWpm(Number(e.target.value))} className="accent-[var(--brand-2)]" /></label>
+            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Filter pages by text..." aria-label="Filter pages by text" className="fz-input text-xs max-w-xs" />
+            <button type="button" onClick={() => setShowText((s) => !s)} className="px-3 py-1 text-xs font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer" style={SM}>{showText ? 'Hide Excerpts' : 'Show Excerpts'}</button>
           </div>
           <div className="space-y-2">
             {pages.map((p) => (
-              <div key={p.pageNumber} className="p-3 bg-[var(--surface)] jk-surface space-y-1">
-                <div className="flex justify-between font-mono-jk text-xs font-extrabold"><span>Page {p.pageNumber}</span><span>{p.words} words · {p.characters} chars · {p.lines} lines</span></div>
+              <div key={p.pageNumber} className="p-3 bg-[var(--surface)] fz-surface space-y-1">
+                <div className="flex justify-between font-mono-fz text-xs font-extrabold"><span>Page {p.pageNumber}</span><span>{p.words} words · {p.characters} chars · {p.lines} lines</span></div>
                 {showText && <p className="text-xs text-[var(--ink-muted)] whitespace-pre-wrap line-clamp-4">{p.text || 'No text.'}</p>}
               </div>
             ))}
@@ -301,7 +301,7 @@ export function PdfFontsTool({ initialFile, onClearInitialFile }: PdfToolProps) 
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <PillTabs value={mode} onChange={setMode} items={[{ id: 'all', label: 'All' }, { id: 'embedded', label: 'Embedded' }, { id: 'unembedded', label: 'Unembedded' }, { id: 'subset', label: 'Subset' }]} />
-            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search fonts..." aria-label="Search fonts" className="jk-input text-xs max-w-xs" />
+            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search fonts..." aria-label="Search fonts" className="fz-input text-xs max-w-xs" />
           </div>
           <DataTable
             headers={['Font', 'Subtype', 'Encoding', 'Embedded', 'Pages']}
@@ -327,10 +327,10 @@ export function PdfColorSpaceTool({ initialFile, onClearInitialFile }: PdfToolPr
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex gap-2">
-              <span className="jk-pill jk-pill-yellow">Spaces: {data.length}</span>
-              <span className="jk-pill jk-pill-mint">{data.some((d) => d.colorSpace.includes('CMYK')) ? 'CMYK Present' : 'Screen / RGB Profile'}</span>
+              <span className="fz-pill fz-pill-yellow">Spaces: {data.length}</span>
+              <span className="fz-pill fz-pill-mint">{data.some((d) => d.colorSpace.includes('CMYK')) ? 'CMYK Present' : 'Screen / RGB Profile'}</span>
             </div>
-            <select aria-label="Filter by source" value={sourceFilter} onChange={(e) => setSourceFilter(e.target.value)} className="jk-select text-xs">
+            <select aria-label="Filter by source" value={sourceFilter} onChange={(e) => setSourceFilter(e.target.value)} className="fz-select text-xs">
               {sources.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
           </div>
@@ -360,16 +360,16 @@ export function PdfSizeAnalyzerTool({ initialFile, onClearInitialFile }: PdfTool
         <div className="space-y-4">
           <StatRow items={[st('Total File', formatBytes(data.totalFileBytes), 'var(--accent-yellow)'), st('Indirect Objects', String(data.objectCount)), st('Object Payload', formatBytes(data.totalObjectBytes)), st('XRef / Header', formatBytes(data.overheadBytes))]} />
           <div className="flex items-center justify-end gap-2">
-            <span className="font-mono-jk text-xs font-bold">Sort:</span>
-            <select aria-label="Sort categories" value={sortBy} onChange={(e) => setSortBy(e.target.value as 'bytes' | 'objects' | 'name')} className="jk-select text-xs">
+            <span className="font-mono-fz text-xs font-bold">Sort:</span>
+            <select aria-label="Sort categories" value={sortBy} onChange={(e) => setSortBy(e.target.value as 'bytes' | 'objects' | 'name')} className="fz-select text-xs">
               <option value="bytes">Bytes (High to Low)</option><option value="objects">Object Count</option><option value="name">Category Name</option>
             </select>
           </div>
           <div className="space-y-2.5">
             {sorted.map((c) => (
-              <div key={c.category} className="p-3 bg-[var(--surface)] jk-surface space-y-1.5">
-                <div className="flex justify-between font-mono-jk text-xs font-extrabold"><span>{c.category} ({c.objectCount} obj)</span><span>{formatBytes(c.bytes)} · {c.percent}%</span></div>
-                <div className="w-full h-3 bg-[var(--bg-subtle)] border border-[#111111] overflow-hidden"><div className="h-full bg-[var(--accent-mint)]" style={{ width: `${Math.max(2, Math.min(100, c.percent))}%` }} /></div>
+              <div key={c.category} className="p-3 bg-[var(--surface)] fz-surface space-y-1.5">
+                <div className="flex justify-between font-mono-fz text-xs font-extrabold"><span>{c.category} ({c.objectCount} obj)</span><span>{formatBytes(c.bytes)} · {c.percent}%</span></div>
+                <div className="w-full h-3 bg-[var(--bg-subtle)] border border-[var(--line)] overflow-hidden"><div className="h-full bg-[var(--accent-mint)]" style={{ width: `${Math.max(2, Math.min(100, c.percent))}%` }} /></div>
               </div>
             ))}
           </div>
@@ -384,8 +384,8 @@ function StructureNodeRow({ node, forceOpen }: { node: PdfStructureNode; forceOp
   const isOpen = forceOpen ?? open;
   const hasKids = Boolean(node.children && node.children.length > 0);
   return (
-    <div className="pl-3 border-l-2 border-[#111111] space-y-1">
-      <button type="button" disabled={!hasKids} onClick={() => setOpen((o) => !o)} className="flex items-center gap-1.5 text-start text-xs font-mono-jk cursor-pointer disabled:cursor-default">
+    <div className="pl-3 border-l-2 border-[var(--line)] space-y-1">
+      <button type="button" disabled={!hasKids} onClick={() => setOpen((o) => !o)} className="flex items-center gap-1.5 text-start text-xs font-mono-fz cursor-pointer disabled:cursor-default">
         {hasKids ? (isOpen ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />) : <span className="w-3.5" />}
         <span className="font-extrabold">{node.label}</span>
         <span className="text-[var(--ink-muted)]">— {node.detail}</span>
@@ -407,10 +407,10 @@ export function PdfStructureTool({ initialFile, onClearInitialFile }: PdfToolPro
         <div className="space-y-4">
           <StatRow items={[st('Pages', String(data.pageCount), 'var(--accent-yellow)'), st('Indirect Objects', String(data.objectCount)), st('Outlines', data.hasOutlines ? `${data.outlineCount}` : 'None'), st('AcroForm', data.hasAcroForm ? `${data.acroFormFieldCount} fields` : 'None')]} />
           <div className="flex gap-2">
-            <button type="button" onClick={() => setForceOpen(true)} className="px-3 py-1 text-xs font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer" style={SM}>Expand All</button>
-            <button type="button" onClick={() => setForceOpen(false)} className="px-3 py-1 text-xs font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer" style={SM}>Collapse All</button>
+            <button type="button" onClick={() => setForceOpen(true)} className="px-3 py-1 text-xs font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer" style={SM}>Expand All</button>
+            <button type="button" onClick={() => setForceOpen(false)} className="px-3 py-1 text-xs font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer" style={SM}>Collapse All</button>
           </div>
-          <div className="p-4 bg-[var(--surface)] jk-surface"><StructureNodeRow node={data.tree} forceOpen={forceOpen} /></div>
+          <div className="p-4 bg-[var(--surface)] fz-surface"><StructureNodeRow node={data.tree} forceOpen={forceOpen} /></div>
         </div>
       )}
     </InspectShell>
@@ -492,34 +492,34 @@ export function PdfCompareTool({ initialFile, onClearInitialFile }: PdfToolProps
 
   return (
     <div className="space-y-4">
-      <div className="p-3 bg-[var(--surface)] jk-surface flex flex-wrap items-center justify-between gap-2">
+      <div className="p-3 bg-[var(--surface)] fz-surface flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           {(['left', 'right'] as const).map((side) => (
-            <label key={side} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer" style={SM}>
+            <label key={side} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer" style={SM}>
               <FileUp className="w-3.5 h-3.5" />
               <span>{side === 'left' ? `Original: ${left?.name ?? 'Choose'}` : `Revised: ${right?.name ?? 'Choose'}`}</span>
               <input type="file" accept="application/pdf,.pdf" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) pickOne(side, f); e.target.value = ''; }} />
             </label>
           ))}
-          <button type="button" onClick={() => void loadSamplePair()} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer" style={SM}>
+          <button type="button" onClick={() => void loadSamplePair()} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer" style={SM}>
             <Sparkles className="w-3.5 h-3.5" /><span>Load Sample Pair</span>
           </button>
         </div>
         {diff && (
           <div className="flex items-center gap-2">
             <CopyBtn text={diff.patch} label="Copy Patch" />
-            <button type="button" onClick={() => downloadText('pdf-diff.patch', diff.patch, 'text/plain')} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer" style={SM}>
+            <button type="button" onClick={() => downloadText('pdf-diff.patch', diff.patch, 'text/plain')} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer" style={SM}>
               <Download className="w-3.5 h-3.5" /><span>Download Patch</span>
             </button>
           </div>
         )}
       </div>
-      {error && <div className="p-3 bg-[var(--accent-coral)] text-[#111111] jk-surface text-xs font-bold">{error}</div>}
+      {error && <div className="p-3 bg-[var(--accent-coral)] text-[#111111] fz-surface text-xs font-bold">{error}</div>}
       {!left || !right ? (
-        <div className="p-8 text-center bg-[var(--bg-subtle)] jk-surface space-y-3">
+        <div className="p-8 text-center bg-[var(--bg-subtle)] fz-surface space-y-3">
           <GitCompare className="w-6 h-6 mx-auto" />
           <p className="text-sm font-extrabold">Select two PDFs (Original & Revised) or load the sample pair to compare text & pixels</p>
-          <button type="button" onClick={() => void loadSamplePair()} className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer" style={SM}>Load Sample Pair</button>
+          <button type="button" onClick={() => void loadSamplePair()} className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer" style={SM}>Load Sample Pair</button>
         </div>
       ) : (
         <div className="space-y-4">
@@ -528,19 +528,19 @@ export function PdfCompareTool({ initialFile, onClearInitialFile }: PdfToolProps
             <PillTabs value={mode} onChange={setMode} items={[{ id: 'text', label: 'Text Diff' }, { id: 'visual', label: 'Visual Pixel Diff' }]} />
             {mode === 'text' ? (
               <label className="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
-                <input type="checkbox" checked={changesOnly} onChange={(e) => setChangesOnly(e.target.checked)} className="w-4 h-4 accent-[#111111]" />
+                <input type="checkbox" checked={changesOnly} onChange={(e) => setChangesOnly(e.target.checked)} className="w-4 h-4 accent-[var(--brand-2)]" />
                 <span>Changes Only</span>
               </label>
             ) : (
               <div className="flex flex-wrap items-center gap-3 text-xs font-bold">
-                <label className="flex items-center gap-1.5"><span>Page:</span><input type="number" min={1} max={maxPages} value={pageNum} onChange={(e) => setPageNum(Math.max(1, Math.min(maxPages, Number(e.target.value) || 1)))} className="w-14 px-1.5 py-0.5 border border-[#111111] bg-[var(--surface)]" /></label>
-                <label className="flex items-center gap-1.5"><span>Sensitivity ({threshold}):</span><input type="range" min={5} max={60} value={threshold} onChange={(e) => setThreshold(Number(e.target.value))} className="accent-[#111111]" /></label>
-                {pixelStats && <span className="jk-pill jk-pill-yellow">{pixelStats.pct}% diff ({pixelStats.changed} px)</span>}
+                <label className="flex items-center gap-1.5"><span>Page:</span><input type="number" min={1} max={maxPages} value={pageNum} onChange={(e) => setPageNum(Math.max(1, Math.min(maxPages, Number(e.target.value) || 1)))} className="w-14 px-1.5 py-0.5 border border-[var(--line)] bg-[var(--surface)]" /></label>
+                <label className="flex items-center gap-1.5"><span>Sensitivity ({threshold}):</span><input type="range" min={5} max={60} value={threshold} onChange={(e) => setThreshold(Number(e.target.value))} className="accent-[var(--brand-2)]" /></label>
+                {pixelStats && <span className="fz-pill fz-pill-yellow">{pixelStats.pct}% diff ({pixelStats.changed} px)</span>}
               </div>
             )}
           </div>
           {mode === 'text' && diff && (
-            <div className="p-3 bg-[var(--surface)] jk-surface font-mono-jk text-xs space-y-1 max-h-[420px] overflow-auto">
+            <div className="p-3 bg-[var(--surface)] fz-surface font-mono-fz text-xs space-y-1 max-h-[420px] overflow-auto">
               {diff.parts.filter((p) => !changesOnly || p.added || p.removed).map((part, idx) => (
                 <pre key={idx} className={`p-1.5 whitespace-pre-wrap ${part.added ? 'bg-[#d1fae5] text-[#111111]' : part.removed ? 'bg-[#ffe4e6] text-[#111111]' : ''}`}>
                   {part.added ? `+ ${part.value}` : part.removed ? `- ${part.value}` : `  ${part.value}`}
@@ -551,9 +551,9 @@ export function PdfCompareTool({ initialFile, onClearInitialFile }: PdfToolProps
           {mode === 'visual' && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               {[{ title: 'Original', ref: leftCanvas }, { title: 'Revised', ref: rightCanvas }, { title: 'Pixel Diff', ref: diffCanvas }].map((c) => (
-                <div key={c.title} className="p-2 bg-[var(--surface)] jk-surface space-y-1.5">
-                  <div className="font-mono-jk text-[11px] font-extrabold uppercase">{c.title}</div>
-                  <canvas ref={c.ref} className="w-full h-auto border border-[#111111] bg-white" />
+                <div key={c.title} className="p-2 bg-[var(--surface)] fz-surface space-y-1.5">
+                  <div className="font-mono-fz text-[11px] font-extrabold">{c.title}</div>
+                  <canvas ref={c.ref} className="w-full h-auto border border-[var(--line)] bg-white" />
                 </div>
               ))}
             </div>

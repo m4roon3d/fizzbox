@@ -35,8 +35,8 @@ function downloadUint8(bytes: Uint8Array, fileName: string, mime = 'application/
 function buildSampleZipBytes(): Uint8Array {
   return createZipArchive(
     [
-      { path: 'README.md', data: '# Jellykit Sample Archive\n\nGenerated 100% locally in your browser with fflate.\n' },
-      { path: 'src/config.json', data: JSON.stringify({ app: 'jellykit', local: true, level: 6 }, null, 2) },
+      { path: 'README.md', data: '# fizzbox Sample Archive\n\nGenerated 100% locally in your browser with fflate.\n' },
+      { path: 'src/config.json', data: JSON.stringify({ app: 'fizzbox', local: true, level: 6 }, null, 2) },
       { path: 'src/hello.txt', data: 'Hello from inside the ZIP archive!\nLine two.\n' },
       { path: 'assets/sample.bin', data: new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0xde, 0xad, 0xbe, 0xef]) }
     ],
@@ -72,7 +72,7 @@ function ZipTreeBranch({
                 {isClosed ? <ChevronRight className="w-3.5 h-3.5 shrink-0" /> : <ChevronDown className="w-3.5 h-3.5 shrink-0" />}
                 <Folder className="w-3.5 h-3.5 shrink-0 text-[#b45309]" aria-hidden="true" />
                 <span className="truncate">{node.name}</span>
-                <span className="ms-auto font-mono-jk text-[11px] text-[var(--ink-muted)]">{formatBytes(node.size)}</span>
+                <span className="ms-auto font-mono-fz text-[11px] text-[var(--ink-muted)]">{formatBytes(node.size)}</span>
               </button>
               {!isClosed && <ZipTreeBranch nodes={node.children} depth={depth + 1} selectedPath={selectedPath} onSelect={onSelect} />}
             </li>
@@ -84,7 +84,7 @@ function ZipTreeBranch({
             <button
               type="button"
               onClick={() => node.entry && onSelect(node.entry)}
-              className={`w-full flex items-center gap-1.5 py-1 px-2 text-start text-xs font-mono-jk rounded cursor-pointer ${
+              className={`w-full flex items-center gap-1.5 py-1 px-2 text-start text-xs font-mono-fz rounded cursor-pointer ${
                 active ? 'bg-[var(--accent-yellow)] text-[#111111] font-extrabold' : 'hover:bg-[var(--bg-subtle)]'
               }`}
               style={{ paddingInlineStart: `${depth * 14 + 22}px` }}
@@ -130,15 +130,15 @@ function EntryPreviewPane({ entry }: { entry: ZipEntryInfo | null }) {
     <div data-testid="zip-entry-preview" className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-2" style={{ borderBlockEnd: 'var(--border)' }}>
         <div className="min-w-0">
-          <div className="font-mono-jk text-xs font-extrabold truncate">{entry.path}</div>
-          <div className="font-mono-jk text-[11px] text-[var(--ink-muted)]">
+          <div className="font-mono-fz text-xs font-extrabold truncate">{entry.path}</div>
+          <div className="font-mono-fz text-[11px] text-[var(--ink-muted)]">
             {formatBytes(entry.uncompressedSize)} raw · {formatBytes(entry.compressedSize)} compressed ({entry.compressionMethod}) · CRC32 {entry.crc32}
           </div>
         </div>
         <button
           type="button"
           onClick={() => downloadUint8(entry.data, entry.name, entry.previewMime || 'application/octet-stream')}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -151,12 +151,12 @@ function EntryPreviewPane({ entry }: { entry: ZipEntryInfo | null }) {
           <img src={imgUrl} alt={entry.name} className="max-h-72 object-contain" />
         </div>
       ) : textPreview ? (
-        <pre className="p-3 bg-[var(--bg-subtle)] rounded font-mono-jk text-xs overflow-auto max-h-80 whitespace-pre-wrap break-words">
+        <pre className="p-3 bg-[var(--bg-subtle)] rounded font-mono-fz text-xs overflow-auto max-h-80 whitespace-pre-wrap break-words">
           {textPreview.text}
           {textPreview.truncated ? '\n... (preview truncated to 256 KB)' : ''}
         </pre>
       ) : (
-        <div className="p-3 bg-[var(--bg-subtle)] rounded font-mono-jk text-xs overflow-x-auto space-y-1">
+        <div className="p-3 bg-[var(--bg-subtle)] rounded font-mono-fz text-xs overflow-x-auto space-y-1">
           {hexPreview.map((r) => (
             <div key={r.offset} className="flex gap-3 whitespace-nowrap">
               <span className="text-[var(--ink-muted)]">{r.offsetHex}</span>
@@ -232,11 +232,11 @@ export function ZipBrowserTool({ initialFile, onClearInitialFile }: { initialFil
         onChange={handleUpload}
       />
 
-      <div className="p-4 jk-surface flex flex-wrap items-center gap-2.5">
+      <div className="p-4 fz-surface flex flex-wrap items-center gap-2.5">
         <button
           type="button"
           onClick={() => fileRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -246,7 +246,7 @@ export function ZipBrowserTool({ initialFile, onClearInitialFile }: { initialFil
         <button
           type="button"
           onClick={() => loadZipBytes(buildSampleZipBytes(), 'sample-archive.zip')}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -254,21 +254,21 @@ export function ZipBrowserTool({ initialFile, onClearInitialFile }: { initialFil
         </button>
 
         {parsed && (
-          <div className="ms-auto flex flex-wrap items-center gap-2 font-mono-jk text-xs">
-            <span className="jk-pill jk-pill-mint">{parsed.totalFiles} files</span>
-            <span className="jk-pill">{formatBytes(parsed.totalUncompressed)}</span>
-            <span className="jk-pill jk-pill-yellow">{parsed.compressionRatioPct}% saved</span>
+          <div className="ms-auto flex flex-wrap items-center gap-2 font-mono-fz text-xs">
+            <span className="fz-pill fz-pill-mint">{parsed.totalFiles} files</span>
+            <span className="fz-pill">{formatBytes(parsed.totalUncompressed)}</span>
+            <span className="fz-pill fz-pill-yellow">{parsed.compressionRatioPct}% saved</span>
           </div>
         )}
       </div>
 
-      {error && <div className="p-3 jk-surface bg-[var(--accent-coral)] text-[#111111] text-xs font-bold">{error}</div>}
+      {error && <div className="p-3 fz-surface bg-[var(--accent-coral)] text-[#111111] text-xs font-bold">{error}</div>}
 
       {parsed ? (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          <div className="lg:col-span-5 jk-surface p-3 space-y-2">
+          <div className="lg:col-span-5 fz-surface p-3 space-y-2">
             <div className="flex items-center justify-between gap-2 pb-2" style={{ borderBlockEnd: 'var(--border)' }}>
-              <span className="font-mono-jk text-xs font-extrabold uppercase truncate">{archiveName}</span>
+              <span className="font-mono-fz text-xs font-extrabold truncate">{archiveName}</span>
             </div>
             <input
               type="text"
@@ -276,7 +276,7 @@ export function ZipBrowserTool({ initialFile, onClearInitialFile }: { initialFil
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
               placeholder="Filter entries by path..."
-              className="jk-input py-1 px-2 text-xs font-mono-jk"
+              className="fz-input py-1 px-2 text-xs font-mono-fz"
             />
             <div data-testid="zip-tree" className="max-h-[420px] overflow-auto">
               {filter.trim() ? (
@@ -286,7 +286,7 @@ export function ZipBrowserTool({ initialFile, onClearInitialFile }: { initialFil
                       <button
                         type="button"
                         onClick={() => setSelected(entry)}
-                        className={`w-full flex items-center justify-between gap-2 px-2 py-1 text-xs font-mono-jk rounded cursor-pointer ${
+                        className={`w-full flex items-center justify-between gap-2 px-2 py-1 text-xs font-mono-fz rounded cursor-pointer ${
                           selected?.path === entry.path ? 'bg-[var(--accent-yellow)] text-[#111111] font-bold' : 'hover:bg-[var(--bg-subtle)]'
                         }`}
                       >
@@ -302,12 +302,12 @@ export function ZipBrowserTool({ initialFile, onClearInitialFile }: { initialFil
             </div>
           </div>
 
-          <div className="lg:col-span-7 jk-surface p-4">
+          <div className="lg:col-span-7 fz-surface p-4">
             <EntryPreviewPane entry={selected} />
           </div>
         </div>
       ) : (
-        <div className="p-8 jk-surface text-center text-sm text-[var(--ink-muted)]">
+        <div className="p-8 fz-surface text-center text-sm text-[var(--ink-muted)]">
           Open any `.zip` (or `.docx`, `.xlsx`, `.apk`) file or load the sample ZIP to browse its folder tree and extract entries.
         </div>
       )}

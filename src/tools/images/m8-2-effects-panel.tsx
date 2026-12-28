@@ -110,7 +110,7 @@ export function M82EffectsPanel(props: {
                 key={m}
                 type="button"
                 onClick={() => onChange({ halftoneMode: m })}
-                className={`px-2 py-1.5 text-xs font-bold uppercase jk-tactile-sm cursor-pointer ${
+                className={`px-2 py-1.5 text-xs font-bold fz-tactile-sm cursor-pointer ${
                   params.halftoneMode === m
                     ? 'bg-[var(--accent-yellow)] text-[#111111]'
                     : 'bg-[var(--surface)]'
@@ -157,7 +157,7 @@ export function M82EffectsPanel(props: {
                 key={s}
                 type="button"
                 onClick={() => onChange({ pixelateShape: s })}
-                className={`px-2 py-1.5 text-xs font-bold uppercase jk-tactile-sm cursor-pointer ${
+                className={`px-2 py-1.5 text-xs font-bold fz-tactile-sm cursor-pointer ${
                   params.pixelateShape === s
                     ? 'bg-[var(--accent-yellow)] text-[#111111]'
                     : 'bg-[var(--surface)]'
@@ -199,7 +199,7 @@ export function M82EffectsPanel(props: {
           </label>
           {pixelArtPalette.length > 0 && (
             <div className="space-y-1">
-              <div className="text-[11px] font-mono-jk font-bold text-[var(--ink-muted)]">
+              <div className="text-[11px] font-mono-fz font-bold text-[var(--ink-muted)]">
                 ACTIVE PALETTE ({pixelArtPalette.length} COLORS)
               </div>
               <div className="flex flex-wrap gap-1">
@@ -207,7 +207,7 @@ export function M82EffectsPanel(props: {
                   <span
                     key={c.hex}
                     title={c.hex}
-                    className="w-5 h-5 border border-[var(--ink)] rounded-sm"
+                    className="w-5 h-5 border border-[var(--line)] rounded-sm"
                     style={{ backgroundColor: c.hex }}
                   />
                 ))}
@@ -225,7 +225,7 @@ export function M82EffectsPanel(props: {
             <select
               value={params.cvdType}
               onChange={(e) => onChange({ cvdType: e.target.value as ColorBlindnessType })}
-              className="jk-select w-full"
+              className="fz-select w-full"
             >
               {CVD_MODES.map((m) => (
                 <option key={m.id} value={m.id}>
@@ -255,7 +255,7 @@ export function M82EffectsPanel(props: {
                 key={p.id}
                 type="button"
                 onClick={() => onChange({ filterPreset: p.id })}
-                className={`px-2 py-1.5 text-xs font-bold jk-tactile-sm cursor-pointer ${
+                className={`px-2 py-1.5 text-xs font-bold fz-tactile-sm cursor-pointer ${
                   params.filterPreset === p.id
                     ? 'bg-[var(--accent-yellow)] text-[#111111]'
                     : 'bg-[var(--surface)]'

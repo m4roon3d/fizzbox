@@ -79,7 +79,7 @@ export function useAudioFileLoader(
   }, []);
 
   const loadSample = useCallback(async () => {
-    const sample = createSampleAudioFile('jellykit-sample.wav');
+    const sample = createSampleAudioFile('fizzbox-sample.wav');
     await loadFile(sample);
   }, [loadFile]);
 
@@ -118,7 +118,7 @@ export function AudioInputPanel({
 
   return (
     <div
-      className="jk-surface p-4 space-y-3"
+      className="fz-surface p-4 space-y-3"
       onDragOver={(e) => {
         e.preventDefault();
         setDragOver(true);
@@ -138,7 +138,7 @@ export function AudioInputPanel({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="space-y-0.5">
-          <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--ink-muted)]">
+          <div className="text-xs font-extrabold tracking-wider text-[var(--ink-muted)]">
             Audio Source (100% Local)
           </div>
           <p className="text-xs text-[var(--ink-muted)] m-0">{helperText}</p>
@@ -158,7 +158,7 @@ export function AudioInputPanel({
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+            className="px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             Choose File
@@ -166,7 +166,7 @@ export function AudioInputPanel({
           <button
             type="button"
             onClick={() => void state.loadSample()}
-            className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             {sampleLabel}
@@ -175,7 +175,7 @@ export function AudioInputPanel({
             <button
               type="button"
               onClick={state.clear}
-              className="px-2.5 py-1.5 text-xs font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
+              className="px-2.5 py-1.5 text-xs font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               Clear
@@ -185,7 +185,7 @@ export function AudioInputPanel({
       </div>
 
       {state.loading && (
-        <div className="text-xs font-mono-jk font-bold">Decoding audio buffer locally...</div>
+        <div className="text-xs font-mono-fz font-bold">Decoding audio buffer locally...</div>
       )}
 
       {state.error && (
@@ -199,7 +199,7 @@ export function AudioInputPanel({
 
       {state.file && state.buffer && state.metrics && (
         <div
-          className="flex flex-wrap items-center gap-3 p-2.5 bg-[var(--bg-subtle)] text-xs font-mono-jk"
+          className="flex flex-wrap items-center gap-3 p-2.5 bg-[var(--bg-subtle)] text-xs font-mono-fz"
           style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}
           data-testid="audio-source-info"
         >
@@ -308,14 +308,14 @@ export function AudioOutputPlayer({
   const metrics = analyzeAudioMetrics(buffer);
 
   return (
-    <div className="jk-surface p-4 space-y-3" data-testid={testId}>
+    <div className="fz-surface p-4 space-y-3" data-testid={testId}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-xs font-extrabold uppercase tracking-wider">{title}</div>
-        <div className="flex flex-wrap items-center gap-2 text-xs font-mono-jk">
-          <span className="jk-pill jk-pill-mint">
+        <div className="text-xs font-extrabold tracking-wider">{title}</div>
+        <div className="flex flex-wrap items-center gap-2 text-xs font-mono-fz">
+          <span className="fz-pill fz-pill-mint">
             {formatDuration(getDurationSec(buffer))} · {buffer.sampleRate} Hz · {buffer.channels.length} ch
           </span>
-          <span className="jk-pill bg-[var(--bg-subtle)]">
+          <span className="fz-pill bg-[var(--bg-subtle)]">
             Peak {metrics.peakDb.toFixed(1)} dBFS · RMS {metrics.rmsDb.toFixed(1)} dBFS
           </span>
         </div>
@@ -328,7 +328,7 @@ export function AudioOutputPlayer({
         <button
           type="button"
           onClick={() => triggerBlobDownload(wavBlob, filename)}
-          className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           Download WAV ({formatBytes(wavBlob.size)})

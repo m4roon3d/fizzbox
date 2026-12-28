@@ -3,15 +3,15 @@ import type { LocaleCode, ThemeMode } from '../types/tool';
 import { isRtlLocaleCode, isValidLocale, parseRoutePath } from '../utils/router';
 
 export const STORAGE_KEYS = {
-  theme: 'jk_theme',
-  locale: 'jk_locale',
-  sidebarCollapsed: 'jk_sidebar_collapsed',
-  favorites: 'jk_favorites',
-  recents: 'jk_recents',
-  supportDismissed: 'jk_support_dismissed'
+  theme: 'fz_theme',
+  locale: 'fz_locale',
+  sidebarCollapsed: 'fz_sidebar_collapsed',
+  favorites: 'fz_favorites',
+  recents: 'fz_recents',
+  supportDismissed: 'fz_support_dismissed'
 } as const;
 
-export const LOCAL_DB_NAME = 'jellykit-local-db';
+export const LOCAL_DB_NAME = 'fizzbox-local-db';
 export const LOCAL_DB_VERSION = 1;
 export const LOCAL_DB_STORES = ['recentFiles', 'latexProjects', 'texCache'] as const;
 
@@ -236,7 +236,7 @@ export async function clearAllLocalData(): Promise<void> {
       const keysToRemove: string[] = [];
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
-        if (key && key.startsWith('jk_')) {
+        if (key && key.startsWith('fz_')) {
           keysToRemove.push(key);
         }
       }
@@ -265,6 +265,6 @@ export async function clearAllLocalData(): Promise<void> {
   applyLocaleToDom('en');
   notifyListeners();
   if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent('jk-local-data-cleared'));
+    window.dispatchEvent(new CustomEvent('fz-local-data-cleared'));
   }
 }

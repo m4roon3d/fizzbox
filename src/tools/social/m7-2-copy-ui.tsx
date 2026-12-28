@@ -148,7 +148,7 @@ export function SocialCopyFormatterWorkspace({
   return (
     <div className="max-w-7xl mx-auto space-y-4">
       {/* Options Toolbar */}
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-3">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-3">
         {kind === 'caption-formatter' && (
           <>
             <label className="inline-flex items-center gap-1.5 text-xs font-bold">
@@ -157,7 +157,7 @@ export function SocialCopyFormatterWorkspace({
                 aria-label="Bullet style"
                 value={bulletStyle}
                 onChange={(e) => setBulletStyle(e.target.value as CaptionFormatOptions['bulletStyle'])}
-                className="jk-select py-1 text-xs"
+                className="fz-select py-1 text-xs"
               >
                 <option value="dot">• Dot</option>
                 <option value="arrow">→ Arrow</option>
@@ -200,7 +200,7 @@ export function SocialCopyFormatterWorkspace({
                 aria-label="Hashtag case style"
                 value={tagCase}
                 onChange={(e) => setTagCase(e.target.value as HashtagCaseStyle)}
-                className="jk-select py-1 text-xs"
+                className="fz-select py-1 text-xs"
               >
                 <option value="camel">#camelCase</option>
                 <option value="pascal">#PascalCase</option>
@@ -213,7 +213,7 @@ export function SocialCopyFormatterWorkspace({
                 aria-label="Hashtag separator"
                 value={tagSep}
                 onChange={(e) => setTagSep(e.target.value as 'space' | 'newline')}
-                className="jk-select py-1 text-xs"
+                className="fz-select py-1 text-xs"
               >
                 <option value="space">Spaces</option>
                 <option value="newline">One per line</option>
@@ -225,7 +225,7 @@ export function SocialCopyFormatterWorkspace({
                 aria-label="Max hashtag limit"
                 value={maxTagCount}
                 onChange={(e) => setMaxTagCount(Number(e.target.value))}
-                className="jk-select py-1 text-xs"
+                className="fz-select py-1 text-xs"
               >
                 <option value={0}>No limit</option>
                 <option value={3}>3 (X / LinkedIn)</option>
@@ -269,7 +269,7 @@ export function SocialCopyFormatterWorkspace({
                 aria-label="Blank line spacer mode"
                 value={spacerMode}
                 onChange={(e) => setSpacerMode(e.target.value as LineBreakOptions['spacerMode'])}
-                className="jk-select py-1 text-xs"
+                className="fz-select py-1 text-xs"
               >
                 <option value="invisible">Invisible Braille/Separator (U+2063)</option>
                 <option value="dot">Dot Spacer (.)</option>
@@ -300,7 +300,7 @@ export function SocialCopyFormatterWorkspace({
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -310,7 +310,7 @@ export function SocialCopyFormatterWorkspace({
             type="button"
             data-testid="m72-copy-output-btn"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             {copied ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
@@ -320,15 +320,15 @@ export function SocialCopyFormatterWorkspace({
       </div>
 
       {kind === 'caption-formatter' && (
-        <div className="p-3 jk-surface grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="p-3 fz-surface grid grid-cols-1 sm:grid-cols-2 gap-3">
           <label className="block space-y-1">
             <span className="text-xs font-bold">Optional CTA Line (Appended)</span>
             <input
               type="text"
               value={ctaLine}
               onChange={(e) => setCtaLine(e.target.value)}
-              placeholder="Follow @arorabuilds for more local tools"
-              className="jk-input py-1.5 text-xs"
+              placeholder="Follow @yourhandle for more local tools"
+              className="fz-input py-1.5 text-xs"
             />
           </label>
           <label className="block space-y-1">
@@ -338,7 +338,7 @@ export function SocialCopyFormatterWorkspace({
               value={hashtagsLine}
               onChange={(e) => setHashtagsLine(e.target.value)}
               placeholder="#webdev #localfirst #javascript"
-              className="jk-input py-1.5 text-xs"
+              className="fz-input py-1.5 text-xs"
             />
           </label>
         </div>
@@ -346,15 +346,15 @@ export function SocialCopyFormatterWorkspace({
 
       {/* Dual Pane Input / Formatted Output */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface flex flex-col overflow-hidden">
+        <div className="fz-surface flex flex-col overflow-hidden">
           <div
             className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between"
             style={{ borderBlockEnd: 'var(--border)' }}
           >
-            <label htmlFor="m72-copy-input" className="font-mono-jk text-xs font-extrabold uppercase">
+            <label htmlFor="m72-copy-input" className="font-mono-fz text-xs font-extrabold">
               Input Text
             </label>
-            <span className="font-mono-jk text-[11px] text-[var(--ink-muted)]">
+            <span className="font-mono-fz text-[11px] text-[var(--ink-muted)]">
               Edit or paste draft
             </span>
           </div>
@@ -377,13 +377,13 @@ export function SocialCopyFormatterWorkspace({
           />
         </div>
 
-        <div className="jk-surface flex flex-col overflow-hidden">
+        <div className="fz-surface flex flex-col overflow-hidden">
           <div
             className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between"
             style={{ borderBlockEnd: 'var(--border)' }}
           >
-            <span className="font-mono-jk text-xs font-extrabold uppercase">Formatted Output</span>
-            <span className="font-mono-jk text-[11px] text-[var(--ink-muted)]">
+            <span className="font-mono-fz text-xs font-extrabold">Formatted Output</span>
+            <span className="font-mono-fz text-[11px] text-[var(--ink-muted)]">
               {kind === 'hashtag-formatter'
                 ? `${hashtagResult.tags.length} tags`
                 : `${Array.from(outputText).length} chars`}

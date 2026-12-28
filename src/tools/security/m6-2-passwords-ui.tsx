@@ -42,9 +42,9 @@ export function GeneratedListPanel({
         {items.map((item, idx) => (
           <div
             key={`${idx}-${item.slice(0, 12)}`}
-            className="p-3 jk-surface flex items-center justify-between gap-3"
+            className="p-3 fz-surface flex items-center justify-between gap-3"
           >
-            <code className="font-mono-jk text-xs sm:text-sm break-all select-all whitespace-pre-wrap">
+            <code className="font-mono-fz text-xs sm:text-sm break-all select-all whitespace-pre-wrap">
               {item}
             </code>
             <CopyButton text={item} label="Copy" />
@@ -90,7 +90,7 @@ export function PasswordGeneratorView() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface space-y-3">
+      <div className="p-3 sm:p-4 fz-surface space-y-3">
         <div className="flex flex-wrap items-center gap-3">
           <label className="inline-flex items-center gap-1.5 text-xs font-bold">
             <span>Length:</span>
@@ -101,7 +101,7 @@ export function PasswordGeneratorView() {
               aria-label="Password length"
               value={length}
               onChange={(e) => setLength(Math.max(4, Math.min(128, Number(e.target.value) || 16)))}
-              className="jk-input py-1 px-2 text-xs w-20 font-mono-jk"
+              className="fz-input py-1 px-2 text-xs w-20 font-mono-fz"
             />
           </label>
           <label className="inline-flex items-center gap-1.5 text-xs font-bold">
@@ -113,7 +113,7 @@ export function PasswordGeneratorView() {
               aria-label="Password count"
               value={count}
               onChange={(e) => setCount(Math.max(1, Math.min(50, Number(e.target.value) || 5)))}
-              className="jk-input py-1 px-2 text-xs w-20 font-mono-jk"
+              className="fz-input py-1 px-2 text-xs w-20 font-mono-fz"
             />
           </label>
           <ActionBtn onClick={() => setNonce((n) => n + 1)} bg="bg-[var(--accent-yellow)]">
@@ -180,7 +180,7 @@ export function PassphraseGeneratorView() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-3">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-3">
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>Words:</span>
           <input
@@ -190,7 +190,7 @@ export function PassphraseGeneratorView() {
             aria-label="Word count"
             value={wordCount}
             onChange={(e) => setWordCount(Math.max(3, Math.min(16, Number(e.target.value) || 5)))}
-            className="jk-input py-1 px-2 text-xs w-20 font-mono-jk"
+            className="fz-input py-1 px-2 text-xs w-20 font-mono-fz"
           />
         </label>
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
@@ -202,7 +202,7 @@ export function PassphraseGeneratorView() {
             aria-label="Passphrase count"
             value={count}
             onChange={(e) => setCount(Math.max(1, Math.min(50, Number(e.target.value) || 4)))}
-            className="jk-input py-1 px-2 text-xs w-20 font-mono-jk"
+            className="fz-input py-1 px-2 text-xs w-20 font-mono-fz"
           />
         </label>
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
@@ -211,7 +211,7 @@ export function PassphraseGeneratorView() {
             aria-label="Word separator"
             value={separator}
             onChange={(e) => setSeparator(e.target.value)}
-            className="jk-select py-1 text-xs"
+            className="fz-select py-1 text-xs"
           >
             <option value="-">Hyphen (-)</option>
             <option value=" ">Space ( )</option>
@@ -225,7 +225,7 @@ export function PassphraseGeneratorView() {
             aria-label="Word casing"
             value={casing}
             onChange={(e) => setCasing(e.target.value as PassphraseCase)}
-            className="jk-select py-1 text-xs"
+            className="fz-select py-1 text-xs"
           >
             <option value="lower">lowercase</option>
             <option value="title">Title Case</option>
@@ -272,7 +272,7 @@ export function PinGeneratorView() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-3">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-3">
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>Digits:</span>
           <input
@@ -282,7 +282,7 @@ export function PinGeneratorView() {
             aria-label="PIN length"
             value={length}
             onChange={(e) => setLength(Math.max(4, Math.min(16, Number(e.target.value) || 6)))}
-            className="jk-input py-1 px-2 text-xs w-20 font-mono-jk"
+            className="fz-input py-1 px-2 text-xs w-20 font-mono-fz"
           />
         </label>
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
@@ -294,7 +294,7 @@ export function PinGeneratorView() {
             aria-label="PIN count"
             value={count}
             onChange={(e) => setCount(Math.max(1, Math.min(50, Number(e.target.value) || 5)))}
-            className="jk-input py-1 px-2 text-xs w-20 font-mono-jk"
+            className="fz-input py-1 px-2 text-xs w-20 font-mono-fz"
           />
         </label>
         <label className="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer">

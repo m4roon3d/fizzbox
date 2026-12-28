@@ -70,7 +70,7 @@ export function CopyButton({ text, label = 'Copy CSS' }: { text: string; label?:
     <button
       type="button"
       onClick={handleCopy}
-      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
       style={{ borderRadius: 'var(--radius-sm)' }}
     >
       {copied ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
@@ -92,7 +92,7 @@ export function ActionButton({
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold jk-tactile-sm cursor-pointer"
+      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold fz-tactile-sm cursor-pointer"
       style={{
         backgroundColor: accent,
         color: accent === 'var(--surface)' ? 'var(--ink)' : '#111111',
@@ -119,9 +119,9 @@ export function CodeOutputPanel({
   extraActions?: React.ReactNode;
 }) {
   return (
-    <div className="jk-surface p-4 space-y-2.5">
+    <div className="fz-surface p-4 space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono-jk text-xs font-extrabold uppercase tracking-wider text-[var(--ink-muted)]">
+        <span className="font-mono-fz text-xs font-extrabold tracking-wider text-[var(--ink-muted)]">
           {title}
         </span>
         <div className="flex flex-wrap items-center gap-2">
@@ -131,7 +131,7 @@ export function CodeOutputPanel({
       </div>
       <pre
         data-testid={testId}
-        className="p-3 bg-[var(--bg-subtle)] font-mono-jk text-xs overflow-x-auto whitespace-pre-wrap break-all m-0"
+        className="p-3 bg-[var(--bg-subtle)] font-mono-fz text-xs overflow-x-auto whitespace-pre-wrap break-all m-0"
         style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}
       >
         {code}
@@ -161,7 +161,7 @@ export function SliderField({
     <label className="block space-y-1">
       <div className="flex items-center justify-between text-xs font-bold">
         <span>{label}</span>
-        <span className="font-mono-jk text-[var(--ink-muted)]">
+        <span className="font-mono-fz text-[var(--ink-muted)]">
           {value}
           {unit}
         </span>
@@ -206,7 +206,7 @@ export function ColorPickerField({
           aria-label={label}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="jk-input font-mono-jk text-xs"
+          className="fz-input font-mono-fz text-xs"
         />
       </div>
     </label>

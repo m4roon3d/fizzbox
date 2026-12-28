@@ -52,7 +52,7 @@ function ActionButton({ onClick, disabled, children, accent }: {
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold uppercase jk-tactile-sm cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold fz-tactile-sm cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
       style={{ borderRadius: 'var(--radius-sm)', backgroundColor: accent ?? 'var(--surface)', color: accent ? '#111111' : 'var(--ink)' }}
     >
       {children}
@@ -69,12 +69,12 @@ function StatsGrid({ cards, cols = 2 }: { cards: CounterCardSpec[]; cols?: 2 | 3
           className="p-3 bg-[var(--surface)]"
           style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)', boxShadow: 'var(--shadow-sm)', backgroundColor: c.accent }}
         >
-          <div className={`font-mono-jk text-[11px] font-bold uppercase tracking-wide ${c.accent ? 'text-[#111111]/80' : 'text-[var(--ink-muted)]'}`}>
+          <div className={`font-mono-fz text-[11px] font-bold tracking-wide ${c.accent ? 'text-[#111111]/80' : 'text-[var(--ink-muted)]'}`}>
             {c.label}
           </div>
-          <div className={`text-xl sm:text-2xl font-black tabular-nums mt-0.5 ${c.accent ? 'text-[#111111]' : ''}`}>{c.value}</div>
+          <div className={`text-xl sm:text-2xl font-bold tabular-nums mt-0.5 ${c.accent ? 'text-[#111111]' : ''}`}>{c.value}</div>
           {c.sub && (
-            <div className={`font-mono-jk text-[11px] mt-0.5 truncate ${c.accent ? 'text-[#111111]/75' : 'text-[var(--ink-muted)]'}`}>
+            <div className={`font-mono-fz text-[11px] mt-0.5 truncate ${c.accent ? 'text-[#111111]/75' : 'text-[var(--ink-muted)]'}`}>
               {c.sub}
             </div>
           )}
@@ -91,11 +91,11 @@ function FrequencyTable({ rows, labelTitle, extraTitle, emptyMsg }: {
   emptyMsg: string;
 }) {
   return (
-    <div className="max-h-56 overflow-y-auto jk-scroll-area border border-[var(--ink)] rounded">
+    <div className="max-h-56 overflow-y-auto fz-scroll-area border border-[var(--line)] rounded">
       {rows.length === 0 ? (
-        <p className="p-4 text-xs text-[var(--ink-muted)] font-mono-jk">{emptyMsg}</p>
+        <p className="p-4 text-xs text-[var(--ink-muted)] font-mono-fz">{emptyMsg}</p>
       ) : (
-        <table className="w-full text-xs font-mono-jk">
+        <table className="w-full text-xs font-mono-fz">
           <thead className="bg-[var(--bg-subtle)]">
             <tr>
               <th className="p-2 text-start">{labelTitle}</th>
@@ -105,7 +105,7 @@ function FrequencyTable({ rows, labelTitle, extraTitle, emptyMsg }: {
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.label} className="border-t border-[var(--ink)]/20">
+              <tr key={r.label} className="border-t border-[var(--line)]/20">
                 <td className="p-2 font-bold">{r.label}</td>
                 <td className="p-2 text-end">{r.count}</td>
                 <td className="p-2 text-end">{r.right}</td>
@@ -144,7 +144,7 @@ function NumberInput({ label, value, min, max, onChange, width = 'w-14' }: {
         max={max}
         value={value}
         onChange={(e) => onChange(Math.max(min, Math.min(max, Number(e.target.value) || min)))}
-        className={`jk-input ${width} py-0.5 px-2 text-xs`}
+        className={`fz-input ${width} py-0.5 px-2 text-xs`}
       />
     </label>
   );
@@ -258,7 +258,7 @@ export default function TextAnalyzeToolsUi({ tool, initialFile, onClearInitialFi
         }}
       />
 
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center justify-between gap-2">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <ActionButton accent="var(--accent-yellow)" onClick={() => setText(M32_SAMPLE_TEXTS[slug] ?? M32_SAMPLE_TEXTS['word-counter'])}>
             <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
@@ -272,18 +272,18 @@ export default function TextAnalyzeToolsUi({ tool, initialFile, onClearInitialFi
             <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Clear</span>
           </ActionButton>
-          {loadedFileName && <span className="jk-pill jk-pill-mint text-[11px]">{loadedFileName}</span>}
+          {loadedFileName && <span className="fz-pill fz-pill-mint text-[11px]">{loadedFileName}</span>}
         </div>
-        <div className="font-mono-jk text-xs text-[var(--ink-muted)] font-bold">
+        <div className="font-mono-fz text-xs text-[var(--ink-muted)] font-bold">
           {charStats.total} chars · {wordStats.total} words · {lineStats.total} lines
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <div className="lg:col-span-6 jk-surface p-3 sm:p-4 space-y-2">
+        <div className="lg:col-span-6 fz-surface p-3 sm:p-4 space-y-2">
           <div className="flex items-center justify-between">
-            <label htmlFor={`${uid}-source`} className="font-mono-jk text-xs font-extrabold uppercase tracking-wider">Source Text</label>
-            <span className="font-mono-jk text-[11px] text-[var(--ink-muted)]">{charStats.bytes} bytes</span>
+            <label htmlFor={`${uid}-source`} className="font-mono-fz text-xs font-extrabold tracking-wider">Source Text</label>
+            <span className="font-mono-fz text-[11px] text-[var(--ink-muted)]">{charStats.bytes} bytes</span>
           </div>
           <textarea
             id={`${uid}-source`}
@@ -292,22 +292,22 @@ export default function TextAnalyzeToolsUi({ tool, initialFile, onClearInitialFi
             onChange={(e) => setText(e.target.value)}
             rows={14}
             placeholder="Paste or type text here, or drop a file anywhere..."
-            className="jk-input font-mono-jk text-sm leading-relaxed resize-y min-h-[260px]"
+            className="fz-input font-mono-fz text-sm leading-relaxed resize-y min-h-[260px]"
           />
         </div>
 
         <div className="lg:col-span-6 space-y-4" data-testid="m32-output">
           {counterReport && (
-            <div className="jk-surface p-4 space-y-4">
+            <div className="fz-surface p-4 space-y-4">
               {slug === 'paragraph-counter' && (
                 <CheckToggle checked={singleNewlinePara} onChange={setSingleNewlinePara} label="Treat single line breaks as paragraph boundaries" />
               )}
               <StatsGrid cards={counterReport.cards} cols={counterReport.cols} />
               {counterReport.previewList.length > 0 && (
-                <div className="max-h-48 overflow-y-auto jk-scroll-area space-y-1.5 pe-1">
+                <div className="max-h-48 overflow-y-auto fz-scroll-area space-y-1.5 pe-1">
                   {counterReport.previewList.map((item, idx) => (
-                    <div key={`${idx}-${item.slice(0, 12)}`} className="p-2 text-xs bg-[var(--bg-subtle)] rounded border border-[var(--ink)]">
-                      <span className="font-mono-jk font-bold me-2">{counterReport.previewPrefix}{idx + 1}</span>
+                    <div key={`${idx}-${item.slice(0, 12)}`} className="p-2 text-xs bg-[var(--bg-subtle)] rounded border border-[var(--line)]">
+                      <span className="font-mono-fz font-bold me-2">{counterReport.previewPrefix}{idx + 1}</span>
                       <span className="line-clamp-2">{item}</span>
                     </div>
                   ))}
@@ -327,7 +327,7 @@ export default function TextAnalyzeToolsUi({ tool, initialFile, onClearInitialFi
           )}
 
           {slug === 'reading-time' && (
-            <div className="jk-surface p-4 space-y-4">
+            <div className="fz-surface p-4 space-y-4">
               <StatsGrid
                 cards={[
                   { label: 'Reading Time', value: readingStats.readingFormatted, sub: `${readingStats.readingWpm} WPM`, accent: 'var(--accent-yellow)' },
@@ -336,7 +336,7 @@ export default function TextAnalyzeToolsUi({ tool, initialFile, onClearInitialFi
                   { label: 'Characters', value: readingStats.characters }
                 ]}
               />
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-[var(--bg-subtle)] rounded border border-[var(--ink)]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-[var(--bg-subtle)] rounded border border-[var(--line)]">
                 <label className="text-xs font-bold space-y-1 block">
                   <span>Reading Speed: {readingWpm} WPM</span>
                   <input type="range" min={80} max={450} step={10} value={readingWpm} onChange={(e) => setReadingWpm(Number(e.target.value))} className="w-full" />
@@ -346,9 +346,9 @@ export default function TextAnalyzeToolsUi({ tool, initialFile, onClearInitialFi
                   <input type="range" min={70} max={260} step={5} value={speakingWpm} onChange={(e) => setSpeakingWpm(Number(e.target.value))} className="w-full" />
                 </label>
               </div>
-              <div className="grid grid-cols-3 gap-2 font-mono-jk text-xs">
+              <div className="grid grid-cols-3 gap-2 font-mono-fz text-xs">
                 {readingStats.presets.reading.map((p) => (
-                  <div key={p.label} className="p-2 bg-[var(--surface)] border border-[var(--ink)] rounded">
+                  <div key={p.label} className="p-2 bg-[var(--surface)] border border-[var(--line)] rounded">
                     <div className="text-[10px] text-[var(--ink-muted)] font-bold">{p.label} ({p.wpm} WPM)</div>
                     <div className="font-extrabold">{p.formatted}</div>
                   </div>
@@ -358,7 +358,7 @@ export default function TextAnalyzeToolsUi({ tool, initialFile, onClearInitialFi
           )}
 
           {slug === 'text-analyzer' && fullAnalysis && (
-            <div className="jk-surface p-4 space-y-4">
+            <div className="fz-surface p-4 space-y-4">
               <StatsGrid
                 cols={3}
                 cards={[
@@ -371,7 +371,7 @@ export default function TextAnalyzeToolsUi({ tool, initialFile, onClearInitialFi
                 ]}
               />
               <div className="flex items-center justify-between">
-                <h3 className="font-mono-jk text-xs font-extrabold uppercase">Top Word Frequencies</h3>
+                <h3 className="font-mono-fz text-xs font-extrabold">Top Word Frequencies</h3>
                 <ActionButton onClick={() => downloadTextFile('word-frequencies.csv', formatFrequencyAsCsv(fullAnalysis.topWords, 'word'), 'text/csv')} disabled={fullAnalysis.topWords.length === 0}>
                   <Download className="w-3.5 h-3.5" />
                   <span>CSV</span>
@@ -382,7 +382,7 @@ export default function TextAnalyzeToolsUi({ tool, initialFile, onClearInitialFi
           )}
 
           {slug === 'duplicate-word-finder' && dupResult && (
-            <div className="jk-surface p-4 space-y-4">
+            <div className="fz-surface p-4 space-y-4">
               <div className="flex flex-wrap items-center gap-3">
                 <CheckToggle checked={caseSensitive} onChange={setCaseSensitive} label="Case sensitive" />
                 <CheckToggle checked={ignoreStopWords} onChange={setIgnoreStopWords} label="Ignore stop words" />
@@ -412,7 +412,7 @@ export default function TextAnalyzeToolsUi({ tool, initialFile, onClearInitialFi
           )}
 
           {slug === 'repeated-phrase-finder' && phraseResult && (
-            <div className="jk-surface p-4 space-y-4">
+            <div className="fz-surface p-4 space-y-4">
               <div className="flex flex-wrap items-center gap-3">
                 <NumberInput label="Min N" value={minN} min={2} max={6} onChange={setMinN} />
                 <NumberInput label="Max N" value={maxN} min={2} max={8} onChange={setMaxN} />
@@ -444,7 +444,7 @@ export default function TextAnalyzeToolsUi({ tool, initialFile, onClearInitialFi
           )}
 
           {slug === 'whitespace-visualizer' && wsResult && (
-            <div className="jk-surface p-4 space-y-4">
+            <div className="fz-surface p-4 space-y-4">
               <div className="flex flex-wrap gap-3">
                 <CheckToggle checked={showSpaces} onChange={setShowSpaces} label="Spaces (·)" />
                 <CheckToggle checked={showTabs} onChange={setShowTabs} label="Tabs (→)" />
@@ -452,16 +452,16 @@ export default function TextAnalyzeToolsUi({ tool, initialFile, onClearInitialFi
                 <CheckToggle checked={showNbsp} onChange={setShowNbsp} label="NBSP (⍽)" />
                 <CheckToggle checked={showZeroWidth} onChange={setShowZeroWidth} label="Zero-Width (␣)" />
               </div>
-              <div className="flex flex-wrap gap-2 font-mono-jk text-[11px]">
-                <span className="jk-pill jk-pill-yellow">Spaces: {wsResult.stats.spaces}</span>
-                <span className="jk-pill jk-pill-mint">Tabs: {wsResult.stats.tabs}</span>
-                <span className="jk-pill">LF: {wsResult.stats.lf}</span>
-                <span className="jk-pill">CRLF: {wsResult.stats.crlf}</span>
-                <span className="jk-pill">NBSP: {wsResult.stats.nbsp}</span>
-                <span className="jk-pill">Zero-Width: {wsResult.stats.zeroWidth}</span>
-                <span className="jk-pill">Trailing WS Lines: {wsResult.stats.trailingWhitespaceLines}</span>
+              <div className="flex flex-wrap gap-2 font-mono-fz text-[11px]">
+                <span className="fz-pill fz-pill-yellow">Spaces: {wsResult.stats.spaces}</span>
+                <span className="fz-pill fz-pill-mint">Tabs: {wsResult.stats.tabs}</span>
+                <span className="fz-pill">LF: {wsResult.stats.lf}</span>
+                <span className="fz-pill">CRLF: {wsResult.stats.crlf}</span>
+                <span className="fz-pill">NBSP: {wsResult.stats.nbsp}</span>
+                <span className="fz-pill">Zero-Width: {wsResult.stats.zeroWidth}</span>
+                <span className="fz-pill">Trailing WS Lines: {wsResult.stats.trailingWhitespaceLines}</span>
               </div>
-              <pre data-testid="whitespace-overlay" className="p-3 bg-[var(--bg-subtle)] border border-[var(--ink)] rounded font-mono-jk text-sm whitespace-pre-wrap break-all min-h-[160px] max-h-72 overflow-y-auto jk-scroll-area">
+              <pre data-testid="whitespace-overlay" className="p-3 bg-[var(--bg-subtle)] border border-[var(--line)] rounded font-mono-fz text-sm whitespace-pre-wrap break-all min-h-[160px] max-h-72 overflow-y-auto fz-scroll-area">
                 {wsResult.tokens.length === 0 ? (
                   <span className="text-[var(--ink-muted)]">Invisible glyphs will appear here...</span>
                 ) : (
@@ -482,12 +482,12 @@ export default function TextAnalyzeToolsUi({ tool, initialFile, onClearInitialFi
           )}
 
           {extractResult && (
-            <div className="jk-surface p-4 space-y-4">
+            <div className="fz-surface p-4 space-y-4">
               <div className="flex flex-wrap items-center gap-3 text-xs font-bold">
                 <CheckToggle checked={deduplicate} onChange={setDeduplicate} label="Deduplicate" />
                 <label className="inline-flex items-center gap-1.5">
                   <span>Sort</span>
-                  <select aria-label="Sort extracted results" value={sortMode} onChange={(e) => setSortMode(e.target.value as SortMode)} className="jk-select py-1 text-xs">
+                  <select aria-label="Sort extracted results" value={sortMode} onChange={(e) => setSortMode(e.target.value as SortMode)} className="fz-select py-1 text-xs">
                     <option value="appearance">Appearance</option>
                     <option value="asc">A → Z</option>
                     <option value="desc">Z → A</option>
@@ -513,11 +513,11 @@ export default function TextAnalyzeToolsUi({ tool, initialFile, onClearInitialFi
               />
 
               {slug === 'extract-numbers' && isNumberResult(extractResult) && extractResult.numericValues.length > 0 && (
-                <div className="flex flex-wrap gap-2 font-mono-jk text-[11px]">
-                  <span className="jk-pill">Sum: {extractResult.sum}</span>
-                  <span className="jk-pill">Min: {extractResult.min}</span>
-                  <span className="jk-pill">Max: {extractResult.max}</span>
-                  <span className="jk-pill">Avg: {extractResult.average}</span>
+                <div className="flex flex-wrap gap-2 font-mono-fz text-[11px]">
+                  <span className="fz-pill">Sum: {extractResult.sum}</span>
+                  <span className="fz-pill">Min: {extractResult.min}</span>
+                  <span className="fz-pill">Max: {extractResult.max}</span>
+                  <span className="fz-pill">Avg: {extractResult.average}</span>
                 </div>
               )}
 
@@ -536,15 +536,15 @@ export default function TextAnalyzeToolsUi({ tool, initialFile, onClearInitialFi
                 </ActionButton>
               </div>
 
-              <div className="max-h-60 overflow-y-auto jk-scroll-area border border-[var(--ink)] rounded divide-y divide-[var(--ink)]/20">
+              <div className="max-h-60 overflow-y-auto fz-scroll-area border border-[var(--line)] rounded divide-y divide-[var(--ink)]/20">
                 {extractResult.items.length === 0 ? (
-                  <p className="p-4 text-xs text-[var(--ink-muted)] font-mono-jk">No matching items found in the input text.</p>
+                  <p className="p-4 text-xs text-[var(--ink-muted)] font-mono-fz">No matching items found in the input text.</p>
                 ) : (
                   extractResult.items.map((item, idx) => (
-                    <div key={`${item}-${idx}`} className="px-3 py-2 flex items-center justify-between gap-2 text-xs font-mono-jk">
+                    <div key={`${item}-${idx}`} className="px-3 py-2 flex items-center justify-between gap-2 text-xs font-mono-fz">
                       <span className="truncate font-semibold">{item}</span>
                       {(extractResult.counts[item] ?? 1) > 1 && deduplicate && (
-                        <span className="jk-pill py-0.5 px-1.5 text-[10px] shrink-0">×{extractResult.counts[item]}</span>
+                        <span className="fz-pill py-0.5 px-1.5 text-[10px] shrink-0">×{extractResult.counts[item]}</span>
                       )}
                     </div>
                   ))

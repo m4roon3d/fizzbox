@@ -101,14 +101,14 @@ export function ImageCompressTool({
         }}
       />
 
-      <div className="p-4 jk-surface flex flex-wrap items-center gap-4">
+      <div className="p-4 fz-surface flex flex-wrap items-center gap-4">
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>Format:</span>
           <select
             aria-label="Compression format"
             value={format}
             onChange={(e) => setFormat(e.target.value as typeof format)}
-            className="jk-select py-1 text-xs"
+            className="fz-select py-1 text-xs"
           >
             <option value="png">PNG (UPNG Quantized)</option>
             <option value="webp">WebP</option>
@@ -123,7 +123,7 @@ export function ImageCompressTool({
               aria-label="PNG palette colors"
               value={pngColors}
               onChange={(e) => setPngColors(Number(e.target.value))}
-              className="jk-select py-1 text-xs"
+              className="fz-select py-1 text-xs"
             >
               <option value={256}>256 colors (Balanced)</option>
               <option value={128}>128 colors (Compact)</option>
@@ -156,7 +156,7 @@ export function ImageCompressTool({
             step={100}
             value={maxWidth}
             onChange={(e) => setMaxWidth(Math.max(0, Number(e.target.value) || 0))}
-            className="jk-input py-1 px-2 text-xs w-24 font-mono-jk"
+            className="fz-input py-1 px-2 text-xs w-24 font-mono-fz"
           />
         </label>
 
@@ -170,7 +170,7 @@ export function ImageCompressTool({
                 output.mime
               )
             }
-            className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -180,18 +180,18 @@ export function ImageCompressTool({
       </div>
 
       {error && (
-        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border-2 border-[#111111]">
+        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border border-[var(--line)]">
           {error}
         </div>
       )}
 
       <div data-testid="compress-result" className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="jk-surface p-4 space-y-2">
-          <div className="flex justify-between font-mono-jk text-xs font-bold">
+        <div className="fz-surface p-4 space-y-2">
+          <div className="flex justify-between font-mono-fz text-xs font-bold">
             <span>BEFORE</span>
             <span>{image ? `${image.width}×${image.height} · ${formatBytes(image.bytes.length)}` : '—'}</span>
           </div>
-          <div className="min-h-[220px] flex items-center justify-center rounded border-2 border-[var(--ink)] p-2" style={CHECKERBOARD_STYLE}>
+          <div className="min-h-[220px] flex items-center justify-center rounded border border-[var(--line)] p-2" style={CHECKERBOARD_STYLE}>
             {image ? (
               <img src={image.previewUrl} alt="Original before compression" className="max-h-64 max-w-full object-contain" />
             ) : (
@@ -200,8 +200,8 @@ export function ImageCompressTool({
           </div>
         </div>
 
-        <div className="jk-surface p-4 space-y-2">
-          <div className="flex justify-between font-mono-jk text-xs font-bold">
+        <div className="fz-surface p-4 space-y-2">
+          <div className="flex justify-between font-mono-fz text-xs font-bold">
             <span>AFTER COMPRESSION</span>
             <span>
               {output && image
@@ -209,7 +209,7 @@ export function ImageCompressTool({
                 : '—'}
             </span>
           </div>
-          <div className="min-h-[220px] flex items-center justify-center rounded border-2 border-[var(--ink)] p-2" style={CHECKERBOARD_STYLE}>
+          <div className="min-h-[220px] flex items-center justify-center rounded border border-[var(--line)] p-2" style={CHECKERBOARD_STYLE}>
             {output ? (
               <img src={output.previewUrl} alt="Compressed preview" className="max-h-64 max-w-full object-contain" />
             ) : (

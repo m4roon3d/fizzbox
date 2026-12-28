@@ -34,19 +34,19 @@ function ActionBar({ onCopy, copied, onDownload, onSample, onClear, onUpload }: 
   return (
     <div className="flex flex-wrap items-center gap-1.5">
       {onUpload && (
-        <label className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer rounded">
+        <label className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer rounded">
           <FileUp className="w-3.5 h-3.5" /><span>Load</span>
           <input type="file" accept=".txt,.md,.html,.htm,.tex,.csv,.log" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; if (f) onUpload(f); e.target.value = ''; }} />
         </label>
       )}
-      {onSample && <button type="button" onClick={onSample} className="px-2.5 py-1 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer rounded">Sample</button>}
-      {onClear && <button type="button" onClick={onClear} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer rounded"><Trash2 className="w-3.5 h-3.5" /> Clear</button>}
+      {onSample && <button type="button" onClick={onSample} className="px-2.5 py-1 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer rounded">Sample</button>}
+      {onClear && <button type="button" onClick={onClear} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer rounded"><Trash2 className="w-3.5 h-3.5" /> Clear</button>}
       {onCopy && (
-        <button type="button" onClick={onCopy} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer rounded">
+        <button type="button" onClick={onCopy} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer rounded">
           {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}<span>{copied ? 'Copied' : 'Copy'}</span>
         </button>
       )}
-      {onDownload && <button type="button" onClick={onDownload} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer rounded"><Download className="w-3.5 h-3.5" /> Download</button>}
+      {onDownload && <button type="button" onClick={onDownload} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer rounded"><Download className="w-3.5 h-3.5" /> Download</button>}
     </div>
   );
 }
@@ -67,21 +67,21 @@ function LoremTool() {
   }, [output, setStatusText]);
 
   return (
-    <div className="jk-surface p-4 space-y-4">
+    <div className="fz-surface p-4 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <select value={unit} onChange={(e) => setUnit(e.target.value as LoremUnit)} className="jk-select" aria-label="Unit">
+          <select value={unit} onChange={(e) => setUnit(e.target.value as LoremUnit)} className="fz-select" aria-label="Unit">
             <option value="paragraphs">Paragraphs</option>
             <option value="sentences">Sentences</option>
             <option value="words">Words</option>
           </select>
-          <input type="number" min={1} max={200} value={count} onChange={(e) => setCount(Math.max(1, Math.min(200, Number(e.target.value) || 1)))} className="jk-input w-24 font-mono-jk" aria-label="Count" />
+          <input type="number" min={1} max={200} value={count} onChange={(e) => setCount(Math.max(1, Math.min(200, Number(e.target.value) || 1)))} className="fz-input w-24 font-mono-fz" aria-label="Count" />
           <label className="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer"><input type="checkbox" checked={classic} onChange={(e) => setClassic(e.target.checked)} /><span>Start with "Lorem ipsum"</span></label>
-          <button type="button" onClick={() => setNonce((n) => n + 1)} className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer rounded"><RefreshCw className="w-3.5 h-3.5" /> Regenerate</button>
+          <button type="button" onClick={() => setNonce((n) => n + 1)} className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-extrabold bg-[var(--surface)] fz-tactile-sm cursor-pointer rounded"><RefreshCw className="w-3.5 h-3.5" /> Regenerate</button>
         </div>
         <ActionBar copied={copied} onCopy={() => void copy(output)} onDownload={() => downloadTextOrBytes('lorem-ipsum.txt', output)} />
       </div>
-      <textarea readOnly value={output} rows={12} aria-label="Generated Lorem Ipsum" className="jk-input font-mono-jk text-sm leading-relaxed" />
+      <textarea readOnly value={output} rows={12} aria-label="Generated Lorem Ipsum" className="fz-input font-mono-fz text-sm leading-relaxed" />
     </div>
   );
 }
@@ -106,43 +106,43 @@ function DiffTool({ slug, initialFile, onClearInitialFile }: { slug: string; ini
 
   return (
     <div className="space-y-4">
-      <div className="jk-surface p-3 flex flex-wrap items-center justify-between gap-2">
+      <div className="fz-surface p-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <select value={mode} onChange={(e) => setMode(e.target.value as DiffMode)} className="jk-select" aria-label="Diff granularity">
+          <select value={mode} onChange={(e) => setMode(e.target.value as DiffMode)} className="fz-select" aria-label="Diff granularity">
             <option value="lines">Line Diff</option>
             <option value="words">Word Diff</option>
             <option value="chars">Char Diff</option>
           </select>
           {isMd && (
-            <div className="inline-flex border-2 border-[var(--ink)] rounded overflow-hidden">
+            <div className="inline-flex border border-[var(--line)] rounded overflow-hidden">
               <button type="button" onClick={() => setView('diff')} className={`px-2.5 py-1 text-xs font-extrabold cursor-pointer ${view === 'diff' ? 'bg-[var(--ink)] text-[var(--surface)]' : ''}`}>Source Diff</button>
               <button type="button" onClick={() => setView('preview')} className={`px-2.5 py-1 text-xs font-extrabold cursor-pointer ${view === 'preview' ? 'bg-[var(--ink)] text-[var(--surface)]' : ''}`}>Rendered HTML</button>
             </div>
           )}
-          <span className="jk-pill jk-pill-mint">+{diffRes.addedCount}</span>
-          <span className="jk-pill bg-[var(--accent-coral)] text-[#111111]">-{diffRes.removedCount}</span>
+          <span className="fz-pill fz-pill-mint">+{diffRes.addedCount}</span>
+          <span className="fz-pill bg-[var(--accent-coral)] text-[#111111]">-{diffRes.removedCount}</span>
         </div>
         <ActionBar copied={copied} onCopy={() => void copy(diffRes.patch)} onDownload={() => downloadTextOrBytes('changes.patch', diffRes.patch)} onClear={() => { setBefore(''); setAfter(''); }} />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div className="jk-surface p-3 space-y-1.5">
-          <div className="font-mono-jk text-xs font-extrabold uppercase">Before (Original)</div>
-          <textarea value={before} onChange={(e) => setBefore(e.target.value)} rows={10} aria-label="Before text" className="jk-input font-mono-jk text-xs" />
+        <div className="fz-surface p-3 space-y-1.5">
+          <div className="font-mono-fz text-xs font-extrabold">Before (Original)</div>
+          <textarea value={before} onChange={(e) => setBefore(e.target.value)} rows={10} aria-label="Before text" className="fz-input font-mono-fz text-xs" />
         </div>
-        <div className="jk-surface p-3 space-y-1.5">
-          <div className="font-mono-jk text-xs font-extrabold uppercase">After (Modified)</div>
-          <textarea value={after} onChange={(e) => setAfter(e.target.value)} rows={10} aria-label="After text" className="jk-input font-mono-jk text-xs" />
+        <div className="fz-surface p-3 space-y-1.5">
+          <div className="font-mono-fz text-xs font-extrabold">After (Modified)</div>
+          <textarea value={after} onChange={(e) => setAfter(e.target.value)} rows={10} aria-label="After text" className="fz-input font-mono-fz text-xs" />
         </div>
       </div>
 
       {isMd && view === 'preview' && 'beforeHtml' in diffRes ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div className="jk-surface p-4 prose max-w-none text-sm" dangerouslySetInnerHTML={{ __html: (diffRes as MarkdownDiffResult).beforeHtml }} />
-          <div className="jk-surface p-4 prose max-w-none text-sm" dangerouslySetInnerHTML={{ __html: (diffRes as MarkdownDiffResult).afterHtml }} />
+          <div className="fz-surface p-4 prose max-w-none text-sm" dangerouslySetInnerHTML={{ __html: (diffRes as MarkdownDiffResult).beforeHtml }} />
+          <div className="fz-surface p-4 prose max-w-none text-sm" dangerouslySetInnerHTML={{ __html: (diffRes as MarkdownDiffResult).afterHtml }} />
         </div>
       ) : (
-        <div className="jk-surface p-4 font-mono-jk text-xs whitespace-pre-wrap leading-relaxed" data-testid="diff-output">
+        <div className="fz-surface p-4 font-mono-fz text-xs whitespace-pre-wrap leading-relaxed" data-testid="diff-output">
           {diffRes.parts.map((p, idx) => (
             <span key={idx} className={p.added ? 'bg-emerald-200 dark:bg-emerald-900/70 text-[#111111] dark:text-emerald-100' : p.removed ? 'bg-rose-200 dark:bg-rose-900/70 text-[#111111] dark:text-rose-100 line-through' : ''}>
               {p.value}
@@ -197,7 +197,7 @@ function MarkdownSuiteTool({ slug, initialFile, onClearInitialFile }: { slug: st
 
   return (
     <div className="space-y-3">
-      <div className="jk-surface p-3 flex flex-wrap items-center justify-between gap-2">
+      <div className="fz-surface p-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           {(slug === 'markdown-editor' || slug === 'markdown-preview' || slug === 'markdown-to-html') && (
             <>
@@ -208,17 +208,17 @@ function MarkdownSuiteTool({ slug, initialFile, onClearInitialFile }: { slug: st
           {slug === 'markdown-editor' && (
             <div className="flex flex-wrap gap-1">
               {[{ l: 'H2', v: '\n## Heading\n' }, { l: 'Bold', v: '**bold**' }, { l: 'Link', v: '[label](https://example.com)' }, { l: 'Math', v: '$x^2$' }].map((b) => (
-                <button key={b.l} type="button" onClick={() => setInput((s) => `${s}${b.v}`)} className="px-2 py-0.5 font-mono-jk text-xs font-bold bg-[var(--bg-subtle)] border border-[var(--ink)] rounded cursor-pointer">{b.l}</button>
+                <button key={b.l} type="button" onClick={() => setInput((s) => `${s}${b.v}`)} className="px-2 py-0.5 font-mono-fz text-xs font-bold bg-[var(--bg-subtle)] border border-[var(--line)] rounded cursor-pointer">{b.l}</button>
               ))}
             </div>
           )}
           {slug === 'html-to-markdown' && (
             <>
-              <select value={headingStyle} onChange={(e) => setHeadingStyle(e.target.value as 'atx' | 'setext')} className="jk-select" aria-label="Heading style">
+              <select value={headingStyle} onChange={(e) => setHeadingStyle(e.target.value as 'atx' | 'setext')} className="fz-select" aria-label="Heading style">
                 <option value="atx">ATX (# Heading)</option>
                 <option value="setext">Setext (Underline)</option>
               </select>
-              <select value={bulletMarker} onChange={(e) => setBulletMarker(e.target.value as '-' | '*')} className="jk-select" aria-label="Bullet marker">
+              <select value={bulletMarker} onChange={(e) => setBulletMarker(e.target.value as '-' | '*')} className="fz-select" aria-label="Bullet marker">
                 <option value="-">Dash (-)</option>
                 <option value="*">Asterisk (*)</option>
               </select>
@@ -226,17 +226,17 @@ function MarkdownSuiteTool({ slug, initialFile, onClearInitialFile }: { slug: st
           )}
           {slug === 'markdown-toc' && (
             <>
-              <select value={minDepth} onChange={(e) => setMinDepth(Number(e.target.value))} className="jk-select" aria-label="Min heading level">
+              <select value={minDepth} onChange={(e) => setMinDepth(Number(e.target.value))} className="fz-select" aria-label="Min heading level">
                 {[1, 2, 3].map((d) => <option key={d} value={d}>Min H{d}</option>)}
               </select>
-              <select value={maxDepth} onChange={(e) => setMaxDepth(Number(e.target.value))} className="jk-select" aria-label="Max heading level">
+              <select value={maxDepth} onChange={(e) => setMaxDepth(Number(e.target.value))} className="fz-select" aria-label="Max heading level">
                 {[2, 3, 4, 5, 6].map((d) => <option key={d} value={d}>Max H{d}</option>)}
               </select>
               <label className="inline-flex items-center gap-1 text-xs font-bold cursor-pointer"><input type="checkbox" checked={orderedToc} onChange={(e) => setOrderedToc(e.target.checked)} /> Numbered</label>
             </>
           )}
           {slug === 'markdown-link-extractor' && (
-            <input type="search" value={linkFilter} onChange={(e) => setLinkFilter(e.target.value)} placeholder="Filter links..." className="jk-input w-48 py-1 text-xs" aria-label="Filter links" />
+            <input type="search" value={linkFilter} onChange={(e) => setLinkFilter(e.target.value)} placeholder="Filter links..." className="fz-input w-48 py-1 text-xs" aria-label="Filter links" />
           )}
         </div>
         <ActionBar
@@ -250,29 +250,29 @@ function MarkdownSuiteTool({ slug, initialFile, onClearInitialFile }: { slug: st
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <div className="jk-surface p-3 space-y-1.5">
-          <div className="font-mono-jk text-xs font-extrabold uppercase">{slug === 'html-to-markdown' ? 'HTML Input' : 'Markdown Input'}</div>
-          <textarea value={input} onChange={(e) => setInput(e.target.value)} rows={16} aria-label="Source input" className="jk-input font-mono-jk text-xs leading-relaxed" />
+        <div className="fz-surface p-3 space-y-1.5">
+          <div className="font-mono-fz text-xs font-extrabold">{slug === 'html-to-markdown' ? 'HTML Input' : 'Markdown Input'}</div>
+          <textarea value={input} onChange={(e) => setInput(e.target.value)} rows={16} aria-label="Source input" className="fz-input font-mono-fz text-xs leading-relaxed" />
         </div>
-        <div className="jk-surface p-3 space-y-1.5 overflow-auto max-h-[460px]">
-          <div className="font-mono-jk text-xs font-extrabold uppercase">
+        <div className="fz-surface p-3 space-y-1.5 overflow-auto max-h-[460px]">
+          <div className="font-mono-fz text-xs font-extrabold">
             {slug === 'markdown-editor' || slug === 'markdown-preview' ? 'Sanitized Live Preview'
               : slug === 'markdown-link-extractor' ? `Extracted Links (${filteredLinks.length})` : 'Output'}
           </div>
           {slug === 'markdown-editor' || slug === 'markdown-preview' ? (
-            <div data-testid="markdown-preview-pane" className="p-3 bg-[var(--surface-raised)] border border-[var(--ink)] rounded text-sm space-y-2 leading-relaxed" dangerouslySetInnerHTML={{ __html: sanitizedHtml }} />
+            <div data-testid="markdown-preview-pane" className="p-3 bg-[var(--surface-raised)] border border-[var(--line)] rounded text-sm space-y-2 leading-relaxed" dangerouslySetInnerHTML={{ __html: sanitizedHtml }} />
           ) : slug === 'markdown-link-extractor' ? (
             <div className="overflow-auto">
-              <table className="w-full text-xs font-mono-jk border-collapse">
+              <table className="w-full text-xs font-mono-fz border-collapse">
                 <thead>
-                  <tr className="border-b-2 border-[var(--ink)] text-start">
+                  <tr className="border-b-2 border-[var(--line)] text-start">
                     <th className="py-1 px-2 text-start">Type</th><th className="py-1 px-2 text-start">Text</th><th className="py-1 px-2 text-start">URL</th><th className="py-1 px-2 text-start">Line</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredLinks.map((l, idx) => (
-                    <tr key={`${l.line}-${idx}`} className="border-b border-[var(--ink)]/20">
-                      <td className="py-1 px-2 uppercase font-bold">{l.type}</td>
+                    <tr key={`${l.line}-${idx}`} className="border-b border-[var(--line)]/20">
+                      <td className="py-1 px-2 font-bold">{l.type}</td>
                       <td className="py-1 px-2">{l.text}</td>
                       <td className="py-1 px-2 break-all">{l.url}</td>
                       <td className="py-1 px-2">{l.line}</td>
@@ -282,7 +282,7 @@ function MarkdownSuiteTool({ slug, initialFile, onClearInitialFile }: { slug: st
               </table>
             </div>
           ) : (
-            <textarea readOnly value={primaryOutput} rows={16} aria-label="Converted output" className="jk-input font-mono-jk text-xs leading-relaxed" />
+            <textarea readOnly value={primaryOutput} rows={16} aria-label="Converted output" className="fz-input font-mono-fz text-xs leading-relaxed" />
           )}
         </div>
       </div>
@@ -364,12 +364,12 @@ function LineOpsTool({ slug, initialFile, onClearInitialFile }: { slug: string; 
 
   return (
     <div className="space-y-3">
-      <div className="jk-surface p-3 flex flex-wrap items-center justify-between gap-2">
+      <div className="fz-surface p-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           {slug === 'find-replace' && (
             <>
-              <input value={findQuery} onChange={(e) => setFindQuery(e.target.value)} placeholder="Find..." className="jk-input w-36 py-1 font-mono-jk text-xs" aria-label="Find query" />
-              <input value={replaceWith} onChange={(e) => setReplaceWith(e.target.value)} placeholder="Replace..." className="jk-input w-36 py-1 font-mono-jk text-xs" aria-label="Replacement text" />
+              <input value={findQuery} onChange={(e) => setFindQuery(e.target.value)} placeholder="Find..." className="fz-input w-36 py-1 font-mono-fz text-xs" aria-label="Find query" />
+              <input value={replaceWith} onChange={(e) => setReplaceWith(e.target.value)} placeholder="Replace..." className="fz-input w-36 py-1 font-mono-fz text-xs" aria-label="Replacement text" />
               <label className="inline-flex items-center gap-1 text-xs font-bold cursor-pointer"><input type="checkbox" checked={useRegex} onChange={(e) => setUseRegex(e.target.checked)} /> Regex</label>
               <label className="inline-flex items-center gap-1 text-xs font-bold cursor-pointer"><input type="checkbox" checked={caseSensitive} onChange={(e) => setCaseSensitive(e.target.checked)} /> Case</label>
               <label className="inline-flex items-center gap-1 text-xs font-bold cursor-pointer"><input type="checkbox" checked={wholeWord} onChange={(e) => setWholeWord(e.target.checked)} /> Whole word</label>
@@ -377,8 +377,8 @@ function LineOpsTool({ slug, initialFile, onClearInitialFile }: { slug: string; 
           )}
           {slug === 'line-numbers' && (
             <>
-              <input type="number" value={startAt} onChange={(e) => setStartAt(Number(e.target.value) || 1)} className="jk-input w-20 py-1 font-mono-jk text-xs" aria-label="Start number" />
-              <select value={separator} onChange={(e) => setSeparator(e.target.value)} className="jk-select" aria-label="Number separator">
+              <input type="number" value={startAt} onChange={(e) => setStartAt(Number(e.target.value) || 1)} className="fz-input w-20 py-1 font-mono-fz text-xs" aria-label="Start number" />
+              <select value={separator} onChange={(e) => setSeparator(e.target.value)} className="fz-select" aria-label="Number separator">
                 <option value=". ">1. Line</option><option value=": ">1: Line</option><option value=" | ">1 | Line</option><option value={'\t'}>Tab</option>
               </select>
               <label className="inline-flex items-center gap-1 text-xs font-bold cursor-pointer"><input type="checkbox" checked={padZero} onChange={(e) => setPadZero(e.target.checked)} /> Pad 0</label>
@@ -387,7 +387,7 @@ function LineOpsTool({ slug, initialFile, onClearInitialFile }: { slug: string; 
           )}
           {slug === 'sort-lines' && (
             <>
-              <select value={sortMode} onChange={(e) => setSortMode(e.target.value as SortLinesMode)} className="jk-select" aria-label="Sort mode">
+              <select value={sortMode} onChange={(e) => setSortMode(e.target.value as SortLinesMode)} className="fz-select" aria-label="Sort mode">
                 <option value="alpha">Alphabetical</option><option value="natural">Natural (1, 2, 10)</option><option value="numeric">Numeric</option><option value="length">Line Length</option>
               </select>
               <label className="inline-flex items-center gap-1 text-xs font-bold cursor-pointer"><input type="checkbox" checked={descending} onChange={(e) => setDescending(e.target.checked)} /> Descending</label>
@@ -399,16 +399,16 @@ function LineOpsTool({ slug, initialFile, onClearInitialFile }: { slug: string; 
             <label className="inline-flex items-center gap-1 text-xs font-bold cursor-pointer"><input type="checkbox" checked={caseSensitive} onChange={(e) => setCaseSensitive(e.target.checked)} /> Case sensitive</label>
           )}
           {slug === 'shuffle-lines' && (
-            <button type="button" onClick={() => setShuffleNonce((n) => n + 1)} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer rounded"><Shuffle className="w-3.5 h-3.5" /> Reshuffle</button>
+            <button type="button" onClick={() => setShuffleNonce((n) => n + 1)} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-extrabold bg-[var(--surface)] fz-tactile-sm cursor-pointer rounded"><Shuffle className="w-3.5 h-3.5" /> Reshuffle</button>
           )}
           {slug === 'trim-whitespace' && (
-            <select value={trimMode} onChange={(e) => setTrimMode(e.target.value as TrimMode)} className="jk-select" aria-label="Trim mode">
+            <select value={trimMode} onChange={(e) => setTrimMode(e.target.value as TrimMode)} className="fz-select" aria-label="Trim mode">
               <option value="all-lines">All Lines</option><option value="start">Leading Only</option><option value="end">Trailing Only</option>
             </select>
           )}
           {slug === 'smart-quotes' && (
             <>
-              <select value={quoteDir} onChange={(e) => setQuoteDir(e.target.value as 'smart' | 'straight')} className="jk-select" aria-label="Quote direction">
+              <select value={quoteDir} onChange={(e) => setQuoteDir(e.target.value as 'smart' | 'straight')} className="fz-select" aria-label="Quote direction">
                 <option value="smart">Straight → Curly</option><option value="straight">Curly → Straight</option>
               </select>
               <label className="inline-flex items-center gap-1 text-xs font-bold cursor-pointer"><input type="checkbox" checked={convertDashes} onChange={(e) => setConvertDashes(e.target.checked)} /> Dashes</label>
@@ -417,21 +417,21 @@ function LineOpsTool({ slug, initialFile, onClearInitialFile }: { slug: string; 
           {slug === 'strip-html-tags' && <label className="inline-flex items-center gap-1 text-xs font-bold cursor-pointer"><input type="checkbox" checked={preserveBreaks} onChange={(e) => setPreserveBreaks(e.target.checked)} /> Preserve line breaks</label>}
           {(slug === 'remove-extra-spaces' || slug === 'text-cleaner') && <label className="inline-flex items-center gap-1 text-xs font-bold cursor-pointer"><input type="checkbox" checked={collapseBlankLines} onChange={(e) => setCollapseBlankLines(e.target.checked)} /> Collapse blank lines</label>}
           {slug === 'text-cleaner' && <label className="inline-flex items-center gap-1 text-xs font-bold cursor-pointer"><input type="checkbox" checked={stripHtmlInClean} onChange={(e) => setStripHtmlInClean(e.target.checked)} /> Strip HTML</label>}
-          <span className="jk-pill jk-pill-yellow">{computed.note}</span>
+          <span className="fz-pill fz-pill-yellow">{computed.note}</span>
         </div>
         <ActionBar copied={copied} onCopy={() => void copy(computed.output)} onDownload={() => downloadTextOrBytes(`${slug}.txt`, computed.output)} onSample={() => setInput(M33_TOOL_SAMPLES[slug] ?? '')} onClear={() => setInput('')} onUpload={(f) => void f.text().then(setInput)} />
       </div>
 
-      {computed.error && <div role="alert" className="p-2.5 bg-[var(--accent-coral)] text-[#111111] border-2 border-[#111111] rounded text-xs font-extrabold">{computed.error}</div>}
+      {computed.error && <div role="alert" className="p-2.5 bg-[var(--accent-coral)] text-[#111111] border border-[var(--line)] rounded text-xs font-extrabold">{computed.error}</div>}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div className="jk-surface p-3 space-y-1.5">
-          <div className="font-mono-jk text-xs font-extrabold uppercase">Input</div>
-          <textarea value={input} onChange={(e) => setInput(e.target.value)} rows={14} aria-label="Text input" className="jk-input font-mono-jk text-xs leading-relaxed" />
+        <div className="fz-surface p-3 space-y-1.5">
+          <div className="font-mono-fz text-xs font-extrabold">Input</div>
+          <textarea value={input} onChange={(e) => setInput(e.target.value)} rows={14} aria-label="Text input" className="fz-input font-mono-fz text-xs leading-relaxed" />
         </div>
-        <div className="jk-surface p-3 space-y-1.5">
-          <div className="font-mono-jk text-xs font-extrabold uppercase">Output</div>
-          <textarea readOnly value={computed.output} rows={14} aria-label="Text output" className="jk-input font-mono-jk text-xs leading-relaxed" />
+        <div className="fz-surface p-3 space-y-1.5">
+          <div className="font-mono-fz text-xs font-extrabold">Output</div>
+          <textarea readOnly value={computed.output} rows={14} aria-label="Text output" className="fz-input font-mono-fz text-xs leading-relaxed" />
         </div>
       </div>
     </div>
@@ -442,7 +442,7 @@ export default function BatchM33ToolUI(props: ToolComponentProps) {
   const { slug } = props.tool;
   if (slug === 'latex-editor') {
     return (
-      <Suspense fallback={<div className="p-6 jk-surface font-mono-jk text-xs">Loading LaTeX workspace...</div>}>
+      <Suspense fallback={<div className="p-6 fz-surface font-mono-fz text-xs">Loading LaTeX workspace...</div>}>
         <LatexEditorTool {...props} />
       </Suspense>
     );

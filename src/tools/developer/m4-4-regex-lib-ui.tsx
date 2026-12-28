@@ -15,7 +15,7 @@ export function RegexEscapeView() {
   const { setStatusText } = useToolShell();
   const [mode, setMode] = useState<RegexEscapeMode>('escape');
   const [flavor, setFlavor] = useState<RegexEscapeFlavor>('js');
-  const [input, setInput] = useState('https://jellykitsite.github.io/tools/?q=(a+b)*[1.0]$');
+  const [input, setInput] = useState('https://m4roon3d.github.io/fizzbox/tools/?q=(a+b)*[1.0]$');
 
   const output = useMemo(
     () => (mode === 'escape' ? escapeRegexString(input, flavor) : unescapeRegexString(input)),
@@ -28,7 +28,7 @@ export function RegexEscapeView() {
 
   return (
     <div className="max-w-6xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-3">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-3">
         <ActionBtn
           bg="bg-[var(--accent-yellow)]"
           onClick={() => setMode((m) => (m === 'escape' ? 'unescape' : 'escape'))}
@@ -39,7 +39,7 @@ export function RegexEscapeView() {
         {mode === 'escape' && (
           <label className="inline-flex items-center gap-1.5 text-xs font-bold">
             <span>Flavor:</span>
-            <select aria-label="Regex flavor" value={flavor} onChange={(e) => setFlavor(e.target.value as RegexEscapeFlavor)} className="jk-select py-1 text-xs">
+            <select aria-label="Regex flavor" value={flavor} onChange={(e) => setFlavor(e.target.value as RegexEscapeFlavor)} className="fz-select py-1 text-xs">
               <option value="js">JavaScript / RegExp</option>
               <option value="pcre">PCRE / PHP</option>
               <option value="python">Python re</option>
@@ -50,8 +50,8 @@ export function RegexEscapeView() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface flex flex-col overflow-hidden">
-          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase" style={{ borderBlockEnd: 'var(--border)' }}>
+        <div className="fz-surface flex flex-col overflow-hidden">
+          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-fz text-xs font-extrabold" style={{ borderBlockEnd: 'var(--border)' }}>
             {mode === 'escape' ? 'Literal Text' : 'Escaped Regex'}
           </div>
           <textarea
@@ -59,12 +59,12 @@ export function RegexEscapeView() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             rows={8}
-            className="w-full p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
+            className="w-full p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
           />
         </div>
-        <div className="jk-surface flex flex-col overflow-hidden">
+        <div className="fz-surface flex flex-col overflow-hidden">
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between" style={{ borderBlockEnd: 'var(--border)' }}>
-            <span className="font-mono-jk text-xs font-extrabold uppercase">Output</span>
+            <span className="font-mono-fz text-xs font-extrabold">Output</span>
             <CopyButton text={output} />
           </div>
           <textarea
@@ -73,7 +73,7 @@ export function RegexEscapeView() {
             readOnly
             value={output}
             rows={8}
-            className="w-full p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
+            className="w-full p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
           />
         </div>
       </div>
@@ -114,7 +114,7 @@ export function RegexLibraryView() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-4">
-      <div className="p-3 jk-surface flex flex-wrap items-center gap-3">
+      <div className="p-3 fz-surface flex flex-wrap items-center gap-3">
         <div className="relative flex-1 min-w-[220px]">
           <Search className="w-4 h-4 absolute top-1/2 -translate-y-1/2 start-3 text-[var(--ink-muted)]" aria-hidden="true" />
           <input
@@ -123,13 +123,13 @@ export function RegexLibraryView() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search email, url, ipv4, uuid, semver, jwt..."
-            className="jk-input ps-9 py-1.5 text-xs"
+            className="fz-input ps-9 py-1.5 text-xs"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[360px_1fr] gap-4">
-        <div className="jk-surface p-2 space-y-1.5 max-h-[540px] overflow-auto">
+        <div className="fz-surface p-2 space-y-1.5 max-h-[540px] overflow-auto">
           {filtered.map((entry) => (
             <button
               key={entry.id}
@@ -138,37 +138,37 @@ export function RegexLibraryView() {
                 setSelectedId(entry.id);
                 setCustomSample(entry.sample);
               }}
-              className={`w-full text-start p-2.5 cursor-pointer jk-tactile-sm ${
+              className={`w-full text-start p-2.5 cursor-pointer fz-tactile-sm ${
                 entry.id === active.id ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--surface)]'
               }`}
               style={SM_RADIUS}
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-extrabold text-xs">{entry.title}</span>
-                <span className="font-mono-jk text-[10px] uppercase opacity-75">{entry.category}</span>
+                <span className="font-mono-fz text-[10px] opacity-75">{entry.category}</span>
               </div>
               <p className="text-[11px] opacity-80 mt-0.5 line-clamp-1">{entry.description}</p>
             </button>
           ))}
         </div>
 
-        <div className="jk-surface p-4 space-y-4">
+        <div className="fz-surface p-4 space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
-              <span className="jk-pill jk-pill-yellow mb-1.5">{active.category}</span>
+              <span className="fz-pill fz-pill-yellow mb-1.5">{active.category}</span>
               <h2 className="text-base font-extrabold">{active.title}</h2>
               <p className="text-xs text-[var(--ink-muted)] mt-0.5">{active.description}</p>
             </div>
             <CopyButton text={`/${active.pattern}/${active.flags}`} label="Copy /regex/" />
           </div>
 
-          <div className="p-3 bg-[var(--bg-subtle)] font-mono-jk text-xs break-all flex items-center justify-between gap-2" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
+          <div className="p-3 bg-[var(--bg-subtle)] font-mono-fz text-xs break-all flex items-center justify-between gap-2" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
             <span>/{active.pattern}/{active.flags}</span>
             <CopyButton text={active.pattern} label="Copy Pattern" />
           </div>
 
           <div className="space-y-2">
-            <label htmlFor="lib-sample-input" className="text-xs font-extrabold uppercase block">
+            <label htmlFor="lib-sample-input" className="text-xs font-extrabold block">
               Live Test Input ({liveTest.matches.length} matches)
             </label>
             <textarea
@@ -176,12 +176,12 @@ export function RegexLibraryView() {
               value={customSample}
               onChange={(e) => setCustomSample(e.target.value)}
               rows={4}
-              className="jk-input font-mono-jk text-xs"
+              className="fz-input font-mono-fz text-xs"
             />
-            <div data-testid="regex-library-preview" className="p-3 bg-[var(--bg-subtle)] font-mono-jk text-xs whitespace-pre-wrap break-words" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
+            <div data-testid="regex-library-preview" className="p-3 bg-[var(--bg-subtle)] font-mono-fz text-xs whitespace-pre-wrap break-words" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
               {liveTest.segments.map((seg, i) =>
                 seg.isMatch ? (
-                  <mark key={i} className="bg-[var(--accent-mint)] text-[#111111] px-0.5 border border-[#111111] font-bold">
+                  <mark key={i} className="bg-[var(--accent-mint)] text-[#111111] px-0.5 border border-[var(--line)] font-bold">
                     {seg.text}
                   </mark>
                 ) : (

@@ -31,14 +31,14 @@ export function NormalizeAudioTool({ initialFile, onClearInitialFile }: Props) {
       <AudioInputPanel state={loader} />
 
       {loader.buffer && (
-        <div className="jk-surface p-4 space-y-4">
+        <div className="fz-surface p-4 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <label className="block space-y-1 text-xs font-bold">
               <span>Normalization Mode</span>
               <select
                 value={mode}
                 onChange={(e) => setMode(e.target.value as NormalizeMode)}
-                className="jk-select w-full"
+                className="fz-select w-full"
               >
                 <option value="peak">Peak dBFS</option>
                 <option value="rms">RMS Loudness dBFS</option>
@@ -53,7 +53,7 @@ export function NormalizeAudioTool({ initialFile, onClearInitialFile }: Props) {
                 step={0.5}
                 value={targetDb}
                 onChange={(e) => setTargetDb(Number(e.target.value) || -1)}
-                className="jk-input font-mono-jk"
+                className="fz-input font-mono-fz"
               />
             </label>
           </div>
@@ -62,13 +62,13 @@ export function NormalizeAudioTool({ initialFile, onClearInitialFile }: Props) {
             <button
               type="button"
               onClick={() => loader.buffer && setResult(normalizeAudio(loader.buffer, mode, targetDb))}
-              className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               Normalize Audio
             </button>
             {result && (
-              <span className="text-xs font-mono-jk">
+              <span className="text-xs font-mono-fz">
                 Applied Gain: {result.appliedGainDb >= 0 ? '+' : ''}
                 {result.appliedGainDb.toFixed(2)} dB
                 {result.peakLimited ? ' (peaks clamped to 0 dBFS)' : ''}
@@ -103,7 +103,7 @@ export function RemoveSilenceTool({ initialFile, onClearInitialFile }: Props) {
       <AudioInputPanel state={loader} />
 
       {loader.buffer && (
-        <div className="jk-surface p-4 space-y-4">
+        <div className="fz-surface p-4 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <label className="block space-y-1 text-xs font-bold">
               <span>Silence Threshold (dBFS): {thresholdDb} dB</span>
@@ -126,7 +126,7 @@ export function RemoveSilenceTool({ initialFile, onClearInitialFile }: Props) {
                 step={0.05}
                 value={minSilenceSec}
                 onChange={(e) => setMinSilenceSec(Math.max(0.02, Number(e.target.value) || 0.2))}
-                className="jk-input font-mono-jk"
+                className="fz-input font-mono-fz"
               />
             </label>
             <label className="block space-y-1 text-xs font-bold">
@@ -138,7 +138,7 @@ export function RemoveSilenceTool({ initialFile, onClearInitialFile }: Props) {
                 step={0.01}
                 value={paddingSec}
                 onChange={(e) => setPaddingSec(Math.max(0, Number(e.target.value) || 0))}
-                className="jk-input font-mono-jk"
+                className="fz-input font-mono-fz"
               />
             </label>
           </div>
@@ -150,13 +150,13 @@ export function RemoveSilenceTool({ initialFile, onClearInitialFile }: Props) {
                 loader.buffer &&
                 setResult(removeSilence(loader.buffer, thresholdDb, minSilenceSec, paddingSec))
               }
-              className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               Remove Silence
             </button>
             {result && (
-              <span className="text-xs font-mono-jk" data-testid="silence-stats">
+              <span className="text-xs font-mono-fz" data-testid="silence-stats">
                 Removed {result.removedSec.toFixed(2)}s · Kept {result.keptSegments} active segments (
                 {getDurationSec(result.buffer).toFixed(2)}s total)
               </span>
@@ -183,14 +183,14 @@ export function ReverseAudioTool({ initialFile, onClearInitialFile }: Props) {
       <AudioInputPanel state={loader} />
 
       {loader.buffer && (
-        <div className="jk-surface p-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="fz-surface p-4 flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs text-[var(--ink-muted)] m-0">
             Reverses sample order across all {loader.buffer.channels.length} channel(s) without re-encoding loss.
           </p>
           <button
             type="button"
             onClick={() => loader.buffer && setOutput(reverseAudio(loader.buffer))}
-            className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             Reverse Audio
@@ -213,13 +213,13 @@ export function StereoToMonoTool({ initialFile, onClearInitialFile }: Props) {
       <AudioInputPanel state={loader} />
 
       {loader.buffer && (
-        <div className="jk-surface p-4 space-y-4">
+        <div className="fz-surface p-4 space-y-4">
           <label className="block space-y-1 text-xs font-bold max-w-sm">
             <span>Downmix Channel Mode</span>
             <select
               value={mode}
               onChange={(e) => setMode(e.target.value as MonoMixMode)}
-              className="jk-select w-full"
+              className="fz-select w-full"
             >
               <option value="mix">L + R Mix (Average)</option>
               <option value="left">Left Channel Only</option>
@@ -231,7 +231,7 @@ export function StereoToMonoTool({ initialFile, onClearInitialFile }: Props) {
           <button
             type="button"
             onClick={() => loader.buffer && setOutput(stereoToMono(loader.buffer, mode))}
-            className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             Convert to Mono

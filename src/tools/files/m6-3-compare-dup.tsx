@@ -94,8 +94,8 @@ export function FileCompareTool({ initialFile, onClearInitialFile }: { initialFi
   }, [mode, textDiff, binResult, setStatusText]);
 
   const loadSamples = () => {
-    const a = new File(['{\n  "name": "jellykit",\n  "version": 1,\n  "offline": true\n}\n'], 'config-v1.json', { type: 'application/json' });
-    const b = new File(['{\n  "name": "jellykit",\n  "version": 2,\n  "offline": true,\n  "target": "ext"\n}\n'], 'config-v2.json', { type: 'application/json' });
+    const a = new File(['{\n  "name": "fizzbox",\n  "version": 1,\n  "offline": true\n}\n'], 'config-v1.json', { type: 'application/json' });
+    const b = new File(['{\n  "name": "fizzbox",\n  "version": 2,\n  "offline": true,\n  "target": "ext"\n}\n'], 'config-v2.json', { type: 'application/json' });
     void loadIntoSlot('a', a);
     void loadIntoSlot('b', b);
   };
@@ -125,11 +125,11 @@ export function FileCompareTool({ initialFile, onClearInitialFile }: { initialFi
         }}
       />
 
-      <div className="p-4 jk-surface flex flex-wrap items-center gap-2.5">
+      <div className="p-4 fz-surface flex flex-wrap items-center gap-2.5">
         <button
           type="button"
           onClick={() => refA.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -139,7 +139,7 @@ export function FileCompareTool({ initialFile, onClearInitialFile }: { initialFi
         <button
           type="button"
           onClick={() => refB.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -149,14 +149,14 @@ export function FileCompareTool({ initialFile, onClearInitialFile }: { initialFi
         <button
           type="button"
           onClick={loadSamples}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Load Sample Pair</span>
         </button>
 
-        <div className="inline-flex rounded overflow-hidden border border-[var(--ink)] ms-auto">
+        <div className="inline-flex rounded overflow-hidden border border-[var(--line)] ms-auto">
           <button
             type="button"
             onClick={() => setMode('text')}
@@ -177,42 +177,42 @@ export function FileCompareTool({ initialFile, onClearInitialFile }: { initialFi
       {mode === 'text' ? (
         <div className="space-y-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="jk-surface p-3 space-y-1.5">
-              <label htmlFor="compare-text-a" className="font-mono-jk text-xs font-extrabold uppercase">File A Text</label>
+            <div className="fz-surface p-3 space-y-1.5">
+              <label htmlFor="compare-text-a" className="font-mono-fz text-xs font-extrabold">File A Text</label>
               <textarea
                 id="compare-text-a"
                 value={textA}
                 onChange={(e) => setTextA(e.target.value)}
                 rows={7}
                 placeholder="Upload File A or paste text..."
-                className="jk-input p-2 font-mono-jk text-xs"
+                className="fz-input p-2 font-mono-fz text-xs"
               />
             </div>
-            <div className="jk-surface p-3 space-y-1.5">
-              <label htmlFor="compare-text-b" className="font-mono-jk text-xs font-extrabold uppercase">File B Text</label>
+            <div className="fz-surface p-3 space-y-1.5">
+              <label htmlFor="compare-text-b" className="font-mono-fz text-xs font-extrabold">File B Text</label>
               <textarea
                 id="compare-text-b"
                 value={textB}
                 onChange={(e) => setTextB(e.target.value)}
                 rows={7}
                 placeholder="Upload File B or paste text..."
-                className="jk-input p-2 font-mono-jk text-xs"
+                className="fz-input p-2 font-mono-fz text-xs"
               />
             </div>
           </div>
 
-          <div className="jk-surface overflow-hidden">
+          <div className="fz-surface overflow-hidden">
             <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between" style={{ borderBlockEnd: 'var(--border)' }}>
-              <span className="font-mono-jk text-xs font-extrabold uppercase flex items-center gap-1.5">
+              <span className="font-mono-fz text-xs font-extrabold flex items-center gap-1.5">
                 <FileDiff className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Line-by-Line Diff</span>
               </span>
-              <div className="flex items-center gap-2 font-mono-jk text-xs">
-                <span className="jk-pill jk-pill-mint">+{textDiff.added}</span>
-                <span className="jk-pill bg-[var(--accent-coral)] text-[#111111]">-{textDiff.removed}</span>
+              <div className="flex items-center gap-2 font-mono-fz text-xs">
+                <span className="fz-pill fz-pill-mint">+{textDiff.added}</span>
+                <span className="fz-pill bg-[var(--accent-coral)] text-[#111111]">-{textDiff.removed}</span>
               </div>
             </div>
-            <div data-testid="file-compare-diff" className="max-h-96 overflow-auto font-mono-jk text-xs divide-y divide-[var(--bg-subtle)]">
+            <div data-testid="file-compare-diff" className="max-h-96 overflow-auto font-mono-fz text-xs divide-y divide-[var(--bg-subtle)]">
               {textDiff.lines.map((line, i) => (
                 <div
                   key={i}
@@ -234,7 +234,7 @@ export function FileCompareTool({ initialFile, onClearInitialFile }: { initialFi
           </div>
         </div>
       ) : (
-        <div className="jk-surface p-4 space-y-3">
+        <div className="fz-surface p-4 space-y-3">
           {!fileA || !fileB ? (
             <div className="p-6 text-center text-sm text-[var(--ink-muted)]">
               Select both File A and File B (or click Load Sample Pair) to compare binary slices via <code>File.slice()</code>.
@@ -242,26 +242,26 @@ export function FileCompareTool({ initialFile, onClearInitialFile }: { initialFi
           ) : binResult ? (
             <>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="jk-pill">A: {formatBytes(binResult.sizeA)}</span>
-                <span className="jk-pill">B: {formatBytes(binResult.sizeB)}</span>
-                <span className="jk-pill jk-pill-yellow">{binResult.diffCount} diffs in window</span>
-                <span className="jk-pill jk-pill-mint">{binResult.similarityPct}% match</span>
+                <span className="fz-pill">A: {formatBytes(binResult.sizeA)}</span>
+                <span className="fz-pill">B: {formatBytes(binResult.sizeB)}</span>
+                <span className="fz-pill fz-pill-yellow">{binResult.diffCount} diffs in window</span>
+                <span className="fz-pill fz-pill-mint">{binResult.similarityPct}% match</span>
                 <div className="ms-auto inline-flex items-center gap-1">
                   <button
                     type="button"
                     disabled={offset <= 0}
                     onClick={() => setOffset((p) => Math.max(0, p - windowLen))}
-                    className="p-1.5 bg-[var(--surface)] jk-tactile-sm cursor-pointer disabled:opacity-40"
+                    className="p-1.5 bg-[var(--surface)] fz-tactile-sm cursor-pointer disabled:opacity-40"
                     style={{ borderRadius: 'var(--radius-sm)' }}
                   >
                     <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
-                  <span className="font-mono-jk text-xs px-2">Offset 0x{offset.toString(16).toUpperCase()}</span>
+                  <span className="font-mono-fz text-xs px-2">Offset 0x{offset.toString(16).toUpperCase()}</span>
                   <button
                     type="button"
                     disabled={offset + windowLen >= Math.max(fileA.size, fileB.size)}
                     onClick={() => setOffset((p) => p + windowLen)}
-                    className="p-1.5 bg-[var(--surface)] jk-tactile-sm cursor-pointer disabled:opacity-40"
+                    className="p-1.5 bg-[var(--surface)] fz-tactile-sm cursor-pointer disabled:opacity-40"
                     style={{ borderRadius: 'var(--radius-sm)' }}
                   >
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -274,7 +274,7 @@ export function FileCompareTool({ initialFile, onClearInitialFile }: { initialFi
                 </div>
               ) : (
                 <div className="max-h-80 overflow-auto">
-                  <table className="w-full text-xs font-mono-jk text-start">
+                  <table className="w-full text-xs font-mono-fz text-start">
                     <thead>
                       <tr className="bg-[var(--bg-subtle)]">
                         <th className="p-2 text-start">Offset</th>
@@ -408,11 +408,11 @@ export function DuplicateFilesTool({ initialFile, onClearInitialFile }: { initia
         }}
       />
 
-      <div className="p-4 jk-surface flex flex-wrap items-center gap-2.5">
+      <div className="p-4 fz-surface flex flex-wrap items-center gap-2.5">
         <button
           type="button"
           onClick={() => filesRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -422,7 +422,7 @@ export function DuplicateFilesTool({ initialFile, onClearInitialFile }: { initia
         <button
           type="button"
           onClick={() => folderRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FolderUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -432,7 +432,7 @@ export function DuplicateFilesTool({ initialFile, onClearInitialFile }: { initia
         <button
           type="button"
           onClick={loadSampleDuplicates}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -443,7 +443,7 @@ export function DuplicateFilesTool({ initialFile, onClearInitialFile }: { initia
           type="button"
           disabled={entries.length === 0}
           onClick={() => setEntries([])}
-          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer disabled:opacity-45"
+          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer disabled:opacity-45"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -455,7 +455,7 @@ export function DuplicateFilesTool({ initialFile, onClearInitialFile }: { initia
             <button
               type="button"
               onClick={downloadReportJson}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -464,7 +464,7 @@ export function DuplicateFilesTool({ initialFile, onClearInitialFile }: { initia
             <button
               type="button"
               onClick={() => void downloadUniqueZip()}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <CopyCheck className="w-3.5 h-3.5" aria-hidden="true" />
@@ -475,34 +475,34 @@ export function DuplicateFilesTool({ initialFile, onClearInitialFile }: { initia
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="p-3 jk-surface">
-          <div className="font-mono-jk text-[11px] text-[var(--ink-muted)] uppercase">Scanned Files</div>
+        <div className="p-3 fz-surface">
+          <div className="font-mono-fz text-[11px] text-[var(--ink-muted)]">Scanned Files</div>
           <div className="text-xl font-extrabold">{analysis.totalFiles}</div>
         </div>
-        <div className="p-3 jk-surface">
-          <div className="font-mono-jk text-[11px] text-[var(--ink-muted)] uppercase">Unique Files</div>
+        <div className="p-3 fz-surface">
+          <div className="font-mono-fz text-[11px] text-[var(--ink-muted)]">Unique Files</div>
           <div className="text-xl font-extrabold">{analysis.uniqueCount}</div>
         </div>
-        <div className="p-3 jk-surface">
-          <div className="font-mono-jk text-[11px] text-[var(--ink-muted)] uppercase">Duplicate Sets</div>
+        <div className="p-3 fz-surface">
+          <div className="font-mono-fz text-[11px] text-[var(--ink-muted)]">Duplicate Sets</div>
           <div className="text-xl font-extrabold">{analysis.duplicateGroups.length}</div>
         </div>
-        <div className="p-3 jk-surface">
-          <div className="font-mono-jk text-[11px] text-[var(--ink-muted)] uppercase">Reclaimable</div>
+        <div className="p-3 fz-surface">
+          <div className="font-mono-fz text-[11px] text-[var(--ink-muted)]">Reclaimable</div>
           <div className="text-xl font-extrabold">{formatBytes(analysis.reclaimableBytes)}</div>
         </div>
       </div>
 
       <div data-testid="duplicate-groups" className="space-y-3">
         {analysis.duplicateGroups.map((group) => (
-          <div key={group.hash} className="p-4 jk-surface space-y-2">
+          <div key={group.hash} className="p-4 fz-surface space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-2" style={{ borderBlockEnd: 'var(--border)' }}>
-              <span className="font-mono-jk text-xs font-extrabold">SHA-256: {group.hash.slice(0, 20)}...</span>
-              <span className="jk-pill jk-pill-yellow">
+              <span className="font-mono-fz text-xs font-extrabold">SHA-256: {group.hash.slice(0, 20)}...</span>
+              <span className="fz-pill fz-pill-yellow">
                 {group.files.length} copies · {formatBytes(group.wastedBytes)} wasted
               </span>
             </div>
-            <ul className="space-y-1 font-mono-jk text-xs">
+            <ul className="space-y-1 font-mono-fz text-xs">
               {group.files.map((f, idx) => (
                 <li key={f.id} className="flex items-center justify-between gap-2 px-2 py-1 bg-[var(--bg-subtle)] rounded">
                   <span className="truncate">{f.path}</span>

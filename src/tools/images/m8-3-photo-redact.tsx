@@ -55,7 +55,7 @@ export function PhotoEditorTool({
   const [mode, setMode] = useState<'adjust' | 'brush' | 'text' | 'crop'>('adjust');
   const [brushColor, setBrushColor] = useState('#ff5c8a');
   const [brushSize, setBrushSize] = useState(8);
-  const [draftText, setDraftText] = useState('Jellykit Note');
+  const [draftText, setDraftText] = useState('fizzbox Note');
   const [textColor, setTextColor] = useState('#111111');
   const [textBg, setTextBg] = useState('#ffd84d');
   const [textSize, setTextSize] = useState(32);
@@ -179,7 +179,7 @@ export function PhotoEditorTool({
               onClick={handleUndo}
               disabled={history.length === 0}
               aria-label="Undo"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer disabled:opacity-40"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer disabled:opacity-40"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <Undo2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -190,7 +190,7 @@ export function PhotoEditorTool({
               onClick={handleRedo}
               disabled={redoStack.length === 0}
               aria-label="Redo"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer disabled:opacity-40"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer disabled:opacity-40"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <Redo2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -210,26 +210,26 @@ export function PhotoEditorTool({
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-4">
           <div
             data-testid="photo-editor-stage"
-            className="p-4 bg-[var(--bg-subtle)] jk-surface flex items-center justify-center min-h-[360px]"
+            className="p-4 bg-[var(--bg-subtle)] fz-surface flex items-center justify-center min-h-[360px]"
           >
             <canvas
               ref={previewCanvasRef}
               onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}
               onPointerUp={onPointerUp}
-              className="max-w-full max-h-[540px] object-contain border-2 border-[#111111] bg-white"
+              className="max-w-full max-h-[540px] object-contain border border-[var(--line)] bg-white"
               style={{ cursor: mode === 'brush' ? 'crosshair' : mode === 'text' ? 'text' : 'default' }}
             />
           </div>
 
-          <aside className="p-4 bg-[var(--surface)] jk-surface space-y-4">
+          <aside className="p-4 bg-[var(--surface)] fz-surface space-y-4">
             <div className="grid grid-cols-4 gap-1.5">
               {(['adjust', 'crop', 'brush', 'text'] as const).map((tab) => (
                 <button
                   key={tab}
                   type="button"
                   onClick={() => setMode(tab)}
-                  className={`py-1.5 text-xs font-extrabold uppercase cursor-pointer ${
+                  className={`py-1.5 text-xs font-extrabold cursor-pointer ${
                     mode === tab ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--bg-subtle)]'
                   }`}
                   style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}
@@ -319,7 +319,7 @@ export function PhotoEditorTool({
                         texts
                       )
                     }
-                    className="inline-flex items-center justify-center gap-1 py-1.5 font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1 py-1.5 font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer"
                     style={{ borderRadius: 'var(--radius-sm)' }}
                   >
                     <RotateCw className="w-3.5 h-3.5" aria-hidden="true" /> 90°
@@ -327,7 +327,7 @@ export function PhotoEditorTool({
                   <button
                     type="button"
                     onClick={() => pushHistory({ ...adj, flipH: !adj.flipH }, strokes, texts)}
-                    className="inline-flex items-center justify-center gap-1 py-1.5 font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1 py-1.5 font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer"
                     style={{ borderRadius: 'var(--radius-sm)' }}
                   >
                     <FlipHorizontal className="w-3.5 h-3.5" aria-hidden="true" /> Flip H
@@ -335,7 +335,7 @@ export function PhotoEditorTool({
                   <button
                     type="button"
                     onClick={() => pushHistory({ ...adj, flipV: !adj.flipV }, strokes, texts)}
-                    className="inline-flex items-center justify-center gap-1 py-1.5 font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1 py-1.5 font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer"
                     style={{ borderRadius: 'var(--radius-sm)' }}
                   >
                     <FlipVertical className="w-3.5 h-3.5" aria-hidden="true" /> Flip V
@@ -352,7 +352,7 @@ export function PhotoEditorTool({
                     onClick={() =>
                       pushHistory({ ...adj, crop: { x: 0, y: 0, w: 1, h: 1 } }, strokes, texts)
                     }
-                    className="py-1.5 font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
+                    className="py-1.5 font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer"
                     style={{ borderRadius: 'var(--radius-sm)' }}
                   >
                     Full (Reset)
@@ -362,7 +362,7 @@ export function PhotoEditorTool({
                     onClick={() =>
                       pushHistory({ ...adj, crop: { x: 0.1, y: 0.1, w: 0.8, h: 0.8 } }, strokes, texts)
                     }
-                    className="py-1.5 font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
+                    className="py-1.5 font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer"
                     style={{ borderRadius: 'var(--radius-sm)' }}
                   >
                     Center 80%
@@ -370,7 +370,7 @@ export function PhotoEditorTool({
                 </div>
                 {(['x', 'y', 'w', 'h'] as const).map((field) => (
                   <label key={field} className="block space-y-1">
-                    <span className="font-bold uppercase">
+                    <span className="font-bold">
                       Crop {field}: {Math.round(adj.crop[field] * 100)}%
                     </span>
                     <input
@@ -421,7 +421,7 @@ export function PhotoEditorTool({
                   type="text"
                   value={draftText}
                   onChange={(e) => setDraftText(e.target.value)}
-                  className="jk-input text-xs"
+                  className="fz-input text-xs"
                 />
                 <div className="flex items-center justify-between gap-2">
                   <label className="flex items-center gap-1.5 font-bold">
@@ -450,7 +450,7 @@ export function PhotoEditorTool({
             <button
               type="button"
               onClick={() => pushHistory(DEFAULT_PHOTO_ADJUSTMENTS, [], [])}
-              className="w-full py-1.5 text-xs font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
+              className="w-full py-1.5 text-xs font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               Reset All Edits

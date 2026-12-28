@@ -127,14 +127,14 @@ export function ImageConvertTool({
         }}
       />
 
-      <div className="p-4 jk-surface flex flex-wrap items-center gap-4">
+      <div className="p-4 fz-surface flex flex-wrap items-center gap-4">
         <label className="inline-flex items-center gap-2 text-xs font-bold">
           <span>Output Format:</span>
           <select
             aria-label="Output format"
             value={targetFormat}
             onChange={(e) => setTargetFormat(e.target.value as typeof targetFormat)}
-            className="jk-select text-xs"
+            className="fz-select text-xs"
           >
             <option value="png">PNG (Lossless)</option>
             <option value="jpg">JPG (JPEG)</option>
@@ -166,7 +166,7 @@ export function ImageConvertTool({
               aria-label="Background fill color"
               value={bgColor}
               onChange={(e) => setBgColor(e.target.value)}
-              className="w-8 h-7 border border-[var(--ink)] rounded cursor-pointer"
+              className="w-8 h-7 border border-[var(--line)] rounded cursor-pointer"
             />
           </label>
         )}
@@ -175,7 +175,7 @@ export function ImageConvertTool({
           type="button"
           disabled={!image || busy || loading}
           onClick={() => void runConvert()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-45"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-45"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -186,7 +186,7 @@ export function ImageConvertTool({
           <button
             type="button"
             onClick={() => triggerDownloadBytes(result.bytes, result.filename, result.mime)}
-            className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -196,19 +196,19 @@ export function ImageConvertTool({
       </div>
 
       {error && (
-        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border-2 border-[#111111]">
+        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border border-[var(--line)]">
           {error}
         </div>
       )}
 
       <div data-testid="convert-result" className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="jk-surface p-4 space-y-2">
-          <div className="flex items-center justify-between font-mono-jk text-xs font-bold">
+        <div className="fz-surface p-4 space-y-2">
+          <div className="flex items-center justify-between font-mono-fz text-xs font-bold">
             <span>ORIGINAL</span>
             <span>{image ? `${image.header.format} · ${formatBytes(image.bytes.length)}` : 'Waiting for image'}</span>
           </div>
           <div
-            className="min-h-[220px] flex items-center justify-center rounded border-2 border-[var(--ink)] overflow-hidden p-2"
+            className="min-h-[220px] flex items-center justify-center rounded border border-[var(--line)] overflow-hidden p-2"
             style={CHECKERBOARD_STYLE}
           >
             {image ? (
@@ -225,8 +225,8 @@ export function ImageConvertTool({
           </div>
         </div>
 
-        <div className="jk-surface p-4 space-y-2">
-          <div className="flex items-center justify-between font-mono-jk text-xs font-bold">
+        <div className="fz-surface p-4 space-y-2">
+          <div className="flex items-center justify-between font-mono-fz text-xs font-bold">
             <span>CONVERTED OUTPUT</span>
             <span>
               {result && image
@@ -235,7 +235,7 @@ export function ImageConvertTool({
             </span>
           </div>
           <div
-            className="min-h-[220px] flex items-center justify-center rounded border-2 border-[var(--ink)] overflow-hidden p-2"
+            className="min-h-[220px] flex items-center justify-center rounded border border-[var(--line)] overflow-hidden p-2"
             style={CHECKERBOARD_STYLE}
           >
             {result ? (
@@ -300,29 +300,29 @@ export function ImageToBase64Tool({
       />
 
       {error && (
-        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border-2 border-[#111111]">
+        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border border-[var(--line)]">
           {error}
         </div>
       )}
 
       {outputs && image ? (
         <div data-testid="base64-outputs" className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div className="jk-surface p-4 space-y-3">
-            <div className="font-mono-jk text-xs font-bold uppercase">Preview &amp; Stats</div>
+          <div className="fz-surface p-4 space-y-3">
+            <div className="font-mono-fz text-xs font-bold">Preview &amp; Stats</div>
             <div
-              className="h-44 flex items-center justify-center rounded border-2 border-[var(--ink)] p-2"
+              className="h-44 flex items-center justify-center rounded border border-[var(--line)] p-2"
               style={CHECKERBOARD_STYLE}
             >
               <img src={outputs.dataUrl} alt={image.file.name} className="max-h-36 max-w-full object-contain" />
             </div>
-            <div className="font-mono-jk text-xs space-y-1 bg-[var(--bg-subtle)] p-2.5 rounded">
+            <div className="font-mono-fz text-xs space-y-1 bg-[var(--bg-subtle)] p-2.5 rounded">
               <div>Binary: {formatBytes(outputs.byteLength)}</div>
               <div>Base64 chars: {outputs.base64Length.toLocaleString()}</div>
               <div>Dimensions: {image.width}×{image.height}</div>
             </div>
           </div>
 
-          <div className="lg:col-span-2 jk-surface p-4 space-y-3">
+          <div className="lg:col-span-2 fz-surface p-4 space-y-3">
             {(
               [
                 { key: 'raw', label: 'Raw Base64', value: outputs.rawBase64 },
@@ -333,11 +333,11 @@ export function ImageToBase64Tool({
             ).map((item) => (
               <div key={item.key} className="space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono-jk text-xs font-extrabold uppercase">{item.label}</span>
+                  <span className="font-mono-fz text-xs font-extrabold">{item.label}</span>
                   <button
                     type="button"
                     onClick={() => void copyValue(item.key, item.value)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
                     style={{ borderRadius: 'var(--radius-sm)' }}
                   >
                     {copiedKey === item.key ? (
@@ -358,14 +358,14 @@ export function ImageToBase64Tool({
                   aria-label={item.label}
                   rows={item.key === 'cssUrl' || item.key === 'htmlImg' ? 2 : 3}
                   value={item.value}
-                  className="jk-input font-mono-jk text-[11px]"
+                  className="fz-input font-mono-fz text-[11px]"
                 />
               </div>
             ))}
           </div>
         </div>
       ) : (
-        <div data-testid="base64-outputs" className="jk-surface p-8 text-center text-xs text-[var(--ink-muted)]">
+        <div data-testid="base64-outputs" className="fz-surface p-8 text-center text-xs text-[var(--ink-muted)]">
           Upload an image or click Load Sample Image to generate Raw Base64, Data URL, CSS, and HTML snippets.
         </div>
       )}
@@ -432,12 +432,12 @@ export function ImageToIcoTool({
         }}
       />
 
-      <div className="p-4 jk-surface flex flex-wrap items-center gap-3">
-        <span className="text-xs font-extrabold uppercase font-mono-jk">Icon Sizes:</span>
+      <div className="p-4 fz-surface flex flex-wrap items-center gap-3">
+        <span className="text-xs font-extrabold font-mono-fz">Icon Sizes:</span>
         {ICO_DEFAULT_SIZES.map((sz) => (
           <label
             key={sz}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold bg-[var(--bg-subtle)] rounded border border-[var(--ink)] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold bg-[var(--bg-subtle)] rounded border border-[var(--line)] cursor-pointer"
           >
             <input
               type="checkbox"
@@ -458,7 +458,7 @@ export function ImageToIcoTool({
                 'image/x-icon'
               )
             }
-            className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -468,21 +468,21 @@ export function ImageToIcoTool({
       </div>
 
       {error && (
-        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border-2 border-[#111111]">
+        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border border-[var(--line)]">
           {error}
         </div>
       )}
 
-      <div data-testid="ico-previews" className="jk-surface p-4">
+      <div data-testid="ico-previews" className="fz-surface p-4">
         {icoResult ? (
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {icoResult.previews.map((p) => (
               <div
                 key={p.size}
-                className="p-3 bg-[var(--bg-subtle)] rounded border-2 border-[var(--ink)] flex flex-col items-center gap-2"
+                className="p-3 bg-[var(--bg-subtle)] rounded border border-[var(--line)] flex flex-col items-center gap-2"
               >
                 <div
-                  className="w-24 h-24 flex items-center justify-center rounded border border-[var(--ink)]"
+                  className="w-24 h-24 flex items-center justify-center rounded border border-[var(--line)]"
                   style={CHECKERBOARD_STYLE}
                 >
                   <img
@@ -491,10 +491,10 @@ export function ImageToIcoTool({
                     style={{ width: Math.min(64, p.size), height: Math.min(64, p.size) }}
                   />
                 </div>
-                <div className="font-mono-jk text-xs font-bold">
+                <div className="font-mono-fz text-xs font-bold">
                   {p.size}×{p.size} px
                 </div>
-                <div className="font-mono-jk text-[11px] text-[var(--ink-muted)]">
+                <div className="font-mono-fz text-[11px] text-[var(--ink-muted)]">
                   {formatBytes(p.byteLength)} PNG
                 </div>
               </div>

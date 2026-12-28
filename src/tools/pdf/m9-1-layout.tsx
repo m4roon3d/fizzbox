@@ -134,7 +134,7 @@ function PdfBoxEdgesTool({ mode, ...props }: ToolProps & { mode: 'crop' | 'margi
                 status: (m) => `${isCrop ? 'Cropped' : 'Added margins to'} ${m.pageCount} page(s)`
               };
             }, 'Page geometry operation failed.')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={btnStyle}
           >
             {isCrop ? <Crop className="w-3.5 h-3.5" aria-hidden="true" /> : <Expand className="w-3.5 h-3.5" aria-hidden="true" />}
@@ -144,7 +144,7 @@ function PdfBoxEdgesTool({ mode, ...props }: ToolProps & { mode: 'crop' | 'margi
       }
     >
       {session && (
-        <div className="p-4 jk-surface space-y-4">
+        <div className="p-4 fz-surface space-y-4">
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-1.5">
               {UNITS.map((u) => (
@@ -152,7 +152,7 @@ function PdfBoxEdgesTool({ mode, ...props }: ToolProps & { mode: 'crop' | 'margi
                   key={u}
                   type="button"
                   onClick={() => setUnit(u)}
-                  className={`px-2.5 py-1 text-xs font-extrabold uppercase jk-tactile-sm cursor-pointer ${
+                  className={`px-2.5 py-1 text-xs font-extrabold fz-tactile-sm cursor-pointer ${
                     unit === u ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--surface)]'
                   }`}
                   style={btnStyle}
@@ -163,20 +163,20 @@ function PdfBoxEdgesTool({ mode, ...props }: ToolProps & { mode: 'crop' | 'margi
             </div>
             <label className="flex items-center gap-2 text-xs font-bold">
               <span>Pages:</span>
-              <input type="text" value={pageRange} onChange={(e) => setPageRange(e.target.value)} placeholder="all or 1-2" className="jk-input !w-28 !py-1 font-mono-jk" />
+              <input type="text" value={pageRange} onChange={(e) => setPageRange(e.target.value)} placeholder="all or 1-2" className="fz-input !w-28 !py-1 font-mono-fz" />
             </label>
             {isCrop ? (
               <label className="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
-                <input type="checkbox" checked={syncMediaBox} onChange={(e) => setSyncMediaBox(e.target.checked)} className="w-4 h-4 accent-[#111111]" />
+                <input type="checkbox" checked={syncMediaBox} onChange={(e) => setSyncMediaBox(e.target.checked)} className="w-4 h-4 accent-[var(--brand-2)]" />
                 <span>Sync MediaBox</span>
               </label>
             ) : (
               <label className="flex items-center gap-2 text-xs font-bold">
                 <span>Fill:</span>
-                <input type="color" value={backgroundHex} onChange={(e) => setBackgroundHex(e.target.value)} className="w-8 h-7 border-2 border-[#111111] rounded cursor-pointer" />
+                <input type="color" value={backgroundHex} onChange={(e) => setBackgroundHex(e.target.value)} className="w-8 h-7 border border-[var(--line)] rounded cursor-pointer" />
               </label>
             )}
-            <span className="jk-pill bg-[var(--bg-subtle)] ms-auto">Result: {previewW} × {previewH} pt</span>
+            <span className="fz-pill bg-[var(--bg-subtle)] ms-auto">Result: {previewW} × {previewH} pt</span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {(['top', 'right', 'bottom', 'left'] as const).map((side) => (
@@ -192,7 +192,7 @@ function PdfBoxEdgesTool({ mode, ...props }: ToolProps & { mode: 'crop' | 'margi
                     setInsets((prev) => ({ ...prev, [side]: val }));
                     state.setOutput(null);
                   }}
-                  className="jk-input !py-1.5 font-mono-jk"
+                  className="fz-input !py-1.5 font-mono-fz"
                 />
               </label>
             ))}
@@ -235,7 +235,7 @@ export function PdfResizeTool(props: ToolProps) {
               summary: () => `Resized to ${preset} (${fit}, ${orientation})`,
               status: (m) => `Resized ${m.pageCount} pages to ${preset}`
             }), 'Resize failed.')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={btnStyle}
           >
             <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -245,14 +245,14 @@ export function PdfResizeTool(props: ToolProps) {
       }
     >
       {session && (
-        <div className="p-4 jk-surface space-y-4">
+        <div className="p-4 fz-surface space-y-4">
           <div className="flex flex-wrap items-center gap-2">
             {PAGE_PRESETS.map((p) => (
               <button
                 key={p}
                 type="button"
                 onClick={() => { setPreset(p); state.setOutput(null); }}
-                className={`px-3 py-1.5 text-xs font-extrabold jk-tactile-sm cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-extrabold fz-tactile-sm cursor-pointer ${
                   preset === p ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--surface)]'
                 }`}
                 style={btnStyle}
@@ -260,12 +260,12 @@ export function PdfResizeTool(props: ToolProps) {
                 {p}
               </button>
             ))}
-            <span className="jk-pill bg-[var(--bg-subtle)] ms-auto">Target: {Math.round(dimW)} × {Math.round(dimH)} pt</span>
+            <span className="fz-pill bg-[var(--bg-subtle)] ms-auto">Target: {Math.round(dimW)} × {Math.round(dimH)} pt</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <label className="space-y-1 text-xs font-bold">
               <span>Orientation</span>
-              <select value={orientation} onChange={(e) => setOrientation(e.target.value as typeof orientation)} className="jk-input !py-1.5 font-mono-jk">
+              <select value={orientation} onChange={(e) => setOrientation(e.target.value as typeof orientation)} className="fz-input !py-1.5 font-mono-fz">
                 <option value="auto">Auto (match source)</option>
                 <option value="portrait">Portrait</option>
                 <option value="landscape">Landscape</option>
@@ -273,7 +273,7 @@ export function PdfResizeTool(props: ToolProps) {
             </label>
             <label className="space-y-1 text-xs font-bold">
               <span>Fit Mode</span>
-              <select value={fit} onChange={(e) => setFit(e.target.value as typeof fit)} className="jk-input !py-1.5 font-mono-jk">
+              <select value={fit} onChange={(e) => setFit(e.target.value as typeof fit)} className="fz-input !py-1.5 font-mono-fz">
                 <option value="contain">Contain (fit inside)</option>
                 <option value="cover">Cover (fill page)</option>
                 <option value="stretch">Stretch</option>
@@ -283,11 +283,11 @@ export function PdfResizeTool(props: ToolProps) {
               <>
                 <label className="space-y-1 text-xs font-bold">
                   <span>Width (pt)</span>
-                  <input type="number" min={36} value={customW} onChange={(e) => setCustomW(Math.max(36, Number(e.target.value) || 36))} className="jk-input !py-1.5 font-mono-jk" />
+                  <input type="number" min={36} value={customW} onChange={(e) => setCustomW(Math.max(36, Number(e.target.value) || 36))} className="fz-input !py-1.5 font-mono-fz" />
                 </label>
                 <label className="space-y-1 text-xs font-bold">
                   <span>Height (pt)</span>
-                  <input type="number" min={36} value={customH} onChange={(e) => setCustomH(Math.max(36, Number(e.target.value) || 36))} className="jk-input !py-1.5 font-mono-jk" />
+                  <input type="number" min={36} value={customH} onChange={(e) => setCustomH(Math.max(36, Number(e.target.value) || 36))} className="fz-input !py-1.5 font-mono-fz" />
                 </label>
               </>
             )}
@@ -323,7 +323,7 @@ export function PdfNUpTool(props: ToolProps) {
               summary: (m) => `${nUp}-up grid on ${sheetPreset} (${m.pageCount} sheets)`,
               status: (m) => `Created ${nUp}-up PDF (${m.pageCount} sheets)`
             }), 'N-up layout failed.')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={btnStyle}
           >
             <Grid2x2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -333,14 +333,14 @@ export function PdfNUpTool(props: ToolProps) {
       }
     >
       {session && (
-        <div className="p-4 jk-surface space-y-4">
+        <div className="p-4 fz-surface space-y-4">
           <div className="flex flex-wrap items-center gap-2">
             {([2, 4, 6, 9] as const).map((n) => (
               <button
                 key={n}
                 type="button"
                 onClick={() => { setNUp(n); state.setOutput(null); }}
-                className={`px-3 py-1.5 text-xs font-extrabold jk-tactile-sm cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-extrabold fz-tactile-sm cursor-pointer ${
                   nUp === n ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--surface)]'
                 }`}
                 style={btnStyle}
@@ -348,19 +348,19 @@ export function PdfNUpTool(props: ToolProps) {
                 {n}-Up
               </button>
             ))}
-            <span className="jk-pill bg-[var(--bg-subtle)] ms-auto">{session.meta.pageCount} pages → {sheetCount} sheet(s)</span>
+            <span className="fz-pill bg-[var(--bg-subtle)] ms-auto">{session.meta.pageCount} pages → {sheetCount} sheet(s)</span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <label className="space-y-1 text-xs font-bold">
               <span>Sheet Size</span>
-              <select value={sheetPreset} onChange={(e) => setSheetPreset(e.target.value as 'A4' | 'Letter')} className="jk-input !py-1.5 font-mono-jk">
+              <select value={sheetPreset} onChange={(e) => setSheetPreset(e.target.value as 'A4' | 'Letter')} className="fz-input !py-1.5 font-mono-fz">
                 <option value="Letter">Letter</option>
                 <option value="A4">A4</option>
               </select>
             </label>
             <label className="space-y-1 text-xs font-bold">
               <span>Orientation</span>
-              <select value={orientation} onChange={(e) => setOrientation(e.target.value as typeof orientation)} className="jk-input !py-1.5 font-mono-jk">
+              <select value={orientation} onChange={(e) => setOrientation(e.target.value as typeof orientation)} className="fz-input !py-1.5 font-mono-fz">
                 <option value="auto">Auto</option>
                 <option value="portrait">Portrait</option>
                 <option value="landscape">Landscape</option>
@@ -368,15 +368,15 @@ export function PdfNUpTool(props: ToolProps) {
             </label>
             <label className="space-y-1 text-xs font-bold">
               <span>Margin (pt)</span>
-              <input type="number" min={0} value={marginPt} onChange={(e) => setMarginPt(Math.max(0, Number(e.target.value) || 0))} className="jk-input !py-1.5 font-mono-jk" />
+              <input type="number" min={0} value={marginPt} onChange={(e) => setMarginPt(Math.max(0, Number(e.target.value) || 0))} className="fz-input !py-1.5 font-mono-fz" />
             </label>
             <label className="space-y-1 text-xs font-bold">
               <span>Gutter (pt)</span>
-              <input type="number" min={0} value={gutterPt} onChange={(e) => setGutterPt(Math.max(0, Number(e.target.value) || 0))} className="jk-input !py-1.5 font-mono-jk" />
+              <input type="number" min={0} value={gutterPt} onChange={(e) => setGutterPt(Math.max(0, Number(e.target.value) || 0))} className="fz-input !py-1.5 font-mono-fz" />
             </label>
           </div>
           <label className="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
-            <input type="checkbox" checked={drawBorders} onChange={(e) => setDrawBorders(e.target.checked)} className="w-4 h-4 accent-[#111111]" />
+            <input type="checkbox" checked={drawBorders} onChange={(e) => setDrawBorders(e.target.checked)} className="w-4 h-4 accent-[var(--brand-2)]" />
             <span>Draw subtle cell borders</span>
           </label>
         </div>
@@ -411,7 +411,7 @@ export function PdfBookletTool(props: ToolProps) {
                 status: () => `Built booklet (${res.plan.length} printer sides)`
               };
             }, 'Booklet imposition failed.')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={btnStyle}
           >
             <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
@@ -421,14 +421,14 @@ export function PdfBookletTool(props: ToolProps) {
       }
     >
       {session && plan && (
-        <div className="p-4 jk-surface space-y-4">
+        <div className="p-4 fz-surface space-y-4">
           <div className="flex flex-wrap items-center gap-3">
             {(['Letter', 'A4'] as const).map((preset) => (
               <button
                 key={preset}
                 type="button"
                 onClick={() => setSheetPreset(preset)}
-                className={`px-3 py-1.5 text-xs font-extrabold jk-tactile-sm cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-extrabold fz-tactile-sm cursor-pointer ${
                   sheetPreset === preset ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--surface)]'
                 }`}
                 style={btnStyle}
@@ -438,17 +438,17 @@ export function PdfBookletTool(props: ToolProps) {
             ))}
             <label className="flex items-center gap-2 text-xs font-bold">
               <span>Margin (pt):</span>
-              <input type="number" min={0} value={marginPt} onChange={(e) => setMarginPt(Math.max(0, Number(e.target.value) || 0))} className="jk-input !w-20 !py-1 font-mono-jk" />
+              <input type="number" min={0} value={marginPt} onChange={(e) => setMarginPt(Math.max(0, Number(e.target.value) || 0))} className="fz-input !w-20 !py-1 font-mono-fz" />
             </label>
             <label className="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
-              <input type="checkbox" checked={drawFoldLine} onChange={(e) => setDrawFoldLine(e.target.checked)} className="w-4 h-4 accent-[#111111]" />
+              <input type="checkbox" checked={drawFoldLine} onChange={(e) => setDrawFoldLine(e.target.checked)} className="w-4 h-4 accent-[var(--brand-2)]" />
               <span>Fold Line</span>
             </label>
-            <span className="jk-pill bg-[var(--bg-subtle)] ms-auto">{plan.sheetCount} folded sheet(s) · {plan.paddedCount}-page signature</span>
+            <span className="fz-pill bg-[var(--bg-subtle)] ms-auto">{plan.sheetCount} folded sheet(s) · {plan.paddedCount}-page signature</span>
           </div>
           <div data-testid="pdf-booklet-plan" className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {plan.sides.map((side) => (
-              <div key={`${side.sheet}-${side.side}`} className="p-3 bg-[var(--bg-subtle)] flex items-center justify-between font-mono-jk text-xs" style={boxStyle}>
+              <div key={`${side.sheet}-${side.side}`} className="p-3 bg-[var(--bg-subtle)] flex items-center justify-between font-mono-fz text-xs" style={boxStyle}>
                 <span className="font-extrabold">Sheet {side.sheet} · {side.side}</span>
                 <span>[ {side.leftPage ? `P.${side.leftPage}` : 'Blank'} | {side.rightPage ? `P.${side.rightPage}` : 'Blank'} ]</span>
               </div>
@@ -492,7 +492,7 @@ export function PdfFlattenTool(props: ToolProps) {
                 status: (m) => `Rasterized ${m.pageCount} pages at ${dpi} DPI`
               };
             }, 'Flatten failed.')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-coral)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-coral)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={btnStyle}
           >
             <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
@@ -502,14 +502,14 @@ export function PdfFlattenTool(props: ToolProps) {
       }
     >
       {session && (
-        <div className="p-4 jk-surface space-y-3">
+        <div className="p-4 fz-surface space-y-3">
           <div className="flex flex-wrap items-center gap-2.5">
             {([['forms', 'Flatten AcroForm Fields (Vector)'], ['rasterize', 'Full Rasterize Flatten (Image)']] as const).map(([val, label]) => (
               <button
                 key={val}
                 type="button"
                 onClick={() => { setMode(val); state.setOutput(null); }}
-                className={`px-3 py-1.5 text-xs font-extrabold jk-tactile-sm cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-extrabold fz-tactile-sm cursor-pointer ${
                   mode === val ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--surface)]'
                 }`}
                 style={btnStyle}
@@ -520,7 +520,7 @@ export function PdfFlattenTool(props: ToolProps) {
             {mode === 'rasterize' && (
               <label className="flex items-center gap-2 text-xs font-bold ms-2">
                 <span>DPI:</span>
-                <select value={dpi} onChange={(e) => setDpi(Number(e.target.value) || 150)} className="jk-input !w-24 !py-1 font-mono-jk">
+                <select value={dpi} onChange={(e) => setDpi(Number(e.target.value) || 150)} className="fz-input !w-24 !py-1 font-mono-fz">
                   <option value={72}>72</option>
                   <option value={150}>150</option>
                   <option value={200}>200</option>
@@ -528,9 +528,9 @@ export function PdfFlattenTool(props: ToolProps) {
                 </select>
               </label>
             )}
-            <span className="jk-pill bg-[var(--bg-subtle)] ms-auto">Detected Form Fields: {session.meta.formFieldCount}</span>
+            <span className="fz-pill bg-[var(--bg-subtle)] ms-auto">Detected Form Fields: {session.meta.formFieldCount}</span>
           </div>
-          <p className="font-mono-jk text-xs text-[var(--ink-muted)]">
+          <p className="font-mono-fz text-xs text-[var(--ink-muted)]">
             {mode === 'forms'
               ? 'Bakes interactive form inputs and widgets into static vector PDF content while keeping text sharp.'
               : 'Renders every page to a flat bitmap image at the chosen DPI so annotations, layers, and vector objects cannot be edited.'}

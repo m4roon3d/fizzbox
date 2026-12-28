@@ -6,7 +6,6 @@ import {
   createFileFromPastedText
 } from './state/file-handoff';
 import {
-  isSupportDismissed,
   setSavedLocale,
   usePreferences
 } from './state/preferences';
@@ -14,15 +13,12 @@ import {
   ensureAllBatchesRegistered,
   getToolBySlug
 } from './tools/registry';
-import { isExtensionRuntime } from './utils/assets';
 import { buildHref, buildRoutePath, parseRoutePath } from './utils/router';
 import { AppLayout } from './components/layout/AppLayout';
 import { CommandPaletteDialog } from './components/modals/CommandPaletteDialog';
-import { SupportDialog } from './components/modals/SupportDialog';
 import { UniversalFileDialog } from './components/modals/UniversalFileDialog';
-import { CareerSponsorsPage } from './components/pages/CareerSponsorsPage';
 import { CategoryPage } from './components/pages/CategoryPage';
-import { ContactPage } from './components/pages/ContactPage';
+import { AboutPage } from './components/pages/AboutPage';
 import { FavoritesPage } from './components/pages/FavoritesPage';
 import { HomePage } from './components/pages/HomePage';
 import { NotFoundPage } from './components/pages/NotFoundPage';
@@ -32,10 +28,8 @@ import { SettingsPage } from './components/pages/SettingsPage';
 import { ToolShell, ToolTopBarHeader } from './components/shell/ToolShell';
 
 function useHashMode(): boolean {
-  return (
-    (typeof __BUILD_TARGET__ !== 'undefined' && __BUILD_TARGET__ === 'ext') ||
-    isExtensionRuntime()
-  );
+  // fizzbox always uses hash routing so it runs from any folder (GitHub Pages, a phone install, a file share)
+  return true;
 }
 
 function readCurrentRawPath(hashMode: boolean): string {
@@ -45,18 +39,6 @@ function readCurrentRawPath(hashMode: boolean): string {
     return hash.startsWith('/') ? hash : `/${hash}`;
   }
   return window.location.pathname || '/';
-}
-
-function hasSupportQueryParam(): boolean {
-  if (typeof window === 'undefined') return false;
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('support') === '1') return true;
-  const hashQueryIdx = window.location.hash.indexOf('?');
-  if (hashQueryIdx !== -1) {
-    const hashParams = new URLSearchParams(window.location.hash.slice(hashQueryIdx));
-    return hashParams.get('support') === '1';
-  }
-  return false;
 }
 
 export default function App() {
@@ -77,7 +59,8 @@ export default function App() {
     if (route.locale !== savedLocale) {
       void setLocale(route.locale);
     } else {
-      void loadLocaleBundle(route.locale);
+      // Re-render once the language file has loaded (direct links and app start)
+      void loadLocaleBundle(route.locale).then(() => setBatchesVersion((v) => v + 1));
     }
   }, [route.locale, savedLocale]);
 
@@ -136,28 +119,10 @@ export default function App() {
   const [routedFile, setRoutedFile] = useState<File | null>(null);
   const [routedSource, setRoutedSource] = useState<'drop' | 'pick' | 'paste'>('pick');
   const [fileNotice, setFileNotice] = useState<string | null>(null);
-  const [supportOpen, setSupportOpen] = useState<boolean>(() => {
-    return hasSupportQueryParam() && !isSupportDismissed();
-  });
   const [globalDragOver, setGlobalDragOver] = useState(false);
   const [toolHeaderActions, setToolHeaderActions] = useState<ReactNode>(null);
 
   const hiddenFileInputRef = useRef<HTMLInputElement>(null);
-
-  // 60-second SupportDialog timer
-  useEffect(() => {
-    if (isSupportDismissed()) return;
-    if (hasSupportQueryParam()) {
-      setSupportOpen(true);
-      return;
-    }
-    const timer = window.setTimeout(() => {
-      if (!isSupportDismissed()) {
-        setSupportOpen(true);
-      }
-    }, 60_000);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   const openFileInRouter = useCallback(
     (file: File, source: 'drop' | 'pick' | 'paste') => {
@@ -190,7 +155,16 @@ export default function App() {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const isMod = e.metaKey || e.ctrlKey;
-      if (!isMod) return;
+      if (!isMod) {
+        const target = e.target as HTMLElement | null;
+        const typing =
+          target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable);
+        if (e.key === '/' && !typing && !e.altKey) {
+          e.preventDefault();
+          setCommandOpen(true);
+        }
+        return;
+      }
       const key = e.key.toLowerCase();
       if (key === 'k') {
         e.preventDefault();
@@ -307,21 +281,19 @@ export default function App() {
       case 'home':
         return t('topBar.dashboard');
       case 'category':
-        return t(`categories.${route.category}.name`).toUpperCase();
+        return t(`categories.${route.category}.name`);
       case 'recent':
-        return t('nav.recent').toUpperCase();
+        return t('nav.recent');
       case 'favorites':
-        return t('nav.favorites').toUpperCase();
-      case 'career':
-        return t('nav.career').toUpperCase();
-      case 'contact':
-        return t('nav.contact').toUpperCase();
+        return t('nav.favorites');
+      case 'about':
+        return t('nav.about');
       case 'privacy':
-        return t('nav.privacy').toUpperCase();
+        return t('nav.privacy');
       case 'settings':
-        return t('nav.settings').toUpperCase();
+        return t('nav.settings');
       case 'tool':
-        return toolMeta(route.slug).name.toUpperCase();
+        return toolMeta(route.slug).name;
       case 'not-found':
         return '404';
     }
@@ -331,13 +303,13 @@ export default function App() {
     if (route.kind === 'home') {
       document.title = t('meta.homeTitle');
     } else if (route.kind === 'tool') {
-      document.title = `${toolMeta(route.slug).name} — ToolBox`;
+      document.title = `${toolMeta(route.slug).name} — fizzbox`;
     } else if (route.kind === 'category') {
-      document.title = `${t(`categories.${route.category}.name`)} — ToolBox`;
+      document.title = `${t(`categories.${route.category}.name`)} — fizzbox`;
     } else if (route.kind !== 'not-found') {
-      document.title = `${t(`nav.${route.kind}`)} — ToolBox`;
+      document.title = `${t(`nav.${route.kind}`)} — fizzbox`;
     } else {
-      document.title = `404 — ToolBox`;
+      document.title = `404 — fizzbox`;
     }
   }, [route, t, toolMeta]);
 
@@ -349,6 +321,7 @@ export default function App() {
             onNavigate={navigate}
             onFilePicked={openFileInRouter}
             onTriggerPaste={() => void triggerClipboardPaste()}
+            onOpenSearch={() => setCommandOpen(true)}
           />
         );
       case 'category':
@@ -357,17 +330,14 @@ export default function App() {
         return <RecentPage onNavigate={navigate} />;
       case 'favorites':
         return <FavoritesPage onNavigate={navigate} />;
-      case 'career':
-        return <CareerSponsorsPage />;
-      case 'contact':
-        return <ContactPage />;
+      case 'about':
+        return <AboutPage />;
       case 'privacy':
         return <PrivacyPage onNavigate={navigate} />;
       case 'settings':
         return (
           <SettingsPage
             onChangeLocale={(loc) => void handleChangeLocale(loc)}
-            onOpenSupportDialog={() => setSupportOpen(true)}
           />
         );
       case 'tool':
@@ -452,15 +422,10 @@ export default function App() {
         onNavigate={navigate}
       />
 
-      <SupportDialog
-        open={supportOpen}
-        onClose={() => setSupportOpen(false)}
-      />
-
       {globalDragOver && (
-        <div className="jk-global-drop-overlay">
-          <div className="text-center space-y-2 p-6 bg-white border-2 border-[#111111] rounded-xl shadow-[6px_6px_0_#111111]">
-            <div className="text-2xl font-black uppercase">{t('home.dropTitle')}</div>
+        <div className="fz-global-drop-overlay">
+          <div className="text-center space-y-2 p-6 bg-[var(--surface)] text-[var(--ink)] rounded-[var(--radius-lg)] shadow-[var(--shadow-lg)]">
+            <div className="text-2xl font-bold">{t('home.dropTitle')}</div>
             <div className="text-sm font-bold">{t('home.dropSubtitle')}</div>
           </div>
         </div>

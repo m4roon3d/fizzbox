@@ -100,7 +100,7 @@ function PdfTextHtmlTool({
               <button
                 type="button"
                 onClick={() => void handleCopy()}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
@@ -109,7 +109,7 @@ function PdfTextHtmlTool({
               <button
                 type="button"
                 onClick={handleDownload}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-coral)] text-[#111111] jk-tactile-sm cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-coral)] text-[#111111] fz-tactile-sm cursor-pointer"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 <Download className="w-3.5 h-3.5" />
@@ -134,27 +134,27 @@ function PdfTextHtmlTool({
         />
       ) : (
         <>
-          <div className="p-4 jk-surface flex flex-wrap items-end gap-3">
+          <div className="p-4 fz-surface flex flex-wrap items-end gap-3">
             {mode === 'html' && (
               <label className="space-y-1 text-xs font-bold flex-1 min-w-[180px]">
-                <span className="block font-mono-jk uppercase text-[11px] text-[var(--ink-muted)]">HTML Document Title</span>
-                <input type="text" value={docTitle} onChange={(e) => setDocTitle(e.target.value)} className="jk-input text-xs" />
+                <span className="block font-mono-fz text-[11px] text-[var(--ink-muted)]">HTML Document Title</span>
+                <input type="text" value={docTitle} onChange={(e) => setDocTitle(e.target.value)} className="fz-input text-xs" />
               </label>
             )}
 
             <label className="space-y-1 text-xs font-bold flex-1 min-w-[140px]">
-              <span className="block font-mono-jk uppercase text-[11px] text-[var(--ink-muted)]">Pages (blank = all)</span>
+              <span className="block font-mono-fz text-[11px] text-[var(--ink-muted)]">Pages (blank = all)</span>
               <input
                 type="text"
                 value={pageRange}
                 onChange={(e) => setPageRange(e.target.value)}
                 placeholder="e.g. 1-3"
-                className="jk-input font-mono-jk text-xs"
+                className="fz-input font-mono-fz text-xs"
               />
             </label>
 
             {mode === 'text' && (
-              <label className="inline-flex items-center gap-2 px-3 py-2 text-xs font-bold bg-[var(--bg-subtle)] border-2 border-[#111111] rounded cursor-pointer">
+              <label className="inline-flex items-center gap-2 px-3 py-2 text-xs font-bold bg-[var(--bg-subtle)] border border-[var(--line)] rounded cursor-pointer">
                 <input
                   type="checkbox"
                   checked={includePageMarkers}
@@ -168,7 +168,7 @@ function PdfTextHtmlTool({
               type="button"
               onClick={() => void handleRerun()}
               disabled={source.loading}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               {mode === 'html' ? <FileCode2 className="w-3.5 h-3.5" /> : <FileText className="w-3.5 h-3.5" />}
@@ -177,12 +177,12 @@ function PdfTextHtmlTool({
           </div>
 
           {result && (
-            <div className="p-4 jk-surface space-y-3">
+            <div className="p-4 fz-surface space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span data-testid={mode === 'html' ? 'pdf-html-stats' : 'pdf-text-stats'} className="jk-pill bg-[var(--bg-subtle)]">
+                <span data-testid={mode === 'html' ? 'pdf-html-stats' : 'pdf-text-stats'} className="fz-pill bg-[var(--bg-subtle)]">
                   {result.pages.length} page(s) · {result.totalWords} words · {payload.length} chars
                 </span>
-                <div className="inline-flex border-2 border-[#111111] rounded overflow-hidden">
+                <div className="inline-flex border border-[var(--line)] rounded overflow-hidden">
                   {(['primary', 'secondary'] as const).map((m) => (
                     <button
                       key={m}
@@ -207,18 +207,18 @@ function PdfTextHtmlTool({
               {mode === 'html' && viewMode === 'primary' ? (
                 <div
                   data-testid="pdf-html-preview"
-                  className="p-5 bg-white text-[#111111] border-2 border-[#111111] rounded prose max-w-none text-sm leading-relaxed space-y-3"
+                  className="p-5 bg-white text-[#111111] border border-[var(--line)] rounded prose max-w-none text-sm leading-relaxed space-y-3"
                   dangerouslySetInnerHTML={{ __html: result.bodyHtml }}
                 />
               ) : mode === 'text' && viewMode === 'secondary' ? (
                 <div className="space-y-3">
                   {result.pages.map((pg) => (
-                    <div key={pg.pageNumber} className="p-3 bg-[var(--bg-subtle)] border-2 border-[#111111] rounded space-y-1.5">
-                      <div className="flex items-center justify-between font-mono-jk text-xs font-bold">
+                    <div key={pg.pageNumber} className="p-3 bg-[var(--bg-subtle)] border border-[var(--line)] rounded space-y-1.5">
+                      <div className="flex items-center justify-between font-mono-fz text-xs font-bold">
                         <span>Page {pg.pageNumber}</span>
                         <span className="text-[var(--ink-muted)]">{pg.wordCount} words</span>
                       </div>
-                      <pre className="whitespace-pre-wrap font-mono-jk text-xs leading-relaxed m-0">
+                      <pre className="whitespace-pre-wrap font-mono-fz text-xs leading-relaxed m-0">
                         {pg.text || '(No selectable text found on this page)'}
                       </pre>
                     </div>
@@ -230,7 +230,7 @@ function PdfTextHtmlTool({
                   value={payload}
                   rows={16}
                   aria-label={mode === 'html' ? 'Generated HTML source' : 'Extracted plain text'}
-                  className="jk-input font-mono-jk text-xs leading-relaxed"
+                  className="fz-input font-mono-fz text-xs leading-relaxed"
                 />
               )}
             </div>

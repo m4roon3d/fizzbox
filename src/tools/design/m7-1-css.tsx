@@ -51,13 +51,13 @@ function BorderRadiusPanel() {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface p-4 space-y-3">
+        <div className="fz-surface p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <select
               aria-label="Border radius mode"
               value={cfg.mode}
               onChange={(e) => setCfg((p) => ({ ...p, mode: e.target.value as 'fancy-8' | 'corners-4' }))}
-              className="jk-select text-xs"
+              className="fz-select text-xs"
             >
               <option value="fancy-8">8-Point Fancy Corners (%)</option>
               <option value="corners-4">4-Corner Standard</option>
@@ -67,7 +67,7 @@ function BorderRadiusPanel() {
                 aria-label="Unit"
                 value={cfg.unit}
                 onChange={(e) => setCfg((p) => ({ ...p, unit: e.target.value as '%' | 'px' | 'rem' }))}
-                className="jk-select text-xs"
+                className="fz-select text-xs"
               >
                 <option value="px">px</option>
                 <option value="rem">rem</option>
@@ -91,13 +91,13 @@ function BorderRadiusPanel() {
           </div>
         </div>
 
-        <div className="jk-surface p-6 grid place-items-center min-h-[260px]">
+        <div className="fz-surface p-6 grid place-items-center min-h-[260px]">
           <div
             data-testid="border-radius-preview"
             className="w-48 h-48 grid place-items-center font-extrabold text-sm text-[#111111]"
             style={{
               background: 'linear-gradient(135deg, var(--accent-yellow), var(--accent-pink))',
-              border: '3px solid #111111',
+              border: 'var(--border)',
               borderRadius: result.value
             }}
           >
@@ -132,7 +132,7 @@ function BoxShadowPanel() {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface p-4 space-y-3">
+        <div className="fz-surface p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <ColorPickerField label="Card Surface" value={boxHex} onChange={setBoxHex} />
             <button
@@ -143,7 +143,7 @@ function BoxShadowPanel() {
                   { x: 0, y: 8, blur: 16, spread: 0, color: '#111111', opacity: 0.15, inset: false }
                 ])
               }
-              className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               + Add Layer
@@ -152,7 +152,7 @@ function BoxShadowPanel() {
           {layers.map((layer, idx) => (
             <div key={idx} className="p-3 bg-[var(--bg-subtle)] space-y-2" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
               <div className="flex items-center justify-between">
-                <span className="font-mono-jk text-xs font-extrabold">Layer {idx + 1}</span>
+                <span className="font-mono-fz text-xs font-extrabold">Layer {idx + 1}</span>
                 <div className="flex items-center gap-2">
                   <label className="text-xs font-bold inline-flex items-center gap-1 cursor-pointer">
                     <input type="checkbox" checked={layer.inset} onChange={(e) => updateLayer(idx, { inset: e.target.checked })} />
@@ -177,7 +177,7 @@ function BoxShadowPanel() {
           ))}
         </div>
 
-        <div className="jk-surface p-8 grid place-items-center min-h-[260px] bg-[var(--bg-subtle)]">
+        <div className="fz-surface p-8 grid place-items-center min-h-[260px] bg-[var(--bg-subtle)]">
           <div
             className="w-52 h-36 grid place-items-center font-extrabold text-sm text-[#111111]"
             style={{ backgroundColor: boxHex, boxShadow: out.value, borderRadius: '10px', border: '1px solid rgba(0,0,0,0.08)' }}
@@ -194,7 +194,7 @@ function BoxShadowPanel() {
 
 function TextShadowPanel() {
   const { setStatusText } = useToolShell();
-  const [text, setText] = useState('JELLYKIT');
+  const [text, setText] = useState('FIZZBOX');
   const [textColor, setTextColor] = useState('#111111');
   const [layers, setLayers] = useState<TextShadowLayer[]>([
     { x: 3, y: 3, blur: 0, color: '#ffd84d', opacity: 1 },
@@ -214,11 +214,11 @@ function TextShadowPanel() {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface p-4 space-y-3">
+        <div className="fz-surface p-4 space-y-3">
           <div className="grid grid-cols-2 gap-3 items-end">
             <label className="block space-y-1">
               <span className="block text-xs font-bold">Preview Text</span>
-              <input type="text" value={text} onChange={(e) => setText(e.target.value)} className="jk-input" />
+              <input type="text" value={text} onChange={(e) => setText(e.target.value)} className="fz-input" />
             </label>
             <ColorPickerField label="Text Color" value={textColor} onChange={setTextColor} />
           </div>
@@ -232,7 +232,7 @@ function TextShadowPanel() {
           ))}
         </div>
 
-        <div className="jk-surface p-8 grid place-items-center min-h-[240px]">
+        <div className="fz-surface p-8 grid place-items-center min-h-[240px]">
           <div className="text-4xl sm:text-5xl font-extrabold tracking-tight" style={{ color: textColor, textShadow: out.value }}>
             {text || 'TEXT'}
           </div>
@@ -265,7 +265,7 @@ function GlassmorphismPanel() {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface p-4 space-y-2.5">
+        <div className="fz-surface p-4 space-y-2.5">
           <ColorPickerField label="Glass Tint" value={tintHex} onChange={setTintHex} />
           <SliderField label="Tint Opacity" value={opacity} min={0.05} max={0.9} step={0.02} onChange={setOpacity} />
           <SliderField label="Backdrop Blur" value={blur} min={0} max={40} unit="px" onChange={setBlur} />
@@ -324,11 +324,11 @@ function NeumorphismPanel() {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface p-4 space-y-2.5">
+        <div className="fz-surface p-4 space-y-2.5">
           <ColorPickerField label="Surface Base Color" value={bgHex} onChange={setBgHex} />
           <label className="block space-y-1">
             <span className="block text-xs font-bold">Surface Shape</span>
-            <select aria-label="Neumorphism shape" value={shape} onChange={(e) => setShape(e.target.value as typeof shape)} className="jk-select w-full">
+            <select aria-label="Neumorphism shape" value={shape} onChange={(e) => setShape(e.target.value as typeof shape)} className="fz-select w-full">
               <option value="flat">Flat</option>
               <option value="concave">Concave</option>
               <option value="convex">Convex</option>
@@ -375,7 +375,7 @@ function NeoBrutalismPanel() {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface p-4 space-y-2.5">
+        <div className="fz-surface p-4 space-y-2.5">
           <div className="grid grid-cols-2 gap-3">
             <ColorPickerField label="Fill Color" value={bgHex} onChange={setBgHex} />
             <ColorPickerField label="Ink / Border" value={inkHex} onChange={setInkHex} />
@@ -390,7 +390,7 @@ function NeoBrutalismPanel() {
           </label>
         </div>
 
-        <div className="jk-surface p-8 grid place-items-center min-h-[240px] bg-[var(--bg-subtle)]">
+        <div className="fz-surface p-8 grid place-items-center min-h-[240px] bg-[var(--bg-subtle)]">
           <div
             className="p-5 w-64"
             style={{
@@ -401,7 +401,7 @@ function NeoBrutalismPanel() {
               boxShadow: `${offsetX}px ${offsetY}px 0 ${inkHex}`
             }}
           >
-            <div className="text-base font-extrabold uppercase">Hard Offset Card</div>
+            <div className="text-base font-extrabold">Hard Offset Card</div>
             <p className="text-xs font-bold mt-1 mb-0">Crisp ink stroke and zero blur.</p>
           </div>
         </div>
@@ -453,10 +453,10 @@ function CssButtonPanel() {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface p-4 space-y-2.5">
+        <div className="fz-surface p-4 space-y-2.5">
           <label className="block space-y-1">
             <span className="block text-xs font-bold">Button Label</span>
-            <input type="text" value={label} onChange={(e) => setLabel(e.target.value)} className="jk-input" />
+            <input type="text" value={label} onChange={(e) => setLabel(e.target.value)} className="fz-input" />
           </label>
           <div className="grid grid-cols-2 gap-2">
             <ColorPickerField label="Background" value={bgHex} onChange={setBgHex} />
@@ -473,7 +473,7 @@ function CssButtonPanel() {
           <SliderField label="Radius" value={radius} min={0} max={32} unit="px" onChange={setRadius} />
         </div>
 
-        <div className="jk-surface p-8 grid place-items-center min-h-[240px]">
+        <div className="fz-surface p-8 grid place-items-center min-h-[240px]">
           <button
             type="button"
             style={{
@@ -526,7 +526,7 @@ function BlobGeneratorPanel() {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface p-4 space-y-2.5">
+        <div className="fz-surface p-4 space-y-2.5">
           <SliderField label="Vertices" value={points} min={3} max={16} onChange={setPoints} />
           <SliderField label="Organic Contrast" value={contrast} min={0.05} max={0.85} step={0.05} onChange={setContrast} />
           <div className="grid grid-cols-2 gap-2">
@@ -541,7 +541,7 @@ function BlobGeneratorPanel() {
             <button
               type="button"
               onClick={() => setSeed((s) => s + 17)}
-              className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               Randomize Shape
@@ -549,7 +549,7 @@ function BlobGeneratorPanel() {
           </div>
         </div>
 
-        <div className="jk-surface p-6 grid place-items-center min-h-[260px]">
+        <div className="fz-surface p-6 grid place-items-center min-h-[260px]">
           <div className="w-56 h-56" dangerouslySetInnerHTML={{ __html: safeSvg }} />
         </div>
       </div>

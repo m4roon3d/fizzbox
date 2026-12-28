@@ -158,10 +158,10 @@ export function M54DatesUi({
     <div className="max-w-5xl mx-auto space-y-4">
       {mode === 'date-add' && (
         <>
-          <div className="p-4 sm:p-5 jk-surface space-y-4">
+          <div className="p-4 sm:p-5 fz-surface space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <label htmlFor="m54-start-date" className="block font-mono-jk text-xs font-extrabold uppercase">
+                <label htmlFor="m54-start-date" className="block font-mono-fz text-xs font-extrabold">
                   Start Date
                 </label>
                 <input
@@ -169,18 +169,18 @@ export function M54DatesUi({
                   type="date"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="jk-input font-mono-jk font-bold"
+                  className="fz-input font-mono-fz font-bold"
                 />
               </div>
               <div className="space-y-1.5">
-                <span className="block font-mono-jk text-xs font-extrabold uppercase">Operation</span>
+                <span className="block font-mono-fz text-xs font-extrabold">Operation</span>
                 <div className="flex gap-2">
                   {(['add', 'subtract'] as const).map((op) => (
                     <button
                       key={op}
                       type="button"
                       onClick={() => setAddOp(op)}
-                      className={`flex-1 py-2 text-xs font-extrabold uppercase jk-tactile-sm cursor-pointer ${
+                      className={`flex-1 py-2 text-xs font-extrabold fz-tactile-sm cursor-pointer ${
                         addOp === op ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--surface)]'
                       }`}
                       style={{ borderRadius: 'var(--radius-sm)' }}
@@ -200,7 +200,7 @@ export function M54DatesUi({
                 { id: 'm54-add-days', label: 'Days', val: addDays, set: setAddDays }
               ].map((f) => (
                 <div key={f.id} className="space-y-1">
-                  <label htmlFor={f.id} className="block font-mono-jk text-xs font-bold uppercase">
+                  <label htmlFor={f.id} className="block font-mono-fz text-xs font-bold">
                     {f.label}
                   </label>
                   <input
@@ -209,20 +209,20 @@ export function M54DatesUi({
                     min="0"
                     value={f.val}
                     onChange={(e) => f.set(e.target.value)}
-                    className="jk-input font-mono-jk font-bold"
+                    className="fz-input font-mono-fz font-bold"
                   />
                 </div>
               ))}
             </div>
           </div>
 
-          <div data-testid="m54-primary-output" className="p-5 jk-surface bg-[var(--accent-yellow)] text-[#111111]">
-            <div className="font-mono-jk text-xs font-extrabold uppercase">Resulting Date</div>
-            <div className="text-2xl sm:text-3xl font-extrabold font-mono-jk mt-1">
+          <div data-testid="m54-primary-output" className="p-5 fz-surface bg-[var(--accent-yellow)] text-[#111111]">
+            <div className="font-mono-fz text-xs font-extrabold">Resulting Date</div>
+            <div className="text-2xl sm:text-3xl font-extrabold font-mono-fz mt-1">
               {dateAddState?.res ? `${dateAddState.res.resultDate} · ${dateAddState.res.weekday}` : '—'}
             </div>
             {dateAddState?.res && (
-              <div className="mt-2 font-mono-jk text-xs font-bold flex flex-wrap gap-3">
+              <div className="mt-2 font-mono-fz text-xs font-bold flex flex-wrap gap-3">
                 <span>ISO Week: {dateAddState.res.isoYear}-W{String(dateAddState.res.isoWeek).padStart(2, '0')}</span>
                 <span>Day of Year: {dateAddState.res.dayOfYear}</span>
                 <span>Net Offset: {dateAddState.res.totalDaysOffset >= 0 ? `+${dateAddState.res.totalDaysOffset}` : dateAddState.res.totalDaysOffset} days</span>
@@ -234,9 +234,9 @@ export function M54DatesUi({
 
       {mode === 'age' && (
         <>
-          <div className="p-4 sm:p-5 jk-surface grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="p-4 sm:p-5 fz-surface grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label htmlFor="m54-birth-date" className="block font-mono-jk text-xs font-extrabold uppercase">
+              <label htmlFor="m54-birth-date" className="block font-mono-fz text-xs font-extrabold">
                 Date of Birth
               </label>
               <input
@@ -244,11 +244,11 @@ export function M54DatesUi({
                 type="date"
                 value={birthDate}
                 onChange={(e) => setBirthDate(e.target.value)}
-                className="jk-input font-mono-jk font-bold"
+                className="fz-input font-mono-fz font-bold"
               />
             </div>
             <div className="space-y-1.5">
-              <label htmlFor="m54-asof-date" className="block font-mono-jk text-xs font-extrabold uppercase">
+              <label htmlFor="m54-asof-date" className="block font-mono-fz text-xs font-extrabold">
                 Age As Of Date
               </label>
               <input
@@ -256,14 +256,14 @@ export function M54DatesUi({
                 type="date"
                 value={asOfDate}
                 onChange={(e) => setAsOfDate(e.target.value)}
-                className="jk-input font-mono-jk font-bold"
+                className="fz-input font-mono-fz font-bold"
               />
             </div>
           </div>
 
-          <div data-testid="m54-primary-output" className="p-5 jk-surface bg-[var(--accent-yellow)] text-[#111111]">
-            <div className="font-mono-jk text-xs font-extrabold uppercase">Exact Chronological Age</div>
-            <div className="text-2xl sm:text-3xl font-extrabold font-mono-jk mt-1">
+          <div data-testid="m54-primary-output" className="p-5 fz-surface bg-[var(--accent-yellow)] text-[#111111]">
+            <div className="font-mono-fz text-xs font-extrabold">Exact Chronological Age</div>
+            <div className="text-2xl sm:text-3xl font-extrabold font-mono-fz mt-1">
               {ageState?.res
                 ? `${ageState.res.years} years, ${ageState.res.months} months, ${ageState.res.days} days`
                 : '—'}
@@ -276,9 +276,9 @@ export function M54DatesUi({
                   { label: 'Born On', value: ageState.res.birthWeekday },
                   { label: 'Next Birthday', value: `${ageState.res.daysUntilNextBirthday} days` }
                 ].map((c) => (
-                  <div key={c.label} className="p-2.5 bg-[var(--surface)] text-[var(--ink)] jk-surface">
-                    <div className="font-mono-jk text-[10px] font-bold uppercase text-[var(--ink-muted)]">{c.label}</div>
-                    <div className="font-mono-jk text-sm font-extrabold">{c.value}</div>
+                  <div key={c.label} className="p-2.5 bg-[var(--surface)] text-[var(--ink)] fz-surface">
+                    <div className="font-mono-fz text-[10px] font-bold text-[var(--ink-muted)]">{c.label}</div>
+                    <div className="font-mono-fz text-sm font-extrabold">{c.value}</div>
                   </div>
                 ))}
               </div>
@@ -289,10 +289,10 @@ export function M54DatesUi({
 
       {(mode === 'date-diff' || mode === 'working-days') && (
         <>
-          <div className="p-4 sm:p-5 jk-surface space-y-4">
+          <div className="p-4 sm:p-5 fz-surface space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label htmlFor="m54-range-start" className="block font-mono-jk text-xs font-extrabold uppercase">
+                <label htmlFor="m54-range-start" className="block font-mono-fz text-xs font-extrabold">
                   Start Date
                 </label>
                 <input
@@ -300,11 +300,11 @@ export function M54DatesUi({
                   type="date"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="jk-input font-mono-jk font-bold"
+                  className="fz-input font-mono-fz font-bold"
                 />
               </div>
               <div className="space-y-1.5">
-                <label htmlFor="m54-range-end" className="block font-mono-jk text-xs font-extrabold uppercase">
+                <label htmlFor="m54-range-end" className="block font-mono-fz text-xs font-extrabold">
                   End Date
                 </label>
                 <input
@@ -312,16 +312,16 @@ export function M54DatesUi({
                   type="date"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="jk-input font-mono-jk font-bold"
+                  className="fz-input font-mono-fz font-bold"
                 />
               </div>
             </div>
 
             {mode === 'working-days' && (
-              <div className="space-y-3 pt-2 border-t border-[var(--ink)]">
+              <div className="space-y-3 pt-2 border-t border-[var(--line)]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <span className="block font-mono-jk text-xs font-extrabold uppercase mb-1.5">
+                    <span className="block font-mono-fz text-xs font-extrabold mb-1.5">
                       Weekend Days
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -333,7 +333,7 @@ export function M54DatesUi({
                             type="button"
                             onClick={() => toggleWeekendDay(d.day)}
                             aria-pressed={active}
-                            className={`px-2.5 py-1 text-xs font-mono-jk font-bold jk-tactile-sm cursor-pointer ${
+                            className={`px-2.5 py-1 text-xs font-mono-fz font-bold fz-tactile-sm cursor-pointer ${
                               active ? 'bg-[var(--accent-orange)] text-[#111111]' : 'bg-[var(--surface)]'
                             }`}
                             style={{ borderRadius: 'var(--radius-sm)' }}
@@ -355,7 +355,7 @@ export function M54DatesUi({
                 </div>
 
                 <div className="space-y-1">
-                  <label htmlFor="m54-holidays" className="block font-mono-jk text-xs font-extrabold uppercase">
+                  <label htmlFor="m54-holidays" className="block font-mono-fz text-xs font-extrabold">
                     Excluded Holidays (YYYY-MM-DD, one per line or comma-separated)
                   </label>
                   <textarea
@@ -363,18 +363,18 @@ export function M54DatesUi({
                     rows={3}
                     value={holidaysText}
                     onChange={(e) => setHolidaysText(e.target.value)}
-                    className="jk-input font-mono-jk text-xs"
+                    className="fz-input font-mono-fz text-xs"
                   />
                 </div>
               </div>
             )}
           </div>
 
-          <div data-testid="m54-primary-output" className="p-5 jk-surface bg-[var(--accent-yellow)] text-[#111111]">
+          <div data-testid="m54-primary-output" className="p-5 fz-surface bg-[var(--accent-yellow)] text-[#111111]">
             {mode === 'date-diff' && (
               <>
-                <div className="font-mono-jk text-xs font-extrabold uppercase">Calendar Span</div>
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono-jk mt-1">
+                <div className="font-mono-fz text-xs font-extrabold">Calendar Span</div>
+                <div className="text-2xl sm:text-3xl font-extrabold font-mono-fz mt-1">
                   {diffState?.res
                     ? `${diffState.res.totalDays.toLocaleString()} days (${diffState.res.years}y ${diffState.res.months}m ${diffState.res.days}d)`
                     : '—'}
@@ -387,9 +387,9 @@ export function M54DatesUi({
                       { label: 'Weekend Days', value: diffState.res.weekendDaysCount.toLocaleString() },
                       { label: 'Hours', value: diffState.res.totalHours.toLocaleString() }
                     ].map((c) => (
-                      <div key={c.label} className="p-2.5 bg-[var(--surface)] text-[var(--ink)] jk-surface">
-                        <div className="font-mono-jk text-[10px] font-bold uppercase text-[var(--ink-muted)]">{c.label}</div>
-                        <div className="font-mono-jk text-sm font-extrabold">{c.value}</div>
+                      <div key={c.label} className="p-2.5 bg-[var(--surface)] text-[var(--ink)] fz-surface">
+                        <div className="font-mono-fz text-[10px] font-bold text-[var(--ink-muted)]">{c.label}</div>
+                        <div className="font-mono-fz text-sm font-extrabold">{c.value}</div>
                       </div>
                     ))}
                   </div>
@@ -399,8 +399,8 @@ export function M54DatesUi({
 
             {mode === 'working-days' && (
               <>
-                <div className="font-mono-jk text-xs font-extrabold uppercase">Business / Working Days</div>
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono-jk mt-1">
+                <div className="font-mono-fz text-xs font-extrabold">Business / Working Days</div>
+                <div className="text-2xl sm:text-3xl font-extrabold font-mono-fz mt-1">
                   {workState?.res ? `${workState.res.workingDays.toLocaleString()} working days` : '—'}
                 </div>
                 {workState?.res && (
@@ -411,9 +411,9 @@ export function M54DatesUi({
                       { label: 'Holidays Excluded', value: String(workState.res.holidayDaysExcluded) },
                       { label: 'Matched Holidays', value: workState.res.matchedHolidays.join(', ') || 'None' }
                     ].map((c) => (
-                      <div key={c.label} className="p-2.5 bg-[var(--surface)] text-[var(--ink)] jk-surface">
-                        <div className="font-mono-jk text-[10px] font-bold uppercase text-[var(--ink-muted)]">{c.label}</div>
-                        <div className="font-mono-jk text-sm font-extrabold truncate">{c.value}</div>
+                      <div key={c.label} className="p-2.5 bg-[var(--surface)] text-[var(--ink)] fz-surface">
+                        <div className="font-mono-fz text-[10px] font-bold text-[var(--ink-muted)]">{c.label}</div>
+                        <div className="font-mono-fz text-sm font-extrabold truncate">{c.value}</div>
                       </div>
                     ))}
                   </div>
@@ -426,9 +426,9 @@ export function M54DatesUi({
 
       {mode === 'week-number' && (
         <>
-          <div className="p-4 sm:p-5 jk-surface flex flex-wrap items-end gap-3">
+          <div className="p-4 sm:p-5 fz-surface flex flex-wrap items-end gap-3">
             <div className="flex-1 min-w-[200px] space-y-1.5">
-              <label htmlFor="m54-week-date" className="block font-mono-jk text-xs font-extrabold uppercase">
+              <label htmlFor="m54-week-date" className="block font-mono-fz text-xs font-extrabold">
                 Select Date
               </label>
               <input
@@ -436,13 +436,13 @@ export function M54DatesUi({
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="jk-input font-mono-jk font-bold"
+                className="fz-input font-mono-fz font-bold"
               />
             </div>
             <button
               type="button"
               onClick={() => setStartDate(new Date().toISOString().slice(0, 10))}
-              className="inline-flex items-center gap-1.5 px-3 py-2.5 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2.5 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
@@ -450,9 +450,9 @@ export function M54DatesUi({
             </button>
           </div>
 
-          <div data-testid="m54-primary-output" className="p-5 jk-surface bg-[var(--accent-yellow)] text-[#111111]">
-            <div className="font-mono-jk text-xs font-extrabold uppercase">ISO-8601 Week Number</div>
-            <div className="text-2xl sm:text-3xl font-extrabold font-mono-jk mt-1">
+          <div data-testid="m54-primary-output" className="p-5 fz-surface bg-[var(--accent-yellow)] text-[#111111]">
+            <div className="font-mono-fz text-xs font-extrabold">ISO-8601 Week Number</div>
+            <div className="text-2xl sm:text-3xl font-extrabold font-mono-fz mt-1">
               {weekState?.res
                 ? `Week ${weekState.res.isoWeek} (${weekState.res.isoYear}-W${String(weekState.res.isoWeek).padStart(2, '0')})`
                 : '—'}
@@ -465,9 +465,9 @@ export function M54DatesUi({
                   { label: 'Quarter & Weekday', value: `Q${weekState.res.quarter} · ${weekState.res.weekdayName}` },
                   { label: 'Weeks in ISO Year', value: `${weekState.res.weeksInIsoYear} weeks (${weekState.res.leapYear ? 'Leap' : 'Common'})` }
                 ].map((c) => (
-                  <div key={c.label} className="p-2.5 bg-[var(--surface)] text-[var(--ink)] jk-surface">
-                    <div className="font-mono-jk text-[10px] font-bold uppercase text-[var(--ink-muted)]">{c.label}</div>
-                    <div className="font-mono-jk text-xs font-extrabold">{c.value}</div>
+                  <div key={c.label} className="p-2.5 bg-[var(--surface)] text-[var(--ink)] fz-surface">
+                    <div className="font-mono-fz text-[10px] font-bold text-[var(--ink-muted)]">{c.label}</div>
+                    <div className="font-mono-fz text-xs font-extrabold">{c.value}</div>
                   </div>
                 ))}
               </div>
@@ -477,7 +477,7 @@ export function M54DatesUi({
       )}
 
       {activeError && (
-        <div role="alert" className="p-3 bg-[var(--accent-coral)] text-[#111111] jk-surface flex items-center gap-2 text-xs font-bold">
+        <div role="alert" className="p-3 bg-[var(--accent-coral)] text-[#111111] fz-surface flex items-center gap-2 text-xs font-bold">
           <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{activeError}</span>
         </div>

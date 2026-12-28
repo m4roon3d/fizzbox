@@ -1,6 +1,6 @@
 {
-  "name": "jellykit-site",
-  "version": "1.0.0",
+  "name": "fizzbox",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -8,18 +8,17 @@
     "dev": "vite",
     "stage:pdfjs": "node scripts/stage-pdfjs-assets.mjs",
     "stage:tex": "node scripts/stage-tex-assets.mjs",
-    "build:web": "node scripts/stage-pdfjs-assets.mjs && node scripts/stage-tex-assets.mjs && BUILD_TARGET=web vite build && node scripts/prerender-shells.mjs",
-    "build:ext": "node scripts/stage-pdfjs-assets.mjs && node scripts/stage-tex-assets.mjs && BUILD_TARGET=ext vite build",
-    "package:ext": "npm run build:ext && node scripts/build-ext-zip.mjs",
+    "build:web": "node scripts/stage-pdfjs-assets.mjs && node scripts/stage-tex-assets.mjs && BUILD_TARGET=web vite build && node scripts/build-pwa.mjs",
     "check:progress": "node scripts/check-progress.mjs",
     "check:i18n": "node scripts/generate-i18n-check.mjs",
-    "verify:milestone": "node scripts/verify-milestone.mjs",
     "test:unit": "vitest run",
-    "test:e2e": "HTTP_PROXY= HTTPS_PROXY= http_proxy= https_proxy= NO_PROXY=127.0.0.1,localhost playwright test"
+    "build:web:no-tex": "node scripts/stage-pdfjs-assets.mjs && BUILD_TARGET=web vite build && node scripts/build-pwa.mjs",
+    "preview": "vite preview --outDir dist-web"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "latest",
     "@fontsource-variable/noto-sans": "latest",
+    "@fontsource-variable/outfit": "6.0.0",
     "@fontsource-variable/space-grotesk": "latest",
     "@pdfsmaller/pdf-encrypt-lite": "latest",
     "@siglum/engine": "latest",
@@ -49,7 +48,6 @@
     "upng-js": "latest"
   },
   "devDependencies": {
-    "@playwright/test": "1.56.1",
     "@tailwindcss/vite": "latest",
     "@types/diff": "latest",
     "@types/dompurify": "latest",

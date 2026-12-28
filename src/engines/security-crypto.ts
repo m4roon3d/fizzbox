@@ -22,18 +22,18 @@ import {
 } from './encoding-crypto';
 import { assertSafeRegex, ReDoSGuardError, REGEX_MAX_INPUT_LENGTH } from './dev-utilities';
 
-const JKENC_MAGIC = new Uint8Array([0x4a, 0x4b, 0x45, 0x4e, 0x43]); // "JKENC"
-const JKENC_VERSION = 0x01;
-const JKENC_ALG_AES_GCM_PBKDF2 = 0x01;
-const JKENC_KIND_TEXT = 0x01;
-const JKENC_KIND_FILE = 0x02;
-const JKENC_HEADER_LEN = 40;
-const JKENC_SALT_LEN = 16;
-const JKENC_IV_LEN = 12;
+const FZENC_MAGIC = new Uint8Array([0x46, 0x5a, 0x45, 0x4e, 0x43]); // "FZENC"
+const FZENC_VERSION = 0x01;
+const FZENC_ALG_AES_GCM_PBKDF2 = 0x01;
+const FZENC_KIND_TEXT = 0x01;
+const FZENC_KIND_FILE = 0x02;
+const FZENC_HEADER_LEN = 40;
+const FZENC_SALT_LEN = 16;
+const FZENC_IV_LEN = 12;
 export const DEFAULT_PBKDF2_ITERATIONS = 250_000;
 
-const ARMOR_HEADER = '-----BEGIN JELLYKIT ENCRYPTED MESSAGE-----';
-const ARMOR_FOOTER = '-----END JELLYKIT ENCRYPTED MESSAGE-----';
+const ARMOR_HEADER = '-----BEGIN FIZZBOX ENCRYPTED MESSAGE-----';
+const ARMOR_FOOTER = '-----END FIZZBOX ENCRYPTED MESSAGE-----';
 
 function getSubtle(): SubtleCrypto {
   const subtle = globalThis.crypto?.subtle;
@@ -100,7 +100,7 @@ function pemToDer(pem: string): Uint8Array {
 // 1. AES-256-GCM + PBKDF2-SHA256 Envelope Encryption / Decryption
 // ============================================================================
 
-export interface JkencEnvelopeInfo {
+export interface FzencEnvelopeInfo {
   version: number;
   algorithm: 'AES-256-GCM + PBKDF2-SHA256';
   kind: 'text' | 'file';
@@ -114,26 +114,26 @@ export interface TextEncryptResult {
   ciphertext: string;
   rawBase64: string;
   armored: boolean;
-  envelope: JkencEnvelopeInfo;
+  envelope: FzencEnvelopeInfo;
 }
 
 export interface TextDecryptResult {
   plaintext: string;
-  envelope: JkencEnvelopeInfo;
+  envelope: FzencEnvelopeInfo;
   embeddedFileName?: string;
 }
 
 export interface FileEncryptResult {
   encryptedBytes: Uint8Array;
   suggestedName: string;
-  envelope: JkencEnvelopeInfo;
+  envelope: FzencEnvelopeInfo;
 }
 
 export interface FileDecryptResult {
   bytes: Uint8Array;
   fileName: string;
   mimeType: string;
-  envelope: JkencEnvelopeInfo;
+  envelope: FzencEnvelopeInfo;
 }
 
 async function deriveAes256GcmKey(
@@ -174,39 +174,39 @@ function buildEnvelopeBytes(
   iv: Uint8Array,
   ciphertext: Uint8Array
 ): Uint8Array {
-  const out = new Uint8Array(JKENC_HEADER_LEN + ciphertext.length);
-  out.set(JKENC_MAGIC, 0);
-  out[5] = JKENC_VERSION;
-  out[6] = JKENC_ALG_AES_GCM_PBKDF2;
+  const out = new Uint8Array(FZENC_HEADER_LEN + ciphertext.length);
+  out.set(FZENC_MAGIC, 0);
+  out[5] = FZENC_VERSION;
+  out[6] = FZENC_ALG_AES_GCM_PBKDF2;
   out[7] = kind;
   const view = new DataView(out.buffer);
   view.setUint32(8, iterations >>> 0, false);
   out.set(salt, 12);
   out.set(iv, 28);
-  out.set(ciphertext, JKENC_HEADER_LEN);
+  out.set(ciphertext, FZENC_HEADER_LEN);
   return out;
 }
 
-export function inspectJkencEnvelope(envelopeBytes: Uint8Array): JkencEnvelopeInfo {
-  if (envelopeBytes.length < JKENC_HEADER_LEN + 16) {
-    throw new Error('Invalid encrypted payload: data is shorter than the JKENC envelope header.');
+export function inspectFzencEnvelope(envelopeBytes: Uint8Array): FzencEnvelopeInfo {
+  if (envelopeBytes.length < FZENC_HEADER_LEN + 16) {
+    throw new Error('Invalid encrypted payload: data is shorter than the FZENC envelope header.');
   }
-  for (let i = 0; i < JKENC_MAGIC.length; i++) {
-    if (envelopeBytes[i] !== JKENC_MAGIC[i]) {
-      throw new Error('Invalid encrypted payload: missing JKENC envelope magic header.');
+  for (let i = 0; i < FZENC_MAGIC.length; i++) {
+    if (envelopeBytes[i] !== FZENC_MAGIC[i]) {
+      throw new Error('Invalid encrypted payload: missing FZENC envelope magic header.');
     }
   }
   const version = envelopeBytes[5];
-  if (version !== JKENC_VERSION) {
-    throw new Error(`Unsupported JKENC envelope version: ${version}.`);
+  if (version !== FZENC_VERSION) {
+    throw new Error(`Unsupported FZENC envelope version: ${version}.`);
   }
   const alg = envelopeBytes[6];
-  if (alg !== JKENC_ALG_AES_GCM_PBKDF2) {
-    throw new Error(`Unsupported JKENC cipher algorithm ID: ${alg}.`);
+  if (alg !== FZENC_ALG_AES_GCM_PBKDF2) {
+    throw new Error(`Unsupported FZENC cipher algorithm ID: ${alg}.`);
   }
   const kindByte = envelopeBytes[7];
-  if (kindByte !== JKENC_KIND_TEXT && kindByte !== JKENC_KIND_FILE) {
-    throw new Error(`Unknown JKENC payload kind: ${kindByte}.`);
+  if (kindByte !== FZENC_KIND_TEXT && kindByte !== FZENC_KIND_FILE) {
+    throw new Error(`Unknown FZENC payload kind: ${kindByte}.`);
   }
   const view = new DataView(envelopeBytes.buffer, envelopeBytes.byteOffset, envelopeBytes.byteLength);
   const iterations = view.getUint32(8, false);
@@ -218,18 +218,18 @@ export function inspectJkencEnvelope(envelopeBytes: Uint8Array): JkencEnvelopeIn
   return {
     version,
     algorithm: 'AES-256-GCM + PBKDF2-SHA256',
-    kind: kindByte === JKENC_KIND_FILE ? 'file' : 'text',
+    kind: kindByte === FZENC_KIND_FILE ? 'file' : 'text',
     iterations,
     saltHex: bytesToHex(salt),
     ivHex: bytesToHex(iv),
-    ciphertextBytes: envelopeBytes.length - JKENC_HEADER_LEN
+    ciphertextBytes: envelopeBytes.length - FZENC_HEADER_LEN
   };
 }
 
 function decodeTextEnvelopeInput(input: string): Uint8Array {
   const trimmed = input.trim();
   if (!trimmed) {
-    throw new Error('Paste an encrypted Base64 or armored JKENC message.');
+    throw new Error('Paste an encrypted Base64 or armored FZENC message.');
   }
   let body = trimmed;
   if (body.includes(ARMOR_HEADER)) {
@@ -237,7 +237,7 @@ function decodeTextEnvelopeInput(input: string): Uint8Array {
       .replace(ARMOR_HEADER, '')
       .replace(ARMOR_FOOTER, '')
       .trim();
-  } else if (/^JKENC1[:.]/i.test(body)) {
+  } else if (/^FZENC1[:.]/i.test(body)) {
     body = body.slice(7).trim();
   }
   return base64ToBytes(body);
@@ -287,8 +287,8 @@ export async function encryptText(
   options?: { armor?: boolean; iterations?: number }
 ): Promise<TextEncryptResult> {
   const iterations = Math.max(10_000, Math.floor(options?.iterations ?? DEFAULT_PBKDF2_ITERATIONS));
-  const salt = getRandomBytes(JKENC_SALT_LEN);
-  const iv = getRandomBytes(JKENC_IV_LEN);
+  const salt = getRandomBytes(FZENC_SALT_LEN);
+  const iv = getRandomBytes(FZENC_IV_LEN);
   const key = await deriveAes256GcmKey(password, salt, iterations, 'encrypt');
   const subtle = getSubtle();
   const encryptedBuf = await subtle.encrypt(
@@ -297,7 +297,7 @@ export async function encryptText(
     toBufferSource(utf8ToBytes(plaintext))
   );
   const envelopeBytes = buildEnvelopeBytes(
-    JKENC_KIND_TEXT,
+    FZENC_KIND_TEXT,
     iterations,
     salt,
     iv,
@@ -312,16 +312,16 @@ export async function encryptText(
     ciphertext,
     rawBase64,
     armored,
-    envelope: inspectJkencEnvelope(envelopeBytes)
+    envelope: inspectFzencEnvelope(envelopeBytes)
   };
 }
 
 export async function decryptText(ciphertextInput: string, password: string): Promise<TextDecryptResult> {
   const envelopeBytes = decodeTextEnvelopeInput(ciphertextInput);
-  const envelope = inspectJkencEnvelope(envelopeBytes);
+  const envelope = inspectFzencEnvelope(envelopeBytes);
   const salt = envelopeBytes.subarray(12, 28);
   const iv = envelopeBytes.subarray(28, 40);
-  const ciphertext = envelopeBytes.subarray(JKENC_HEADER_LEN);
+  const ciphertext = envelopeBytes.subarray(FZENC_HEADER_LEN);
   const key = await deriveAes256GcmKey(password, salt, envelope.iterations, 'decrypt');
   const subtle = getSubtle();
   let plainBuf: ArrayBuffer;
@@ -357,8 +357,8 @@ export async function encryptFileBytes(
   const iterations = Math.max(10_000, Math.floor(options?.iterations ?? DEFAULT_PBKDF2_ITERATIONS));
   const fileName = options?.fileName?.trim() || 'file.bin';
   const mimeType = options?.mimeType?.trim() || 'application/octet-stream';
-  const salt = getRandomBytes(JKENC_SALT_LEN);
-  const iv = getRandomBytes(JKENC_IV_LEN);
+  const salt = getRandomBytes(FZENC_SALT_LEN);
+  const iv = getRandomBytes(FZENC_IV_LEN);
   const key = await deriveAes256GcmKey(password, salt, iterations, 'encrypt');
   const framed = encodeFilePayloadFrame(fileBytes, fileName, mimeType);
   const subtle = getSubtle();
@@ -368,7 +368,7 @@ export async function encryptFileBytes(
     toBufferSource(framed)
   );
   const encryptedBytes = buildEnvelopeBytes(
-    JKENC_KIND_FILE,
+    FZENC_KIND_FILE,
     iterations,
     salt,
     iv,
@@ -376,19 +376,19 @@ export async function encryptFileBytes(
   );
   return {
     encryptedBytes,
-    suggestedName: fileName.endsWith('.jkenc') ? fileName : `${fileName}.jkenc`,
-    envelope: inspectJkencEnvelope(encryptedBytes)
+    suggestedName: fileName.endsWith('.fzenc') ? fileName : `${fileName}.fzenc`,
+    envelope: inspectFzencEnvelope(encryptedBytes)
   };
 }
 
 export async function decryptFileBytes(
-  jkencBytes: Uint8Array,
+  fzencBytes: Uint8Array,
   password: string
 ): Promise<FileDecryptResult> {
-  const envelope = inspectJkencEnvelope(jkencBytes);
-  const salt = jkencBytes.subarray(12, 28);
-  const iv = jkencBytes.subarray(28, 40);
-  const ciphertext = jkencBytes.subarray(JKENC_HEADER_LEN);
+  const envelope = inspectFzencEnvelope(fzencBytes);
+  const salt = fzencBytes.subarray(12, 28);
+  const iv = fzencBytes.subarray(28, 40);
+  const ciphertext = fzencBytes.subarray(FZENC_HEADER_LEN);
   const key = await deriveAes256GcmKey(password, salt, envelope.iterations, 'decrypt');
   const subtle = getSubtle();
   let plainBuf: ArrayBuffer;
@@ -399,7 +399,7 @@ export async function decryptFileBytes(
       toBufferSource(ciphertext)
     );
   } catch {
-    throw new Error('File decryption failed: wrong password or corrupted .jkenc archive.');
+    throw new Error('File decryption failed: wrong password or corrupted .fzenc archive.');
   }
   const plainBytes = new Uint8Array(plainBuf);
   if (envelope.kind === 'file') {
@@ -534,7 +534,7 @@ export async function generateRsaKeyPair(options?: {
   const algorithm = options?.algorithm ?? 'RSA-OAEP';
   const modulusLength = options?.modulusBits ?? 2048;
   const hash = options?.hash ?? 'SHA-256';
-  const comment = options?.comment?.trim() || 'jellykit-local';
+  const comment = options?.comment?.trim() || 'fizzbox-local';
   const usages: KeyUsage[] = algorithm === 'RSA-OAEP' ? ['encrypt', 'decrypt'] : ['sign', 'verify'];
   const subtle = getSubtle();
 
@@ -610,7 +610,7 @@ export async function generateAsymmetricKeyPair(options?: {
   comment?: string;
 }): Promise<GeneratedKeyPairResult> {
   const choice = options?.algorithm ?? 'ECDSA-P256';
-  const comment = options?.comment?.trim() || 'jellykit-local';
+  const comment = options?.comment?.trim() || 'fizzbox-local';
 
   if (choice === 'RSA-OAEP' || choice === 'RSA-PSS') {
     return generateRsaKeyPair({
@@ -736,7 +736,7 @@ export async function generateSshKeyPair(options?: {
   comment?: string;
 }): Promise<GeneratedKeyPairResult> {
   const keyType = options?.keyType ?? 'ed25519';
-  const comment = options?.comment?.trim() || 'user@jellykit.local';
+  const comment = options?.comment?.trim() || 'user@fizzbox.local';
   switch (keyType) {
     case 'ed25519':
       return generateAsymmetricKeyPair({ algorithm: 'Ed25519', comment });
@@ -827,7 +827,7 @@ export function buildOtpAuthUri(options: {
   period?: number;
 }): string {
   const secretClean = base32Encode(base32Decode(options.secret));
-  const issuer = (options.issuer ?? 'Jellykit Site').trim() || 'Jellykit Site';
+  const issuer = (options.issuer ?? 'fizzbox').trim() || 'fizzbox';
   const account = (options.account ?? 'user@example.com').trim() || 'user';
   const algorithm = options.algorithm ?? 'SHA-1';
   const digits = options.digits ?? 6;
@@ -2089,7 +2089,7 @@ export function generateSecrets(opts: {
       `SESSION_SECRET="${bytesToHex(getRandomBytes(32))}"`,
       `ENCRYPTION_KEY="${bytesToBase64(getRandomBytes(32))}"`,
       `WEBHOOK_SECRET="whsec_${bytesToBase64Url(getRandomBytes(24))}"`,
-      `API_TOKEN="jk_live_${generateRandomStrings({ length: 32, count: 1, preset: 'alphanumeric' }).items[0]}"`
+      `API_TOKEN="fz_live_${generateRandomStrings({ length: 32, count: 1, preset: 'alphanumeric' }).items[0]}"`
     ].join('\n');
     return {
       items: [bundle],

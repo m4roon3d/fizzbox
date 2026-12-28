@@ -64,7 +64,7 @@ function refreshAndNotify(): void {
 }
 
 if (typeof window !== 'undefined') {
-  window.addEventListener('jk-local-data-cleared', refreshAndNotify);
+  window.addEventListener('fz-local-data-cleared', refreshAndNotify);
 }
 
 export function getFavorites(): string[] {

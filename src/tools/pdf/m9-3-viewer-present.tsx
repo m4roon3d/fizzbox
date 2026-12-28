@@ -88,11 +88,11 @@ export function PdfViewerTool({
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
         const wrapper = document.createElement('div');
-        wrapper.id = `jk-pdf-page-${pageNum}`;
+        wrapper.id = `fz-pdf-page-${pageNum}`;
         wrapper.className = 'space-y-1.5 flex flex-col items-center';
 
         const label = document.createElement('div');
-        label.className = 'font-mono-jk text-[11px] font-bold text-[var(--ink-muted)]';
+        label.className = 'font-mono-fz text-[11px] font-bold text-[var(--ink-muted)]';
         label.textContent = `Page ${pageNum} of ${pdfDoc.numPages}`;
         wrapper.appendChild(label);
 
@@ -102,7 +102,7 @@ export function PdfViewerTool({
         canvas.style.width = `${Math.floor(viewport.width)}px`;
         canvas.style.height = `${Math.floor(viewport.height)}px`;
         canvas.className =
-          'bg-white border-2 border-[#111111] shadow-[4px_4px_0_#111111] block max-w-full h-auto';
+          'bg-white border-2 border-[var(--line)] shadow-[var(--shadow-md)] block max-w-full h-auto';
         canvas.setAttribute('data-testid', `pdf-viewer-page-${pageNum}`);
         wrapper.appendChild(canvas);
         container.appendChild(wrapper);
@@ -127,7 +127,7 @@ export function PdfViewerTool({
       const clamped = Math.max(1, Math.min(numPages || 1, target));
       setCurrentPage(clamped);
       document
-        .getElementById(`jk-pdf-page-${clamped}`)
+        .getElementById(`fz-pdf-page-${clamped}`)
         ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     },
     [numPages]
@@ -164,7 +164,7 @@ export function PdfViewerTool({
       />
 
       {docError && (
-        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] jk-surface text-xs font-bold">
+        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] fz-surface text-xs font-bold">
           {docError}
         </div>
       )}
@@ -178,19 +178,19 @@ export function PdfViewerTool({
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_290px] gap-4">
           <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-[var(--surface)] jk-surface">
+            <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-[var(--surface)] fz-surface">
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => jumpToPage(currentPage - 1)}
                   disabled={currentPage <= 1}
                   aria-label="Previous page"
-                  className="p-1.5 bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer disabled:opacity-40"
+                  className="p-1.5 bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer disabled:opacity-40"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
-                <span className="font-mono-jk text-xs font-bold px-2">
+                <span className="font-mono-fz text-xs font-bold px-2">
                   Page{' '}
                   <input
                     aria-label="Current page number"
@@ -199,7 +199,7 @@ export function PdfViewerTool({
                     max={Math.max(1, numPages)}
                     value={currentPage}
                     onChange={(e) => jumpToPage(Number(e.target.value) || 1)}
-                    className="w-12 px-1.5 py-0.5 text-center border border-[#111111] bg-[var(--surface)]"
+                    className="w-12 px-1.5 py-0.5 text-center border border-[var(--line)] bg-[var(--surface)]"
                   />{' '}
                   / {numPages}
                 </span>
@@ -208,7 +208,7 @@ export function PdfViewerTool({
                   onClick={() => jumpToPage(currentPage + 1)}
                   disabled={currentPage >= numPages}
                   aria-label="Next page"
-                  className="p-1.5 bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer disabled:opacity-40"
+                  className="p-1.5 bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer disabled:opacity-40"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -220,19 +220,19 @@ export function PdfViewerTool({
                   type="button"
                   onClick={() => setZoom((z) => Math.max(0.5, Math.round((z - 0.15) * 100) / 100))}
                   aria-label="Zoom out"
-                  className="p-1.5 bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
+                  className="p-1.5 bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   <ZoomOut className="w-4 h-4" />
                 </button>
-                <span className="font-mono-jk text-xs font-bold min-w-12 text-center">
+                <span className="font-mono-fz text-xs font-bold min-w-12 text-center">
                   {Math.round(zoom * 100)}%
                 </span>
                 <button
                   type="button"
                   onClick={() => setZoom((z) => Math.min(2.5, Math.round((z + 0.15) * 100) / 100))}
                   aria-label="Zoom in"
-                  className="p-1.5 bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
+                  className="p-1.5 bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   <ZoomIn className="w-4 h-4" />
@@ -243,13 +243,13 @@ export function PdfViewerTool({
             <div
               ref={containerRef}
               data-testid="pdf-viewer-pages"
-              className="p-4 bg-[var(--bg-subtle)] jk-surface space-y-6 max-h-[680px] overflow-auto"
+              className="p-4 bg-[var(--bg-subtle)] fz-surface space-y-6 max-h-[680px] overflow-auto"
             />
           </div>
 
-          <aside className="p-4 bg-[var(--surface)] jk-surface space-y-4">
+          <aside className="p-4 bg-[var(--surface)] fz-surface space-y-4">
             <div className="space-y-2">
-              <label className="font-mono-jk text-xs font-extrabold uppercase flex items-center gap-1.5">
+              <label className="font-mono-fz text-xs font-extrabold flex items-center gap-1.5">
                 <Search className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Search Document</span>
               </label>
@@ -259,13 +259,13 @@ export function PdfViewerTool({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search words or phrases..."
-                className="jk-input text-xs"
+                className="fz-input text-xs"
               />
             </div>
 
             {searchQuery.trim() ? (
               <div data-testid="pdf-search-results" className="space-y-2">
-                <div className="font-mono-jk text-[11px] font-bold text-[var(--ink-muted)]">
+                <div className="font-mono-fz text-[11px] font-bold text-[var(--ink-muted)]">
                   {searchMatches.length === 0
                     ? 'No matches found'
                     : `Found on ${searchMatches.length} page(s)`}
@@ -275,10 +275,10 @@ export function PdfViewerTool({
                     key={m.pageNumber}
                     type="button"
                     onClick={() => jumpToPage(m.pageNumber)}
-                    className="w-full text-start p-2.5 bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer space-y-1"
+                    className="w-full text-start p-2.5 bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer space-y-1"
                     style={{ borderRadius: 'var(--radius-sm)' }}
                   >
-                    <div className="flex justify-between font-mono-jk text-xs font-extrabold">
+                    <div className="flex justify-between font-mono-fz text-xs font-extrabold">
                       <span>Page {m.pageNumber}</span>
                       <span>{m.count} hit(s)</span>
                     </div>
@@ -288,7 +288,7 @@ export function PdfViewerTool({
               </div>
             ) : (
               <div className="space-y-2">
-                <div className="font-mono-jk text-xs font-extrabold uppercase">
+                <div className="font-mono-fz text-xs font-extrabold">
                   Extracted Text Summary
                 </div>
                 <div className="space-y-2 max-h-[420px] overflow-auto">
@@ -300,7 +300,7 @@ export function PdfViewerTool({
                       className="w-full text-start p-2.5 bg-[var(--bg-subtle)] hover:bg-[var(--accent-yellow)] transition-colors cursor-pointer space-y-1"
                       style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}
                     >
-                      <div className="flex justify-between font-mono-jk text-[11px] font-bold">
+                      <div className="flex justify-between font-mono-fz text-[11px] font-bold">
                         <span>Page {p.pageNumber}</span>
                         <span>{p.words} words</span>
                       </div>
@@ -448,26 +448,26 @@ export function PdfPresentationTool({
           title="Present any PDF deck fullscreen with keyboard navigation (Left/Right/F) and speaker timer"
         />
       ) : (
-        <div ref={stageRef} className="p-4 bg-[#141413] text-[#f4f0e8] jk-surface space-y-4">
+        <div ref={stageRef} className="p-4 bg-[#141413] text-[#f4f0e8] fz-surface space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setSlideIndex((s) => Math.max(1, s - 1))}
                 disabled={slideIndex <= 1}
-                className="px-3 py-1.5 text-xs font-extrabold bg-[#ffd84d] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-40"
+                className="px-3 py-1.5 text-xs font-extrabold bg-[#ffd84d] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-40"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 Prev
               </button>
-              <span data-testid="slide-counter" className="font-mono-jk text-xs font-bold px-2">
+              <span data-testid="slide-counter" className="font-mono-fz text-xs font-bold px-2">
                 Slide {slideIndex} / {numPages}
               </span>
               <button
                 type="button"
                 onClick={() => setSlideIndex((s) => Math.min(numPages, s + 1))}
                 disabled={slideIndex >= numPages}
-                className="px-3 py-1.5 text-xs font-extrabold bg-[#ffd84d] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-40"
+                className="px-3 py-1.5 text-xs font-extrabold bg-[#ffd84d] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-40"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 Next
@@ -475,13 +475,13 @@ export function PdfPresentationTool({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <span data-testid="speaker-timer" className="font-mono-jk text-xs font-bold px-2.5 py-1 bg-[#222220] border border-[#f4f0e8]">
+              <span data-testid="speaker-timer" className="font-mono-fz text-xs font-bold px-2.5 py-1 bg-[#222220] border border-[#f4f0e8]">
                 {mm}:{ss}
               </span>
               <button
                 type="button"
                 onClick={() => setTimerRunning((r) => !r)}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[#6ee7b7] text-[#111111] jk-tactile-sm cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[#6ee7b7] text-[#111111] fz-tactile-sm cursor-pointer"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 {timerRunning ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
@@ -502,7 +502,7 @@ export function PdfPresentationTool({
               <button
                 type="button"
                 onClick={() => void toggleFullscreen()}
-                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-extrabold bg-[#7fd8ff] text-[#111111] jk-tactile-sm cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-extrabold bg-[#7fd8ff] text-[#111111] fz-tactile-sm cursor-pointer"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -515,7 +515,7 @@ export function PdfPresentationTool({
             <canvas
               ref={canvasRef}
               data-testid="presentation-canvas"
-              className="max-w-full max-h-[65vh] bg-white border-2 border-[#f4f0e8] shadow-[6px_6px_0_#000000]"
+              className="max-w-full max-h-[65vh] bg-white border border-[#f4f0e8] shadow-[6px_6px_0_#000000]"
             />
           </div>
         </div>

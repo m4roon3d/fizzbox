@@ -103,7 +103,7 @@ export function HashGeneratorView({ initialFile, onClearInitialFile }: ToolCompo
         }}
       />
 
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-2.5">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-2.5">
         <ActionBtn onClick={() => fileRef.current?.click()} bg="bg-[var(--accent-lavender)]">
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Hash File</span>
@@ -139,8 +139,8 @@ export function HashGeneratorView({ initialFile, onClearInitialFile }: ToolCompo
       {error && <ErrorBanner message={error} />}
 
       {!fileBytes && (
-        <div className="jk-surface overflow-hidden">
-          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase" style={{ borderBlockEnd: 'var(--border)' }}>
+        <div className="fz-surface overflow-hidden">
+          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-fz text-xs font-extrabold" style={{ borderBlockEnd: 'var(--border)' }}>
             Input Text
           </div>
           <textarea
@@ -149,17 +149,17 @@ export function HashGeneratorView({ initialFile, onClearInitialFile }: ToolCompo
             onChange={(e) => setTextInput(e.target.value)}
             rows={4}
             placeholder="Type or paste text to hash locally..."
-            className="w-full p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
+            className="w-full p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
           />
         </div>
       )}
 
       {hmacEnabled && !fileBytes && (
-        <div className="p-4 jk-surface space-y-3 bg-[var(--surface-raised)]">
+        <div className="p-4 fz-surface space-y-3 bg-[var(--surface-raised)]">
           <div className="flex flex-wrap items-center gap-3">
             <label className="inline-flex items-center gap-1.5 text-xs font-bold">
               <span>HMAC Hash:</span>
-              <select aria-label="HMAC algorithm" value={hmacAlg} onChange={(e) => setHmacAlg(e.target.value as HmacHashAlgorithm)} className="jk-select py-1 text-xs">
+              <select aria-label="HMAC algorithm" value={hmacAlg} onChange={(e) => setHmacAlg(e.target.value as HmacHashAlgorithm)} className="fz-select py-1 text-xs">
                 <option value="SHA-256">HMAC-SHA256</option>
                 <option value="SHA-384">HMAC-SHA384</option>
                 <option value="SHA-512">HMAC-SHA512</option>
@@ -173,12 +173,12 @@ export function HashGeneratorView({ initialFile, onClearInitialFile }: ToolCompo
                 aria-label="HMAC secret key"
                 value={hmacSecret}
                 onChange={(e) => setHmacSecret(e.target.value)}
-                className="jk-input py-1 font-mono-jk text-xs"
+                className="fz-input py-1 font-mono-fz text-xs"
               />
             </label>
           </div>
           {hmacResult && (
-            <div className="p-2.5 bg-[var(--bg-subtle)] flex items-center justify-between gap-2 font-mono-jk text-xs break-all" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
+            <div className="p-2.5 bg-[var(--bg-subtle)] flex items-center justify-between gap-2 font-mono-fz text-xs break-all" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
               <span data-testid="hmac-output">{uppercase ? hmacResult.hexUpper : hmacResult.hex}</span>
               <CopyButton text={uppercase ? hmacResult.hexUpper : hmacResult.hex} />
             </div>
@@ -190,16 +190,16 @@ export function HashGeneratorView({ initialFile, onClearInitialFile }: ToolCompo
         {hashes.map((h) => {
           const val = uppercase ? h.hexUpper : h.hex;
           return (
-            <div key={h.algorithm} className="p-3 jk-surface flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div key={h.algorithm} className="p-3 fz-surface flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="jk-pill jk-pill-yellow">{h.algorithm}</span>
-                  <span className="font-mono-jk text-[11px] text-[var(--ink-muted)]">{h.bits}-bit</span>
+                  <span className="fz-pill fz-pill-yellow">{h.algorithm}</span>
+                  <span className="font-mono-fz text-[11px] text-[var(--ink-muted)]">{h.bits}-bit</span>
                 </div>
-                <div data-testid={`hash-${h.algorithm.toLowerCase()}`} className="font-mono-jk text-xs break-all select-all">
+                <div data-testid={`hash-${h.algorithm.toLowerCase()}`} className="font-mono-fz text-xs break-all select-all">
                   {val}
                 </div>
-                <div className="font-mono-jk text-[11px] text-[var(--ink-muted)] break-all">
+                <div className="font-mono-fz text-[11px] text-[var(--ink-muted)] break-all">
                   Base64: {h.base64}
                 </div>
               </div>
@@ -251,7 +251,7 @@ export function JwtDecoderView() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-2.5">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-2.5">
         <ActionBtn bg="bg-[var(--accent-lavender)]" onClick={() => setToken(SAMPLE_JWT)}>
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Load Sample JWT</span>
@@ -273,7 +273,7 @@ export function JwtDecoderView() {
             value={secret}
             onChange={(e) => setSecret(e.target.value)}
             placeholder="Optional HMAC secret (HS256/384/512) to verify signature..."
-            className="jk-input py-1 font-mono-jk text-xs"
+            className="fz-input py-1 font-mono-fz text-xs"
           />
           <label className="inline-flex items-center gap-1 text-xs font-bold whitespace-nowrap cursor-pointer">
             <input type="checkbox" checked={secretIsBase64} onChange={(e) => setSecretIsBase64(e.target.checked)} />
@@ -282,9 +282,9 @@ export function JwtDecoderView() {
         </div>
       </div>
 
-      <div className="jk-surface overflow-hidden">
+      <div className="fz-surface overflow-hidden">
         <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between" style={{ borderBlockEnd: 'var(--border)' }}>
-          <label htmlFor="jwt-decoder-input" className="font-mono-jk text-xs font-extrabold uppercase">Encoded JWT (Header.Payload.Signature)</label>
+          <label htmlFor="jwt-decoder-input" className="font-mono-fz text-xs font-extrabold">Encoded JWT (Header.Payload.Signature)</label>
           <CopyButton text={token} />
         </div>
         <textarea
@@ -294,7 +294,7 @@ export function JwtDecoderView() {
           rows={4}
           spellCheck={false}
           placeholder="eyJhbGciOi..."
-          className="w-full p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] break-all resize-y focus:outline-none"
+          className="w-full p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] break-all resize-y focus:outline-none"
         />
       </div>
 
@@ -303,28 +303,28 @@ export function JwtDecoderView() {
       {decoded && (
         <>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="jk-pill jk-pill-yellow">alg: {decoded.algorithm}</span>
+            <span className="fz-pill fz-pill-yellow">alg: {decoded.algorithm}</span>
             {decoded.signatureVerified === true && (
-              <span data-testid="jwt-sig-status" className="jk-pill jk-pill-mint">
+              <span data-testid="jwt-sig-status" className="fz-pill fz-pill-mint">
                 <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{decoded.verificationMessage}</span>
               </span>
             )}
             {decoded.signatureVerified === false && (
-              <span data-testid="jwt-sig-status" className="jk-pill bg-[var(--accent-coral)] text-[#111111]">
+              <span data-testid="jwt-sig-status" className="fz-pill bg-[var(--accent-coral)] text-[#111111]">
                 <ShieldX className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{decoded.verificationMessage}</span>
               </span>
             )}
             {decoded.signatureVerified === null && (
-              <span data-testid="jwt-sig-status" className="jk-pill bg-[var(--bg-subtle)]">
+              <span data-testid="jwt-sig-status" className="fz-pill bg-[var(--bg-subtle)]">
                 <span>{decoded.verificationMessage}</span>
               </span>
             )}
           </div>
 
           {decoded.warnings.length > 0 && (
-            <div className="p-3 bg-[var(--accent-orange)] text-[#111111] jk-surface text-xs font-bold space-y-1">
+            <div className="p-3 bg-[var(--accent-orange)] text-[#111111] fz-surface text-xs font-bold space-y-1">
               {decoded.warnings.map((w) => (
                 <div key={w}>Warning: {w}</div>
               ))}
@@ -332,28 +332,28 @@ export function JwtDecoderView() {
           )}
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="jk-surface overflow-hidden">
+            <div className="fz-surface overflow-hidden">
               <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between" style={{ borderBlockEnd: 'var(--border)' }}>
-                <span className="font-mono-jk text-xs font-extrabold uppercase">Header</span>
+                <span className="font-mono-fz text-xs font-extrabold">Header</span>
                 <CopyButton text={decoded.headerJson} />
               </div>
-              <pre data-testid="jwt-header-output" className="p-3 font-mono-jk text-xs overflow-auto">{decoded.headerJson}</pre>
+              <pre data-testid="jwt-header-output" className="p-3 font-mono-fz text-xs overflow-auto">{decoded.headerJson}</pre>
             </div>
 
-            <div className="jk-surface overflow-hidden">
+            <div className="fz-surface overflow-hidden">
               <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between" style={{ borderBlockEnd: 'var(--border)' }}>
-                <span className="font-mono-jk text-xs font-extrabold uppercase">Payload</span>
+                <span className="font-mono-fz text-xs font-extrabold">Payload</span>
                 <CopyButton text={decoded.payloadJson} />
               </div>
-              <pre data-testid="jwt-payload-output" className="p-3 font-mono-jk text-xs overflow-auto">{decoded.payloadJson}</pre>
+              <pre data-testid="jwt-payload-output" className="p-3 font-mono-fz text-xs overflow-auto">{decoded.payloadJson}</pre>
             </div>
           </div>
 
-          <div className="jk-surface overflow-x-auto">
-            <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase" style={{ borderBlockEnd: 'var(--border)' }}>
+          <div className="fz-surface overflow-x-auto">
+            <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-fz text-xs font-extrabold" style={{ borderBlockEnd: 'var(--border)' }}>
               Decoded Claims
             </div>
-            <table className="w-full text-start border-collapse font-mono-jk text-xs">
+            <table className="w-full text-start border-collapse font-mono-fz text-xs">
               <tbody>
                 {decoded.claims.map((c) => (
                   <tr key={c.key} style={{ borderBlockStart: '1px solid var(--bg-subtle)' }}>
@@ -426,10 +426,10 @@ export function JwtGeneratorView() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-3">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-3">
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>Algorithm:</span>
-          <select aria-label="JWT signing algorithm" value={algorithm} onChange={(e) => setAlgorithm(e.target.value as JwtHmacAlgorithm)} className="jk-select py-1 text-xs">
+          <select aria-label="JWT signing algorithm" value={algorithm} onChange={(e) => setAlgorithm(e.target.value as JwtHmacAlgorithm)} className="fz-select py-1 text-xs">
             <option value="HS256">HS256 (HMAC SHA-256)</option>
             <option value="HS384">HS384 (HMAC SHA-384)</option>
             <option value="HS512">HS512 (HMAC SHA-512)</option>
@@ -442,7 +442,7 @@ export function JwtGeneratorView() {
             aria-label="JWT signing secret"
             value={secret}
             onChange={(e) => setSecret(e.target.value)}
-            className="jk-input py-1 font-mono-jk text-xs"
+            className="fz-input py-1 font-mono-fz text-xs"
           />
         </label>
         <label className="inline-flex items-center gap-1 text-xs font-bold cursor-pointer">
@@ -461,7 +461,7 @@ export function JwtGeneratorView() {
             aria-label="Expiration seconds"
             value={expiresInSec}
             onChange={(e) => setExpiresInSec(e.target.value)}
-            className="jk-input py-1 px-2 text-xs w-24 font-mono-jk"
+            className="fz-input py-1 px-2 text-xs w-24 font-mono-fz"
           />
         </label>
       </div>
@@ -469,8 +469,8 @@ export function JwtGeneratorView() {
       {error && <ErrorBanner title="JWT Signing Error" message={error} />}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface overflow-hidden">
-          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase" style={{ borderBlockEnd: 'var(--border)' }}>
+        <div className="fz-surface overflow-hidden">
+          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-fz text-xs font-extrabold" style={{ borderBlockEnd: 'var(--border)' }}>
             Claims Payload (JSON)
           </div>
           <textarea
@@ -478,13 +478,13 @@ export function JwtGeneratorView() {
             value={payloadText}
             onChange={(e) => setPayloadText(e.target.value)}
             rows={10}
-            className="w-full p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
+            className="w-full p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
           />
         </div>
 
-        <div className="jk-surface flex flex-col overflow-hidden">
+        <div className="fz-surface flex flex-col overflow-hidden">
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2" style={{ borderBlockEnd: 'var(--border)' }}>
-            <span className="font-mono-jk text-xs font-extrabold uppercase flex items-center gap-1.5">
+            <span className="font-mono-fz text-xs font-extrabold flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-[#047857]" aria-hidden="true" />
               <span>Signed Token</span>
             </span>
@@ -499,7 +499,7 @@ export function JwtGeneratorView() {
             readOnly
             value={result?.token ?? ''}
             rows={10}
-            className="w-full p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] break-all resize-y focus:outline-none"
+            className="w-full p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] break-all resize-y focus:outline-none"
           />
         </div>
       </div>

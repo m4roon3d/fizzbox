@@ -28,14 +28,14 @@ function FontPairingPanel() {
 
   return (
     <div className="space-y-4">
-      <div className="jk-surface p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="fz-surface p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2">
           {['all', 'neo-brutalist', 'editorial', 'technical', 'minimal', 'classic'].map((m) => (
             <button
               key={m}
               type="button"
               onClick={() => setMood(m)}
-              className="px-3 py-1 text-xs font-extrabold uppercase jk-tactile-sm cursor-pointer"
+              className="px-3 py-1 text-xs font-extrabold fz-tactile-sm cursor-pointer"
               style={{
                 backgroundColor: mood === m ? 'var(--accent-yellow)' : 'var(--surface)',
                 color: mood === m ? '#111111' : 'var(--ink)',
@@ -46,7 +46,7 @@ function FontPairingPanel() {
             </button>
           ))}
         </div>
-        <span className="font-mono-jk text-[11px] text-[var(--ink-muted)]">100% self-hosted & native stacks</span>
+        <span className="font-mono-fz text-[11px] text-[var(--ink-muted)]">100% self-hosted & native stacks</span>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -55,11 +55,11 @@ function FontPairingPanel() {
             key={pair.id}
             type="button"
             onClick={() => setSelectedId(pair.id)}
-            className="jk-surface p-4 text-start cursor-pointer space-y-2"
+            className="fz-surface p-4 text-start cursor-pointer space-y-2"
             style={{ outline: pair.id === active.id ? '3px solid var(--accent-blue)' : 'none' }}
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono-jk uppercase font-bold text-[var(--ink-muted)]">{pair.mood}</span>
+              <span className="text-xs font-mono-fz font-bold text-[var(--ink-muted)]">{pair.mood}</span>
               <span className="text-xs font-extrabold">{pair.name}</span>
             </div>
             <div className="text-2xl leading-tight" style={{ fontFamily: pair.headingFont, fontWeight: pair.headingWeight }}>
@@ -113,20 +113,20 @@ function FontInspectorPanel({
 
   return (
     <div className="space-y-4">
-      <div className="jk-surface p-4 flex flex-wrap items-center gap-3">
+      <div className="fz-surface p-4 flex flex-wrap items-center gap-3">
         <input ref={fileRef} type="file" accept=".ttf,.otf,.woff,.ttc" onChange={handleUpload} className="hidden" />
         <button
           type="button"
           onClick={() => fileRef.current?.click()}
-          className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           Open Font (.ttf / .otf / .woff)
         </button>
         <button
           type="button"
-          onClick={() => inspectBytes(createSampleSfntFont(), 'jellykit-specimen.ttf')}
-          className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+          onClick={() => inspectBytes(createSampleSfntFont(), 'fizzbox-specimen.ttf')}
+          className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           Load Sample Font
@@ -135,15 +135,15 @@ function FontInspectorPanel({
 
       {report && (
         <div className="space-y-4" data-testid="m71-output">
-          {report.error && <div className="jk-surface p-3 text-xs font-bold text-[var(--accent-coral)]">{report.error}</div>}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono-jk text-xs">
+          {report.error && <div className="fz-surface p-3 text-xs font-bold text-[var(--accent-coral)]">{report.error}</div>}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono-fz text-xs">
             {[
               ['Format', `${report.container} (${report.sfntVersionHex})`],
               ['Tables / Glyphs', `${report.numTables} tables / ${report.numGlyphs ?? '—'} glyphs`],
               ['Units Per Em', String(report.unitsPerEm ?? '—')],
               ['Weight / Width', `${report.weightClass ?? '—'} / ${report.widthClass ?? '—'}`]
             ].map(([k, v]) => (
-              <div key={k} className="jk-surface p-3">
+              <div key={k} className="fz-surface p-3">
                 <div className="text-[var(--ink-muted)] font-bold">{k}</div>
                 <div className="font-extrabold mt-0.5">{v}</div>
               </div>
@@ -151,9 +151,9 @@ function FontInspectorPanel({
           </div>
 
           {Object.keys(report.names).length > 0 && (
-            <div className="jk-surface p-4 space-y-2">
-              <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--ink-muted)]">SFNT Name Records</div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono-jk text-xs">
+            <div className="fz-surface p-4 space-y-2">
+              <div className="text-xs font-extrabold tracking-wider text-[var(--ink-muted)]">SFNT Name Records</div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono-fz text-xs">
                 {Object.entries(report.names).map(([k, v]) => (
                   <div key={k} className="p-2 bg-[var(--bg-subtle)]" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
                     <span className="text-[var(--ink-muted)] mr-2">{k}:</span>
@@ -165,11 +165,11 @@ function FontInspectorPanel({
           )}
 
           {report.tables.length > 0 && (
-            <div className="jk-surface p-4 overflow-x-auto">
-              <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--ink-muted)] mb-2">Table Directory</div>
-              <table className="w-full text-left font-mono-jk text-xs">
+            <div className="fz-surface p-4 overflow-x-auto">
+              <div className="text-xs font-extrabold tracking-wider text-[var(--ink-muted)] mb-2">Table Directory</div>
+              <table className="w-full text-left font-mono-fz text-xs">
                 <thead>
-                  <tr className="border-b-2 border-[var(--ink)]">
+                  <tr className="border-b-2 border-[var(--line)]">
                     <th className="py-1.5 pr-3">Tag</th>
                     <th className="py-1.5 pr-3">Offset</th>
                     <th className="py-1.5 pr-3">Length</th>

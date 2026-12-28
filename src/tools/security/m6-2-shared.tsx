@@ -98,7 +98,7 @@ export function CopyButton({
       type="button"
       onClick={() => void handleCopy()}
       disabled={!text}
-      className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-45 ${className}`}
+      className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-45 ${className}`}
       style={SM_RADIUS}
     >
       {copied ? (
@@ -127,7 +127,7 @@ export function DownloadTextBtn({
       type="button"
       onClick={() => content && downloadTextFile(filename, content, mime)}
       disabled={!content}
-      className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-45"
+      className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-45"
       style={SM_RADIUS}
     >
       <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -154,7 +154,7 @@ export function ActionBtn({
       disabled={disabled}
       className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold ${bg} ${
         bg !== 'bg-[var(--surface)]' ? 'text-[#111111]' : ''
-      } jk-tactile-sm cursor-pointer disabled:opacity-45`}
+      } fz-tactile-sm cursor-pointer disabled:opacity-45`}
       style={SM_RADIUS}
     >
       {children}
@@ -166,12 +166,12 @@ export function ErrorBanner({ title = 'Error', message }: { title?: string; mess
   return (
     <div
       role="alert"
-      className="p-3.5 bg-[var(--accent-coral)] text-[#111111] jk-surface flex items-start gap-2.5"
+      className="p-3.5 bg-[var(--accent-coral)] text-[#111111] fz-surface flex items-start gap-2.5"
     >
       <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
       <div className="space-y-0.5 min-w-0">
-        <div className="text-xs font-extrabold uppercase">{title}</div>
-        <div className="font-mono-jk text-xs break-words">{message}</div>
+        <div className="text-xs font-extrabold">{title}</div>
+        <div className="font-mono-fz text-xs break-words">{message}</div>
       </div>
     </div>
   );
@@ -189,12 +189,12 @@ export function NoticeBanner({
   return (
     <div
       role="status"
-      className={`p-3.5 ${bg} text-[#111111] jk-surface flex items-start gap-2.5`}
+      className={`p-3.5 ${bg} text-[#111111] fz-surface flex items-start gap-2.5`}
     >
       <Info className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
       <div className="space-y-0.5 min-w-0">
-        <div className="text-xs font-extrabold uppercase">{title}</div>
-        <div className="font-mono-jk text-xs break-words">{message}</div>
+        <div className="text-xs font-extrabold">{title}</div>
+        <div className="font-mono-fz text-xs break-words">{message}</div>
       </div>
     </div>
   );
@@ -224,7 +224,7 @@ export function PasswordInput({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         autoComplete="off"
-        className="jk-input py-1.5 pe-9 font-mono-jk text-xs"
+        className="fz-input py-1.5 pe-9 font-mono-fz text-xs"
       />
       <button
         type="button"
@@ -251,9 +251,9 @@ export function EntropyMeter({ report }: { report: EntropyReport }) {
   return (
     <div
       data-testid="entropy-meter"
-      className="flex flex-wrap items-center gap-2 font-mono-jk text-xs"
+      className="flex flex-wrap items-center gap-2 font-mono-fz text-xs"
     >
-      <span className={`jk-pill ${badgeColor} text-[#111111]`}>
+      <span className={`fz-pill ${badgeColor} text-[#111111]`}>
         {report.bits} bits · {report.strength}
       </span>
       <span className="text-[var(--ink-muted)]">Brute-force: {report.crackEstimate}</span>

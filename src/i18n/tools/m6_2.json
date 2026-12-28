@@ -1,7 +1,7 @@
 {
   "decrypt-file": {
     "name": "Decrypt File",
-    "shortDesc": "Decrypt .jkenc binary archives locally using AES-256-GCM and PBKDF2-SHA256 with original filename restoration."
+    "shortDesc": "Decrypt .fzenc binary archives locally using AES-256-GCM and PBKDF2-SHA256 with original filename restoration."
   },
   "decrypt-text": {
     "name": "Decrypt Text",
@@ -9,7 +9,7 @@
   },
   "encrypt-file": {
     "name": "Encrypt File",
-    "shortDesc": "Encrypt any local file into a self-describing .jkenc archive with AES-256-GCM and 250,000 PBKDF2-SHA256 rounds."
+    "shortDesc": "Encrypt any local file into a self-describing .fzenc archive with AES-256-GCM and 250,000 PBKDF2-SHA256 rounds."
   },
   "encrypt-text": {
     "name": "Encrypt Text",

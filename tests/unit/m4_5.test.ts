@@ -79,7 +79,7 @@ describe('M4.5 sandboxed playground document builders', () => {
     expect(htmlDoc).toContain('<!doctype html>');
     expect(htmlDoc).toContain('<style>');
     expect(htmlDoc).toContain('#box{color:red}');
-    expect(htmlDoc).toContain('jellykit-playground-console');
+    expect(htmlDoc).toContain('fizzbox-playground-console');
     expect(htmlDoc).toContain('console.log("ok")');
 
     const cssDoc = buildCssPlaygroundDoc('.a{display:grid}', '<div class="a"></div>', 'run-2');
@@ -90,9 +90,9 @@ describe('M4.5 sandboxed playground document builders', () => {
     expect(prepareJsExecutionBody('const a = 1; return a;')).toBe('const a = 1; return a;');
 
     const jsDoc = buildJsPlaygroundDoc('console.warn("careful"); return 42;', 'run-3');
-    expect(jsDoc).toContain('id="jk-console-output"');
-    expect(jsDoc).toContain('id="jk-return-value"');
-    expect(jsDoc).toContain('jellykit-playground-result');
+    expect(jsDoc).toContain('id="fz-console-output"');
+    expect(jsDoc).toContain('id="fz-return-value"');
+    expect(jsDoc).toContain('fizzbox-playground-result');
     expect(jsDoc).toContain('return 42;');
   });
 });
@@ -113,7 +113,7 @@ describe('M4.5 code-to-image engine', () => {
     const withFrame = computeCodeCanvasLayout({
       code: CODE_IMAGE_SAMPLE,
       language: 'auto',
-      themeId: 'jellykit-dark',
+      themeId: 'fizzbox-dark',
       backgroundId: 'sunset',
       title: 'app.ts',
       windowStyle: 'macos',
@@ -126,7 +126,7 @@ describe('M4.5 code-to-image engine', () => {
     const noFrame = computeCodeCanvasLayout({
       code: CODE_IMAGE_SAMPLE,
       language: 'auto',
-      themeId: 'jellykit-dark',
+      themeId: 'fizzbox-dark',
       backgroundId: 'transparent',
       title: '',
       windowStyle: 'none',
@@ -292,12 +292,12 @@ describe('M4.5 React UI integration', () => {
       window.dispatchEvent(
         new MessageEvent('message', {
           source: iframe.contentWindow as unknown as Window,
-          data: { type: 'jellykit-playground-ready' }
+          data: { type: 'fizzbox-playground-ready' }
         })
       );
     });
     expect(postMessageSpy).toHaveBeenCalledWith(
-      expect.objectContaining({ type: 'jellykit-preview', html: expect.stringContaining('jk-console-output') }),
+      expect.objectContaining({ type: 'fizzbox-preview', html: expect.stringContaining('fz-console-output') }),
       '*'
     );
 
@@ -305,13 +305,13 @@ describe('M4.5 React UI integration', () => {
       window.dispatchEvent(
         new MessageEvent('message', {
           source: iframe.contentWindow as unknown as Window,
-          data: { type: 'jellykit-playground-console', runId: 'javascript-playground-1', level: 'log', text: 'hello sandbox' }
+          data: { type: 'fizzbox-playground-console', runId: 'javascript-playground-1', level: 'log', text: 'hello sandbox' }
         })
       );
       window.dispatchEvent(
         new MessageEvent('message', {
           source: iframe.contentWindow as unknown as Window,
-          data: { type: 'jellykit-playground-result', runId: 'javascript-playground-1', text: '42' }
+          data: { type: 'fizzbox-playground-result', runId: 'javascript-playground-1', text: '42' }
         })
       );
     });

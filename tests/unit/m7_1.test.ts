@@ -231,7 +231,7 @@ describe('M7.1 CSS & Background Generators', () => {
       shadowBlur: 0
     });
     expect(btn.html).toContain('Click &lt;Me&gt;');
-    expect(btn.css).toContain('.jk-btn');
+    expect(btn.css).toContain('.fz-btn');
   });
 
   it('generates deterministic blobs, gradients, mesh gradients, patterns, noise, and layered backgrounds', () => {
@@ -324,7 +324,7 @@ describe('M7.1 Typography, Layout & Local Font Parsing', () => {
     expect(report.unitsPerEm).toBe(1000);
     expect(report.numGlyphs).toBe(256);
     expect(report.weightClass).toBe(700);
-    expect(report.names.fontFamily).toBe('Jellykit Sans Specimen');
+    expect(report.names.fontFamily).toBe('fizzbox Sans Specimen');
 
     // Construct a minimal WOFF1 wrapper with zlib-compressed `head` table
     const headRaw = new Uint8Array(54);

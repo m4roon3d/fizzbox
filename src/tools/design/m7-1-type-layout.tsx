@@ -23,7 +23,7 @@ function NumInput({ label, value, onChange, step = 1 }: { label: string; value: 
         step={step}
         value={Number.isFinite(value) ? value : 0}
         onChange={(e) => onChange(parseFloat(e.target.value) || 0)}
-        className="jk-input font-mono-jk text-xs"
+        className="fz-input font-mono-fz text-xs"
       />
     </label>
   );
@@ -49,7 +49,7 @@ function ClampPanel() {
 
   return (
     <div className="space-y-4">
-      <div className="jk-surface p-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 items-end">
+      <div className="fz-surface p-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 items-end">
         <NumInput label="Min Size (px)" value={minSizePx} onChange={setMinSizePx} />
         <NumInput label="Max Size (px)" value={maxSizePx} onChange={setMaxSizePx} />
         <NumInput label="Min Viewport (px)" value={minViewportPx} onChange={setMinViewportPx} />
@@ -57,7 +57,7 @@ function ClampPanel() {
         <NumInput label="Root Font (px)" value={rootFontSizePx} onChange={setRootFontSizePx} />
         <label className="block space-y-1">
           <span className="block text-xs font-bold">Output Unit</span>
-          <select aria-label="Clamp output unit" value={unit} onChange={(e) => setUnit(e.target.value as 'rem' | 'px')} className="jk-select w-full">
+          <select aria-label="Clamp output unit" value={unit} onChange={(e) => setUnit(e.target.value as 'rem' | 'px')} className="fz-select w-full">
             <option value="rem">rem</option>
             <option value="px">px</option>
           </select>
@@ -66,9 +66,9 @@ function ClampPanel() {
 
       <CodeOutputPanel title="Fluid CSS clamp()" code={res.error ? res.error : res.cssProperty} />
 
-      <div className="jk-surface p-4">
-        <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--ink-muted)] mb-2">Interpolated Viewport Sizes</div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 font-mono-jk text-xs">
+      <div className="fz-surface p-4">
+        <div className="text-xs font-extrabold tracking-wider text-[var(--ink-muted)] mb-2">Interpolated Viewport Sizes</div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 font-mono-fz text-xs">
           {res.samples.map((s) => (
             <div key={s.viewportPx} className="p-2 bg-[var(--bg-subtle)]" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
               <div className="text-[var(--ink-muted)]">{s.viewportPx}px</div>
@@ -97,11 +97,11 @@ function PxToRemPanel() {
 
   return (
     <div className="space-y-4">
-      <div className="jk-surface p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+      <div className="fz-surface p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
         <NumInput label="Value" value={val} onChange={setVal} step={0.25} />
         <label className="block space-y-1">
           <span className="block text-xs font-bold">From Unit</span>
-          <select aria-label="From unit" value={unit} onChange={(e) => setUnit(e.target.value as typeof unit)} className="jk-select w-full">
+          <select aria-label="From unit" value={unit} onChange={(e) => setUnit(e.target.value as typeof unit)} className="fz-select w-full">
             <option value="px">px</option>
             <option value="rem">rem</option>
             <option value="em">em</option>
@@ -120,20 +120,20 @@ function PxToRemPanel() {
           ['PT', `${conv.pt}pt`],
           ['%', `${conv.percent}%`]
         ].map(([lbl, out]) => (
-          <div key={lbl} className="jk-surface p-3 space-y-1">
-            <div className="font-mono-jk text-[10px] font-bold text-[var(--ink-muted)]">{lbl}</div>
-            <div className="font-mono-jk text-base font-extrabold">{out}</div>
+          <div key={lbl} className="fz-surface p-3 space-y-1">
+            <div className="font-mono-fz text-[10px] font-bold text-[var(--ink-muted)]">{lbl}</div>
+            <div className="font-mono-fz text-base font-extrabold">{out}</div>
             <CopyButton text={out} label="Copy" />
           </div>
         ))}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface p-4 space-y-2">
-          <label htmlFor="px-rem-batch" className="block text-xs font-extrabold uppercase tracking-wider text-[var(--ink-muted)]">
+        <div className="fz-surface p-4 space-y-2">
+          <label htmlFor="px-rem-batch" className="block text-xs font-extrabold tracking-wider text-[var(--ink-muted)]">
             Batch CSS px → rem Converter
           </label>
-          <textarea id="px-rem-batch" rows={5} value={cssSnippet} onChange={(e) => setCssSnippet(e.target.value)} className="jk-input font-mono-jk text-xs" />
+          <textarea id="px-rem-batch" rows={5} value={cssSnippet} onChange={(e) => setCssSnippet(e.target.value)} className="fz-input font-mono-fz text-xs" />
         </div>
         <CodeOutputPanel title="Converted CSS (rem)" code={convertedCss} testId="px-rem-batch-out" />
       </div>
@@ -155,12 +155,12 @@ function ResponsiveFontPanel() {
 
   return (
     <div className="space-y-4">
-      <div className="jk-surface p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div className="fz-surface p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
         <NumInput label="Mobile Base (px)" value={mobileBase} onChange={setMobileBase} />
         <NumInput label="Desktop Base (px)" value={desktopBase} onChange={setDesktopBase} />
         <label className="block space-y-1">
           <span className="block text-xs font-bold">Scale Ratio</span>
-          <select aria-label="Scale ratio" value={ratio} onChange={(e) => setRatio(parseFloat(e.target.value))} className="jk-select w-full">
+          <select aria-label="Scale ratio" value={ratio} onChange={(e) => setRatio(parseFloat(e.target.value))} className="fz-select w-full">
             {TYPE_SCALE_RATIOS.map((r) => (
               <option key={r.value} value={r.value}>{r.label}</option>
             ))}
@@ -168,10 +168,10 @@ function ResponsiveFontPanel() {
         </label>
       </div>
 
-      <div className="jk-surface p-4 overflow-x-auto">
-        <table className="w-full text-left font-mono-jk text-xs border-collapse">
+      <div className="fz-surface p-4 overflow-x-auto">
+        <table className="w-full text-left font-mono-fz text-xs border-collapse">
           <thead>
-            <tr className="border-b-2 border-[var(--ink)]">
+            <tr className="border-b-2 border-[var(--line)]">
               <th className="py-2 pr-3">Level</th>
               <th className="py-2 pr-3">Mobile</th>
               <th className="py-2 pr-3">Tablet</th>
@@ -182,7 +182,7 @@ function ResponsiveFontPanel() {
           <tbody>
             {out.steps.map((s) => (
               <tr key={s.name} className="border-b border-[var(--bg-subtle)]">
-                <td className="py-2 pr-3 font-extrabold uppercase">{s.name}</td>
+                <td className="py-2 pr-3 font-extrabold">{s.name}</td>
                 <td className="py-2 pr-3">{s.mobilePx}px</td>
                 <td className="py-2 pr-3">{s.tabletPx}px</td>
                 <td className="py-2 pr-3">{s.desktopPx}px</td>
@@ -213,11 +213,11 @@ function TypeScalePanel() {
 
   return (
     <div className="space-y-4">
-      <div className="jk-surface p-4 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+      <div className="fz-surface p-4 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
         <NumInput label="Base Size (px)" value={basePx} onChange={setBasePx} />
         <label className="block space-y-1">
           <span className="block text-xs font-bold">Scale Ratio</span>
-          <select aria-label="Type scale ratio" value={ratio} onChange={(e) => setRatio(parseFloat(e.target.value))} className="jk-select w-full">
+          <select aria-label="Type scale ratio" value={ratio} onChange={(e) => setRatio(parseFloat(e.target.value))} className="fz-select w-full">
             {TYPE_SCALE_RATIOS.map((r) => (
               <option key={r.value} value={r.value}>{r.label}</option>
             ))}
@@ -226,14 +226,14 @@ function TypeScalePanel() {
         <NumInput label="Steps Above Base" value={stepsUp} onChange={setStepsUp} />
         <label className="block space-y-1">
           <span className="block text-xs font-bold">Specimen Copy</span>
-          <input type="text" value={sample} onChange={(e) => setSample(e.target.value)} className="jk-input text-xs" />
+          <input type="text" value={sample} onChange={(e) => setSample(e.target.value)} className="fz-input text-xs" />
         </label>
       </div>
 
-      <div className="jk-surface p-4 space-y-2.5 overflow-hidden">
+      <div className="fz-surface p-4 space-y-2.5 overflow-hidden">
         {out.items.map((it) => (
           <div key={it.token} className="flex flex-wrap items-baseline gap-3 pb-2 border-b border-[var(--bg-subtle)]">
-            <span className="font-mono-jk text-[11px] font-bold text-[var(--ink-muted)] w-32 shrink-0">
+            <span className="font-mono-fz text-[11px] font-bold text-[var(--ink-muted)] w-32 shrink-0">
               {it.token} · {it.px}px
             </span>
             <span className="font-extrabold truncate" style={{ fontSize: `${Math.min(it.px, 64)}px`, lineHeight: 1.15 }}>
@@ -261,11 +261,11 @@ function GoldenRatioPanel() {
 
   return (
     <div className="space-y-4">
-      <div className="jk-surface p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="fz-surface p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
         <NumInput label="Input Dimension (px / unit)" value={value} onChange={setValue} />
         <label className="block space-y-1">
           <span className="block text-xs font-bold">Given Segment</span>
-          <select aria-label="Golden ratio input mode" value={mode} onChange={(e) => setMode(e.target.value as typeof mode)} className="jk-select w-full">
+          <select aria-label="Golden ratio input mode" value={mode} onChange={(e) => setMode(e.target.value as typeof mode)} className="fz-select w-full">
             <option value="total">Total (A + B)</option>
             <option value="major">Major (A)</option>
             <option value="minor">Minor (B)</option>
@@ -273,18 +273,18 @@ function GoldenRatioPanel() {
         </label>
       </div>
 
-      <div className="jk-surface p-4 space-y-3" data-testid="m71-output">
+      <div className="fz-surface p-4 space-y-3" data-testid="m71-output">
         <div className="flex h-20 overflow-hidden" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
-          <div className="bg-[var(--accent-yellow)] text-[#111111] p-3 flex flex-col justify-center font-extrabold" style={{ width: `${res.majorPercent}%`, borderInlineEnd: '2px solid #111111' }}>
+          <div className="bg-[var(--accent-yellow)] text-[#111111] p-3 flex flex-col justify-center font-extrabold" style={{ width: `${res.majorPercent}%`, borderInlineEnd: 'var(--border)' }}>
             <span className="text-xs">Major A ({res.majorPercent}%)</span>
-            <span className="font-mono-jk text-lg">{res.major}</span>
+            <span className="font-mono-fz text-lg">{res.major}</span>
           </div>
           <div className="bg-[var(--accent-sky)] text-[#111111] p-3 flex flex-col justify-center font-extrabold" style={{ width: `${res.minorPercent}%` }}>
             <span className="text-xs">Minor B ({res.minorPercent}%)</span>
-            <span className="font-mono-jk text-lg">{res.minor}</span>
+            <span className="font-mono-fz text-lg">{res.minor}</span>
           </div>
         </div>
-        <div className="font-mono-jk text-xs">
+        <div className="font-mono-fz text-xs">
           Total: <strong>{res.total}</strong> · Harmonic Up: {res.sequenceUp.join(' → ')}
         </div>
       </div>
@@ -307,20 +307,20 @@ function GridCalculatorPanel() {
 
   return (
     <div className="space-y-4">
-      <div className="jk-surface p-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="fz-surface p-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
         <NumInput label="Container Width (px)" value={containerWidth} onChange={setContainerWidth} />
         <NumInput label="Columns" value={columns} onChange={setColumns} />
         <NumInput label="Gutter (px)" value={gutter} onChange={setGutter} />
         <NumInput label="Outer Margin (px)" value={margin} onChange={setMargin} />
       </div>
 
-      <div className="jk-surface p-4 space-y-3">
-        <div className="font-mono-jk text-xs font-bold">
+      <div className="fz-surface p-4 space-y-3">
+        <div className="font-mono-fz text-xs font-bold">
           Column Width: <strong>{res.columnWidth}px</strong> · Content Area: <strong>{res.contentWidth}px</strong>
         </div>
         <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${Math.min(24, Math.max(1, columns))}, minmax(0, 1fr))` }}>
           {res.spans.map((s) => (
-            <div key={s.cols} className="h-12 bg-[var(--accent-pink)] text-[#111111] grid place-items-center font-mono-jk text-[10px] font-extrabold" style={{ border: '2px solid #111111', borderRadius: '4px' }}>
+            <div key={s.cols} className="h-12 bg-[var(--accent-pink)] text-[#111111] grid place-items-center font-mono-fz text-[10px] font-extrabold" style={{ border: 'var(--border)', borderRadius: '4px' }}>
               {s.cols}
             </div>
           ))}
@@ -346,11 +346,11 @@ function SpacingCalculatorPanel() {
 
   return (
     <div className="space-y-4">
-      <div className="jk-surface p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div className="fz-surface p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
         <NumInput label="Base Unit (px)" value={baseUnit} onChange={setBaseUnit} />
         <label className="block space-y-1">
           <span className="block text-xs font-bold">Progression</span>
-          <select aria-label="Spacing progression" value={progression} onChange={(e) => setProgression(e.target.value as typeof progression)} className="jk-select w-full">
+          <select aria-label="Spacing progression" value={progression} onChange={(e) => setProgression(e.target.value as typeof progression)} className="fz-select w-full">
             <option value="tailwind">Utility Multipliers</option>
             <option value="linear">Linear</option>
             <option value="geometric">Geometric</option>
@@ -360,12 +360,12 @@ function SpacingCalculatorPanel() {
         <NumInput label="Step Count" value={steps} onChange={setSteps} />
       </div>
 
-      <div className="jk-surface p-4 space-y-2">
+      <div className="fz-surface p-4 space-y-2">
         {out.items.map((it) => (
-          <div key={it.token} className="flex items-center gap-3 font-mono-jk text-xs">
+          <div key={it.token} className="flex items-center gap-3 font-mono-fz text-xs">
             <span className="w-24 font-bold">--space-{it.token}</span>
             <span className="w-28 text-[var(--ink-muted)]">{it.px}px / {it.rem}rem</span>
-            <div className="h-4 bg-[var(--accent-mint)]" style={{ width: `${Math.min(it.px * 2, 320)}px`, border: '1.5px solid #111111' }} />
+            <div className="h-4 bg-[var(--accent-mint)]" style={{ width: `${Math.min(it.px * 2, 320)}px`, border: 'var(--border)' }} />
           </div>
         ))}
       </div>
@@ -390,7 +390,7 @@ function ViewportCalculatorPanel() {
 
   return (
     <div className="space-y-4">
-      <div className="jk-surface p-4 space-y-3">
+      <div className="fz-surface p-4 space-y-3">
         <div className="flex flex-wrap gap-2">
           {[
             ['Mobile 375×812', 375, 812],
@@ -405,7 +405,7 @@ function ViewportCalculatorPanel() {
                 setVwWidth(Number(w));
                 setVhHeight(Number(h));
               }}
-              className="px-2.5 py-1 text-xs font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
+              className="px-2.5 py-1 text-xs font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               {lbl}
@@ -420,7 +420,7 @@ function ViewportCalculatorPanel() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 font-mono-jk text-xs" data-testid="m71-output">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 font-mono-fz text-xs" data-testid="m71-output">
         {[
           [`${unitVal}vw`, `${out.vwToPx}px`],
           [`${unitVal}vh`, `${out.vhToPx}px`],
@@ -428,7 +428,7 @@ function ViewportCalculatorPanel() {
           [`${pxInput}px in vw`, `${out.pxToVw}vw`],
           [`${pxInput}px in vh`, `${out.pxToVh}vh`]
         ].map(([k, v]) => (
-          <div key={k} className="jk-surface p-3">
+          <div key={k} className="fz-surface p-3">
             <div className="text-[var(--ink-muted)] font-bold">{k}</div>
             <div className="text-base font-extrabold mt-0.5">{v}</div>
           </div>

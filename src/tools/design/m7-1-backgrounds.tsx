@@ -72,9 +72,9 @@ function GradientPanel() {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface p-4 space-y-3">
+        <div className="fz-surface p-4 space-y-3">
           <div className="flex flex-wrap items-center gap-3">
-            <select aria-label="Gradient type" value={type} onChange={(e) => setType(e.target.value as typeof type)} className="jk-select text-xs">
+            <select aria-label="Gradient type" value={type} onChange={(e) => setType(e.target.value as typeof type)} className="fz-select text-xs">
               <option value="linear">Linear</option>
               <option value="radial">Radial</option>
               <option value="conic">Conic</option>
@@ -86,7 +86,7 @@ function GradientPanel() {
             <button
               type="button"
               onClick={() => setStops((p) => [...p, { id: String(Date.now()), color: '#6ee7b7', position: 75 }])}
-              className="px-2.5 py-1 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="px-2.5 py-1 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               + Add Stop
@@ -108,7 +108,7 @@ function GradientPanel() {
           </div>
         </div>
 
-        <div className="jk-surface p-3 min-h-[260px]">
+        <div className="fz-surface p-3 min-h-[260px]">
           <div className="w-full h-full min-h-[236px]" style={{ backgroundImage: out.value, border: 'var(--border)', borderRadius: 'var(--radius-sm)' }} />
         </div>
       </div>
@@ -147,7 +147,7 @@ function MeshGradientPanel() {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface p-4 space-y-3">
+        <div className="fz-surface p-4 space-y-3">
           <ColorPickerField label="Base Canvas" value={baseHex} onChange={setBaseHex} />
           {nodes.map((n, idx) => (
             <div key={n.id} className="p-2.5 bg-[var(--bg-subtle)] grid grid-cols-2 gap-2" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
@@ -159,7 +159,7 @@ function MeshGradientPanel() {
           ))}
         </div>
 
-        <div className="jk-surface p-3 min-h-[280px]">
+        <div className="fz-surface p-3 min-h-[280px]">
           <div
             className="w-full h-full min-h-[256px]"
             style={{
@@ -203,10 +203,10 @@ function CssPatternPanel() {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface p-4 space-y-2.5">
+        <div className="fz-surface p-4 space-y-2.5">
           <label className="block space-y-1">
             <span className="block text-xs font-bold">Pattern Type</span>
-            <select aria-label="CSS pattern kind" value={kind} onChange={(e) => setKind(e.target.value as CssPatternKind)} className="jk-select w-full">
+            <select aria-label="CSS pattern kind" value={kind} onChange={(e) => setKind(e.target.value as CssPatternKind)} className="fz-select w-full">
               <option value="dots">Polka Dots</option>
               <option value="grid">Graph Grid</option>
               <option value="diagonal-stripes">Diagonal Stripes</option>
@@ -222,7 +222,7 @@ function CssPatternPanel() {
           <SliderField label="Ink Opacity" value={opacity} min={0.05} max={1} step={0.05} onChange={setOpacity} />
         </div>
 
-        <div className="jk-surface p-3 min-h-[240px]">
+        <div className="fz-surface p-3 min-h-[240px]">
           <div
             className="w-full h-full min-h-[216px]"
             style={{
@@ -266,10 +266,10 @@ function SvgPatternPanel() {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface p-4 space-y-2.5">
+        <div className="fz-surface p-4 space-y-2.5">
           <label className="block space-y-1">
             <span className="block text-xs font-bold">Motif</span>
-            <select aria-label="SVG pattern motif" value={kind} onChange={(e) => setKind(e.target.value as SvgPatternKind)} className="jk-select w-full">
+            <select aria-label="SVG pattern motif" value={kind} onChange={(e) => setKind(e.target.value as SvgPatternKind)} className="fz-select w-full">
               <option value="polka">Polka Circles</option>
               <option value="stripes">Horizontal Stripes</option>
               <option value="crosshatch">Crosshatch</option>
@@ -287,7 +287,7 @@ function SvgPatternPanel() {
           <SliderField label="Opacity" value={opacity} min={0.1} max={1} step={0.05} onChange={setOpacity} />
         </div>
 
-        <div className="jk-surface p-3 min-h-[240px]">
+        <div className="fz-surface p-3 min-h-[240px]">
           <div
             className="w-full h-full min-h-[216px]"
             style={{
@@ -332,7 +332,7 @@ function CssNoisePanel() {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface p-4 space-y-2.5">
+        <div className="fz-surface p-4 space-y-2.5">
           <ColorPickerField label="Surface Color" value={bgHex} onChange={setBgHex} />
           <SliderField label="Base Frequency" value={baseFrequency} min={0.1} max={1.5} step={0.05} onChange={setBaseFrequency} />
           <SliderField label="Octaves" value={numOctaves} min={1} max={6} onChange={setNumOctaves} />
@@ -343,7 +343,7 @@ function CssNoisePanel() {
           </label>
         </div>
 
-        <div className="jk-surface p-3 min-h-[240px]">
+        <div className="fz-surface p-3 min-h-[240px]">
           <div className="w-full h-full min-h-[216px]" style={{ backgroundColor: bgHex, backgroundImage: `url("${out.dataUri}")`, border: 'var(--border)', borderRadius: 'var(--radius-sm)' }} />
         </div>
       </div>
@@ -387,7 +387,7 @@ function NoiseTexturePanel() {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface p-4 space-y-2.5">
+        <div className="fz-surface p-4 space-y-2.5">
           <div className="grid grid-cols-2 gap-2">
             <ColorPickerField label="Base Color" value={bgHex} onChange={setBgHex} />
             <ColorPickerField label="Grain Tint" value={tintHex} onChange={setTintHex} />
@@ -399,14 +399,14 @@ function NoiseTexturePanel() {
               <input type="checkbox" checked={monochrome} onChange={(e) => setMonochrome(e.target.checked)} />
               Monochrome
             </label>
-            <button type="button" onClick={() => setSeed((s) => s + 31)} className="px-3 py-1 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
+            <button type="button" onClick={() => setSeed((s) => s + 31)} className="px-3 py-1 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
               New Seed
             </button>
             <ActionButton label="Download PNG" accent="var(--accent-mint)" onClick={handlePng} />
           </div>
         </div>
 
-        <div className="jk-surface p-3 grid place-items-center">
+        <div className="fz-surface p-3 grid place-items-center">
           <canvas ref={canvasRef} width={360} height={240} className="w-full h-auto" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }} />
         </div>
       </div>
@@ -454,7 +454,7 @@ function BackgroundGeneratorPanel() {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface p-4 space-y-2.5">
+        <div className="fz-surface p-4 space-y-2.5">
           <ColorPickerField label="Base Color" value={baseHex} onChange={setBaseHex} />
           <div className="flex flex-wrap gap-3">
             <label className="text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
@@ -483,7 +483,7 @@ function BackgroundGeneratorPanel() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 items-end">
               <label className="block space-y-1">
                 <span className="block text-xs font-bold">Overlay Pattern</span>
-                <select aria-label="Overlay pattern" value={patternKind} onChange={(e) => setPatternKind(e.target.value as CssPatternKind)} className="jk-select w-full text-xs">
+                <select aria-label="Overlay pattern" value={patternKind} onChange={(e) => setPatternKind(e.target.value as CssPatternKind)} className="fz-select w-full text-xs">
                   <option value="dots">Dots</option>
                   <option value="grid">Grid</option>
                   <option value="diagonal-stripes">Stripes</option>
@@ -496,7 +496,7 @@ function BackgroundGeneratorPanel() {
           )}
         </div>
 
-        <div className="jk-surface p-3 min-h-[240px]">
+        <div className="fz-surface p-3 min-h-[240px]">
           <div
             className="w-full h-full min-h-[216px]"
             style={{

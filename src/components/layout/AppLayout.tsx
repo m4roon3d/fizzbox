@@ -35,14 +35,14 @@ export function AppLayout({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="jk-app-shell">
+    <div className="fz-app-shell">
       <Sidebar
         route={route}
         onNavigate={onNavigate}
         onOpenSearch={onOpenCommandPalette}
       />
 
-      <div className="jk-main-column">
+      <div className="fz-main-column">
         <TopBar
           route={route}
           viewLabel={viewLabel}

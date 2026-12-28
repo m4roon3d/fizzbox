@@ -74,7 +74,7 @@ function ColorToolsPanel() {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface p-4 space-y-3">
+        <div className="fz-surface p-4 space-y-3">
           <ColorPickerField label="Color Input (Hex / RGB / HSL / OKLCH / CMYK)" value={input} onChange={setInput} />
           <div className="flex flex-wrap gap-2">
             {['#5b7cfa', 'oklch(72% 0.19 150)', 'hsl(340, 100%, 68%)', 'cmyk(0%, 20%, 80%, 0%)'].map((preset) => (
@@ -82,7 +82,7 @@ function ColorToolsPanel() {
                 key={preset}
                 type="button"
                 onClick={() => setInput(preset)}
-                className="px-2.5 py-1 text-xs font-mono-jk font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
+                className="px-2.5 py-1 text-xs font-mono-fz font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 {preset}
@@ -90,7 +90,7 @@ function ColorToolsPanel() {
             ))}
           </div>
           <div
-            className="h-24 flex items-end p-3 font-mono-jk text-xs font-extrabold"
+            className="h-24 flex items-end p-3 font-mono-fz text-xs font-extrabold"
             style={{
               backgroundColor: formats ? formats.rgb : 'transparent',
               border: 'var(--border)',
@@ -103,15 +103,15 @@ function ColorToolsPanel() {
           </div>
         </div>
 
-        <div className="jk-surface p-4 space-y-2.5" data-testid="m71-output">
-          <h2 className="text-xs font-extrabold uppercase tracking-wider text-[var(--ink-muted)]">Converted Spaces</h2>
+        <div className="fz-surface p-4 space-y-2.5" data-testid="m71-output">
+          <h2 className="text-xs font-extrabold tracking-wider text-[var(--ink-muted)]">Converted Spaces</h2>
           {formats ? (
             <div className="space-y-2">
               {(Object.entries(formats) as Array<[string, string]>).map(([k, v]) => (
                 <div key={k} className="flex items-center justify-between gap-2 p-2 bg-[var(--bg-subtle)]" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
                   <div className="min-w-0">
-                    <span className="font-mono-jk text-[10px] font-bold uppercase text-[var(--ink-muted)] mr-2">{k}</span>
-                    <span className="font-mono-jk text-xs font-bold break-all">{v}</span>
+                    <span className="font-mono-fz text-[10px] font-bold text-[var(--ink-muted)] mr-2">{k}</span>
+                    <span className="font-mono-fz text-xs font-bold break-all">{v}</span>
                   </div>
                   <CopyButton text={v} label="Copy" />
                 </div>
@@ -123,10 +123,10 @@ function ColorToolsPanel() {
         </div>
       </div>
 
-      <div className="jk-surface p-4 space-y-3">
+      <div className="fz-surface p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xs font-extrabold uppercase tracking-wider text-[var(--ink-muted)]">Color Mixer</h2>
-          <select aria-label="Mix color space" value={mixSpace} onChange={(e) => setMixSpace(e.target.value as 'oklch' | 'srgb')} className="jk-select text-xs">
+          <h2 className="text-xs font-extrabold tracking-wider text-[var(--ink-muted)]">Color Mixer</h2>
+          <select aria-label="Mix color space" value={mixSpace} onChange={(e) => setMixSpace(e.target.value as 'oklch' | 'srgb')} className="fz-select text-xs">
             <option value="oklch">Perceptual OKLCH</option>
             <option value="srgb">Linear / sRGB</option>
           </select>
@@ -136,7 +136,7 @@ function ColorToolsPanel() {
           <SliderField label="Mix Ratio" value={mixRatio} min={0} max={100} unit="%" onChange={setMixRatio} />
           {mixed && (
             <div className="p-2.5 flex items-center justify-between gap-2" style={{ backgroundColor: mixed.hex, border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
-              <span className="px-2 py-0.5 bg-[var(--surface)] text-[var(--ink)] font-mono-jk text-xs font-bold" style={{ border: 'var(--border)' }}>
+              <span className="px-2 py-0.5 bg-[var(--surface)] text-[var(--ink)] font-mono-fz text-xs font-bold" style={{ border: 'var(--border)' }}>
                 {mixed.hex}
               </span>
               <CopyButton text={mixed.hex} label="Copy" />
@@ -164,7 +164,7 @@ function ContrastCheckerPanel() {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface p-4 space-y-3">
+        <div className="fz-surface p-4 space-y-3">
           <ColorPickerField label="Foreground (Text)" value={fg} onChange={setFg} />
           <ColorPickerField label="Background" value={bg} onChange={setBg} />
           <div className="flex flex-wrap gap-2">
@@ -174,7 +174,7 @@ function ContrastCheckerPanel() {
                 setFg(bg);
                 setBg(fg);
               }}
-              className="px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+              className="px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               Swap Colors
@@ -183,7 +183,7 @@ function ContrastCheckerPanel() {
               <button
                 type="button"
                 onClick={() => setFg(report.suggestedFgHex!)}
-                className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+                className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 Auto-Fix Text ({report.suggestedFgHex})
@@ -193,7 +193,7 @@ function ContrastCheckerPanel() {
               <button
                 type="button"
                 onClick={() => setBg(report.suggestedBgHex!)}
-                className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer"
+                className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 Auto-Fix Background ({report.suggestedBgHex})
@@ -202,14 +202,14 @@ function ContrastCheckerPanel() {
           </div>
         </div>
 
-        <div className="jk-surface p-4 space-y-3" data-testid="m71-output">
+        <div className="fz-surface p-4 space-y-3" data-testid="m71-output">
           <div className="flex items-center justify-between">
             <div>
-              <div className="font-mono-jk text-xs text-[var(--ink-muted)] font-bold uppercase">WCAG 2.1 Ratio</div>
+              <div className="font-mono-fz text-xs text-[var(--ink-muted)] font-bold">WCAG 2.1 Ratio</div>
               <div className="text-3xl font-extrabold">{report.ratio}:1</div>
             </div>
             <span
-              className="jk-pill"
+              className="fz-pill"
               style={{
                 backgroundColor: report.aaNormal ? 'var(--accent-mint)' : report.aaLarge ? 'var(--accent-yellow)' : 'var(--accent-coral)',
                 color: '#111111'
@@ -219,7 +219,7 @@ function ContrastCheckerPanel() {
             </span>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 font-mono-jk text-xs">
+          <div className="grid grid-cols-2 gap-2 font-mono-fz text-xs">
             {[
               ['AA Normal (4.5:1)', report.aaNormal],
               ['AAA Normal (7.0:1)', report.aaaNormal],
@@ -281,13 +281,13 @@ function ColorBlindnessPanel() {
 
   return (
     <div className="space-y-4">
-      <div className="jk-surface p-4 grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+      <div className="fz-surface p-4 grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
         <ColorPickerField label="Swatch 1" value={primary} onChange={setPrimary} />
         <ColorPickerField label="Swatch 2" value={secondary} onChange={setSecondary} />
         <ColorPickerField label="Swatch 3" value={accent} onChange={setAccent} />
         <label className="block space-y-1">
           <span className="block text-xs font-bold">Highlight Mode</span>
-          <select aria-label="Simulation mode" value={selected} onChange={(e) => setSelected(e.target.value as ColorBlindnessType)} className="jk-select w-full">
+          <select aria-label="Simulation mode" value={selected} onChange={(e) => setSelected(e.target.value as ColorBlindnessType)} className="fz-select w-full">
             {CVD_TYPES.map((t) => (
               <option key={t.id} value={t.id}>{t.label}</option>
             ))}
@@ -301,7 +301,7 @@ function ColorBlindnessPanel() {
           return (
             <div
               key={t.id}
-              className="jk-surface p-3 space-y-2"
+              className="fz-surface p-3 space-y-2"
               style={{ outline: t.id === selected ? '3px solid var(--accent-blue)' : 'none' }}
             >
               <div>
@@ -312,7 +312,7 @@ function ColorBlindnessPanel() {
                 {sims.map((hex, i) => (
                   <div key={`${t.id}-${i}`} className="space-y-1">
                     <div className="h-12" style={{ backgroundColor: hex, border: 'var(--border)', borderRadius: 'var(--radius-sm)' }} />
-                    <div className="font-mono-jk text-[10px] font-bold text-center">{hex}</div>
+                    <div className="font-mono-fz text-[10px] font-bold text-center">{hex}</div>
                   </div>
                 ))}
               </div>
@@ -352,11 +352,11 @@ function PaletteGeneratorPanel() {
 
   return (
     <div className="space-y-4">
-      <div className="jk-surface p-4 grid grid-cols-1 md:grid-cols-2 gap-3 items-end">
+      <div className="fz-surface p-4 grid grid-cols-1 md:grid-cols-2 gap-3 items-end">
         <ColorPickerField label="Base Color" value={baseHex} onChange={setBaseHex} />
         <label className="block space-y-1">
           <span className="block text-xs font-bold">Harmony Rule</span>
-          <select aria-label="Harmony rule" value={harmony} onChange={(e) => setHarmony(e.target.value as HarmonyType)} className="jk-select w-full">
+          <select aria-label="Harmony rule" value={harmony} onChange={(e) => setHarmony(e.target.value as HarmonyType)} className="fz-select w-full">
             {HARMONY_OPTIONS.map((opt) => (
               <option key={opt.id} value={opt.id}>{opt.label}</option>
             ))}
@@ -366,12 +366,12 @@ function PaletteGeneratorPanel() {
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
         {swatches.map((s) => (
-          <div key={`${s.label}-${s.hex}`} className="jk-surface overflow-hidden">
+          <div key={`${s.label}-${s.hex}`} className="fz-surface overflow-hidden">
             <div className="h-24 p-2 flex items-end justify-between" style={{ backgroundColor: s.hex, color: s.textHex }}>
               <span className="text-xs font-extrabold">{s.label}</span>
-              <span className="font-mono-jk text-xs font-bold">{s.hex}</span>
+              <span className="font-mono-fz text-xs font-bold">{s.hex}</span>
             </div>
-            <div className="p-2 space-y-1 font-mono-jk text-[10px]">
+            <div className="p-2 space-y-1 font-mono-fz text-[10px]">
               <div className="truncate">{s.oklch}</div>
               <CopyButton text={s.hex} label="Copy Hex" />
             </div>

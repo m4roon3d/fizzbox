@@ -83,10 +83,10 @@ export function ImageBorderTool({
         />
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-4">
-          <div className="p-4 bg-[var(--bg-subtle)] jk-surface flex items-center justify-center">
-            <canvas ref={canvasRef} data-testid="border-canvas" className="max-w-full max-h-[520px] border-2 border-[#111111]" />
+          <div className="p-4 bg-[var(--bg-subtle)] fz-surface flex items-center justify-center">
+            <canvas ref={canvasRef} data-testid="border-canvas" className="max-w-full max-h-[520px] border border-[var(--line)]" />
           </div>
-          <aside className="p-4 bg-[var(--surface)] jk-surface space-y-3 text-xs">
+          <aside className="p-4 bg-[var(--surface)] fz-surface space-y-3 text-xs">
             <label className="block space-y-1">
               <span className="font-bold">Frame Thickness ({borderWidth}px)</span>
               <input type="range" min={0} max={80} value={borderWidth} onChange={(e) => setBorderWidth(Number(e.target.value))} className="w-full" />
@@ -106,7 +106,7 @@ export function ImageBorderTool({
             {polaroidBottom >= 30 && (
               <label className="block space-y-1">
                 <span className="font-bold">Frame Note</span>
-                <input type="text" value={caption} onChange={(e) => setCaption(e.target.value)} className="jk-input text-xs" />
+                <input type="text" value={caption} onChange={(e) => setCaption(e.target.value)} className="fz-input text-xs" />
               </label>
             )}
             <div className="grid grid-cols-2 gap-2">
@@ -135,7 +135,7 @@ export function ImageWatermarkTool({
 }) {
   const { setStatusText } = useToolShell();
   const imgState = useImageInput(initialFile, onClearInitialFile, 'photo');
-  const [text, setText] = useState('© JELLYKIT LOCAL');
+  const [text, setText] = useState('© FIZZBOX LOCAL');
   const [mode, setMode] = useState<'tiled' | 'corner' | 'center'>('tiled');
   const [corner, setCorner] = useState<'br' | 'bl' | 'tr' | 'tl'>('br');
   const [opacity, setOpacity] = useState(0.32);
@@ -195,13 +195,13 @@ export function ImageWatermarkTool({
         />
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-4">
-          <div className="p-4 bg-[var(--bg-subtle)] jk-surface flex items-center justify-center">
-            <canvas ref={canvasRef} data-testid="watermark-canvas" className="max-w-full max-h-[520px] border-2 border-[#111111]" />
+          <div className="p-4 bg-[var(--bg-subtle)] fz-surface flex items-center justify-center">
+            <canvas ref={canvasRef} data-testid="watermark-canvas" className="max-w-full max-h-[520px] border border-[var(--line)]" />
           </div>
-          <aside className="p-4 bg-[var(--surface)] jk-surface space-y-3 text-xs">
+          <aside className="p-4 bg-[var(--surface)] fz-surface space-y-3 text-xs">
             <label className="block space-y-1">
               <span className="font-bold">Watermark Text</span>
-              <input aria-label="Watermark text" type="text" value={text} onChange={(e) => setText(e.target.value)} className="jk-input text-xs" />
+              <input aria-label="Watermark text" type="text" value={text} onChange={(e) => setText(e.target.value)} className="fz-input text-xs" />
             </label>
             <div className="grid grid-cols-3 gap-1.5">
               {(['tiled', 'corner', 'center'] as const).map((m) => (
@@ -209,7 +209,7 @@ export function ImageWatermarkTool({
                   key={m}
                   type="button"
                   onClick={() => setMode(m)}
-                  className={`py-1.5 font-bold uppercase cursor-pointer ${
+                  className={`py-1.5 font-bold cursor-pointer ${
                     mode === m ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--bg-subtle)]'
                   }`}
                   style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}
@@ -219,7 +219,7 @@ export function ImageWatermarkTool({
               ))}
             </div>
             {mode === 'corner' && (
-              <select value={corner} onChange={(e) => setCorner(e.target.value as typeof corner)} className="jk-select w-full text-xs">
+              <select value={corner} onChange={(e) => setCorner(e.target.value as typeof corner)} className="fz-select w-full text-xs">
                 <option value="br">Bottom Right</option>
                 <option value="bl">Bottom Left</option>
                 <option value="tr">Top Right</option>
@@ -364,9 +364,9 @@ export function MultiImageStitchTool({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 p-3 bg-[var(--surface)] jk-surface">
+      <div className="flex flex-wrap items-center justify-between gap-2 p-3 bg-[var(--surface)] fz-surface">
         <div className="flex flex-wrap items-center gap-2">
-          <label className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
+          <label className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
             Add Images
             <input
               type="file"
@@ -379,7 +379,7 @@ export function MultiImageStitchTool({
           <button
             type="button"
             onClick={() => void loadSampleSet()}
-            className="px-3 py-1.5 text-xs font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
+            className="px-3 py-1.5 text-xs font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             Load Sample Images
@@ -391,7 +391,7 @@ export function MultiImageStitchTool({
             aria-label="Export format"
             value={format}
             onChange={(e) => setFormat(e.target.value as ImageExportFormat)}
-            className="jk-select text-xs"
+            className="fz-select text-xs"
           >
             <option value="image/png">PNG</option>
             <option value="image/jpeg">JPG</option>
@@ -401,7 +401,7 @@ export function MultiImageStitchTool({
             type="button"
             disabled={items.length === 0}
             onClick={handleDownload}
-            className="px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-50"
+            className="px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-50"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             Export Composite
@@ -410,12 +410,12 @@ export function MultiImageStitchTool({
       </div>
 
       {items.length === 0 ? (
-        <div className="p-8 text-center bg-[var(--bg-subtle)] jk-surface space-y-3">
+        <div className="p-8 text-center bg-[var(--bg-subtle)] fz-surface space-y-3">
           <p className="text-sm font-extrabold">Add 2 or more screenshots/images or load a sample set</p>
           <button
             type="button"
             onClick={() => void loadSampleSet()}
-            className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             Load Sample Images
@@ -423,18 +423,18 @@ export function MultiImageStitchTool({
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-4">
-          <div className="p-4 bg-[var(--bg-subtle)] jk-surface flex items-center justify-center">
-            <canvas ref={canvasRef} data-testid="stitch-canvas" className="max-w-full max-h-[540px] border-2 border-[#111111]" />
+          <div className="p-4 bg-[var(--bg-subtle)] fz-surface flex items-center justify-center">
+            <canvas ref={canvasRef} data-testid="stitch-canvas" className="max-w-full max-h-[540px] border border-[var(--line)]" />
           </div>
 
-          <aside className="p-4 bg-[var(--surface)] jk-surface space-y-3 text-xs">
+          <aside className="p-4 bg-[var(--surface)] fz-surface space-y-3 text-xs">
             <div className="grid grid-cols-3 gap-1.5">
               {(['horizontal', 'vertical', 'grid'] as const).map((dir) => (
                 <button
                   key={dir}
                   type="button"
                   onClick={() => setDirection(dir)}
-                  className={`py-1.5 font-bold uppercase cursor-pointer ${
+                  className={`py-1.5 font-bold cursor-pointer ${
                     direction === dir ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--bg-subtle)]'
                   }`}
                   style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}
@@ -477,14 +477,14 @@ export function MultiImageStitchTool({
             )}
 
             <div className="space-y-1.5 pt-2">
-              <div className="font-mono-jk font-bold uppercase">Order ({items.length})</div>
+              <div className="font-mono-fz font-bold">Order ({items.length})</div>
               {items.map((item, idx) => (
                 <div
                   key={item.id}
                   className="flex items-center justify-between px-2 py-1 bg-[var(--bg-subtle)]"
                   style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}
                 >
-                  <span className="truncate font-mono-jk">{idx + 1}. {item.name}</span>
+                  <span className="truncate font-mono-fz">{idx + 1}. {item.name}</span>
                   <div className="flex items-center gap-1 shrink-0">
                     <button type="button" onClick={() => moveItem(idx, -1)} aria-label="Move up" className="p-0.5 cursor-pointer">
                       <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />

@@ -66,8 +66,7 @@ export function CommandPaletteDialog({
       { id: 'page:home', kind: 'page', title: t('nav.home'), subtitle: '/', path: '/', accent: 'var(--accent-yellow)' },
       { id: 'page:recent', kind: 'page', title: t('nav.recent'), subtitle: '/recent/', path: '/recent/', accent: 'var(--accent-mint)' },
       { id: 'page:favorites', kind: 'page', title: t('nav.favorites'), subtitle: '/favorites/', path: '/favorites/', accent: 'var(--accent-yellow)' },
-      { id: 'page:career', kind: 'page', title: t('nav.career'), subtitle: '/career/', path: '/career/', accent: 'var(--accent-sky)' },
-      { id: 'page:contact', kind: 'page', title: t('nav.contact'), subtitle: '/contact/', path: '/contact/', accent: 'var(--accent-lavender)' },
+      { id: 'page:about', kind: 'page', title: t('nav.about'), subtitle: '/about/', path: '/about/', accent: 'var(--accent-lavender)' },
       { id: 'page:privacy', kind: 'page', title: t('nav.privacy'), subtitle: '/privacy/', path: '/privacy/', accent: 'var(--accent-mint)' },
       { id: 'page:settings', kind: 'page', title: t('nav.settings'), subtitle: '/settings/', path: '/settings/', accent: 'var(--accent-orange)' },
       ...CATEGORY_METAS.map((cat) => ({
@@ -104,7 +103,7 @@ export function CommandPaletteDialog({
     <dialog
       ref={dialogRef}
       aria-label={t('dialogs.commandPalette.title')}
-      className="jk-dialog"
+      className="fz-dialog"
       {...({ closedby: 'any' } as Record<string, string>)}
       onCancel={(e) => {
         e.preventDefault();
@@ -158,7 +157,7 @@ export function CommandPaletteDialog({
           </button>
         </div>
 
-        <div className="overflow-y-auto jk-scroll-area p-2 space-y-1">
+        <div className="overflow-y-auto fz-scroll-area p-2 space-y-1">
           {items.length === 0 ? (
             <div className="px-4 py-8 text-center text-sm text-[var(--ink-muted)]">
               {t('dialogs.commandPalette.empty')}
@@ -177,7 +176,7 @@ export function CommandPaletteDialog({
                     borderRadius: 'var(--radius-sm)',
                     backgroundColor: selected ? 'var(--accent-yellow)' : 'transparent',
                     color: selected ? '#111111' : 'var(--ink)',
-                    border: selected ? '2px solid #111111' : '2px solid transparent'
+                    border: selected ? 'var(--border)' : '2px solid transparent'
                   }}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -186,14 +185,14 @@ export function CommandPaletteDialog({
                       style={{
                         backgroundColor: item.accent,
                         color: '#111111',
-                        border: '1.5px solid #111111',
+                        border: 'var(--border)',
                         borderRadius: '5px'
                       }}
                     >
                       {item.id.startsWith('cat:') ? (
                         <CategoryIcon category={item.id.slice(4) as never} className="w-3.5 h-3.5" />
                       ) : (
-                        <span className="font-mono-jk text-[10px] font-extrabold">
+                        <span className="font-mono-fz text-[10px] font-extrabold">
                           {item.kind === 'tool' ? 'T' : 'P'}
                         </span>
                       )}
@@ -201,7 +200,7 @@ export function CommandPaletteDialog({
                     <div className="min-w-0">
                       <div className="text-sm font-bold truncate">{item.title}</div>
                       <div
-                        className="font-mono-jk text-[11px] truncate"
+                        className="font-mono-fz text-[11px] truncate"
                         style={{ color: selected ? '#2d2a24' : 'var(--ink-muted)' }}
                       >
                         {item.subtitle}
@@ -216,7 +215,7 @@ export function CommandPaletteDialog({
         </div>
 
         <div
-          className="px-4 py-2 bg-[var(--bg-subtle)] font-mono-jk text-[11px] text-[var(--ink-muted)] flex items-center justify-between"
+          className="px-4 py-2 bg-[var(--bg-subtle)] font-mono-fz text-[11px] text-[var(--ink-muted)] flex items-center justify-between"
           style={{ borderBlockStart: 'var(--border)' }}
         >
           <span>{t('dialogs.commandPalette.navHint')}</span>

@@ -147,19 +147,19 @@ export function PlaygroundWorkspace({
         | null;
       if (!data || typeof data.type !== 'string') return;
 
-      if (data.type === 'jellykit-playground-ready') {
-        frameWin.postMessage({ type: 'jellykit-preview', html: pendingHtmlRef.current }, '*');
+      if (data.type === 'fizzbox-playground-ready') {
+        frameWin.postMessage({ type: 'fizzbox-preview', html: pendingHtmlRef.current }, '*');
         return;
       }
 
       if (data.runId && data.runId !== runIdRef.current) return;
 
-      if (data.type === 'jellykit-playground-clear') {
+      if (data.type === 'fizzbox-playground-clear') {
         setConsoleLogs([]);
         return;
       }
 
-      if (data.type === 'jellykit-playground-console' && typeof data.text === 'string') {
+      if (data.type === 'fizzbox-playground-console' && typeof data.text === 'string') {
         const entry: PlaygroundConsoleEntry = {
           id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
           level: data.level ?? 'log',
@@ -170,7 +170,7 @@ export function PlaygroundWorkspace({
         return;
       }
 
-      if (data.type === 'jellykit-playground-result' && typeof data.text === 'string') {
+      if (data.type === 'fizzbox-playground-result' && typeof data.text === 'string') {
         setReturnVal(data.text);
       }
     };
@@ -251,11 +251,11 @@ export function PlaygroundWorkspace({
         onChange={handleFileUpload}
       />
 
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-2.5">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-2.5">
         <button
           type="button"
           onClick={handleManualRun}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -265,7 +265,7 @@ export function PlaygroundWorkspace({
         <button
           type="button"
           onClick={handleResetSample}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--accent-lavender)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--accent-lavender)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -275,7 +275,7 @@ export function PlaygroundWorkspace({
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -288,11 +288,11 @@ export function PlaygroundWorkspace({
         </label>
 
         <div className="ms-auto flex items-center gap-2">
-          <span className="jk-pill jk-pill-yellow hidden sm:inline-flex">sandbox="allow-scripts"</span>
+          <span className="fz-pill fz-pill-yellow hidden sm:inline-flex">sandbox="allow-scripts"</span>
           <button
             type="button"
             onClick={() => void handleCopy()}
-            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             {copied ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
@@ -301,7 +301,7 @@ export function PlaygroundWorkspace({
           <button
             type="button"
             onClick={handleDownload}
-            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -311,7 +311,7 @@ export function PlaygroundWorkspace({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface flex flex-col overflow-hidden">
+        <div className="fz-surface flex flex-col overflow-hidden">
           <div
             className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2"
             style={{ borderBlockEnd: 'var(--border)' }}
@@ -322,18 +322,18 @@ export function PlaygroundWorkspace({
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-2.5 py-1 text-xs font-mono-jk font-extrabold cursor-pointer ${
+                  className={`px-2.5 py-1 text-xs font-mono-fz font-extrabold cursor-pointer ${
                     activeTab === tab.id
                       ? 'bg-[var(--ink)] text-[var(--surface)]'
                       : 'bg-[var(--surface)] text-[var(--ink)]'
                   }`}
-                  style={{ border: '1.5px solid var(--ink)', borderRadius: 'var(--radius-sm)' }}
+                  style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}
                 >
                   {tab.label}
                 </button>
               ))}
             </div>
-            <span className="font-mono-jk text-[11px] text-[var(--ink-muted)]">
+            <span className="font-mono-fz text-[11px] text-[var(--ink-muted)]">
               {activeSource.split(/\r?\n/).length} lines
             </span>
           </div>
@@ -344,18 +344,18 @@ export function PlaygroundWorkspace({
             value={activeSource}
             onChange={(e) => setActiveSource(e.target.value)}
             spellCheck={false}
-            className="w-full min-h-[360px] flex-1 p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] text-[var(--ink)] resize-none focus:outline-none"
+            className="w-full min-h-[360px] flex-1 p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] text-[var(--ink)] resize-none focus:outline-none"
           />
         </div>
 
         <div className="space-y-4 flex flex-col">
-          <div className="jk-surface flex flex-col overflow-hidden flex-1">
+          <div className="fz-surface flex flex-col overflow-hidden flex-1">
             <div
               className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2"
               style={{ borderBlockEnd: 'var(--border)' }}
             >
-              <span className="font-mono-jk text-xs font-extrabold uppercase">Sandboxed Preview</span>
-              <span className="font-mono-jk text-[11px] text-[var(--ink-muted)]">connect-src: none</span>
+              <span className="font-mono-fz text-xs font-extrabold">Sandboxed Preview</span>
+              <span className="font-mono-fz text-[11px] text-[var(--ink-muted)]">connect-src: none</span>
             </div>
             <iframe
               key={`${kind}-${runKey}`}
@@ -368,12 +368,12 @@ export function PlaygroundWorkspace({
             />
           </div>
 
-          <div className="jk-surface overflow-hidden">
+          <div className="fz-surface overflow-hidden">
             <div
               className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2"
               style={{ borderBlockEnd: 'var(--border)' }}
             >
-              <span className="inline-flex items-center gap-1.5 font-mono-jk text-xs font-extrabold uppercase">
+              <span className="inline-flex items-center gap-1.5 font-mono-fz text-xs font-extrabold">
                 <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Console & Return Output</span>
               </span>
@@ -383,7 +383,7 @@ export function PlaygroundWorkspace({
                   setConsoleLogs([]);
                   setReturnVal(null);
                 }}
-                className="px-2 py-0.5 text-[11px] font-mono-jk font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+                className="px-2 py-0.5 text-[11px] font-mono-fz font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 Clear Console
@@ -391,7 +391,7 @@ export function PlaygroundWorkspace({
             </div>
             <div
               data-testid="m45-playground-console"
-              className="p-3 max-h-[190px] overflow-auto font-mono-jk text-xs space-y-1.5 bg-[var(--surface)]"
+              className="p-3 max-h-[190px] overflow-auto font-mono-fz text-xs space-y-1.5 bg-[var(--surface)]"
             >
               {consoleLogs.length === 0 && returnVal === null ? (
                 <div className="text-[var(--ink-muted)] italic">No console messages captured yet.</div>
@@ -405,16 +405,16 @@ export function PlaygroundWorkspace({
                           ? 'bg-[var(--accent-coral)]/20 border-[var(--accent-coral)]'
                           : entry.level === 'warn'
                             ? 'bg-[var(--accent-yellow)]/25 border-[var(--accent-yellow)]'
-                            : 'bg-[var(--bg-subtle)] border-[var(--ink)]/20'
+                            : 'bg-[var(--bg-subtle)] border-[var(--line)]/20'
                       }`}
                     >
-                      <span className="font-extrabold uppercase me-2 text-[10px]">[{entry.level}]</span>
+                      <span className="font-extrabold me-2 text-[10px]">[{entry.level}]</span>
                       <span className="whitespace-pre-wrap break-words">{entry.text}</span>
                     </div>
                   ))}
                   {returnVal !== null && (
-                    <div className="px-2 py-1.5 rounded border border-[var(--ink)] bg-[var(--accent-mint)]/30">
-                      <span className="font-extrabold uppercase me-2 text-[10px]">[return]</span>
+                    <div className="px-2 py-1.5 rounded border border-[var(--line)] bg-[var(--accent-mint)]/30">
+                      <span className="font-extrabold me-2 text-[10px]">[return]</span>
                       <span className="whitespace-pre-wrap break-words">{returnVal}</span>
                     </div>
                   )}

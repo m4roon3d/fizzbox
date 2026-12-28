@@ -14,32 +14,20 @@ export function Footer({ onNavigate }: FooterProps) {
     >
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="font-bold text-[var(--ink)]">{t('footer.attribution')}</span>
-          <a
-            href="https://x.com/arorabuilds"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono-jk font-bold underline hover:text-[var(--ink)]"
-          >
-            {t('footer.handle')}
-          </a>
-          <span>·</span>
-          <a
-            href="mailto:wickedcroc@gmail.com"
-            className="font-mono-jk font-bold underline hover:text-[var(--ink)]"
-          >
-            {t('footer.email')}
-          </a>
+          <span className="fz-wordmark text-sm text-[var(--ink)]">
+            fizzbox<span className="fz-wordmark-dot">.</span>
+          </span>
+          <span>{t('footer.attribution')}</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-semibold">
-          <span className="font-mono-jk hidden md:inline">{t('footer.tagline')}</span>
+          <span className="font-mono-fz hidden md:inline">{t('footer.tagline')}</span>
           <button
             type="button"
-            onClick={() => onNavigate('/career/')}
+            onClick={() => onNavigate('/about/')}
             className="hover:underline cursor-pointer"
           >
-            {t('nav.career')}
+            {t('nav.about')}
           </button>
           <button
             type="button"
@@ -47,13 +35,6 @@ export function Footer({ onNavigate }: FooterProps) {
             className="hover:underline cursor-pointer"
           >
             {t('nav.privacy')}
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('/contact/')}
-            className="hover:underline cursor-pointer"
-          >
-            {t('nav.contact')}
           </button>
           <button
             type="button"

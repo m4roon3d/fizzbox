@@ -16,7 +16,7 @@ export function FavoritesPage({ onNavigate }: FavoritesPageProps) {
     <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-5xl mx-auto space-y-6">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
             {t('pages.favorites.title')}
           </h1>
           <p className="text-sm text-[var(--ink-muted)] mt-1">{t('pages.favorites.subtitle')}</p>
@@ -26,7 +26,7 @@ export function FavoritesPage({ onNavigate }: FavoritesPageProps) {
           <button
             type="button"
             onClick={() => clearFavorites()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -36,7 +36,7 @@ export function FavoritesPage({ onNavigate }: FavoritesPageProps) {
       </header>
 
       {favorites.length === 0 ? (
-        <div className="p-8 text-center jk-surface space-y-2">
+        <div className="p-8 text-center fz-surface space-y-2">
           <Star className="w-8 h-8 mx-auto text-[var(--ink-muted)]" aria-hidden="true" />
           <h2 className="text-base font-extrabold">{t('pages.favorites.emptyTitle')}</h2>
           <p className="text-sm text-[var(--ink-muted)]">{t('pages.favorites.emptyDesc')}</p>
@@ -50,7 +50,7 @@ export function FavoritesPage({ onNavigate }: FavoritesPageProps) {
             return (
               <div
                 key={slug}
-                className="p-4 bg-[var(--surface)] jk-tactile flex flex-col justify-between gap-3"
+                className="p-4 bg-[var(--surface)] fz-tactile flex flex-col justify-between gap-3"
                 style={{ borderRadius: 'var(--radius-md)' }}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -60,7 +60,7 @@ export function FavoritesPage({ onNavigate }: FavoritesPageProps) {
                       style={{
                         backgroundColor: cat.accentVar,
                         color: '#111111',
-                        border: '1.5px solid #111111',
+                        border: 'var(--border)',
                         borderRadius: '5px'
                       }}
                     >

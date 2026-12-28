@@ -18,7 +18,7 @@ const RADIUS_SM = { borderRadius: 'var(--radius-sm)' } as const;
 
 function ActionBtn({ onClick, tone = 'var(--accent-sky)', children }: { onClick: () => void; tone?: string; children: ReactNode }) {
   return (
-    <button type="button" onClick={onClick} className="px-4 py-2 text-xs font-extrabold text-[#111111] jk-tactile-sm cursor-pointer" style={{ ...RADIUS_SM, backgroundColor: tone }}>
+    <button type="button" onClick={onClick} className="px-4 py-2 text-xs font-extrabold text-[#111111] fz-tactile-sm cursor-pointer" style={{ ...RADIUS_SM, backgroundColor: tone }}>
       {children}
     </button>
   );
@@ -97,10 +97,10 @@ export function ToneGeneratorTool() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-4">
-      <div className="jk-surface p-4 space-y-4">
+      <div className="fz-surface p-4 space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
           <Field label="Waveform">
-            <select value={waveform} onChange={(e) => setWaveform(e.target.value as WaveformType)} className="jk-select w-full">
+            <select value={waveform} onChange={(e) => setWaveform(e.target.value as WaveformType)} className="fz-select w-full">
               <option value="sine">Sine (Pure)</option>
               <option value="square">Square</option>
               <option value="sawtooth">Sawtooth</option>
@@ -108,10 +108,10 @@ export function ToneGeneratorTool() {
             </select>
           </Field>
           <Field label="Frequency (Hz)">
-            <input type="number" min={20} max={20000} step={1} value={freq} onChange={(e) => setFreq(Math.max(20, Math.min(20000, Number(e.target.value) || 440)))} className="jk-input font-mono-jk" />
+            <input type="number" min={20} max={20000} step={1} value={freq} onChange={(e) => setFreq(Math.max(20, Math.min(20000, Number(e.target.value) || 440)))} className="fz-input font-mono-fz" />
           </Field>
           <Field label="Duration (s)">
-            <input type="number" min={0.1} max={30} step={0.5} value={duration} onChange={(e) => setDuration(Math.max(0.1, Math.min(30, Number(e.target.value) || 2)))} className="jk-input font-mono-jk" />
+            <input type="number" min={0.1} max={30} step={0.5} value={duration} onChange={(e) => setDuration(Math.max(0.1, Math.min(30, Number(e.target.value) || 2)))} className="fz-input font-mono-fz" />
           </Field>
           <Field label={`Gain: ${Math.round(amplitude * 100)}%`}>
             <input type="range" min={0.05} max={1} step={0.05} value={amplitude} onChange={(e) => setAmplitude(Number(e.target.value))} className="w-full mt-2" />
@@ -121,7 +121,7 @@ export function ToneGeneratorTool() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap gap-1.5">
             {[['C4 261.6', 261.63], ['A4 440', 440], ['C5 523.3', 523.25], ['1 kHz', 1000]].map(([label, hz]) => (
-              <button key={label} type="button" onClick={() => setFreq(Number(hz))} className="px-2.5 py-1 text-xs font-mono-jk font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer" style={RADIUS_SM}>
+              <button key={label} type="button" onClick={() => setFreq(Number(hz))} className="px-2.5 py-1 text-xs font-mono-fz font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer" style={RADIUS_SM}>
                 {label}
               </button>
             ))}
@@ -183,32 +183,32 @@ export function BinauralBeatsTool() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-4">
-      <div className="jk-surface p-4 space-y-4">
+      <div className="fz-surface p-4 space-y-4">
         <div className="flex flex-wrap gap-1.5">
           {BINAURAL_BANDS.map((b) => (
-            <button key={b.label} type="button" onClick={() => { setBeatHz(b.beat); setCarrierHz(b.carrier); }} className="px-2.5 py-1 text-xs font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer" style={RADIUS_SM}>
+            <button key={b.label} type="button" onClick={() => { setBeatHz(b.beat); setCarrierHz(b.carrier); }} className="px-2.5 py-1 text-xs font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer" style={RADIUS_SM}>
               {b.label}
             </button>
           ))}
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
           <Field label="Carrier (Hz)">
-            <input type="number" min={40} max={1200} value={carrierHz} onChange={(e) => setCarrierHz(Math.max(40, Math.min(1200, Number(e.target.value) || 220)))} className="jk-input font-mono-jk" />
+            <input type="number" min={40} max={1200} value={carrierHz} onChange={(e) => setCarrierHz(Math.max(40, Math.min(1200, Number(e.target.value) || 220)))} className="fz-input font-mono-fz" />
           </Field>
           <Field label="Beat Offset (Hz)">
-            <input type="number" min={0.5} max={50} step={0.5} value={beatHz} onChange={(e) => setBeatHz(Math.max(0.5, Math.min(50, Number(e.target.value) || 10)))} className="jk-input font-mono-jk" />
+            <input type="number" min={0.5} max={50} step={0.5} value={beatHz} onChange={(e) => setBeatHz(Math.max(0.5, Math.min(50, Number(e.target.value) || 10)))} className="fz-input font-mono-fz" />
           </Field>
           <Field label="Duration (s)">
-            <input type="number" min={0.5} max={60} step={0.5} value={durationSec} onChange={(e) => setDurationSec(Math.max(0.5, Math.min(60, Number(e.target.value) || 5)))} className="jk-input font-mono-jk" />
+            <input type="number" min={0.5} max={60} step={0.5} value={durationSec} onChange={(e) => setDurationSec(Math.max(0.5, Math.min(60, Number(e.target.value) || 5)))} className="fz-input font-mono-fz" />
           </Field>
           <Field label={`Amplitude: ${Math.round(amplitude * 100)}%`}>
             <input type="range" min={0.05} max={1} step={0.05} value={amplitude} onChange={(e) => setAmplitude(Number(e.target.value))} className="w-full mt-2" />
           </Field>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-2 text-xs font-mono-jk">
-            <span className="jk-pill bg-[var(--bg-subtle)]">Left Ear: {(carrierHz - beatHz / 2).toFixed(1)} Hz</span>
-            <span className="jk-pill bg-[var(--bg-subtle)]">Right Ear: {(carrierHz + beatHz / 2).toFixed(1)} Hz</span>
+          <div className="flex flex-wrap gap-2 text-xs font-mono-fz">
+            <span className="fz-pill bg-[var(--bg-subtle)]">Left Ear: {(carrierHz - beatHz / 2).toFixed(1)} Hz</span>
+            <span className="fz-pill bg-[var(--bg-subtle)]">Right Ear: {(carrierHz + beatHz / 2).toFixed(1)} Hz</span>
           </div>
           <div className="flex flex-wrap gap-2">
             <ActionBtn tone={playing ? 'var(--accent-coral)' : 'var(--accent-mint)'} onClick={toggleLive}>{playing ? 'Stop Live Stereo' : 'Play Live Stereo'}</ActionBtn>
@@ -246,14 +246,14 @@ export function DtmfGeneratorTool() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-4">
-      <div className="jk-surface p-4 grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="fz-surface p-4 grid grid-cols-1 md:grid-cols-2 gap-5">
         <div className="grid grid-cols-4 gap-2">
           {KEYPAD_KEYS.map((key) => {
             const pair = DTMF_FREQUENCIES[key];
             return (
-              <button key={key} type="button" onClick={() => triggerKey(key)} className="py-2.5 px-2 bg-[var(--bg-subtle)] hover:bg-[var(--accent-yellow)] hover:text-[#111111] jk-tactile-sm cursor-pointer text-center" style={RADIUS_SM}>
-                <div className="text-base font-extrabold font-mono-jk">{key}</div>
-                <div className="text-[10px] font-mono-jk text-[var(--ink-muted)]">{pair[0]}+{pair[1]}</div>
+              <button key={key} type="button" onClick={() => triggerKey(key)} className="py-2.5 px-2 bg-[var(--bg-subtle)] hover:bg-[var(--accent-yellow)] hover:text-[#111111] fz-tactile-sm cursor-pointer text-center" style={RADIUS_SM}>
+                <div className="text-base font-extrabold font-mono-fz">{key}</div>
+                <div className="text-[10px] font-mono-fz text-[var(--ink-muted)]">{pair[0]}+{pair[1]}</div>
               </button>
             );
           })}
@@ -261,15 +261,15 @@ export function DtmfGeneratorTool() {
         <div className="space-y-3 flex flex-col justify-between">
           <div className="space-y-3">
             <Field label="Dial Sequence (0-9, A-D, *, #)">
-              <input type="text" value={sequence} onChange={(e) => setSequence(e.target.value.toUpperCase())} className="jk-input font-mono-jk" />
+              <input type="text" value={sequence} onChange={(e) => setSequence(e.target.value.toUpperCase())} className="fz-input font-mono-fz" />
             </Field>
             <div className="grid grid-cols-2 gap-3">
-              <Field label="Tone (ms)"><input type="number" min={40} max={500} step={10} value={toneMs} onChange={(e) => setToneMs(Math.max(40, Number(e.target.value) || 140))} className="jk-input font-mono-jk" /></Field>
-              <Field label="Gap (ms)"><input type="number" min={0} max={400} step={10} value={gapMs} onChange={(e) => setGapMs(Math.max(0, Number(e.target.value) || 60))} className="jk-input font-mono-jk" /></Field>
+              <Field label="Tone (ms)"><input type="number" min={40} max={500} step={10} value={toneMs} onChange={(e) => setToneMs(Math.max(40, Number(e.target.value) || 140))} className="fz-input font-mono-fz" /></Field>
+              <Field label="Gap (ms)"><input type="number" min={0} max={400} step={10} value={gapMs} onChange={(e) => setGapMs(Math.max(0, Number(e.target.value) || 60))} className="fz-input font-mono-fz" /></Field>
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => setSequence('')} className="px-3 py-2 text-xs font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer" style={RADIUS_SM}>Clear</button>
+            <button type="button" onClick={() => setSequence('')} className="px-3 py-2 text-xs font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer" style={RADIUS_SM}>Clear</button>
             <ActionBtn tone="var(--accent-mint)" onClick={() => { const buf = renderSequence(); stopPlayRef.current?.(); stopPlayRef.current = playBufferOnce(buf); }}>Play &amp; Render WAV</ActionBtn>
             <ActionBtn onClick={() => void renderSequence()}>Render WAV</ActionBtn>
           </div>
@@ -299,17 +299,17 @@ export function FrequencySweepTool() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-4">
-      <div className="jk-surface p-4 space-y-4">
+      <div className="fz-surface p-4 space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
-          <Field label="Start (Hz)"><input type="number" min={20} max={20000} value={startHz} onChange={(e) => setStartHz(Math.max(20, Math.min(20000, Number(e.target.value) || 20)))} className="jk-input font-mono-jk" /></Field>
-          <Field label="End (Hz)"><input type="number" min={20} max={20000} value={endHz} onChange={(e) => setEndHz(Math.max(20, Math.min(20000, Number(e.target.value) || 4000)))} className="jk-input font-mono-jk" /></Field>
+          <Field label="Start (Hz)"><input type="number" min={20} max={20000} value={startHz} onChange={(e) => setStartHz(Math.max(20, Math.min(20000, Number(e.target.value) || 20)))} className="fz-input font-mono-fz" /></Field>
+          <Field label="End (Hz)"><input type="number" min={20} max={20000} value={endHz} onChange={(e) => setEndHz(Math.max(20, Math.min(20000, Number(e.target.value) || 4000)))} className="fz-input font-mono-fz" /></Field>
           <Field label="Curve">
-            <select value={mode} onChange={(e) => setMode(e.target.value as SweepMode)} className="jk-select w-full">
+            <select value={mode} onChange={(e) => setMode(e.target.value as SweepMode)} className="fz-select w-full">
               <option value="log">Logarithmic</option>
               <option value="linear">Linear</option>
             </select>
           </Field>
-          <Field label="Duration (s)"><input type="number" min={0.2} max={30} step={0.2} value={durationSec} onChange={(e) => setDurationSec(Math.max(0.2, Math.min(30, Number(e.target.value) || 3)))} className="jk-input font-mono-jk" /></Field>
+          <Field label="Duration (s)"><input type="number" min={0.2} max={30} step={0.2} value={durationSec} onChange={(e) => setDurationSec(Math.max(0.2, Math.min(30, Number(e.target.value) || 3)))} className="fz-input font-mono-fz" /></Field>
           <Field label={`Gain: ${Math.round(amplitude * 100)}%`}><input type="range" min={0.05} max={1} step={0.05} value={amplitude} onChange={(e) => setAmplitude(Number(e.target.value))} className="w-full mt-2" /></Field>
         </div>
         <div className="flex flex-wrap justify-end gap-2">
@@ -357,16 +357,16 @@ export function NoiseGeneratorTool() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-4">
-      <div className="jk-surface p-4 space-y-4">
+      <div className="fz-surface p-4 space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <Field label="Noise Color">
-            <select value={color} onChange={(e) => setColor(e.target.value as NoiseColor)} className="jk-select w-full">
+            <select value={color} onChange={(e) => setColor(e.target.value as NoiseColor)} className="fz-select w-full">
               <option value="white">White Noise (Flat Spectrum)</option>
               <option value="pink">Pink Noise (-3 dB/octave)</option>
               <option value="brown">Brownian Noise (-6 dB/octave)</option>
             </select>
           </Field>
-          <Field label="Duration (s)"><input type="number" min={0.2} max={30} step={0.5} value={durationSec} onChange={(e) => setDurationSec(Math.max(0.2, Math.min(30, Number(e.target.value) || 3)))} className="jk-input font-mono-jk" /></Field>
+          <Field label="Duration (s)"><input type="number" min={0.2} max={30} step={0.5} value={durationSec} onChange={(e) => setDurationSec(Math.max(0.2, Math.min(30, Number(e.target.value) || 3)))} className="fz-input font-mono-fz" /></Field>
           <Field label={`Level: ${Math.round(amplitude * 100)}%`}><input type="range" min={0.05} max={1} step={0.05} value={amplitude} onChange={(e) => setAmplitude(Number(e.target.value))} className="w-full mt-2" /></Field>
         </div>
         <div className="flex flex-wrap justify-end gap-2">
@@ -453,10 +453,10 @@ export function MetronomeTool() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-4">
-      <div className="jk-surface p-4 space-y-4">
+      <div className="fz-surface p-4 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="text-3xl font-extrabold font-mono-jk">{bpm} BPM</span>
+            <span className="text-3xl font-extrabold font-mono-fz">{bpm} BPM</span>
             <div className="flex items-center gap-2" data-testid="metronome-beats">
               {Array.from({ length: beatsPerBar }, (_, idx) => (
                 <span key={idx} className="w-5 h-5 inline-block" style={{ border: 'var(--border)', borderRadius: '999px', backgroundColor: activeBeat === idx ? (idx === 0 ? 'var(--accent-coral)' : 'var(--accent-yellow)') : 'var(--bg-subtle)' }} />
@@ -464,7 +464,7 @@ export function MetronomeTool() {
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={handleTap} className="px-3 py-2 text-xs font-extrabold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer" style={RADIUS_SM}>Tap Tempo</button>
+            <button type="button" onClick={handleTap} className="px-3 py-2 text-xs font-extrabold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer" style={RADIUS_SM}>Tap Tempo</button>
             <ActionBtn tone={running ? 'var(--accent-coral)' : 'var(--accent-mint)'} onClick={() => { if (running) stopMetronome(); else { beatRef.current = 0; setRunning(true); } }}>
               {running ? 'Stop' : 'Start Metronome'}
             </ActionBtn>
@@ -473,11 +473,11 @@ export function MetronomeTool() {
         <input type="range" min={30} max={240} step={1} value={bpm} onChange={(e) => setBpm(Number(e.target.value))} className="w-full" />
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
           <Field label="Beats per Bar">
-            <select value={beatsPerBar} onChange={(e) => setBeatsPerBar(Number(e.target.value))} className="jk-select w-full">
+            <select value={beatsPerBar} onChange={(e) => setBeatsPerBar(Number(e.target.value))} className="fz-select w-full">
               <option value={2}>2/4</option><option value={3}>3/4</option><option value={4}>4/4</option><option value={5}>5/4</option><option value={6}>6/8</option>
             </select>
           </Field>
-          <Field label="Export Loop Bars"><input type="number" min={1} max={16} value={barsExport} onChange={(e) => setBarsExport(Math.max(1, Math.min(16, Number(e.target.value) || 2)))} className="jk-input font-mono-jk" /></Field>
+          <Field label="Export Loop Bars"><input type="number" min={1} max={16} value={barsExport} onChange={(e) => setBarsExport(Math.max(1, Math.min(16, Number(e.target.value) || 2)))} className="fz-input font-mono-fz" /></Field>
           <ActionBtn onClick={exportLoop}>Render Click Track WAV</ActionBtn>
         </div>
       </div>

@@ -53,13 +53,13 @@ class ToolErrorBoundary extends Component<
   render() {
     if (this.state.error) {
       return (
-        <div className="p-6 jk-surface space-y-2">
+        <div className="p-6 fz-surface space-y-2">
           <h2 className="text-base font-extrabold">Local execution error</h2>
           <p className="text-sm text-[var(--ink-muted)]">{this.state.error.message}</p>
           <button
             type="button"
             onClick={() => this.setState({ error: null })}
-            className="px-3 py-1.5 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="px-3 py-1.5 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             Reset workspace
@@ -93,7 +93,7 @@ export function ToolTopBarHeader({ tool, onNavigate }: ToolHeaderBarProps) {
         style={{
           backgroundColor: catMeta.accentVar,
           color: '#111111',
-          border: '2px solid #111111',
+          border: 'var(--border)',
           borderRadius: 'var(--radius-sm)'
         }}
       >
@@ -101,10 +101,10 @@ export function ToolTopBarHeader({ tool, onNavigate }: ToolHeaderBarProps) {
       </button>
 
       <div className="min-w-0">
-        <div className="font-mono-jk text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)] leading-none">
+        <div className="font-mono-fz text-[10px] font-bold tracking-wider text-[var(--ink-muted)] leading-none">
           {t(`categories.${tool.category}.name`)}
         </div>
-        <h1 className="text-sm sm:text-base font-extrabold uppercase tracking-tight truncate leading-tight">
+        <h1 className="text-sm sm:text-base font-extrabold tracking-tight truncate leading-tight">
           {meta.name}
         </h1>
       </div>
@@ -129,7 +129,7 @@ export function ToolTopBarHeader({ tool, onNavigate }: ToolHeaderBarProps) {
         onClick={() => {
           document.getElementById('related-tools')?.scrollIntoView({ behavior: 'smooth' });
         }}
-        className="hidden sm:inline-flex items-center gap-1 px-2 py-1 font-mono-jk text-[11px] font-bold uppercase hover:bg-[var(--bg-subtle)] rounded cursor-pointer shrink-0"
+        className="hidden sm:inline-flex items-center gap-1 px-2 py-1 font-mono-fz text-[11px] font-bold hover:bg-[var(--bg-subtle)] rounded cursor-pointer shrink-0"
       >
         <GitFork className="w-3.5 h-3.5" aria-hidden="true" />
         <span>{t('toolShell.relatedBtn')}</span>
@@ -207,14 +207,14 @@ export function ToolShell({
         <section aria-label={meta.name} className="flex-1 p-3 sm:p-5">
           <ToolErrorBoundary slug={tool.slug}>
             {loadError ? (
-              <div className="p-6 jk-surface space-y-2">
+              <div className="p-6 fz-surface space-y-2">
                 <h2 className="text-base font-extrabold">{t('toolShell.toolUnavailableTitle')}</h2>
                 <p className="text-sm text-[var(--ink-muted)]">{loadError}</p>
               </div>
             ) : ToolComponent ? (
               <Suspense
                 fallback={
-                  <div className="p-8 jk-surface font-mono-jk text-xs">
+                  <div className="p-8 fz-surface font-mono-fz text-xs">
                     {t('toolShell.loadingTool')}
                   </div>
                 }
@@ -226,7 +226,7 @@ export function ToolShell({
                 />
               </Suspense>
             ) : (
-              <div className="p-8 jk-surface font-mono-jk text-xs">
+              <div className="p-8 fz-surface font-mono-fz text-xs">
                 {t('toolShell.loadingTool')}
               </div>
             )}
@@ -235,12 +235,12 @@ export function ToolShell({
 
         {/* Bottom Status Bar */}
         <div
-          className="px-4 py-2 bg-[var(--surface)] font-mono-jk text-xs flex flex-wrap items-center justify-between gap-2"
+          className="px-4 py-2 bg-[var(--surface)] font-mono-fz text-xs flex flex-wrap items-center justify-between gap-2"
           style={{ borderBlockStart: 'var(--border)', borderBlockEnd: 'var(--border)' }}
         >
           <span className="flex items-center gap-2 font-semibold">
             <span
-              className="w-2 h-2 rounded-full bg-[var(--accent-mint)] border border-[#111111] inline-block"
+              className="w-2 h-2 rounded-full bg-[var(--accent-mint)] border border-[var(--line)] inline-block"
               aria-hidden="true"
             />
             <span>{statusText || t('toolShell.statusReady')}</span>
@@ -252,9 +252,9 @@ export function ToolShell({
         <div className="px-4 sm:px-6 py-8 max-w-6xl w-full mx-auto space-y-8">
           <section
             aria-labelledby="how-to-use-heading"
-            className="p-5 sm:p-6 bg-[var(--surface)] jk-surface"
+            className="p-5 sm:p-6 bg-[var(--surface)] fz-surface"
           >
-            <h2 id="how-to-use-heading" className="text-lg font-extrabold uppercase tracking-tight mb-4">
+            <h2 id="how-to-use-heading" className="text-lg font-extrabold tracking-tight mb-4">
               {t('toolShell.howToUseHeading')} · {meta.name}
             </h2>
             <p className="text-sm text-[var(--ink-muted)] mb-5">{meta.shortDesc}</p>
@@ -278,7 +278,7 @@ export function ToolShell({
 
           {related.length > 0 && (
             <section id="related-tools" aria-labelledby="related-tools-heading" className="space-y-4">
-              <h2 id="related-tools-heading" className="text-lg font-extrabold uppercase tracking-tight">
+              <h2 id="related-tools-heading" className="text-lg font-extrabold tracking-tight">
                 {t('toolShell.relatedHeading')}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -290,7 +290,7 @@ export function ToolShell({
                       key={rel.slug}
                       type="button"
                       onClick={() => onNavigate(`/tools/${rel.slug}/`)}
-                      className="p-4 text-start bg-[var(--surface)] jk-tactile cursor-pointer space-y-1.5"
+                      className="p-4 text-start bg-[var(--surface)] fz-tactile cursor-pointer space-y-1.5"
                       style={{ borderRadius: 'var(--radius-md)' }}
                     >
                       <div className="flex items-center gap-2">
@@ -299,7 +299,7 @@ export function ToolShell({
                           style={{
                             backgroundColor: relCat.accentVar,
                             color: '#111111',
-                            border: '1.5px solid #111111',
+                            border: 'var(--border)',
                             borderRadius: '5px'
                           }}
                         >

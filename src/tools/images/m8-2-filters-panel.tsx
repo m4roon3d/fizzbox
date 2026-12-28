@@ -27,7 +27,7 @@ export function M82FiltersPanel(props: {
                   key={m}
                   type="button"
                   onClick={() => onChange({ blurMethod: m })}
-                  className={`px-2.5 py-1.5 text-xs font-bold uppercase jk-tactile-sm cursor-pointer ${
+                  className={`px-2.5 py-1.5 text-xs font-bold fz-tactile-sm cursor-pointer ${
                     params.blurMethod === m ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--surface)]'
                   }`}
                   style={{ borderRadius: 'var(--radius-sm)' }}
@@ -159,7 +159,7 @@ export function M82FiltersPanel(props: {
             <select
               value={params.grayscaleMode}
               onChange={(e) => onChange({ grayscaleMode: e.target.value as GrayscaleMode })}
-              className="jk-select w-full"
+              className="fz-select w-full"
             >
               <option value="luminance">Rec.709 Luminance (Perceptual)</option>
               <option value="average">RGB Average</option>
@@ -326,7 +326,7 @@ export function M82FiltersPanel(props: {
                 key={mode}
                 type="button"
                 onClick={() => onChange({ solarizeMode: mode })}
-                className={`px-2 py-1.5 text-xs font-bold uppercase jk-tactile-sm cursor-pointer ${
+                className={`px-2 py-1.5 text-xs font-bold fz-tactile-sm cursor-pointer ${
                   params.solarizeMode === mode ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--surface)]'
                 }`}
                 style={{ borderRadius: 'var(--radius-sm)' }}
@@ -357,7 +357,7 @@ export function M82FiltersPanel(props: {
             <select
               value={params.thresholdMode}
               onChange={(e) => onChange({ thresholdMode: e.target.value as ThresholdMode })}
-              className="jk-select w-full"
+              className="fz-select w-full"
             >
               <option value="otsu">Otsu Auto-Threshold</option>
               <option value="binary">Manual Binary</option>
@@ -373,7 +373,7 @@ export function M82FiltersPanel(props: {
               onChange={(v) => onChange({ thresholdValue: v })}
             />
           ) : (
-            <div className="font-mono-jk text-xs p-2 bg-[var(--bg-subtle)] rounded border border-[var(--ink)]">
+            <div className="font-mono-fz text-xs p-2 bg-[var(--bg-subtle)] rounded border border-[var(--line)]">
               Otsu optimal threshold: <strong>{usedThreshold ?? 128}</strong>
             </div>
           )}

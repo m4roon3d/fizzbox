@@ -74,46 +74,46 @@ export function FileSizeAnalyzerTool({ initialFile, onClearInitialFile }: { init
         onChange={(e) => { if (e.target.files?.length) addFiles(e.target.files); e.target.value = ''; }}
       />
 
-      <div className="p-4 jk-surface flex flex-wrap items-center gap-2.5">
-        <button type="button" onClick={() => filesRef.current?.click()} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
+      <div className="p-4 fz-surface flex flex-wrap items-center gap-2.5">
+        <button type="button" onClick={() => filesRef.current?.click()} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" /><span>Add Files</span>
         </button>
-        <button type="button" onClick={() => folderRef.current?.click()} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
+        <button type="button" onClick={() => folderRef.current?.click()} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
           <FolderUp className="w-3.5 h-3.5" aria-hidden="true" /><span>Scan Folder</span>
         </button>
-        <button type="button" onClick={loadSample} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
+        <button type="button" onClick={loadSample} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
           <Play className="w-3.5 h-3.5" aria-hidden="true" /><span>Load Sample Dataset</span>
         </button>
         {items.length > 0 && (
-          <button type="button" onClick={() => triggerDownload(JSON.stringify(report, null, 2), 'size-analysis.json', 'application/json')} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer ms-auto" style={{ borderRadius: 'var(--radius-sm)' }}>
+          <button type="button" onClick={() => triggerDownload(JSON.stringify(report, null, 2), 'size-analysis.json', 'application/json')} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer ms-auto" style={{ borderRadius: 'var(--radius-sm)' }}>
             <Download className="w-3.5 h-3.5" aria-hidden="true" /><span>Export JSON</span>
           </button>
         )}
       </div>
 
       <div data-testid="size-analyzer-summary" className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="p-3 jk-surface"><div className="font-mono-jk text-[11px] text-[var(--ink-muted)] uppercase">Files</div><div className="text-xl font-extrabold">{report.totalFiles}</div></div>
-        <div className="p-3 jk-surface"><div className="font-mono-jk text-[11px] text-[var(--ink-muted)] uppercase">Total Size</div><div className="text-xl font-extrabold">{formatBytes(report.totalBytes)}</div></div>
-        <div className="p-3 jk-surface"><div className="font-mono-jk text-[11px] text-[var(--ink-muted)] uppercase">Average</div><div className="text-xl font-extrabold">{formatBytes(report.averageBytes)}</div></div>
-        <div className="p-3 jk-surface"><div className="font-mono-jk text-[11px] text-[var(--ink-muted)] uppercase">Median</div><div className="text-xl font-extrabold">{formatBytes(report.medianBytes)}</div></div>
+        <div className="p-3 fz-surface"><div className="font-mono-fz text-[11px] text-[var(--ink-muted)]">Files</div><div className="text-xl font-extrabold">{report.totalFiles}</div></div>
+        <div className="p-3 fz-surface"><div className="font-mono-fz text-[11px] text-[var(--ink-muted)]">Total Size</div><div className="text-xl font-extrabold">{formatBytes(report.totalBytes)}</div></div>
+        <div className="p-3 fz-surface"><div className="font-mono-fz text-[11px] text-[var(--ink-muted)]">Average</div><div className="text-xl font-extrabold">{formatBytes(report.averageBytes)}</div></div>
+        <div className="p-3 fz-surface"><div className="font-mono-fz text-[11px] text-[var(--ink-muted)]">Median</div><div className="text-xl font-extrabold">{formatBytes(report.medianBytes)}</div></div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="p-4 jk-surface space-y-2.5">
-          <h2 className="font-mono-jk text-xs font-extrabold uppercase pb-2" style={{ borderBlockEnd: 'var(--border)' }}>By Size Bucket</h2>
+        <div className="p-4 fz-surface space-y-2.5">
+          <h2 className="font-mono-fz text-xs font-extrabold pb-2" style={{ borderBlockEnd: 'var(--border)' }}>By Size Bucket</h2>
           {report.buckets.map((b) => (
-            <div key={b.label} className="space-y-1 text-xs font-mono-jk">
+            <div key={b.label} className="space-y-1 text-xs font-mono-fz">
               <div className="flex justify-between"><span>{b.label}</span><span>{b.count} files · {formatBytes(b.totalBytes)}</span></div>
-              <div className="h-2.5 bg-[var(--bg-subtle)] rounded overflow-hidden border border-[var(--ink)]">
+              <div className="h-2.5 bg-[var(--bg-subtle)] rounded overflow-hidden border border-[var(--line)]">
                 <div className="h-full bg-[var(--accent-mint)]" style={{ width: `${report.totalBytes > 0 ? Math.max(2, (b.totalBytes / report.totalBytes) * 100) : 0}%` }} />
               </div>
             </div>
           ))}
         </div>
 
-        <div className="p-4 jk-surface space-y-2.5">
-          <h2 className="font-mono-jk text-xs font-extrabold uppercase pb-2" style={{ borderBlockEnd: 'var(--border)' }}>By Extension</h2>
-          <div className="max-h-60 overflow-auto space-y-1.5 text-xs font-mono-jk">
+        <div className="p-4 fz-surface space-y-2.5">
+          <h2 className="font-mono-fz text-xs font-extrabold pb-2" style={{ borderBlockEnd: 'var(--border)' }}>By Extension</h2>
+          <div className="max-h-60 overflow-auto space-y-1.5 text-xs font-mono-fz">
             {report.byExtension.map((ex) => (
               <div key={ex.extension} className="flex items-center justify-between p-2 bg-[var(--bg-subtle)] rounded">
                 <span className="font-bold">.{ex.extension} ({ex.count})</span>
@@ -146,13 +146,13 @@ function FolderTreeBranch({ nodes, depth }: { nodes: FolderTreeNode[]; depth: nu
                   {isClosed ? <ChevronRight className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                   <Folder className="w-3.5 h-3.5 text-[#b45309]" aria-hidden="true" />
                   <span className="truncate">{node.name}</span>
-                  <span className="ms-auto font-mono-jk text-[11px] text-[var(--ink-muted)]">{node.fileCount} files · {formatBytes(node.size)}</span>
+                  <span className="ms-auto font-mono-fz text-[11px] text-[var(--ink-muted)]">{node.fileCount} files · {formatBytes(node.size)}</span>
                 </button>
                 {!isClosed && <FolderTreeBranch nodes={node.children} depth={depth + 1} />}
               </>
             ) : (
               <div
-                className="flex items-center justify-between py-1 px-2 text-xs font-mono-jk hover:bg-[var(--bg-subtle)]/50 rounded"
+                className="flex items-center justify-between py-1 px-2 text-xs font-mono-fz hover:bg-[var(--bg-subtle)]/50 rounded"
                 style={{ paddingInlineStart: `${depth * 14 + 24}px` }}
               >
                 <span className="truncate">{node.name}</span>
@@ -227,23 +227,23 @@ export function FolderInspectorTool({ initialFile, onClearInitialFile }: { initi
         onChange={(e) => { if (e.target.files?.length) addList(e.target.files); e.target.value = ''; }}
       />
 
-      <div className="p-4 jk-surface flex flex-wrap items-center gap-2.5">
-        <button type="button" onClick={() => folderRef.current?.click()} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
+      <div className="p-4 fz-surface flex flex-wrap items-center gap-2.5">
+        <button type="button" onClick={() => folderRef.current?.click()} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
           <FolderUp className="w-3.5 h-3.5" aria-hidden="true" /><span>Choose Folder</span>
         </button>
-        <button type="button" onClick={() => filesRef.current?.click()} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
+        <button type="button" onClick={() => filesRef.current?.click()} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" /><span>Add Files</span>
         </button>
-        <button type="button" onClick={loadSampleTree} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
+        <button type="button" onClick={loadSampleTree} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
           <Play className="w-3.5 h-3.5" aria-hidden="true" /><span>Load Sample Tree</span>
         </button>
 
         {inspection.totalFiles > 0 && (
           <div className="ms-auto flex items-center gap-2">
-            <button type="button" onClick={() => triggerDownload(exportFolderReportCsv(inspection), 'folder-report.csv', 'text/csv')} className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
+            <button type="button" onClick={() => triggerDownload(exportFolderReportCsv(inspection), 'folder-report.csv', 'text/csv')} className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
               <Download className="w-3.5 h-3.5" aria-hidden="true" /><span>Export CSV</span>
             </button>
-            <button type="button" onClick={() => triggerDownload(JSON.stringify(inspection, null, 2), 'folder-report.json', 'application/json')} className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
+            <button type="button" onClick={() => triggerDownload(JSON.stringify(inspection, null, 2), 'folder-report.json', 'application/json')} className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
               <Download className="w-3.5 h-3.5" aria-hidden="true" /><span>Export JSON</span>
             </button>
           </div>
@@ -251,10 +251,10 @@ export function FolderInspectorTool({ initialFile, onClearInitialFile }: { initi
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-7 jk-surface p-4 space-y-2">
+        <div className="lg:col-span-7 fz-surface p-4 space-y-2">
           <div className="flex items-center justify-between pb-2" style={{ borderBlockEnd: 'var(--border)' }}>
-            <h2 className="font-mono-jk text-xs font-extrabold uppercase">Directory Tree ({inspection.rootName})</h2>
-            <span className="font-mono-jk text-xs text-[var(--ink-muted)]">{inspection.totalFolders} folders · depth {inspection.maxDepth}</span>
+            <h2 className="font-mono-fz text-xs font-extrabold">Directory Tree ({inspection.rootName})</h2>
+            <span className="font-mono-fz text-xs text-[var(--ink-muted)]">{inspection.totalFolders} folders · depth {inspection.maxDepth}</span>
           </div>
           <div data-testid="folder-tree" className="max-h-96 overflow-auto">
             {inspection.tree.length === 0 ? (
@@ -265,9 +265,9 @@ export function FolderInspectorTool({ initialFile, onClearInitialFile }: { initi
           </div>
         </div>
 
-        <div className="lg:col-span-5 jk-surface p-4 space-y-2">
-          <h2 className="font-mono-jk text-xs font-extrabold uppercase pb-2" style={{ borderBlockEnd: 'var(--border)' }}>Extension Breakdown</h2>
-          <div className="space-y-1.5 text-xs font-mono-jk">
+        <div className="lg:col-span-5 fz-surface p-4 space-y-2">
+          <h2 className="font-mono-fz text-xs font-extrabold pb-2" style={{ borderBlockEnd: 'var(--border)' }}>Extension Breakdown</h2>
+          <div className="space-y-1.5 text-xs font-mono-fz">
             {inspection.byExtension.map((ex) => (
               <div key={ex.extension} className="flex justify-between p-2 bg-[var(--bg-subtle)] rounded">
                 <span className="font-bold">.{ex.extension} ({ex.count})</span>

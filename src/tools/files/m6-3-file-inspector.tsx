@@ -57,11 +57,11 @@ export function FileInspectorTool({ initialFile, onClearInitialFile }: { initial
         }}
       />
 
-      <div className="p-4 jk-surface flex flex-wrap items-center gap-2.5">
+      <div className="p-4 fz-surface flex flex-wrap items-center gap-2.5">
         <button
           type="button"
           onClick={() => fileRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FileSearch className="w-3.5 h-3.5" aria-hidden="true" />
@@ -71,7 +71,7 @@ export function FileInspectorTool({ initialFile, onClearInitialFile }: { initial
         <button
           type="button"
           onClick={() => void runInspect(createSamplePdfFile())}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -82,7 +82,7 @@ export function FileInspectorTool({ initialFile, onClearInitialFile }: { initial
           <button
             type="button"
             onClick={downloadJson}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer ms-auto"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer ms-auto"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -93,9 +93,9 @@ export function FileInspectorTool({ initialFile, onClearInitialFile }: { initial
 
       {report ? (
         <div data-testid="file-inspector-report" className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-4 jk-surface space-y-2.5">
-            <h2 className="font-mono-jk text-xs font-extrabold uppercase pb-2" style={{ borderBlockEnd: 'var(--border)' }}>File Summary</h2>
-            <dl className="grid grid-cols-2 gap-2 text-xs font-mono-jk">
+          <div className="p-4 fz-surface space-y-2.5">
+            <h2 className="font-mono-fz text-xs font-extrabold pb-2" style={{ borderBlockEnd: 'var(--border)' }}>File Summary</h2>
+            <dl className="grid grid-cols-2 gap-2 text-xs font-mono-fz">
               <dt className="text-[var(--ink-muted)]">Filename</dt><dd className="font-bold text-end break-all">{report.name}</dd>
               <dt className="text-[var(--ink-muted)]">Size</dt><dd className="font-bold text-end">{report.sizeFormatted} ({report.size} B)</dd>
               <dt className="text-[var(--ink-muted)]">Declared MIME</dt><dd className="font-bold text-end">{report.declaredMime}</dd>
@@ -104,9 +104,9 @@ export function FileInspectorTool({ initialFile, onClearInitialFile }: { initial
             </dl>
           </div>
 
-          <div className="p-4 jk-surface space-y-2.5">
-            <h2 className="font-mono-jk text-xs font-extrabold uppercase pb-2" style={{ borderBlockEnd: 'var(--border)' }}>Byte & Hash Metrics</h2>
-            <dl className="grid grid-cols-2 gap-2 text-xs font-mono-jk">
+          <div className="p-4 fz-surface space-y-2.5">
+            <h2 className="font-mono-fz text-xs font-extrabold pb-2" style={{ borderBlockEnd: 'var(--border)' }}>Byte & Hash Metrics</h2>
+            <dl className="grid grid-cols-2 gap-2 text-xs font-mono-fz">
               <dt className="text-[var(--ink-muted)]">Shannon Entropy</dt><dd className="font-bold text-end">{report.entropyBitsPerByte} / 8.00 bits/B</dd>
               <dt className="text-[var(--ink-muted)]">Printable ASCII</dt><dd className="font-bold text-end">{report.printableRatioPct}%</dd>
               <dt className="text-[var(--ink-muted)]">Null Bytes</dt><dd className="font-bold text-end">{report.nullByteRatioPct}%</dd>
@@ -119,13 +119,13 @@ export function FileInspectorTool({ initialFile, onClearInitialFile }: { initial
             </dl>
             <div className="pt-2 space-y-1">
               <div className="flex items-center justify-between">
-                <span className="font-mono-jk text-[11px] text-[var(--ink-muted)] uppercase">SHA-256</span>
+                <span className="font-mono-fz text-[11px] text-[var(--ink-muted)]">SHA-256</span>
                 <button type="button" onClick={() => void copySha()} className="inline-flex items-center gap-1 text-xs font-bold cursor-pointer">
                   {copied ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
                   <span>{copied ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
-              <div className="p-2 bg-[var(--bg-subtle)] rounded font-mono-jk text-[11px] break-all flex items-center gap-1.5">
+              <div className="p-2 bg-[var(--bg-subtle)] rounded font-mono-fz text-[11px] break-all flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 shrink-0 text-[#047857]" aria-hidden="true" />
                 <span>{report.sha256}</span>
               </div>
@@ -133,7 +133,7 @@ export function FileInspectorTool({ initialFile, onClearInitialFile }: { initial
           </div>
         </div>
       ) : (
-        <div className="p-8 jk-surface text-center text-sm text-[var(--ink-muted)]">
+        <div className="p-8 fz-surface text-center text-sm text-[var(--ink-muted)]">
           Select a file or click Load Sample to inspect magic signatures, Shannon entropy, printable ratio, and SHA-256 digest.
         </div>
       )}

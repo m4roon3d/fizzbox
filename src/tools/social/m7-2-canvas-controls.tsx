@@ -118,9 +118,9 @@ export function SocialCanvasControls(props: SocialCanvasControlsProps) {
   } = props;
 
   return (
-    <div className="lg:col-span-5 jk-surface p-4 space-y-4">
+    <div className="lg:col-span-5 fz-surface p-4 space-y-4">
       <div className="space-y-2.5">
-        <div className="font-mono-jk text-xs font-extrabold uppercase tracking-wider text-[var(--ink-muted)]">
+        <div className="font-mono-fz text-xs font-extrabold tracking-wider text-[var(--ink-muted)]">
           Text &amp; Typography
         </div>
         <label className="block space-y-1">
@@ -130,7 +130,7 @@ export function SocialCanvasControls(props: SocialCanvasControlsProps) {
             type="text"
             value={headline}
             onChange={(e) => onHeadlineChange(e.target.value)}
-            className="jk-input py-1.5 text-sm font-bold"
+            className="fz-input py-1.5 text-sm font-bold"
             placeholder="Enter headline..."
           />
         </label>
@@ -143,7 +143,7 @@ export function SocialCanvasControls(props: SocialCanvasControlsProps) {
                 rows={2}
                 value={subhead}
                 onChange={(e) => onSubheadChange(e.target.value)}
-                className="jk-input py-1.5 text-xs resize-y"
+                className="fz-input py-1.5 text-xs resize-y"
                 placeholder="Supporting description..."
               />
             </label>
@@ -154,7 +154,7 @@ export function SocialCanvasControls(props: SocialCanvasControlsProps) {
                   type="text"
                   value={badge}
                   onChange={(e) => onBadgeChange(e.target.value)}
-                  className="jk-input py-1 text-xs font-mono-jk"
+                  className="fz-input py-1 text-xs font-mono-fz"
                   placeholder="NEW"
                 />
               </label>
@@ -164,7 +164,7 @@ export function SocialCanvasControls(props: SocialCanvasControlsProps) {
                   aria-label="Text alignment"
                   value={textAlign}
                   onChange={(e) => onTextAlignChange(e.target.value as TextAlignMode)}
-                  className="jk-select w-full py-1 text-xs"
+                  className="fz-select w-full py-1 text-xs"
                 >
                   <option value="left">Left</option>
                   <option value="center">Center</option>
@@ -206,7 +206,7 @@ export function SocialCanvasControls(props: SocialCanvasControlsProps) {
                 aria-label="Font family"
                 value={fontFamily}
                 onChange={(e) => onFontFamilyChange(e.target.value)}
-                className="jk-select w-full py-1 text-xs"
+                className="fz-select w-full py-1 text-xs"
               >
                 <option value="'Space Grotesk Variable', system-ui, sans-serif">Space Grotesk</option>
                 <option value="'JetBrains Mono Variable', monospace">JetBrains Mono</option>
@@ -224,7 +224,7 @@ export function SocialCanvasControls(props: SocialCanvasControlsProps) {
               aria-label="Font family"
               value={fontFamily}
               onChange={(e) => onFontFamilyChange(e.target.value)}
-              className="jk-select w-full py-1 text-xs"
+              className="fz-select w-full py-1 text-xs"
             >
               <option value="'Space Grotesk Variable', system-ui, sans-serif">Space Grotesk</option>
               <option value="'JetBrains Mono Variable', monospace">JetBrains Mono</option>
@@ -237,7 +237,7 @@ export function SocialCanvasControls(props: SocialCanvasControlsProps) {
 
       {/* Background Swatches & Colors */}
       <div className="pt-3 space-y-2.5" style={{ borderBlockStart: 'var(--border)' }}>
-        <div className="font-mono-jk text-xs font-extrabold uppercase tracking-wider text-[var(--ink-muted)]">
+        <div className="font-mono-fz text-xs font-extrabold tracking-wider text-[var(--ink-muted)]">
           Background &amp; Theme
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -246,7 +246,7 @@ export function SocialCanvasControls(props: SocialCanvasControlsProps) {
               key={swatch.id}
               type="button"
               onClick={() => onApplySwatch(swatch)}
-              className="px-2 py-1 text-[11px] font-bold jk-tactile-sm cursor-pointer"
+              className="px-2 py-1 text-[11px] font-bold fz-tactile-sm cursor-pointer"
               style={{
                 background: `linear-gradient(135deg, ${swatch.colorA}, ${swatch.colorB})`,
                 color: swatch.textColor,
@@ -265,7 +265,7 @@ export function SocialCanvasControls(props: SocialCanvasControlsProps) {
               aria-label="Background mode"
               value={bgMode}
               onChange={(e) => onBgModeChange(e.target.value as BackgroundMode)}
-              className="jk-select w-full py-1 text-xs"
+              className="fz-select w-full py-1 text-xs"
             >
               <option value="linear-gradient">Linear</option>
               <option value="radial-gradient">Radial</option>
@@ -279,7 +279,7 @@ export function SocialCanvasControls(props: SocialCanvasControlsProps) {
               aria-label="Background color A"
               value={colorA}
               onChange={(e) => onColorAChange(e.target.value)}
-              className="w-full h-8 cursor-pointer border border-[var(--ink)] rounded"
+              className="w-full h-8 cursor-pointer border border-[var(--line)] rounded"
             />
           </label>
           <label className="block space-y-1">
@@ -289,7 +289,7 @@ export function SocialCanvasControls(props: SocialCanvasControlsProps) {
               aria-label="Background color B"
               value={colorB}
               onChange={(e) => onColorBChange(e.target.value)}
-              className="w-full h-8 cursor-pointer border border-[var(--ink)] rounded"
+              className="w-full h-8 cursor-pointer border border-[var(--line)] rounded"
             />
           </label>
           <label className="block space-y-1">
@@ -299,7 +299,7 @@ export function SocialCanvasControls(props: SocialCanvasControlsProps) {
               aria-label="Text color"
               value={textColor}
               onChange={(e) => onTextColorChange(e.target.value)}
-              className="w-full h-8 cursor-pointer border border-[var(--ink)] rounded"
+              className="w-full h-8 cursor-pointer border border-[var(--line)] rounded"
             />
           </label>
         </div>
@@ -354,7 +354,7 @@ export function SocialCanvasControls(props: SocialCanvasControlsProps) {
                   max={4096}
                   value={width}
                   onChange={(e) => onWidthChange(Math.max(64, Math.min(4096, Number(e.target.value) || 64)))}
-                  className="jk-input py-1 text-xs font-mono-jk"
+                  className="fz-input py-1 text-xs font-mono-fz"
                 />
               </label>
               <label className="block space-y-1">
@@ -365,7 +365,7 @@ export function SocialCanvasControls(props: SocialCanvasControlsProps) {
                   max={4096}
                   value={height}
                   onChange={(e) => onHeightChange(Math.max(64, Math.min(4096, Number(e.target.value) || 64)))}
-                  className="jk-input py-1 text-xs font-mono-jk"
+                  className="fz-input py-1 text-xs font-mono-fz"
                 />
               </label>
             </div>
@@ -391,7 +391,7 @@ export function SocialCanvasControls(props: SocialCanvasControlsProps) {
                   aria-label="Avatar ring color"
                   value={ringColor}
                   onChange={(e) => onRingColorChange(e.target.value)}
-                  className="w-full h-8 cursor-pointer border border-[var(--ink)] rounded"
+                  className="w-full h-8 cursor-pointer border border-[var(--line)] rounded"
                 />
               </label>
             </div>
@@ -399,7 +399,7 @@ export function SocialCanvasControls(props: SocialCanvasControlsProps) {
 
           {imageAsset && (
             <div className="space-y-2">
-              <div className="font-mono-jk text-xs font-extrabold uppercase tracking-wider text-[var(--ink-muted)]">
+              <div className="font-mono-fz text-xs font-extrabold tracking-wider text-[var(--ink-muted)]">
                 Overlay Image ({imageAsset.width}×{imageAsset.height})
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -409,7 +409,7 @@ export function SocialCanvasControls(props: SocialCanvasControlsProps) {
                     aria-label="Image fit mode"
                     value={imageFit}
                     onChange={(e) => onImageFitChange(e.target.value as ImageFitMode)}
-                    className="jk-select w-full py-1 text-xs"
+                    className="fz-select w-full py-1 text-xs"
                   >
                     <option value="cover">Cover</option>
                     <option value="contain">Contain</option>

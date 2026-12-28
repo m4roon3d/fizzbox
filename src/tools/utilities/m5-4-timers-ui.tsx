@@ -255,7 +255,7 @@ export function M54TimersUi({
             setSoundEnabled(next);
             if (next) playWebAudioChime();
           }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           {soundEnabled ? <Volume2 className="w-3.5 h-3.5" aria-hidden="true" /> : <VolumeX className="w-3.5 h-3.5" aria-hidden="true" />}
@@ -264,7 +264,7 @@ export function M54TimersUi({
       </div>
 
       {mode === 'timer' && (
-        <div className="p-5 jk-surface space-y-5">
+        <div className="p-5 fz-surface space-y-5">
           <div className="flex flex-wrap gap-2">
             {[
               { label: '1 min', m: 1 },
@@ -278,7 +278,7 @@ export function M54TimersUi({
                 key={p.label}
                 type="button"
                 onClick={() => applyTimerPreset(p.m)}
-                className="px-3 py-1.5 text-xs font-mono-jk font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
+                className="px-3 py-1.5 text-xs font-mono-fz font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 {p.label}
@@ -288,7 +288,7 @@ export function M54TimersUi({
 
           <div className="grid grid-cols-2 gap-3 max-w-sm">
             <div>
-              <label htmlFor="m54-timer-min" className="block font-mono-jk text-xs font-extrabold uppercase mb-1">
+              <label htmlFor="m54-timer-min" className="block font-mono-fz text-xs font-extrabold mb-1">
                 Minutes
               </label>
               <input
@@ -302,11 +302,11 @@ export function M54TimersUi({
                   setTimerRemainingSec(total);
                   setTimerFinished(false);
                 }}
-                className="jk-input font-mono-jk font-bold"
+                className="fz-input font-mono-fz font-bold"
               />
             </div>
             <div>
-              <label htmlFor="m54-timer-sec" className="block font-mono-jk text-xs font-extrabold uppercase mb-1">
+              <label htmlFor="m54-timer-sec" className="block font-mono-fz text-xs font-extrabold mb-1">
                 Seconds
               </label>
               <input
@@ -321,21 +321,21 @@ export function M54TimersUi({
                   setTimerRemainingSec(total);
                   setTimerFinished(false);
                 }}
-                className="jk-input font-mono-jk font-bold"
+                className="fz-input font-mono-fz font-bold"
               />
             </div>
           </div>
 
           <div
             data-testid="m54-primary-output"
-            className={`p-6 jk-surface text-center ${
+            className={`p-6 fz-surface text-center ${
               timerFinished ? 'bg-[var(--accent-coral)] text-[#111111]' : 'bg-[var(--accent-yellow)] text-[#111111]'
             }`}
           >
-            <div className="font-mono-jk text-5xl sm:text-6xl font-extrabold tracking-tight">
+            <div className="font-mono-fz text-5xl sm:text-6xl font-extrabold tracking-tight">
               {formatTimerSeconds(timerRemainingSec)}
             </div>
-            <div className="font-mono-jk text-xs font-bold uppercase mt-2">
+            <div className="font-mono-fz text-xs font-bold mt-2">
               {timerFinished ? 'Time is up!' : timerRunning ? 'Running' : 'Ready'}
             </div>
           </div>
@@ -348,7 +348,7 @@ export function M54TimersUi({
                 setTimerFinished(false);
                 setTimerRunning((r) => !r);
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               {timerRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
@@ -357,7 +357,7 @@ export function M54TimersUi({
             <button
               type="button"
               onClick={() => applyTimerPreset(Number(timerMinutes || 0), Number(timerSecondsInput || 0))}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-extrabold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <RotateCcw className="w-4 h-4" />
@@ -368,10 +368,10 @@ export function M54TimersUi({
       )}
 
       {mode === 'countdown' && (
-        <div className="p-5 jk-surface space-y-5">
+        <div className="p-5 fz-surface space-y-5">
           <div className="flex flex-wrap items-end gap-3">
             <div className="flex-1 min-w-[240px] space-y-1.5">
-              <label htmlFor="m54-cd-target" className="block font-mono-jk text-xs font-extrabold uppercase">
+              <label htmlFor="m54-cd-target" className="block font-mono-fz text-xs font-extrabold">
                 Target Date & Time
               </label>
               <input
@@ -382,13 +382,13 @@ export function M54TimersUi({
                   countdownChimedRef.current = false;
                   setCountdownTarget(e.target.value);
                 }}
-                className="jk-input font-mono-jk font-bold"
+                className="fz-input font-mono-fz font-bold"
               />
             </div>
             <button
               type="button"
               onClick={() => setCountdownRunning((r) => !r)}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               {countdownRunning ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
@@ -403,11 +403,11 @@ export function M54TimersUi({
               { label: 'Minutes', value: countdownBreakdown.minutes },
               { label: 'Seconds', value: countdownBreakdown.seconds }
             ].map((b) => (
-              <div key={b.label} className="p-4 jk-surface bg-[var(--accent-yellow)] text-[#111111] text-center">
-                <div className="font-mono-jk text-3xl sm:text-4xl font-extrabold">
+              <div key={b.label} className="p-4 fz-surface bg-[var(--accent-yellow)] text-[#111111] text-center">
+                <div className="font-mono-fz text-3xl sm:text-4xl font-extrabold">
                   {String(b.value).padStart(2, '0')}
                 </div>
-                <div className="font-mono-jk text-xs font-extrabold uppercase mt-1">{b.label}</div>
+                <div className="font-mono-fz text-xs font-extrabold mt-1">{b.label}</div>
               </div>
             ))}
           </div>
@@ -415,9 +415,9 @@ export function M54TimersUi({
       )}
 
       {mode === 'stopwatch' && (
-        <div className="p-5 jk-surface space-y-4">
-          <div data-testid="m54-primary-output" className="p-6 jk-surface bg-[var(--accent-yellow)] text-[#111111] text-center">
-            <div className="font-mono-jk text-5xl sm:text-6xl font-extrabold tracking-tight">
+        <div className="p-5 fz-surface space-y-4">
+          <div data-testid="m54-primary-output" className="p-6 fz-surface bg-[var(--accent-yellow)] text-[#111111] text-center">
+            <div className="font-mono-fz text-5xl sm:text-6xl font-extrabold tracking-tight">
               {formatStopwatchMs(swElapsedMs)}
             </div>
           </div>
@@ -426,7 +426,7 @@ export function M54TimersUi({
             <button
               type="button"
               onClick={toggleStopwatch}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               {swRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
@@ -436,7 +436,7 @@ export function M54TimersUi({
               type="button"
               onClick={recordLap}
               disabled={swElapsedMs === 0 && !swRunning}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-extrabold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-45"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-extrabold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-45"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <Flag className="w-4 h-4" />
@@ -445,7 +445,7 @@ export function M54TimersUi({
             <button
               type="button"
               onClick={resetStopwatch}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-extrabold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <RotateCcw className="w-4 h-4" />
@@ -455,12 +455,12 @@ export function M54TimersUi({
 
           {swLaps.length > 0 && (
             <div className="space-y-1.5">
-              <h2 className="font-mono-jk text-xs font-extrabold uppercase text-[var(--ink-muted)]">
+              <h2 className="font-mono-fz text-xs font-extrabold text-[var(--ink-muted)]">
                 Laps ({swLaps.length})
               </h2>
-              <div className="divide-y divide-[var(--ink)] jk-surface overflow-hidden">
+              <div className="divide-y divide-[var(--ink)] fz-surface overflow-hidden">
                 {swLaps.map((lap) => (
-                  <div key={lap.index} className="px-4 py-2 flex items-center justify-between font-mono-jk text-xs font-bold">
+                  <div key={lap.index} className="px-4 py-2 flex items-center justify-between font-mono-fz text-xs font-bold">
                     <span>Lap #{lap.index}</span>
                     <span>Split: {formatStopwatchMs(lap.splitMs)}</span>
                     <span>Total: {formatStopwatchMs(lap.totalMs)}</span>
@@ -473,7 +473,7 @@ export function M54TimersUi({
       )}
 
       {mode === 'pomodoro' && (
-        <div className="p-5 jk-surface space-y-5">
+        <div className="p-5 fz-surface space-y-5">
           <div className="flex flex-wrap gap-2">
             {(
               [
@@ -486,7 +486,7 @@ export function M54TimersUi({
                 key={tab.id}
                 type="button"
                 onClick={() => switchPomoPhase(tab.id)}
-                className={`px-3 py-1.5 text-xs font-extrabold uppercase jk-tactile-sm cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-extrabold fz-tactile-sm cursor-pointer ${
                   pomoPhase === tab.id ? 'bg-[var(--ink)] text-[var(--surface)]' : 'bg-[var(--surface)]'
                 }`}
                 style={{ borderRadius: 'var(--radius-sm)' }}
@@ -503,7 +503,7 @@ export function M54TimersUi({
               { id: 'm54-pomo-long', label: 'Long (m)', val: pomoLongMin, set: setPomoLongMin, phase: 'long-break' as const }
             ].map((cfg) => (
               <div key={cfg.id}>
-                <label htmlFor={cfg.id} className="block font-mono-jk text-[11px] font-bold uppercase mb-1">
+                <label htmlFor={cfg.id} className="block font-mono-fz text-[11px] font-bold mb-1">
                   {cfg.label}
                 </label>
                 <input
@@ -519,17 +519,17 @@ export function M54TimersUi({
                       setPomoRemainingSec(next * 60);
                     }
                   }}
-                  className="jk-input font-mono-jk font-bold"
+                  className="fz-input font-mono-fz font-bold"
                 />
               </div>
             ))}
           </div>
 
-          <div data-testid="m54-primary-output" className="p-6 jk-surface bg-[var(--accent-yellow)] text-[#111111] text-center">
-            <div className="font-mono-jk text-xs font-extrabold uppercase">
+          <div data-testid="m54-primary-output" className="p-6 fz-surface bg-[var(--accent-yellow)] text-[#111111] text-center">
+            <div className="font-mono-fz text-xs font-extrabold">
               {pomoPhase.replace('-', ' ')} · Completed Cycles: {pomoCompletedCycles}
             </div>
-            <div className="font-mono-jk text-5xl sm:text-6xl font-extrabold tracking-tight mt-1">
+            <div className="font-mono-fz text-5xl sm:text-6xl font-extrabold tracking-tight mt-1">
               {formatTimerSeconds(pomoRemainingSec)}
             </div>
           </div>
@@ -538,7 +538,7 @@ export function M54TimersUi({
             <button
               type="button"
               onClick={() => setPomoRunning((r) => !r)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               {pomoRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
@@ -547,7 +547,7 @@ export function M54TimersUi({
             <button
               type="button"
               onClick={() => switchPomoPhase(pomoPhase)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-extrabold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <RotateCcw className="w-4 h-4" />

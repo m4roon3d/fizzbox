@@ -1,24 +1,22 @@
 {
   "meta": {
-    "homeTitle": "ToolBox — 548+ مفت آف لائن براؤزر ٹولز",
+    "homeTitle": "fizzbox — 548+ مفت آف لائن براؤزر ٹولز",
     "homeDescription": "تصاویر، PDFs، ڈیٹا، کوڈ، فائلیں اور LaTeX آپ کے براؤزر میں 100% مقامی طور پر پروسیس ہوتے ہیں۔ کوئی اپ لوڈ نہیں، کوئی ٹریکنگ نہیں۔"
   },
   "nav": {
-    "brand": "ToolBox",
+    "brand": "fizzbox",
     "searchPlaceholder": "ہر چیز تلاش کریں",
     "home": "ہوم",
     "recent": "حالیہ",
     "favorites": "پسندیدہ",
-    "career": "کیرئیر اور اسپانسرز",
-    "contact": "رابطہ",
     "privacy": "رازداری",
     "settings": "ترتیبات",
     "toolsHeading": "ٹولز",
-    "followOnX": "X پر فالو کریں",
     "collapseSidebar": "سائڈبار سمیٹیں",
     "expandSidebar": "سائڈبار پھیلائیں",
     "allCount": "تمام {count} ←",
-    "openCategory": "{name} کھولیں ←"
+    "openCategory": "{name} کھولیں ←",
+    "about": "تعارف"
   },
   "topBar": {
     "dashboard": "ڈیش بورڈ",
@@ -82,17 +80,13 @@
     }
   },
   "home": {
-    "eyebrow": "ToolBox · آپ کے براؤزر میں چلتا ہے",
-    "usersBadge": "3.0000000+ صارفین",
+    "eyebrow": "آپ کے براؤزر میں چلتا ہے",
     "headlinePart1": "ہر وہ چیز جو آپ کو چاہیے۔",
     "headlinePart2": "سیدھا آپ کے",
     "headlineHighlight": "براؤزر میں۔",
     "subcopyPrefix": "تصاویر۔ PDFs۔ ڈیٹا۔ کوڈ۔ فائلیں۔",
     "subcopyBold": "سب کچھ براہِ راست آپ کے براؤزر کے اندر پروسیس ہوتا ہے،",
     "subcopySuffix": "آپ کی فائلیں کبھی اس ڈیوائس سے باہر نہیں جاتیں۔",
-    "ctaFollowX": "کوئی سرور لاگت نہیں — X پر فالو کریں",
-    "ctaContact": "رابطہ",
-    "dropBadge": "یونیورسل ڈراپ",
     "dropTitle": "کچھ بھی یہاں چھوڑیں",
     "dropSubtitle": "ہم خود پہچان لیں گے کہ یہ کیا ہے۔",
     "chooseFile": "فائل منتخب کریں",
@@ -104,17 +98,10 @@
     "statCategoriesValue": "12",
     "statUploadsLabel": "اپ لوڈز",
     "statUploadsValue": "0",
-    "sponsoredBy": "اسپانسر کردہ",
-    "sponsorSlots": "اسپانسر سلاٹس",
-    "sponsorAvailable": "اسپانسر جگہ دستیاب ہے",
-    "sponsorTitle": "جگہ کے لیے wickedcroc کو ای میل کریں",
-    "sponsorTitleUpper": "جگہ کے لیے WICKEDCROC کو ای میل کریں",
-    "sponsorSub": "wickedcroc@gmail.com · 3.0000000+ صارفین ←",
-    "sponsorEmailArrow": "wickedcroc@gmail.com ←",
-    "sponsorReach": "ToolBox پر 3.0000000+ صارفین تک پہنچیں",
     "categoriesHeading": "12 مقامی زمرے دیکھیں",
     "categoriesSub": "ہر ٹول آپ کے براؤزر ٹیب کے اندر آف لائن چلتا ہے۔",
-    "popularHeading": "نمایاں مقامی ٹولز"
+    "popularHeading": "نمایاں مقامی ٹولز",
+    "offlineChip": "Works offline"
   },
   "pages": {
     "category": {
@@ -137,36 +124,16 @@
       "emptyTitle": "ابھی کوئی پسندیدہ ٹول نہیں",
       "emptyDesc": "کسی بھی ٹول کے ہیڈر یا کارڈ پر ستارے کے آئیکن پر کلک کر کے اسے مقامی طور پر محفوظ کریں۔"
     },
-    "career": {
-      "title": "کیرئیر اور اسپانسرز",
-      "subtitle": "ToolBox کو اسپانسر کریں یا زیرو سرور براؤزر سافٹ ویئر پر تعاون کریں۔",
-      "reachBadge": "3.0000000+ صارفین · 548+ مقامی ٹولز · 100% آف لائن اور نجی",
-      "sponsorCardTitle": "اسپانسر جگہ دستیاب ہے",
-      "sponsorCardBody": "ToolBox بغیر کسی بیک اینڈ سرور اور بغیر کسی ٹریکنگ کے چلتا ہے۔ ڈیش بورڈ پر براہِ راست ڈویلپرز، ڈیزائنرز، مصنفین اور رازداری پسند صارفین تک پہنچیں۔",
-      "sponsorCta": "جگہ کے لیے wickedcroc کو ای میل کریں",
-      "collabTitle": "اوپن سورس اور مہارت",
-      "collabBody": "Vishal Arora (@arorabuilds) کا تیار کردہ۔ اسپانسر سلاٹ لینے، لوکل فرسٹ ٹول انضمام تجویز کرنے، یا تعاون کرنے میں دلچسپی رکھتے ہیں؟ ای میل یا X پر براہِ راست رابطہ کریں۔"
-    },
-    "contact": {
-      "title": "رابطہ",
-      "subtitle": "سوالات، بگ رپورٹس، اسپانسرشپ کی معلومات، یا ٹول کی تجاویز۔",
-      "emailTitle": "براہِ راست ای میل",
-      "emailDesc": "اسپانسرشپ، تاثرات، یا رازداری سے متعلق سوالات کے لیے Vishal Arora تک پہنچنے کا تیز ترین طریقہ۔",
-      "xTitle": "X پر فالو کریں",
-      "xDesc": "@arorabuilds کی جانب سے اپ ڈیٹس، نئے آف لائن براؤزر ٹولز اور عوامی تعمیر کے نوٹس۔",
-      "githubTitle": "GitHub ریپوزٹری",
-      "githubDesc": "کلین روم سورس کوڈ دیکھیں، مسائل درج کریں، یا ریلیزز کی پیروی کریں۔"
-    },
     "privacy": {
       "title": "رازداری کی پالیسی",
       "subtitle": "100% کلائنٹ سائیڈ عمل درآمد۔ صفر اپ لوڈز، صفر اینالیٹکس، صفر ٹریکنگ۔",
       "promiseTitle": "آپ کی فائلیں کبھی اس ڈیوائس سے باہر نہیں جاتیں",
-      "promiseBody": "ToolBox آپ کے براؤزر ٹیب کے اندر ہی Web APIs اور WebAssembly کے ذریعے تصاویر، PDFs، آڈیو، ویڈیو، CSV/JSON ڈیٹا، کرپٹوگرافی اور LaTeX دستاویزات کو پروسیس کرتا ہے۔",
+      "promiseBody": "fizzbox آپ کے براؤزر ٹیب کے اندر ہی Web APIs اور WebAssembly کے ذریعے تصاویر، PDFs، آڈیو، ویڈیو، CSV/JSON ڈیٹا، کرپٹوگرافی اور LaTeX دستاویزات کو پروسیس کرتا ہے۔",
       "storageTitle": "آپ کی ڈیوائس پر مقامی طور پر کیا محفوظ ہوتا ہے",
       "storageItems": [
-        "UI ترجیحات کے لیے localStorage میں jk_theme، jk_locale، jk_sidebar_collapsed اور jk_support_dismissed۔",
-        "فوری نیویگیشن کے لیے localStorage میں jk_favorites اور jk_recents (زیادہ سے زیادہ 50 حالیہ سلگز)۔",
-        "اختیاری ملٹی فائل LaTeX پروجیکٹس، حالیہ فائل کی حالت اور کیش کردہ مقامی TeX Live WASM بنڈلز کے لیے IndexedDB میں jellykit-local-db۔"
+        "UI ترجیحات کے لیے localStorage میں fz_theme، fz_locale، fz_sidebar_collapsed اور fz_support_dismissed۔",
+        "فوری نیویگیشن کے لیے localStorage میں fz_favorites اور fz_recents (زیادہ سے زیادہ 50 حالیہ سلگز)۔",
+        "اختیاری ملٹی فائل LaTeX پروجیکٹس، حالیہ فائل کی حالت اور کیش کردہ مقامی TeX Live WASM بنڈلز کے لیے IndexedDB میں fizzbox-local-db۔"
       ],
       "manageBtn": "ترتیبات میں مقامی ڈیٹا کا نظم کریں یا صاف کریں"
     },
@@ -181,10 +148,8 @@
       "languageHint": "عربی (ar) اور اردو (ur) کے لیے خودکار RTL عکس بندی شامل ہے۔",
       "workspaceTitle": "ورک اسپیس کی ترجیحات",
       "sidebarLabel": "ڈیسک ٹاپ پر کمپیکٹ سمٹا ہوا سائڈبار استعمال کریں",
-      "supportResetLabel": "X فالو یاددہانی ڈائیلاگ دکھائیں",
-      "supportResetBtn": "ابھی یاددہانی کھولیں",
       "dataTitle": "مقامی براؤزر ڈیٹا",
-      "dataDesc": "تمام jk_* localStorage کلیدیں مٹا دیتا ہے اور jellykit-local-db IndexedDB ڈیٹا بیس کو حذف کر دیتا ہے۔",
+      "dataDesc": "تمام fz_* localStorage کلیدیں مٹا دیتا ہے اور fizzbox-local-db IndexedDB ڈیٹا بیس کو حذف کر دیتا ہے۔",
       "clearDataBtn": "تمام مقامی ڈیٹا صاف کریں",
       "clearedNotice": "تمام مقامی ترجیحات، پسندیدہ، حالیہ اور IndexedDB ڈیٹا صاف کر دیا گیا ہے۔"
     },
@@ -193,6 +158,17 @@
       "desc": "درخواست کردہ راستہ اس ورک اسپیس میں رجسٹرڈ نہیں ہے۔",
       "backHome": "ڈیش بورڈ پر واپس جائیں",
       "openSearch": "ٹولز تلاش کریں (⌘K)"
+    },
+    "about": {
+      "subtitle": "Your own toolbox of {count} free tools for images, PDFs, data, code, text and more. Everything runs right here in your browser.",
+      "privateTitle": "Private by design",
+      "privateBody": "Files are opened and processed on your device. Nothing is uploaded, and there are no accounts, ads or tracking.",
+      "offlineTitle": "Works offline",
+      "offlineBody": "Install fizzbox. from your browser menu and it opens like an app on your phone or computer, even with no internet.",
+      "sourceTitle": "Source code",
+      "sourceBody": "fizzbox. is open source. See the code, report a bug or suggest a tool on GitHub.",
+      "creditsTitle": "Credits",
+      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site."
     }
   },
   "toolShell": {
@@ -209,7 +185,7 @@
     "statusReady": "تیار · مقامی عمل درآمد",
     "loadingTool": "مقامی ٹول ماڈیول لوڈ ہو رہا ہے...",
     "toolUnavailableTitle": "ٹول ماڈیول بیچ لوڈ کے انتظار میں ہے",
-    "toolUnavailableDesc": "اس ٹول کا راستہ ToolBox کیٹلاگ میں محفوظ ہے اور اس کا زمرہ بیچ لوڈ ہونے پر فعال ہو جائے گا۔",
+    "toolUnavailableDesc": "اس ٹول کا راستہ fizzbox کیٹلاگ میں محفوظ ہے اور اس کا زمرہ بیچ لوڈ ہونے پر فعال ہو جائے گا۔",
     "favoriteAdd": "پسندیدہ میں شامل کریں",
     "favoriteRemove": "پسندیدہ سے ہٹائیں"
   },
@@ -233,21 +209,11 @@
       "noTools": "فارمیٹ کی شناخت کے لیے کوئی فائل منتخب کریں یا متن چسپاں کریں۔",
       "dropPrompt": "کوئی بھی فائل یہاں چھوڑیں یا ڈسک سے منتخب کریں۔",
       "pasteEmpty": "کلپ بورڈ خالی تھا یا پڑھا نہیں جا سکا۔ براہِ راست مطلوبہ ٹول کے اندر چسپاں کرنے کی کوشش کریں۔"
-    },
-    "support": {
-      "badge": "کوئی سرور لاگت نہیں",
-      "title": "ToolBox کو سپورٹ کریں",
-      "message": "میرے کوئی سرور اخراجات نہیں ہیں، اس لیے مجھے کافی مت پلائیں — اس کے بجائے مجھے X پر فالو کریں!",
-      "cta": "X پر @arorabuilds کو فالو کریں",
-      "later": "شاید بعد میں",
-      "dismiss": "دوبارہ نہ دکھائیں"
     }
   },
   "footer": {
-    "attribution": "Vishal Arora کا تیار کردہ",
-    "handle": "@arorabuilds",
-    "email": "wickedcroc@gmail.com",
-    "tagline": "548+ مقامی ٹولز · 100% آف لائن اور نجی · 3.0000000+ صارفین"
+    "attribution": "Free, private tools that run in your browser.",
+    "tagline": "548+ مقامی ٹولز · 100% آف لائن اور نجی"
   },
   "tools": {
     "audio-converter": {
@@ -1528,7 +1494,7 @@
     },
     "decrypt-file": {
       "name": "فائل ڈیکرپٹ کریں",
-      "shortDesc": "اصل فائل نام کی بحالی کے ساتھ AES-256-GCM اور PBKDF2-SHA256 استعمال کرتے ہوئے مقامی طور پر .jkenc بائنری آرکائیوز ڈیکرپٹ کریں۔"
+      "shortDesc": "اصل فائل نام کی بحالی کے ساتھ AES-256-GCM اور PBKDF2-SHA256 استعمال کرتے ہوئے مقامی طور پر .fzenc بائنری آرکائیوز ڈیکرپٹ کریں۔"
     },
     "decrypt-text": {
       "name": "متن ڈیکرپٹ کریں",
@@ -1536,7 +1502,7 @@
     },
     "encrypt-file": {
       "name": "فائل انکرپٹ کریں",
-      "shortDesc": "AES-256-GCM اور 250,000 PBKDF2-SHA256 راؤنڈز کے ساتھ کسی بھی مقامی فائل کو خود وضاحتی .jkenc آرکائیو میں انکرپٹ کریں۔"
+      "shortDesc": "AES-256-GCM اور 250,000 PBKDF2-SHA256 راؤنڈز کے ساتھ کسی بھی مقامی فائل کو خود وضاحتی .fzenc آرکائیو میں انکرپٹ کریں۔"
     },
     "encrypt-text": {
       "name": "متن انکرپٹ کریں",

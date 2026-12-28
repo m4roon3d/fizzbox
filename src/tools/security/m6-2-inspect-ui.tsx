@@ -88,7 +88,7 @@ export function FileHashView({ initialFile, onClearInitialFile }: ToolComponentP
         }}
       />
 
-      <div className="p-3 sm:p-4 jk-surface space-y-3">
+      <div className="p-3 sm:p-4 fz-surface space-y-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <ActionBtn onClick={() => fileRef.current?.click()} bg="bg-[var(--accent-yellow)]">
             <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -103,7 +103,7 @@ export function FileHashView({ initialFile, onClearInitialFile }: ToolComponentP
             <span>UPPERCASE</span>
           </label>
           {fileName && (
-            <span className="jk-pill bg-[var(--bg-subtle)]">
+            <span className="fz-pill bg-[var(--bg-subtle)]">
               {fileName} · {formatBytes(fileSize)}
             </span>
           )}
@@ -121,13 +121,13 @@ export function FileHashView({ initialFile, onClearInitialFile }: ToolComponentP
             value={expectedHash}
             onChange={(e) => setExpectedHash(e.target.value)}
             placeholder="Paste MD5 / SHA-1 / SHA-256 / SHA-384 / SHA-512 hex to verify..."
-            className="jk-input py-1 font-mono-jk text-xs flex-1 min-w-[240px]"
+            className="fz-input py-1 font-mono-fz text-xs flex-1 min-w-[240px]"
           />
           {expectedNorm && hashes.length > 0 && (
             <span
               data-testid="file-hash-verify-badge"
-              className={`jk-pill ${
-                matchedAlg ? 'jk-pill-mint' : 'bg-[var(--accent-coral)] text-[#111111]'
+              className={`fz-pill ${
+                matchedAlg ? 'fz-pill-mint' : 'bg-[var(--accent-coral)] text-[#111111]'
               }`}
             >
               {matchedAlg ? `Match (${matchedAlg})` : 'No Match'}
@@ -145,14 +145,14 @@ export function FileHashView({ initialFile, onClearInitialFile }: ToolComponentP
             return (
               <div
                 key={h.algorithm}
-                className="p-3 jk-surface flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                className="p-3 fz-surface flex flex-col sm:flex-row sm:items-center justify-between gap-2"
               >
                 <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="jk-pill jk-pill-yellow">{h.algorithm}</span>
-                    <span className="font-mono-jk text-[11px] text-[var(--ink-muted)]">{h.bits}-bit</span>
+                    <span className="fz-pill fz-pill-yellow">{h.algorithm}</span>
+                    <span className="font-mono-fz text-[11px] text-[var(--ink-muted)]">{h.bits}-bit</span>
                   </div>
-                  <div data-testid={`file-hash-${h.algorithm.toLowerCase()}`} className="font-mono-jk text-xs break-all select-all">
+                  <div data-testid={`file-hash-${h.algorithm.toLowerCase()}`} className="font-mono-fz text-xs break-all select-all">
                     {val}
                   </div>
                 </div>
@@ -199,7 +199,7 @@ export function JwtInspectView() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-2.5">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-2.5">
         <ActionBtn bg="bg-[var(--accent-lavender)]" onClick={() => setToken(SAMPLE_JWT)}>
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Sample JWT</span>
@@ -219,7 +219,7 @@ export function JwtInspectView() {
           value={keyOrSecret}
           onChange={(e) => setKeyOrSecret(e.target.value)}
           placeholder="HMAC secret, SPKI PEM (-----BEGIN PUBLIC KEY-----), or JWK..."
-          className="jk-input py-1 font-mono-jk text-xs flex-1 min-w-[260px]"
+          className="fz-input py-1 font-mono-fz text-xs flex-1 min-w-[260px]"
         />
       </div>
 
@@ -229,7 +229,7 @@ export function JwtInspectView() {
         onChange={(e) => setToken(e.target.value)}
         rows={4}
         spellCheck={false}
-        className="jk-input font-mono-jk text-xs leading-6 break-all resize-y"
+        className="fz-input font-mono-fz text-xs leading-6 break-all resize-y"
       />
 
       {error && <ErrorBanner title="Invalid JWT" message={error} />}
@@ -237,28 +237,28 @@ export function JwtInspectView() {
       {result && (
         <div data-testid="jwt-inspect-output" className="space-y-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="jk-pill jk-pill-yellow">alg: {result.algorithm}</span>
-            <span className="jk-pill bg-[var(--bg-subtle)]">
+            <span className="fz-pill fz-pill-yellow">alg: {result.algorithm}</span>
+            <span className="fz-pill bg-[var(--bg-subtle)]">
               Header {result.headerBytesLength} B · Payload {result.payloadBytesLength} B · Sig {result.signatureBytesLength} B
             </span>
             {result.signatureVerified === true && (
-              <span className="jk-pill jk-pill-mint">
+              <span className="fz-pill fz-pill-mint">
                 <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{result.verificationMessage}</span>
               </span>
             )}
             {result.signatureVerified === false && (
-              <span className="jk-pill bg-[var(--accent-coral)] text-[#111111]">
+              <span className="fz-pill bg-[var(--accent-coral)] text-[#111111]">
                 <ShieldX className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{result.verificationMessage}</span>
               </span>
             )}
           </div>
 
-          <div className="jk-surface p-3 space-y-1.5">
-            <div className="font-mono-jk text-xs font-extrabold uppercase">Security Audit</div>
+          <div className="fz-surface p-3 space-y-1.5">
+            <div className="font-mono-fz text-xs font-extrabold">Security Audit</div>
             {result.findings.map((f, idx) => (
-              <div key={idx} className="flex items-center gap-2 font-mono-jk text-xs">
+              <div key={idx} className="flex items-center gap-2 font-mono-fz text-xs">
                 {f.level === 'ok' ? (
                   <CheckCircle2 className="w-4 h-4 text-[#047857] shrink-0" aria-hidden="true" />
                 ) : (
@@ -270,19 +270,19 @@ export function JwtInspectView() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="jk-surface overflow-hidden">
+            <div className="fz-surface overflow-hidden">
               <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between" style={{ borderBlockEnd: 'var(--border)' }}>
-                <span className="font-mono-jk text-xs font-extrabold uppercase">Header</span>
+                <span className="font-mono-fz text-xs font-extrabold">Header</span>
                 <CopyButton text={result.headerJson} />
               </div>
-              <pre className="p-3 font-mono-jk text-xs overflow-auto">{result.headerJson}</pre>
+              <pre className="p-3 font-mono-fz text-xs overflow-auto">{result.headerJson}</pre>
             </div>
-            <div className="jk-surface overflow-hidden">
+            <div className="fz-surface overflow-hidden">
               <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between" style={{ borderBlockEnd: 'var(--border)' }}>
-                <span className="font-mono-jk text-xs font-extrabold uppercase">Payload</span>
+                <span className="font-mono-fz text-xs font-extrabold">Payload</span>
                 <CopyButton text={result.payloadJson} />
               </div>
-              <pre className="p-3 font-mono-jk text-xs overflow-auto">{result.payloadJson}</pre>
+              <pre className="p-3 font-mono-fz text-xs overflow-auto">{result.payloadJson}</pre>
             </div>
           </div>
         </div>
@@ -336,7 +336,7 @@ export function TextRedactorView({ initialFile, onClearInitialFile }: ToolCompon
 
   return (
     <div className="max-w-7xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface space-y-3">
+      <div className="p-3 sm:p-4 fz-surface space-y-3">
         <div className="flex flex-wrap items-center gap-3">
           {BUILTIN_REDACT_RULES.map((rule) => (
             <label key={rule.id} className="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer">
@@ -357,7 +357,7 @@ export function TextRedactorView({ initialFile, onClearInitialFile }: ToolCompon
               aria-label="Redaction style"
               value={style}
               onChange={(e) => setStyle(e.target.value as RedactStyle)}
-              className="jk-select py-1 text-xs"
+              className="fz-select py-1 text-xs"
             >
               <option value="tag">[REDACTED:TYPE]</option>
               <option value="mask">Block Mask (████)</option>
@@ -373,7 +373,7 @@ export function TextRedactorView({ initialFile, onClearInitialFile }: ToolCompon
               value={customPattern}
               onChange={(e) => setCustomPattern(e.target.value)}
               placeholder="e.g. EMP-\d{5}"
-              className="jk-input py-1 font-mono-jk text-xs"
+              className="fz-input py-1 font-mono-fz text-xs"
             />
           </label>
         </div>
@@ -382,8 +382,8 @@ export function TextRedactorView({ initialFile, onClearInitialFile }: ToolCompon
       {outcome.err && <ErrorBanner title="ReDoS / Regex Guard" message={outcome.err} />}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface overflow-hidden">
-          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase" style={{ borderBlockEnd: 'var(--border)' }}>
+        <div className="fz-surface overflow-hidden">
+          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-fz text-xs font-extrabold" style={{ borderBlockEnd: 'var(--border)' }}>
             Raw Input
           </div>
           <textarea
@@ -391,13 +391,13 @@ export function TextRedactorView({ initialFile, onClearInitialFile }: ToolCompon
             value={input}
             onChange={(e) => setInput(e.target.value)}
             rows={8}
-            className="w-full p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
+            className="w-full p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
           />
         </div>
 
-        <div className="jk-surface overflow-hidden">
+        <div className="fz-surface overflow-hidden">
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2" style={{ borderBlockEnd: 'var(--border)' }}>
-            <span className="font-mono-jk text-xs font-extrabold uppercase">
+            <span className="font-mono-fz text-xs font-extrabold">
               Redacted Output ({outcome.res?.totalRedactions ?? 0} matches)
             </span>
             <div className="flex items-center gap-1.5">
@@ -411,7 +411,7 @@ export function TextRedactorView({ initialFile, onClearInitialFile }: ToolCompon
             readOnly
             value={outcome.res?.redactedText ?? ''}
             rows={8}
-            className="w-full p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
+            className="w-full p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
           />
         </div>
       </div>

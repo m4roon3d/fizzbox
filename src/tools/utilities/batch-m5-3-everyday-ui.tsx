@@ -157,9 +157,9 @@ export function BatchM53EverydayPanel({
     const res = wordsState?.result;
     return (
       <div className="space-y-4">
-        <div className="p-4 sm:p-5 jk-surface space-y-4">
+        <div className="p-4 sm:p-5 fz-surface space-y-4">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-mono-jk text-[11px] font-bold uppercase text-[var(--ink-muted)] me-1">Quick:</span>
+            <span className="font-mono-fz text-[11px] font-bold text-[var(--ink-muted)] me-1">Quick:</span>
             {[
               { label: '$1,250.50 USD', val: '1250.50', cur: 'USD' as const },
               { label: '₹1,25,000.75 INR', val: '125000.75', cur: 'INR' as const },
@@ -175,7 +175,7 @@ export function BatchM53EverydayPanel({
                   setAmountStr(p.val);
                   setWordsCurrency(p.cur);
                 }}
-                className="px-2.5 py-1 text-xs font-mono-jk font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
+                className="px-2.5 py-1 text-xs font-mono-fz font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 {p.label}
@@ -185,12 +185,12 @@ export function BatchM53EverydayPanel({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div className="space-y-1.5 lg:col-span-2">
-              <label htmlFor="m53-words-amount" className="block font-mono-jk text-xs font-extrabold uppercase">Amount</label>
-              <input id="m53-words-amount" type="text" inputMode="decimal" value={amountStr} onChange={(e) => setAmountStr(e.target.value)} placeholder="e.g. 125430.75" className="jk-input font-mono-jk font-bold text-base" />
+              <label htmlFor="m53-words-amount" className="block font-mono-fz text-xs font-extrabold">Amount</label>
+              <input id="m53-words-amount" type="text" inputMode="decimal" value={amountStr} onChange={(e) => setAmountStr(e.target.value)} placeholder="e.g. 125430.75" className="fz-input font-mono-fz font-bold text-base" />
             </div>
             <div className="space-y-1.5">
-              <label htmlFor="m53-words-currency" className="block font-mono-jk text-xs font-extrabold uppercase">Currency System</label>
-              <select id="m53-words-currency" value={wordsCurrency} onChange={(e) => setWordsCurrency(e.target.value as CurrencyCode)} className="jk-select w-full">
+              <label htmlFor="m53-words-currency" className="block font-mono-fz text-xs font-extrabold">Currency System</label>
+              <select id="m53-words-currency" value={wordsCurrency} onChange={(e) => setWordsCurrency(e.target.value as CurrencyCode)} className="fz-select w-full">
                 {Object.values(CURRENCY_SPECS).map((c) => (
                   <option key={c.code} value={c.code}>
                     {c.symbol} {c.label}
@@ -199,8 +199,8 @@ export function BatchM53EverydayPanel({
               </select>
             </div>
             <div className="space-y-1.5">
-              <label htmlFor="m53-words-casing" className="block font-mono-jk text-xs font-extrabold uppercase">Text Case</label>
-              <select id="m53-words-casing" value={casing} onChange={(e) => setCasing(e.target.value as WordsCasing)} className="jk-select w-full">
+              <label htmlFor="m53-words-casing" className="block font-mono-fz text-xs font-extrabold">Text Case</label>
+              <select id="m53-words-casing" value={casing} onChange={(e) => setCasing(e.target.value as WordsCasing)} className="fz-select w-full">
                 <option value="title">Title Case</option>
                 <option value="sentence">Sentence case</option>
                 <option value="upper">UPPERCASE</option>
@@ -218,12 +218,12 @@ export function BatchM53EverydayPanel({
 
         {res && (
           <div data-testid="m53-primary-output" className="space-y-3">
-            <div className="p-5 jk-surface bg-[var(--accent-yellow)] text-[#111111] space-y-2">
+            <div className="p-5 fz-surface bg-[var(--accent-yellow)] text-[#111111] space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono-jk text-xs font-extrabold uppercase">
+                <span className="font-mono-fz text-xs font-extrabold">
                   {res.currency.code} · {res.currency.grouping === 'indian' ? 'Indian Lakh/Crore System' : 'International System'}
                 </span>
-                <span className="jk-pill bg-[var(--surface)] text-[var(--ink)]">{res.formattedNumeric}</span>
+                <span className="fz-pill bg-[var(--surface)] text-[var(--ink)]">{res.formattedNumeric}</span>
               </div>
               <div className="text-lg sm:text-2xl font-extrabold leading-snug break-words">{res.words}</div>
             </div>
@@ -247,23 +247,23 @@ export function BatchM53EverydayPanel({
     const res = discState?.result;
     return (
       <div className="space-y-4">
-        <div className="p-4 sm:p-5 jk-surface space-y-4">
+        <div className="p-4 sm:p-5 fz-surface space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div className="space-y-1.5">
-              <label htmlFor="m53-disc-price" className="block font-mono-jk text-xs font-extrabold uppercase">Original Price ({currencySymbol})</label>
-              <input id="m53-disc-price" type="number" min={0} step="0.01" value={origPrice} onChange={(e) => setOrigPrice(e.target.value)} className="jk-input font-mono-jk font-bold" />
+              <label htmlFor="m53-disc-price" className="block font-mono-fz text-xs font-extrabold">Original Price ({currencySymbol})</label>
+              <input id="m53-disc-price" type="number" min={0} step="0.01" value={origPrice} onChange={(e) => setOrigPrice(e.target.value)} className="fz-input font-mono-fz font-bold" />
             </div>
             <div className="space-y-1.5">
-              <label htmlFor="m53-disc-pct" className="block font-mono-jk text-xs font-extrabold uppercase">Discount (%)</label>
-              <input id="m53-disc-pct" type="number" min={0} max={100} value={discPct} onChange={(e) => setDiscPct(e.target.value)} className="jk-input font-mono-jk font-bold" />
+              <label htmlFor="m53-disc-pct" className="block font-mono-fz text-xs font-extrabold">Discount (%)</label>
+              <input id="m53-disc-pct" type="number" min={0} max={100} value={discPct} onChange={(e) => setDiscPct(e.target.value)} className="fz-input font-mono-fz font-bold" />
             </div>
             <div className="space-y-1.5">
-              <label htmlFor="m53-disc-extra" className="block font-mono-jk text-xs font-extrabold uppercase">Extra Coupon (%)</label>
-              <input id="m53-disc-extra" type="number" min={0} max={100} value={extraDiscPct} onChange={(e) => setExtraDiscPct(e.target.value)} className="jk-input font-mono-jk font-bold" />
+              <label htmlFor="m53-disc-extra" className="block font-mono-fz text-xs font-extrabold">Extra Coupon (%)</label>
+              <input id="m53-disc-extra" type="number" min={0} max={100} value={extraDiscPct} onChange={(e) => setExtraDiscPct(e.target.value)} className="fz-input font-mono-fz font-bold" />
             </div>
             <div className="space-y-1.5">
-              <label htmlFor="m53-disc-tax" className="block font-mono-jk text-xs font-extrabold uppercase">Sales Tax (%)</label>
-              <input id="m53-disc-tax" type="number" min={0} max={100} step="0.1" value={discTaxPct} onChange={(e) => setDiscTaxPct(e.target.value)} className="jk-input font-mono-jk font-bold" />
+              <label htmlFor="m53-disc-tax" className="block font-mono-fz text-xs font-extrabold">Sales Tax (%)</label>
+              <input id="m53-disc-tax" type="number" min={0} max={100} step="0.1" value={discTaxPct} onChange={(e) => setDiscTaxPct(e.target.value)} className="fz-input font-mono-fz font-bold" />
             </div>
           </div>
           <ErrorAlert message={discState?.error} />
@@ -285,7 +285,7 @@ export function BatchM53EverydayPanel({
     const res = vatState?.result;
     return (
       <div className="space-y-4">
-        <div className="p-4 sm:p-5 jk-surface space-y-4">
+        <div className="p-4 sm:p-5 fz-surface space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               {([
@@ -296,7 +296,7 @@ export function BatchM53EverydayPanel({
                   key={m.id}
                   type="button"
                   onClick={() => setVatMode(m.id)}
-                  className={`px-3 py-1.5 text-xs font-extrabold uppercase jk-tactile-sm cursor-pointer ${
+                  className={`px-3 py-1.5 text-xs font-extrabold fz-tactile-sm cursor-pointer ${
                     vatMode === m.id ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--surface)] text-[var(--ink)]'
                   }`}
                   style={{ borderRadius: 'var(--radius-sm)' }}
@@ -311,7 +311,7 @@ export function BatchM53EverydayPanel({
                   key={r}
                   type="button"
                   onClick={() => setVatRate(String(r))}
-                  className="px-2 py-1 text-xs font-mono-jk font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
+                  className="px-2 py-1 text-xs font-mono-fz font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   {r}%
@@ -322,14 +322,14 @@ export function BatchM53EverydayPanel({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label htmlFor="m53-vat-amount" className="block font-mono-jk text-xs font-extrabold uppercase">
+              <label htmlFor="m53-vat-amount" className="block font-mono-fz text-xs font-extrabold">
                 {vatMode === 'add' ? `Net Amount Excl. VAT (${currencySymbol})` : `Gross Amount Incl. VAT (${currencySymbol})`}
               </label>
-              <input id="m53-vat-amount" type="number" min={0} step="0.01" value={vatAmount} onChange={(e) => setVatAmount(e.target.value)} className="jk-input font-mono-jk font-bold" />
+              <input id="m53-vat-amount" type="number" min={0} step="0.01" value={vatAmount} onChange={(e) => setVatAmount(e.target.value)} className="fz-input font-mono-fz font-bold" />
             </div>
             <div className="space-y-1.5">
-              <label htmlFor="m53-vat-rate" className="block font-mono-jk text-xs font-extrabold uppercase">VAT / GST Rate (%)</label>
-              <input id="m53-vat-rate" type="number" min={0} max={100} step="0.5" value={vatRate} onChange={(e) => setVatRate(e.target.value)} className="jk-input font-mono-jk font-bold" />
+              <label htmlFor="m53-vat-rate" className="block font-mono-fz text-xs font-extrabold">VAT / GST Rate (%)</label>
+              <input id="m53-vat-rate" type="number" min={0} max={100} step="0.5" value={vatRate} onChange={(e) => setVatRate(e.target.value)} className="fz-input font-mono-fz font-bold" />
             </div>
           </div>
           <ErrorAlert message={vatState?.error} />
@@ -349,15 +349,15 @@ export function BatchM53EverydayPanel({
   const res = tipState?.result;
   return (
     <div className="space-y-4">
-      <div className="p-4 sm:p-5 jk-surface space-y-4">
+      <div className="p-4 sm:p-5 fz-surface space-y-4">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="font-mono-jk text-[11px] font-bold uppercase text-[var(--ink-muted)] me-1">Tip %:</span>
+          <span className="font-mono-fz text-[11px] font-bold text-[var(--ink-muted)] me-1">Tip %:</span>
           {[10, 15, 18, 20, 22, 25].map((p) => (
             <button
               key={p}
               type="button"
               onClick={() => setTipPct(String(p))}
-              className={`px-2.5 py-1 text-xs font-mono-jk font-bold jk-tactile-sm cursor-pointer ${
+              className={`px-2.5 py-1 text-xs font-mono-fz font-bold fz-tactile-sm cursor-pointer ${
                 Number(tipPct) === p ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--bg-subtle)]'
               }`}
               style={{ borderRadius: 'var(--radius-sm)' }}
@@ -369,20 +369,20 @@ export function BatchM53EverydayPanel({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="space-y-1.5">
-            <label htmlFor="m53-tip-bill" className="block font-mono-jk text-xs font-extrabold uppercase">Bill Amount ({currencySymbol})</label>
-            <input id="m53-tip-bill" type="number" min={0} step="0.01" value={tipBill} onChange={(e) => setTipBill(e.target.value)} className="jk-input font-mono-jk font-bold" />
+            <label htmlFor="m53-tip-bill" className="block font-mono-fz text-xs font-extrabold">Bill Amount ({currencySymbol})</label>
+            <input id="m53-tip-bill" type="number" min={0} step="0.01" value={tipBill} onChange={(e) => setTipBill(e.target.value)} className="fz-input font-mono-fz font-bold" />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="m53-tip-pct" className="block font-mono-jk text-xs font-extrabold uppercase">Tip (%)</label>
-            <input id="m53-tip-pct" type="number" min={0} max={200} value={tipPct} onChange={(e) => setTipPct(e.target.value)} className="jk-input font-mono-jk font-bold" />
+            <label htmlFor="m53-tip-pct" className="block font-mono-fz text-xs font-extrabold">Tip (%)</label>
+            <input id="m53-tip-pct" type="number" min={0} max={200} value={tipPct} onChange={(e) => setTipPct(e.target.value)} className="fz-input font-mono-fz font-bold" />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="m53-tip-split" className="block font-mono-jk text-xs font-extrabold uppercase">Split Between</label>
-            <input id="m53-tip-split" type="number" min={1} max={200} value={tipSplit} onChange={(e) => setTipSplit(e.target.value)} className="jk-input font-mono-jk font-bold" />
+            <label htmlFor="m53-tip-split" className="block font-mono-fz text-xs font-extrabold">Split Between</label>
+            <input id="m53-tip-split" type="number" min={1} max={200} value={tipSplit} onChange={(e) => setTipSplit(e.target.value)} className="fz-input font-mono-fz font-bold" />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="m53-tip-round" className="block font-mono-jk text-xs font-extrabold uppercase">Rounding</label>
-            <select id="m53-tip-round" value={tipRound} onChange={(e) => setTipRound(e.target.value as 'none' | 'up' | 'nearest')} className="jk-select w-full">
+            <label htmlFor="m53-tip-round" className="block font-mono-fz text-xs font-extrabold">Rounding</label>
+            <select id="m53-tip-round" value={tipRound} onChange={(e) => setTipRound(e.target.value as 'none' | 'up' | 'nearest')} className="fz-select w-full">
               <option value="none">Exact cents</option>
               <option value="up">Round up per person</option>
               <option value="nearest">Nearest whole unit</option>
@@ -393,7 +393,7 @@ export function BatchM53EverydayPanel({
         <div className="flex flex-wrap items-center gap-4">
           <label className="inline-flex items-center gap-2 text-xs font-bold">
             <span>Tax %:</span>
-            <input type="number" min={0} max={100} value={tipTaxPct} onChange={(e) => setTipTaxPct(e.target.value)} className="jk-input w-20 py-1 text-xs font-mono-jk font-bold" />
+            <input type="number" min={0} max={100} value={tipTaxPct} onChange={(e) => setTipTaxPct(e.target.value)} className="fz-input w-20 py-1 text-xs font-mono-fz font-bold" />
           </label>
           <label className="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer">
             <input type="checkbox" checked={tipPreTax} onChange={(e) => setTipPreTax(e.target.checked)} />

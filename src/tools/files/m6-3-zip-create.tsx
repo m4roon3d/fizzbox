@@ -29,8 +29,8 @@ function downloadUint8(bytes: Uint8Array, fileName: string, mime = 'application/
 function buildSampleZipBytes(): Uint8Array {
   return createZipArchive(
     [
-      { path: 'README.md', data: '# Jellykit Sample Archive\n\nGenerated 100% locally in your browser with fflate.\n' },
-      { path: 'src/config.json', data: JSON.stringify({ app: 'jellykit', local: true, level: 6 }, null, 2) },
+      { path: 'README.md', data: '# fizzbox Sample Archive\n\nGenerated 100% locally in your browser with fflate.\n' },
+      { path: 'src/config.json', data: JSON.stringify({ app: 'fizzbox', local: true, level: 6 }, null, 2) },
       { path: 'src/hello.txt', data: 'Hello from inside the ZIP archive!\nLine two.\n' }
     ],
     6
@@ -164,11 +164,11 @@ export function ZipCreateTool({
         />
       )}
 
-      <div className="p-4 jk-surface flex flex-wrap items-center gap-2.5">
+      <div className="p-4 fz-surface flex flex-wrap items-center gap-2.5">
         <button
           type="button"
           onClick={() => filesRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -179,7 +179,7 @@ export function ZipCreateTool({
           <button
             type="button"
             onClick={() => existingZipRef.current?.click()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Archive className="w-3.5 h-3.5" aria-hidden="true" />
@@ -197,7 +197,7 @@ export function ZipCreateTool({
                 .map((e) => ({ id: `${e.path}-${Math.random().toString(36).slice(2, 8)}`, path: e.path, data: e.data }))
             );
           }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -210,7 +210,7 @@ export function ZipCreateTool({
             aria-label="ZIP compression level"
             value={level}
             onChange={(e) => setLevel(Number(e.target.value) as ZipCompressionLevel)}
-            className="jk-select py-1 text-xs"
+            className="fz-select py-1 text-xs"
           >
             <option value={0}>0 (Store)</option>
             <option value={1}>1 (Fastest)</option>
@@ -224,14 +224,14 @@ export function ZipCreateTool({
           aria-label="Output ZIP filename"
           value={archiveName}
           onChange={(e) => setArchiveName(e.target.value)}
-          className="jk-input py-1 px-2 text-xs font-mono-jk w-40"
+          className="fz-input py-1 px-2 text-xs font-mono-fz w-40"
         />
 
         <button
           type="button"
           onClick={handleBuildZip}
           disabled={items.length === 0}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer ms-auto disabled:opacity-45"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer ms-auto disabled:opacity-45"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -239,23 +239,23 @@ export function ZipCreateTool({
         </button>
       </div>
 
-      {error && <div className="p-3 jk-surface bg-[var(--accent-coral)] text-[#111111] text-xs font-bold">{error}</div>}
+      {error && <div className="p-3 fz-surface bg-[var(--accent-coral)] text-[#111111] text-xs font-bold">{error}</div>}
       {lastBuiltSize !== null && (
-        <div role="status" className="p-3 jk-surface bg-[var(--accent-mint)] text-[#111111] text-xs font-extrabold">
+        <div role="status" className="p-3 fz-surface bg-[var(--accent-mint)] text-[#111111] text-xs font-extrabold">
           Archive generated: {formatBytes(lastBuiltSize)} (from {formatBytes(totalRawBytes)} raw).
         </div>
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-5 jk-surface p-4 space-y-2.5">
-          <h2 className="font-mono-jk text-xs font-extrabold uppercase">Add Virtual Text Entry</h2>
+        <div className="lg:col-span-5 fz-surface p-4 space-y-2.5">
+          <h2 className="font-mono-fz text-xs font-extrabold">Add Virtual Text Entry</h2>
           <input
             type="text"
             aria-label="Entry path inside ZIP"
             value={newTextPath}
             onChange={(e) => setNewTextPath(e.target.value)}
             placeholder="docs/readme.txt"
-            className="jk-input py-1.5 px-2 text-xs font-mono-jk"
+            className="fz-input py-1.5 px-2 text-xs font-mono-fz"
           />
           <textarea
             aria-label="Entry text content"
@@ -263,12 +263,12 @@ export function ZipCreateTool({
             onChange={(e) => setNewTextBody(e.target.value)}
             rows={5}
             placeholder="Paste text content to include inside the ZIP..."
-            className="jk-input p-2 text-xs font-mono-jk"
+            className="fz-input p-2 text-xs font-mono-fz"
           />
           <button
             type="button"
             onClick={handleAddTextEntry}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <FilePlus2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -276,10 +276,10 @@ export function ZipCreateTool({
           </button>
         </div>
 
-        <div className="lg:col-span-7 jk-surface p-4 space-y-2.5">
+        <div className="lg:col-span-7 fz-surface p-4 space-y-2.5">
           <div className="flex items-center justify-between pb-2" style={{ borderBlockEnd: 'var(--border)' }}>
-            <h2 className="font-mono-jk text-xs font-extrabold uppercase">Archive Contents ({items.length})</h2>
-            <span className="font-mono-jk text-xs text-[var(--ink-muted)]">{formatBytes(totalRawBytes)} raw</span>
+            <h2 className="font-mono-fz text-xs font-extrabold">Archive Contents ({items.length})</h2>
+            <span className="font-mono-fz text-xs text-[var(--ink-muted)]">{formatBytes(totalRawBytes)} raw</span>
           </div>
 
           {items.length === 0 ? (
@@ -297,14 +297,14 @@ export function ZipCreateTool({
                     onChange={(e) =>
                       setItems((prev) => prev.map((x) => (x.id === item.id ? { ...x, path: e.target.value } : x)))
                     }
-                    className="jk-input py-1 px-2 text-xs font-mono-jk flex-1"
+                    className="fz-input py-1 px-2 text-xs font-mono-fz flex-1"
                   />
-                  <span className="font-mono-jk text-[11px] text-[var(--ink-muted)] shrink-0">{formatBytes(item.data.length)}</span>
+                  <span className="font-mono-fz text-[11px] text-[var(--ink-muted)] shrink-0">{formatBytes(item.data.length)}</span>
                   <button
                     type="button"
                     aria-label={`Download ${item.path}`}
                     onClick={() => downloadUint8(item.data, item.path.split('/').pop() || 'file.bin')}
-                    className="p-1.5 bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+                    className="p-1.5 bg-[var(--surface)] fz-tactile-sm cursor-pointer"
                     style={{ borderRadius: 'var(--radius-sm)' }}
                   >
                     <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -313,7 +313,7 @@ export function ZipCreateTool({
                     type="button"
                     aria-label={`Remove ${item.path}`}
                     onClick={() => setItems((prev) => prev.filter((x) => x.id !== item.id))}
-                    className="p-1.5 bg-[var(--accent-coral)] text-[#111111] jk-tactile-sm cursor-pointer"
+                    className="p-1.5 bg-[var(--accent-coral)] text-[#111111] fz-tactile-sm cursor-pointer"
                     style={{ borderRadius: 'var(--radius-sm)' }}
                   >
                     <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />

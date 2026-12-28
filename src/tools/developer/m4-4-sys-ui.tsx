@@ -52,7 +52,7 @@ export function ChmodCalculatorView() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-4">
-      <div className="p-4 jk-surface flex flex-wrap items-center gap-3">
+      <div className="p-4 fz-surface flex flex-wrap items-center gap-3">
         <label className="inline-flex items-center gap-2 text-xs font-bold">
           <span>Octal / Symbolic Input:</span>
           <input
@@ -61,7 +61,7 @@ export function ChmodCalculatorView() {
             value={quickInput}
             onChange={(e) => applyQuick(e.target.value)}
             placeholder="755 or rwxr-xr-x"
-            className="jk-input py-1 px-2.5 w-36 font-mono-jk text-xs"
+            className="fz-input py-1 px-2.5 w-36 font-mono-fz text-xs"
           />
         </label>
         <label className="inline-flex items-center gap-2 text-xs font-bold">
@@ -71,7 +71,7 @@ export function ChmodCalculatorView() {
             aria-label="Target file path"
             value={targetPath}
             onChange={(e) => setTargetPath(e.target.value)}
-            className="jk-input py-1 px-2.5 w-40 font-mono-jk text-xs"
+            className="fz-input py-1 px-2.5 w-40 font-mono-fz text-xs"
           />
         </label>
         <div className="flex flex-wrap gap-1.5 ms-auto">
@@ -80,7 +80,7 @@ export function ChmodCalculatorView() {
               key={preset}
               type="button"
               onClick={() => applyQuick(preset)}
-              className="px-2.5 py-1 text-xs font-mono-jk font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
+              className="px-2.5 py-1 text-xs font-mono-fz font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer"
               style={SM_RADIUS}
             >
               {preset}
@@ -93,8 +93,8 @@ export function ChmodCalculatorView() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {(['owner', 'group', 'other'] as const).map((who) => (
-          <div key={who} className="p-4 jk-surface space-y-2.5">
-            <div className="font-extrabold text-sm uppercase">{who === 'other' ? 'Others (Public)' : `${who}`}</div>
+          <div key={who} className="p-4 fz-surface space-y-2.5">
+            <div className="font-extrabold text-sm">{who === 'other' ? 'Others (Public)' : `${who}`}</div>
             {(['read', 'write', 'execute'] as const).map((bit) => (
               <label key={bit} className="flex items-center justify-between text-xs font-bold cursor-pointer">
                 <span className="capitalize">{bit} ({bit === 'read' ? '4' : bit === 'write' ? '2' : '1'})</span>
@@ -119,8 +119,8 @@ export function ChmodCalculatorView() {
       </div>
 
       {/* Special bits */}
-      <div className="p-3 jk-surface flex flex-wrap items-center gap-4">
-        <span className="text-xs font-extrabold uppercase flex items-center gap-1.5">
+      <div className="p-3 fz-surface flex flex-wrap items-center gap-4">
+        <span className="text-xs font-extrabold flex items-center gap-1.5">
           <Lock className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Special Bits:</span>
         </span>
@@ -150,10 +150,10 @@ export function ChmodCalculatorView() {
           ['Symbolic', result.symbolic],
           ['Command', result.command]
         ].map(([label, val]) => (
-          <div key={label} className="p-3.5 jk-surface flex items-center justify-between gap-2">
+          <div key={label} className="p-3.5 fz-surface flex items-center justify-between gap-2">
             <div>
-              <div className="text-[11px] font-extrabold uppercase text-[var(--ink-muted)]">{label}</div>
-              <div className="font-mono-jk text-sm font-extrabold">{val}</div>
+              <div className="text-[11px] font-extrabold text-[var(--ink-muted)]">{label}</div>
+              <div className="font-mono-fz text-sm font-extrabold">{val}</div>
             </div>
             <CopyButton text={val} />
           </div>
@@ -177,7 +177,7 @@ export function CronHelperView() {
 
   return (
     <div className="max-w-6xl mx-auto space-y-4">
-      <div className="p-4 jk-surface space-y-3">
+      <div className="p-4 fz-surface space-y-3">
         <div className="flex flex-wrap items-center gap-3">
           <input
             type="text"
@@ -185,11 +185,11 @@ export function CronHelperView() {
             value={expr}
             onChange={(e) => setExpr(e.target.value)}
             placeholder="*/5 * * * * or @daily"
-            className="jk-input font-mono-jk text-base font-bold flex-1 min-w-[220px]"
+            className="fz-input font-mono-fz text-base font-bold flex-1 min-w-[220px]"
           />
           <label className="inline-flex items-center gap-1.5 text-xs font-bold">
             <span>Next Runs:</span>
-            <input type="number" min={1} max={50} aria-label="Next run count" value={count} onChange={(e) => setCount(Math.max(1, Math.min(50, Number(e.target.value) || 8)))} className="jk-input py-1.5 w-20 font-mono-jk text-xs" />
+            <input type="number" min={1} max={50} aria-label="Next run count" value={count} onChange={(e) => setCount(Math.max(1, Math.min(50, Number(e.target.value) || 8)))} className="fz-input py-1.5 w-20 font-mono-fz text-xs" />
           </label>
           <label className="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer">
             <input type="checkbox" checked={utc} onChange={(e) => setUtc(e.target.checked)} />
@@ -204,7 +204,7 @@ export function CronHelperView() {
               key={p.expression}
               type="button"
               onClick={() => setExpr(p.expression)}
-              className="px-2.5 py-1 text-xs font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
+              className="px-2.5 py-1 text-xs font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer"
               style={SM_RADIUS}
             >
               {p.label}
@@ -217,10 +217,10 @@ export function CronHelperView() {
         <ErrorBanner title="Invalid Cron Schedule" message={inspection.error ?? 'Invalid syntax'} />
       ) : (
         <>
-          <div className="p-4 jk-surface bg-[var(--accent-yellow)] text-[#111111] space-y-2" data-testid="cron-description">
-            <div className="text-xs font-extrabold uppercase">Human-Readable Schedule</div>
+          <div className="p-4 fz-surface bg-[var(--accent-yellow)] text-[#111111] space-y-2" data-testid="cron-description">
+            <div className="text-xs font-extrabold">Human-Readable Schedule</div>
             <div className="text-lg font-extrabold">{inspection.description}</div>
-            <div className="grid grid-cols-5 gap-2 pt-1 font-mono-jk text-xs">
+            <div className="grid grid-cols-5 gap-2 pt-1 font-mono-fz text-xs">
               {[
                 ['MIN', inspection.fields.minute],
                 ['HOUR', inspection.fields.hour],
@@ -228,7 +228,7 @@ export function CronHelperView() {
                 ['MONTH', inspection.fields.month],
                 ['DOW', inspection.fields.dayOfWeek]
               ].map(([k, v]) => (
-                <div key={k} className="p-2 bg-[var(--surface)] text-[var(--ink)] text-center" style={{ border: '2px solid #111111', borderRadius: 'var(--radius-sm)' }}>
+                <div key={k} className="p-2 bg-[var(--surface)] text-[var(--ink)] text-center" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
                   <div className="text-[10px] font-bold text-[var(--ink-muted)]">{k}</div>
                   <div className="font-extrabold">{v}</div>
                 </div>
@@ -236,12 +236,12 @@ export function CronHelperView() {
             </div>
           </div>
 
-          <div className="jk-surface overflow-hidden">
-            <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase flex items-center gap-2" style={{ borderBlockEnd: 'var(--border)' }}>
+          <div className="fz-surface overflow-hidden">
+            <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-fz text-xs font-extrabold flex items-center gap-2" style={{ borderBlockEnd: 'var(--border)' }}>
               <Calendar className="w-4 h-4" aria-hidden="true" />
               <span>Upcoming {inspection.nextRuns.length} Executions ({utc ? 'UTC' : 'Local Time'})</span>
             </div>
-            <ol data-testid="cron-next-runs" className="divide-y divide-[var(--bg-subtle)] font-mono-jk text-xs">
+            <ol data-testid="cron-next-runs" className="divide-y divide-[var(--bg-subtle)] font-mono-fz text-xs">
               {inspection.nextRuns.map((d, i) => (
                 <li key={d.toISOString()} className="px-3 py-2 flex items-center justify-between gap-2">
                   <span className="text-[var(--ink-muted)] w-8">#{i + 1}</span>
@@ -278,25 +278,25 @@ export function SemverParserView() {
   return (
     <div className="max-w-5xl mx-auto space-y-4">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="p-4 jk-surface space-y-2">
-          <label htmlFor="semver-a" className="text-xs font-extrabold uppercase block">Primary Version (A)</label>
-          <input id="semver-a" type="text" value={versionA} onChange={(e) => setVersionA(e.target.value)} className="jk-input font-mono-jk text-sm" />
+        <div className="p-4 fz-surface space-y-2">
+          <label htmlFor="semver-a" className="text-xs font-extrabold block">Primary Version (A)</label>
+          <input id="semver-a" type="text" value={versionA} onChange={(e) => setVersionA(e.target.value)} className="fz-input font-mono-fz text-sm" />
         </div>
-        <div className="p-4 jk-surface space-y-2">
-          <label htmlFor="semver-b" className="text-xs font-extrabold uppercase block">Compare With (B)</label>
-          <input id="semver-b" type="text" value={versionB} onChange={(e) => setVersionB(e.target.value)} className="jk-input font-mono-jk text-sm" />
+        <div className="p-4 fz-surface space-y-2">
+          <label htmlFor="semver-b" className="text-xs font-extrabold block">Compare With (B)</label>
+          <input id="semver-b" type="text" value={versionB} onChange={(e) => setVersionB(e.target.value)} className="fz-input font-mono-fz text-sm" />
         </div>
       </div>
 
       {!parsedA.valid ? (
         <ErrorBanner title="Invalid SemVer A" message={parsedA.error ?? 'Invalid SemVer'} />
       ) : (
-        <div className="p-4 jk-surface space-y-3" data-testid="semver-parser-output">
+        <div className="p-4 fz-surface space-y-3" data-testid="semver-parser-output">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="jk-pill jk-pill-mint">Normalized: {parsedA.normalized}</span>
-            {comparison && <span className="jk-pill jk-pill-yellow">{comparison}</span>}
+            <span className="fz-pill fz-pill-mint">Normalized: {parsedA.normalized}</span>
+            {comparison && <span className="fz-pill fz-pill-yellow">{comparison}</span>}
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 font-mono-jk text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 font-mono-fz text-xs">
             {[
               ['Major', String(parsedA.major)],
               ['Minor', String(parsedA.minor)],
@@ -305,7 +305,7 @@ export function SemverParserView() {
               ['Build', parsedA.build.length ? parsedA.build.join('.') : '—']
             ].map(([k, v]) => (
               <div key={k} className="p-2.5 bg-[var(--bg-subtle)]" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
-                <div className="text-[10px] font-bold uppercase text-[var(--ink-muted)]">{k}</div>
+                <div className="text-[10px] font-bold text-[var(--ink-muted)]">{k}</div>
                 <div className="font-extrabold text-sm break-all">{v}</div>
               </div>
             ))}
@@ -351,15 +351,15 @@ export function SemverCalculatorView() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-4">
-      <div className="p-4 jk-surface space-y-3">
+      <div className="p-4 fz-surface space-y-3">
         <div className="flex flex-wrap items-center gap-3">
           <label className="inline-flex items-center gap-2 text-xs font-bold">
             <span>Base Version:</span>
-            <input type="text" aria-label="Base version" value={baseVersion} onChange={(e) => setBaseVersion(e.target.value)} className="jk-input py-1 w-36 font-mono-jk text-xs" />
+            <input type="text" aria-label="Base version" value={baseVersion} onChange={(e) => setBaseVersion(e.target.value)} className="fz-input py-1 w-36 font-mono-fz text-xs" />
           </label>
           <label className="inline-flex items-center gap-2 text-xs font-bold">
             <span>Pre-ID:</span>
-            <input type="text" aria-label="Prerelease identifier" value={preid} onChange={(e) => setPreid(e.target.value)} className="jk-input py-1 w-28 font-mono-jk text-xs" />
+            <input type="text" aria-label="Prerelease identifier" value={preid} onChange={(e) => setPreid(e.target.value)} className="fz-input py-1 w-28 font-mono-fz text-xs" />
           </label>
         </div>
         {bumps.error ? (
@@ -368,8 +368,8 @@ export function SemverCalculatorView() {
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
             {bumps.items.map((b) => (
               <div key={b.type} className="p-2 bg-[var(--bg-subtle)] space-y-1" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
-                <div className="text-[10px] font-extrabold uppercase text-[var(--ink-muted)]">{b.type}</div>
-                <div className="font-mono-jk text-xs font-extrabold">{b.next}</div>
+                <div className="text-[10px] font-extrabold text-[var(--ink-muted)]">{b.type}</div>
+                <div className="font-mono-fz text-xs font-extrabold">{b.next}</div>
               </div>
             ))}
           </div>
@@ -377,28 +377,28 @@ export function SemverCalculatorView() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="p-4 jk-surface space-y-3">
-          <label htmlFor="semver-range-input" className="text-xs font-extrabold uppercase block">SemVer Range Expression</label>
-          <input id="semver-range-input" type="text" value={range} onChange={(e) => setRange(e.target.value)} placeholder="^1.2.3 || >=2.0.0 <3.0.0" className="jk-input font-mono-jk text-xs" />
+        <div className="p-4 fz-surface space-y-3">
+          <label htmlFor="semver-range-input" className="text-xs font-extrabold block">SemVer Range Expression</label>
+          <input id="semver-range-input" type="text" value={range} onChange={(e) => setRange(e.target.value)} placeholder="^1.2.3 || >=2.0.0 <3.0.0" className="fz-input font-mono-fz text-xs" />
           <label className="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer">
             <input type="checkbox" checked={includePre} onChange={(e) => setIncludePre(e.target.checked)} />
             <span>Include prerelease tags</span>
           </label>
-          <label htmlFor="semver-list-input" className="text-xs font-extrabold uppercase block pt-1">Candidate Versions (one per line)</label>
-          <textarea id="semver-list-input" value={versionsText} onChange={(e) => setVersionsText(e.target.value)} rows={7} className="jk-input font-mono-jk text-xs" />
+          <label htmlFor="semver-list-input" className="text-xs font-extrabold block pt-1">Candidate Versions (one per line)</label>
+          <textarea id="semver-list-input" value={versionsText} onChange={(e) => setVersionsText(e.target.value)} rows={7} className="fz-input font-mono-fz text-xs" />
         </div>
 
-        <div className="p-4 jk-surface space-y-3" data-testid="semver-range-output">
+        <div className="p-4 fz-surface space-y-3" data-testid="semver-range-output">
           {!evalRes.validRange ? (
             <ErrorBanner title="Invalid Range" message={evalRes.error ?? 'Invalid range'} />
           ) : (
             <>
               <div className="flex flex-wrap gap-2">
-                <span className="jk-pill jk-pill-mint">Max Satisfying: {evalRes.maxSatisfying ?? 'None'}</span>
-                <span className="jk-pill jk-pill-yellow">Min Satisfying: {evalRes.minSatisfying ?? 'None'}</span>
+                <span className="fz-pill fz-pill-mint">Max Satisfying: {evalRes.maxSatisfying ?? 'None'}</span>
+                <span className="fz-pill fz-pill-yellow">Min Satisfying: {evalRes.minSatisfying ?? 'None'}</span>
               </div>
-              <div className="space-y-1 font-mono-jk text-xs">
-                <div className="font-extrabold uppercase text-[11px] text-[var(--ink-muted)]">Matching ({evalRes.matching.length})</div>
+              <div className="space-y-1 font-mono-fz text-xs">
+                <div className="font-extrabold text-[11px] text-[var(--ink-muted)]">Matching ({evalRes.matching.length})</div>
                 {evalRes.matching.map((v) => (
                   <div key={v} className="flex items-center gap-1.5 text-[#047857] dark:text-[#6ee7b7] font-bold">
                     <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -407,7 +407,7 @@ export function SemverCalculatorView() {
                 ))}
                 {evalRes.nonMatching.length > 0 && (
                   <>
-                    <div className="font-extrabold uppercase text-[11px] text-[var(--ink-muted)] pt-2">Non-Matching ({evalRes.nonMatching.length})</div>
+                    <div className="font-extrabold text-[11px] text-[var(--ink-muted)] pt-2">Non-Matching ({evalRes.nonMatching.length})</div>
                     {evalRes.nonMatching.map((v) => (
                       <div key={v} className="flex items-center gap-1.5 text-[var(--ink-muted)]">
                         <XCircle className="w-3.5 h-3.5" aria-hidden="true" />

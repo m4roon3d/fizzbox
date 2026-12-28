@@ -103,7 +103,7 @@ export function PdfRotateTool({
               type="button"
               onClick={() => void applyRotation()}
               disabled={busy}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-coral)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-coral)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <Save className="w-3.5 h-3.5" aria-hidden="true" />
@@ -114,12 +114,12 @@ export function PdfRotateTool({
       />
 
       {session && (
-        <div className="p-4 jk-surface space-y-4">
+        <div className="p-4 fz-surface space-y-4">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => rotateAll(-90)}
-              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -128,7 +128,7 @@ export function PdfRotateTool({
             <button
               type="button"
               onClick={() => rotateAll(90)}
-              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <RotateCw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -137,7 +137,7 @@ export function PdfRotateTool({
             <button
               type="button"
               onClick={() => rotateAll(180)}
-              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <span>Rotate All 180°</span>
@@ -148,7 +148,7 @@ export function PdfRotateTool({
                 setDeltas({});
                 setOutput(null);
               }}
-              className="px-3 py-1.5 text-xs font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
+              className="px-3 py-1.5 text-xs font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               Reset
@@ -171,13 +171,13 @@ export function PdfRotateTool({
                     badge={delta !== 0 ? `+${delta}°` : undefined}
                   />
                   <div className="flex items-center justify-between gap-1">
-                    <span className="font-mono-jk text-xs font-bold">Page {p.pageNumber}</span>
+                    <span className="font-mono-fz text-xs font-bold">Page {p.pageNumber}</span>
                     <div className="flex items-center gap-1">
                       <button
                         type="button"
                         aria-label={`Rotate page ${p.pageNumber} left`}
                         onClick={() => rotateOne(p.index, -90)}
-                        className="p-1 bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+                        className="p-1 bg-[var(--surface)] fz-tactile-sm cursor-pointer"
                         style={{ borderRadius: 'var(--radius-sm)' }}
                       >
                         <RotateCcw className="w-3 h-3" aria-hidden="true" />
@@ -186,7 +186,7 @@ export function PdfRotateTool({
                         type="button"
                         aria-label={`Rotate page ${p.pageNumber} right`}
                         onClick={() => rotateOne(p.index, 90)}
-                        className="p-1 bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+                        className="p-1 bg-[var(--surface)] fz-tactile-sm cursor-pointer"
                         style={{ borderRadius: 'var(--radius-sm)' }}
                       >
                         <RotateCw className="w-3 h-3" aria-hidden="true" />
@@ -274,7 +274,7 @@ export function PdfReorderTool({
               type="button"
               onClick={() => void applyReorder()}
               disabled={busy}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-coral)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-coral)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <Save className="w-3.5 h-3.5" aria-hidden="true" />
@@ -285,12 +285,12 @@ export function PdfReorderTool({
       />
 
       {session && (
-        <div className="p-4 jk-surface space-y-4">
+        <div className="p-4 fz-surface space-y-4">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => setOrder((prev) => [...prev].reverse())}
-              className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               Reverse All
@@ -298,12 +298,12 @@ export function PdfReorderTool({
             <button
               type="button"
               onClick={() => setOrder(session.meta.pages.map((p) => p.index))}
-              className="px-3 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+              className="px-3 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               Reset Order
             </button>
-            <span className="font-mono-jk text-xs text-[var(--ink-muted)] ms-auto">
+            <span className="font-mono-fz text-xs text-[var(--ink-muted)] ms-auto">
               Sequence: {order.map((i) => i + 1).join(' → ')}
             </span>
           </div>
@@ -335,14 +335,14 @@ export function PdfReorderTool({
                   badge={`#${pos + 1}`}
                 />
                 <div className="flex items-center justify-between gap-1">
-                  <span className="font-mono-jk text-xs font-bold">Orig p.{srcIdx + 1}</span>
+                  <span className="font-mono-fz text-xs font-bold">Orig p.{srcIdx + 1}</span>
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
                       aria-label={`Move position ${pos + 1} earlier`}
                       onClick={() => move(pos, -1)}
                       disabled={pos === 0}
-                      className="p-1 bg-[var(--surface)] jk-tactile-sm cursor-pointer disabled:opacity-40"
+                      className="p-1 bg-[var(--surface)] fz-tactile-sm cursor-pointer disabled:opacity-40"
                       style={{ borderRadius: 'var(--radius-sm)' }}
                     >
                       <ArrowLeft className="w-3 h-3" aria-hidden="true" />
@@ -352,7 +352,7 @@ export function PdfReorderTool({
                       aria-label={`Move position ${pos + 1} later`}
                       onClick={() => move(pos, 1)}
                       disabled={pos === order.length - 1}
-                      className="p-1 bg-[var(--surface)] jk-tactile-sm cursor-pointer disabled:opacity-40"
+                      className="p-1 bg-[var(--surface)] fz-tactile-sm cursor-pointer disabled:opacity-40"
                       style={{ borderRadius: 'var(--radius-sm)' }}
                     >
                       <ArrowRight className="w-3 h-3" aria-hidden="true" />
@@ -494,7 +494,7 @@ export function PdfOrganizerTool({
               type="button"
               onClick={() => void saveOrganized()}
               disabled={busy || cards.length === 0}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-coral)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-coral)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <Layers className="w-3.5 h-3.5" aria-hidden="true" />
@@ -505,7 +505,7 @@ export function PdfOrganizerTool({
       />
 
       {session && (
-        <div data-testid="pdf-organizer-grid" className="p-4 jk-surface grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+        <div data-testid="pdf-organizer-grid" className="p-4 fz-surface grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
           {cards.map((card, pos) => (
             <div
               key={card.uid}
@@ -535,7 +535,7 @@ export function PdfOrganizerTool({
                 />
               ) : (
                 <div
-                  className="aspect-[3/4] w-full bg-white border-2 border-dashed border-[#111111] flex items-center justify-center font-mono-jk text-xs font-bold text-[#4a4740]"
+                  className="aspect-[3/4] w-full bg-white border border-dashed border-[var(--line)] flex items-center justify-center font-mono-fz text-xs font-bold text-[#4a4740]"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   BLANK #{pos + 1}
@@ -548,7 +548,7 @@ export function PdfOrganizerTool({
                   aria-label={`Move card ${pos + 1} left`}
                   onClick={() => moveCard(pos, -1)}
                   disabled={pos === 0}
-                  className="p-1 bg-[var(--surface)] jk-tactile-sm cursor-pointer disabled:opacity-40"
+                  className="p-1 bg-[var(--surface)] fz-tactile-sm cursor-pointer disabled:opacity-40"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   <ArrowLeft className="w-3 h-3" aria-hidden="true" />
@@ -558,7 +558,7 @@ export function PdfOrganizerTool({
                   aria-label={`Move card ${pos + 1} right`}
                   onClick={() => moveCard(pos, 1)}
                   disabled={pos === cards.length - 1}
-                  className="p-1 bg-[var(--surface)] jk-tactile-sm cursor-pointer disabled:opacity-40"
+                  className="p-1 bg-[var(--surface)] fz-tactile-sm cursor-pointer disabled:opacity-40"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   <ArrowRight className="w-3 h-3" aria-hidden="true" />
@@ -567,7 +567,7 @@ export function PdfOrganizerTool({
                   type="button"
                   aria-label={`Rotate card ${pos + 1} right`}
                   onClick={() => rotateCard(card.uid, 90)}
-                  className="p-1 bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+                  className="p-1 bg-[var(--surface)] fz-tactile-sm cursor-pointer"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   <RotateCw className="w-3 h-3" aria-hidden="true" />
@@ -576,7 +576,7 @@ export function PdfOrganizerTool({
                   type="button"
                   aria-label={`Duplicate card ${pos + 1}`}
                   onClick={() => duplicateCard(pos)}
-                  className="p-1 bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+                  className="p-1 bg-[var(--surface)] fz-tactile-sm cursor-pointer"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   <CopyPlus className="w-3 h-3" aria-hidden="true" />
@@ -585,7 +585,7 @@ export function PdfOrganizerTool({
                   type="button"
                   aria-label={`Insert blank after card ${pos + 1}`}
                   onClick={() => insertBlankAfter(pos)}
-                  className="p-1 bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+                  className="p-1 bg-[var(--surface)] fz-tactile-sm cursor-pointer"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   <FilePlus className="w-3 h-3" aria-hidden="true" />
@@ -595,7 +595,7 @@ export function PdfOrganizerTool({
                   aria-label={`Delete card ${pos + 1}`}
                   onClick={() => removeCard(card.uid)}
                   disabled={cards.length <= 1}
-                  className="p-1 bg-[var(--accent-coral)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-40"
+                  className="p-1 bg-[var(--accent-coral)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-40"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   <Trash2 className="w-3 h-3" aria-hidden="true" />

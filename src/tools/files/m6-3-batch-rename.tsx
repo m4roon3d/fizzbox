@@ -93,11 +93,11 @@ export function BatchRenameTool({ initialFile, onClearInitialFile }: { initialFi
         }}
       />
 
-      <div className="p-4 jk-surface flex flex-wrap items-center gap-2.5">
+      <div className="p-4 fz-surface flex flex-wrap items-center gap-2.5">
         <button
           type="button"
           onClick={() => fileRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -107,7 +107,7 @@ export function BatchRenameTool({ initialFile, onClearInitialFile }: { initialFi
         <button
           type="button"
           onClick={loadSample}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -118,7 +118,7 @@ export function BatchRenameTool({ initialFile, onClearInitialFile }: { initialFi
           type="button"
           disabled={files.length === 0}
           onClick={() => setFiles([])}
-          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer disabled:opacity-45"
+          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer disabled:opacity-45"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -129,7 +129,7 @@ export function BatchRenameTool({ initialFile, onClearInitialFile }: { initialFi
           type="button"
           disabled={files.length === 0 || Boolean(preview.regexError)}
           onClick={() => void downloadRenamedZip()}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer ms-auto disabled:opacity-45"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer ms-auto disabled:opacity-45"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -138,8 +138,8 @@ export function BatchRenameTool({ initialFile, onClearInitialFile }: { initialFi
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-5 jk-surface p-4 space-y-3">
-          <h2 className="font-mono-jk text-xs font-extrabold uppercase pb-2" style={{ borderBlockEnd: 'var(--border)' }}>Rename Rules</h2>
+        <div className="lg:col-span-5 fz-surface p-4 space-y-3">
+          <h2 className="font-mono-fz text-xs font-extrabold pb-2" style={{ borderBlockEnd: 'var(--border)' }}>Rename Rules</h2>
 
           <div className="grid grid-cols-2 gap-2">
             <label className="text-xs font-bold space-y-1">
@@ -149,7 +149,7 @@ export function BatchRenameTool({ initialFile, onClearInitialFile }: { initialFi
                 aria-label="Find text"
                 value={rule.find}
                 onChange={(e) => setRule((r) => ({ ...r, find: e.target.value }))}
-                className="jk-input py-1 px-2 text-xs font-mono-jk"
+                className="fz-input py-1 px-2 text-xs font-mono-fz"
               />
             </label>
             <label className="text-xs font-bold space-y-1">
@@ -159,7 +159,7 @@ export function BatchRenameTool({ initialFile, onClearInitialFile }: { initialFi
                 aria-label="Replace text"
                 value={rule.replace}
                 onChange={(e) => setRule((r) => ({ ...r, replace: e.target.value }))}
-                className="jk-input py-1 px-2 text-xs font-mono-jk"
+                className="fz-input py-1 px-2 text-xs font-mono-fz"
               />
             </label>
           </div>
@@ -189,7 +189,7 @@ export function BatchRenameTool({ initialFile, onClearInitialFile }: { initialFi
                 aria-label="Prefix"
                 value={rule.prefix}
                 onChange={(e) => setRule((r) => ({ ...r, prefix: e.target.value }))}
-                className="jk-input py-1 px-2 text-xs font-mono-jk"
+                className="fz-input py-1 px-2 text-xs font-mono-fz"
               />
             </label>
             <label className="text-xs font-bold space-y-1">
@@ -199,7 +199,7 @@ export function BatchRenameTool({ initialFile, onClearInitialFile }: { initialFi
                 aria-label="Suffix"
                 value={rule.suffix}
                 onChange={(e) => setRule((r) => ({ ...r, suffix: e.target.value }))}
-                className="jk-input py-1 px-2 text-xs font-mono-jk"
+                className="fz-input py-1 px-2 text-xs font-mono-fz"
               />
             </label>
           </div>
@@ -208,15 +208,15 @@ export function BatchRenameTool({ initialFile, onClearInitialFile }: { initialFi
             <div className="grid grid-cols-3 gap-2">
               <label className="text-xs font-bold space-y-1">
                 <span>Start</span>
-                <input type="number" value={rule.startNumber} onChange={(e) => setRule((r) => ({ ...r, startNumber: Number(e.target.value) || 0 }))} className="jk-input py-1 px-2 text-xs font-mono-jk" />
+                <input type="number" value={rule.startNumber} onChange={(e) => setRule((r) => ({ ...r, startNumber: Number(e.target.value) || 0 }))} className="fz-input py-1 px-2 text-xs font-mono-fz" />
               </label>
               <label className="text-xs font-bold space-y-1">
                 <span>Pad</span>
-                <input type="number" min={1} max={8} value={rule.padDigits} onChange={(e) => setRule((r) => ({ ...r, padDigits: Number(e.target.value) || 1 }))} className="jk-input py-1 px-2 text-xs font-mono-jk" />
+                <input type="number" min={1} max={8} value={rule.padDigits} onChange={(e) => setRule((r) => ({ ...r, padDigits: Number(e.target.value) || 1 }))} className="fz-input py-1 px-2 text-xs font-mono-fz" />
               </label>
               <label className="text-xs font-bold space-y-1">
                 <span>Position</span>
-                <select value={rule.numberPosition} onChange={(e) => setRule((r) => ({ ...r, numberPosition: e.target.value as 'prefix' | 'suffix' }))} className="jk-select py-1 text-xs w-full">
+                <select value={rule.numberPosition} onChange={(e) => setRule((r) => ({ ...r, numberPosition: e.target.value as 'prefix' | 'suffix' }))} className="fz-select py-1 text-xs w-full">
                   <option value="suffix">Suffix</option>
                   <option value="prefix">Prefix</option>
                 </select>
@@ -227,7 +227,7 @@ export function BatchRenameTool({ initialFile, onClearInitialFile }: { initialFi
           <div className="grid grid-cols-2 gap-2">
             <label className="text-xs font-bold space-y-1">
               <span>Case</span>
-              <select aria-label="Filename case" value={rule.nameCase} onChange={(e) => setRule((r) => ({ ...r, nameCase: e.target.value as BatchRenameRule['nameCase'] }))} className="jk-select py-1 text-xs w-full">
+              <select aria-label="Filename case" value={rule.nameCase} onChange={(e) => setRule((r) => ({ ...r, nameCase: e.target.value as BatchRenameRule['nameCase'] }))} className="fz-select py-1 text-xs w-full">
                 <option value="keep">Keep original</option>
                 <option value="lower">lowercase</option>
                 <option value="upper">UPPERCASE</option>
@@ -238,7 +238,7 @@ export function BatchRenameTool({ initialFile, onClearInitialFile }: { initialFi
             </label>
             <label className="text-xs font-bold space-y-1">
               <span>Extension</span>
-              <select aria-label="Extension rule" value={rule.extensionMode} onChange={(e) => setRule((r) => ({ ...r, extensionMode: e.target.value as BatchRenameRule['extensionMode'] }))} className="jk-select py-1 text-xs w-full">
+              <select aria-label="Extension rule" value={rule.extensionMode} onChange={(e) => setRule((r) => ({ ...r, extensionMode: e.target.value as BatchRenameRule['extensionMode'] }))} className="fz-select py-1 text-xs w-full">
                 <option value="keep">Keep</option>
                 <option value="lower">lowercase</option>
                 <option value="upper">UPPERCASE</option>
@@ -250,18 +250,18 @@ export function BatchRenameTool({ initialFile, onClearInitialFile }: { initialFi
           {rule.extensionMode === 'replace' && (
             <label className="block text-xs font-bold space-y-1">
               <span>New Extension</span>
-              <input type="text" value={rule.newExtension} onChange={(e) => setRule((r) => ({ ...r, newExtension: e.target.value }))} placeholder="webp" className="jk-input py-1 px-2 text-xs font-mono-jk" />
+              <input type="text" value={rule.newExtension} onChange={(e) => setRule((r) => ({ ...r, newExtension: e.target.value }))} placeholder="webp" className="fz-input py-1 px-2 text-xs font-mono-fz" />
             </label>
           )}
         </div>
 
-        <div className="lg:col-span-7 jk-surface p-4 space-y-2">
-          <h2 className="font-mono-jk text-xs font-extrabold uppercase pb-2" style={{ borderBlockEnd: 'var(--border)' }}>Live Rename Preview</h2>
+        <div className="lg:col-span-7 fz-surface p-4 space-y-2">
+          <h2 className="font-mono-fz text-xs font-extrabold pb-2" style={{ borderBlockEnd: 'var(--border)' }}>Live Rename Preview</h2>
           {preview.items.length === 0 ? (
             <div className="p-6 text-center text-xs text-[var(--ink-muted)]">Add files or click Load Sample Files to preview new filenames.</div>
           ) : (
             <div data-testid="rename-preview" className="overflow-auto max-h-96">
-              <table className="w-full text-xs font-mono-jk text-start">
+              <table className="w-full text-xs font-mono-fz text-start">
                 <thead>
                   <tr className="bg-[var(--bg-subtle)]">
                     <th className="p-2 text-start">Original</th>

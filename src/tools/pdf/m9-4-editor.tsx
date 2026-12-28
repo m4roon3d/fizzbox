@@ -379,7 +379,7 @@ export function PdfOverlayStudioTool({
                 aria-label="Undo"
                 disabled={history.length === 0}
                 onClick={handleUndo}
-                className="p-1.5 bg-[var(--surface)] jk-tactile-sm cursor-pointer disabled:opacity-40"
+                className="p-1.5 bg-[var(--surface)] fz-tactile-sm cursor-pointer disabled:opacity-40"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 <Undo2 className="w-3.5 h-3.5" />
@@ -389,7 +389,7 @@ export function PdfOverlayStudioTool({
                 aria-label="Redo"
                 disabled={redoStack.length === 0}
                 onClick={handleRedo}
-                className="p-1.5 bg-[var(--surface)] jk-tactile-sm cursor-pointer disabled:opacity-40"
+                className="p-1.5 bg-[var(--surface)] fz-tactile-sm cursor-pointer disabled:opacity-40"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 <Redo2 className="w-3.5 h-3.5" />
@@ -413,7 +413,7 @@ export function PdfOverlayStudioTool({
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_330px] gap-4 items-start">
           {/* Left: Toolbar + Interactive Page Stage */}
           <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-[var(--surface)] jk-surface">
+            <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-[var(--surface)] fz-surface">
               <div className="flex flex-wrap items-center gap-1.5">
                 {toolButtons.map((btn) => {
                   const Icon = btn.icon;
@@ -427,7 +427,7 @@ export function PdfOverlayStudioTool({
                         if (btn.id === 'highlight' && color === '#111111') setColor('#ffd84d');
                         if (btn.id !== 'highlight' && color === '#ffd84d') setColor('#111111');
                       }}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold border-2 border-[var(--ink)] rounded cursor-pointer ${
+                      className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold border border-[var(--line)] rounded cursor-pointer ${
                         active ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--bg-subtle)]'
                       }`}
                     >
@@ -444,7 +444,7 @@ export function PdfOverlayStudioTool({
                     type="button"
                     title="Rotate page 90° CW"
                     onClick={rotateCurrentPage}
-                    className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-[var(--bg-subtle)] border-2 border-[var(--ink)] rounded cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-[var(--bg-subtle)] border border-[var(--line)] rounded cursor-pointer"
                   >
                     <RotateCw className="w-3.5 h-3.5" />
                     <span>Rotate</span>
@@ -454,7 +454,7 @@ export function PdfOverlayStudioTool({
                     title="Move page earlier"
                     disabled={pdf.pageIndex <= 0}
                     onClick={() => moveCurrentPage(-1)}
-                    className="p-1.5 bg-[var(--bg-subtle)] border-2 border-[var(--ink)] rounded cursor-pointer disabled:opacity-40"
+                    className="p-1.5 bg-[var(--bg-subtle)] border border-[var(--line)] rounded cursor-pointer disabled:opacity-40"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                   </button>
@@ -463,7 +463,7 @@ export function PdfOverlayStudioTool({
                     title="Move page later"
                     disabled={pdf.pageIndex >= pagePlan.length - 1}
                     onClick={() => moveCurrentPage(1)}
-                    className="p-1.5 bg-[var(--bg-subtle)] border-2 border-[var(--ink)] rounded cursor-pointer disabled:opacity-40"
+                    className="p-1.5 bg-[var(--bg-subtle)] border border-[var(--line)] rounded cursor-pointer disabled:opacity-40"
                   >
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
@@ -472,7 +472,7 @@ export function PdfOverlayStudioTool({
                     title="Delete current page"
                     disabled={pagePlan.length <= 1}
                     onClick={deleteCurrentPage}
-                    className="p-1.5 bg-[var(--accent-coral)] text-[#111111] border-2 border-[#111111] rounded cursor-pointer disabled:opacity-40"
+                    className="p-1.5 bg-[var(--accent-coral)] text-[#111111] border border-[var(--line)] rounded cursor-pointer disabled:opacity-40"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -480,10 +480,10 @@ export function PdfOverlayStudioTool({
               )}
             </div>
 
-            <div className="p-4 bg-[var(--bg-subtle)] jk-surface overflow-auto flex justify-center">
+            <div className="p-4 bg-[var(--bg-subtle)] fz-surface overflow-auto flex justify-center">
               <div
                 data-testid="pdf-editor-stage"
-                className="relative inline-block border-2 border-[#111111] shadow-[4px_4px_0_#111111] cursor-crosshair touch-none"
+                className="relative inline-block border border-[var(--line)] shadow-[var(--shadow-md)] cursor-crosshair touch-none"
                 style={{ width: pageDims.width, height: pageDims.height }}
                 onPointerDown={onStagePointerDown}
                 onPointerMove={onStagePointerMove}
@@ -506,7 +506,7 @@ export function PdfOverlayStudioTool({
                 >
                   <defs>
                     <marker
-                      id="jk-arrowhead"
+                      id="fz-arrowhead"
                       markerWidth="8"
                       markerHeight="8"
                       refX="6"
@@ -584,7 +584,7 @@ export function PdfOverlayStudioTool({
                           y2={it.y2 * 1000}
                           stroke={it.color}
                           strokeWidth={it.strokeWidth * 1.6}
-                          markerEnd="url(#jk-arrowhead)"
+                          markerEnd="url(#fz-arrowhead)"
                         />
                       );
                     }
@@ -670,7 +670,7 @@ export function PdfOverlayStudioTool({
           </div>
 
           {/* Right Inspector Rail */}
-          <aside className="p-4 bg-[var(--surface)] jk-surface space-y-4">
+          <aside className="p-4 bg-[var(--surface)] fz-surface space-y-4">
             <div className="grid grid-cols-2 gap-2">
               <div>
                 <label htmlFor="editor-color" className="block text-[11px] font-bold mb-1">
@@ -681,7 +681,7 @@ export function PdfOverlayStudioTool({
                   type="color"
                   value={color}
                   onChange={(e) => setColor(e.target.value)}
-                  className="w-full h-9 border-2 border-[var(--ink)] rounded cursor-pointer bg-transparent"
+                  className="w-full h-9 border border-[var(--line)] rounded cursor-pointer bg-transparent"
                 />
               </div>
               <div>
@@ -701,8 +701,8 @@ export function PdfOverlayStudioTool({
             </div>
 
             {mode === 'text' && (
-              <div className="space-y-2 pt-2 border-t border-[var(--ink)]/20">
-                <label htmlFor="editor-text-input" className="block text-xs font-extrabold uppercase">
+              <div className="space-y-2 pt-2 border-t border-[var(--line)]/20">
+                <label htmlFor="editor-text-input" className="block text-xs font-extrabold">
                   Text Box Content
                 </label>
                 <input
@@ -711,7 +711,7 @@ export function PdfOverlayStudioTool({
                   value={draftText}
                   onChange={(e) => setDraftText(e.target.value)}
                   placeholder="Click PDF page or Add button"
-                  className="jk-input text-xs py-1.5"
+                  className="fz-input text-xs py-1.5"
                 />
                 <div className="grid grid-cols-2 gap-2">
                   <div>
@@ -725,7 +725,7 @@ export function PdfOverlayStudioTool({
                       max={72}
                       value={fontSize}
                       onChange={(e) => setFontSize(Number(e.target.value) || 16)}
-                      className="jk-input text-xs py-1"
+                      className="fz-input text-xs py-1"
                     />
                   </div>
                   <div>
@@ -736,7 +736,7 @@ export function PdfOverlayStudioTool({
                       id="editor-font-family"
                       value={fontFamily}
                       onChange={(e) => setFontFamily(e.target.value as 'sans' | 'serif' | 'mono')}
-                      className="jk-select w-full text-xs"
+                      className="fz-select w-full text-xs"
                     >
                       <option value="sans">Helvetica</option>
                       <option value="serif">Times</option>
@@ -747,7 +747,7 @@ export function PdfOverlayStudioTool({
                 <button
                   type="button"
                   onClick={() => placeTextAt(0.12, 0.22)}
-                  className="w-full py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+                  className="w-full py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   Add Text Box to Page
@@ -756,7 +756,7 @@ export function PdfOverlayStudioTool({
             )}
 
             {mode === 'signature' && (
-              <div className="space-y-2 pt-2 border-t border-[var(--ink)]/20">
+              <div className="space-y-2 pt-2 border-t border-[var(--line)]/20">
                 <SignaturePadPanel
                   activeSignature={activeSig}
                   onCreateSignature={(sig) => setActiveSig(sig)}
@@ -776,7 +776,7 @@ export function PdfOverlayStudioTool({
                   type="button"
                   disabled={!activeSig}
                   onClick={() => placeSignatureAt(0.28, 0.62)}
-                  className="w-full py-2 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-50"
+                  className="w-full py-2 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-50"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   Place Signature on Page {pdf.pageIndex + 1}
@@ -785,9 +785,9 @@ export function PdfOverlayStudioTool({
             )}
 
             {/* Overlay List */}
-            <div className="space-y-1.5 pt-2 border-t border-[var(--ink)]/20">
+            <div className="space-y-1.5 pt-2 border-t border-[var(--line)]/20">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold uppercase">
+                <span className="text-xs font-extrabold">
                   Annotations ({items.length})
                 </span>
                 {items.length > 0 && (
@@ -817,7 +817,7 @@ export function PdfOverlayStudioTool({
                       <button
                         type="button"
                         onClick={() => pdf.setPageIndex(it.pageIndex)}
-                        className="truncate text-start font-mono-jk text-[11px] cursor-pointer"
+                        className="truncate text-start font-mono-fz text-[11px] cursor-pointer"
                       >
                         #{idx + 1} P{it.pageIndex + 1} · {it.type}
                         {it.type === 'text' ? `: ${it.text}` : ''}
@@ -840,7 +840,7 @@ export function PdfOverlayStudioTool({
               type="button"
               disabled={busy}
               onClick={() => void handleExport()}
-              className="w-full py-2.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-50"
+              className="w-full py-2.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-50"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               {busy ? 'Baking PDF…' : 'Bake & Download PDF'}
@@ -849,7 +849,7 @@ export function PdfOverlayStudioTool({
             {exportMessage && (
               <div
                 data-testid="pdf-editor-status"
-                className="p-2 bg-[var(--accent-yellow)] text-[#111111] border-2 border-[#111111] rounded text-xs font-bold"
+                className="p-2 bg-[var(--accent-yellow)] text-[#111111] border border-[var(--line)] rounded text-xs font-bold"
               >
                 {exportMessage}
               </div>

@@ -16,7 +16,7 @@ export function RecentPage({ onNavigate }: RecentPageProps) {
     <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-5xl mx-auto space-y-6">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
             {t('pages.recent.title')}
           </h1>
           <p className="text-sm text-[var(--ink-muted)] mt-1">{t('pages.recent.subtitle')}</p>
@@ -26,7 +26,7 @@ export function RecentPage({ onNavigate }: RecentPageProps) {
           <button
             type="button"
             onClick={() => clearRecents()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -36,7 +36,7 @@ export function RecentPage({ onNavigate }: RecentPageProps) {
       </header>
 
       {recents.length === 0 ? (
-        <div className="p-8 text-center jk-surface space-y-2">
+        <div className="p-8 text-center fz-surface space-y-2">
           <Clock className="w-8 h-8 mx-auto text-[var(--ink-muted)]" aria-hidden="true" />
           <h2 className="text-base font-extrabold">{t('pages.recent.emptyTitle')}</h2>
           <p className="text-sm text-[var(--ink-muted)]">{t('pages.recent.emptyDesc')}</p>
@@ -52,7 +52,7 @@ export function RecentPage({ onNavigate }: RecentPageProps) {
                 key={entry.slug}
                 type="button"
                 onClick={() => onNavigate(`/tools/${entry.slug}/`)}
-                className="p-4 text-start bg-[var(--surface)] jk-tactile cursor-pointer space-y-2"
+                className="p-4 text-start bg-[var(--surface)] fz-tactile cursor-pointer space-y-2"
                 style={{ borderRadius: 'var(--radius-md)' }}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -61,7 +61,7 @@ export function RecentPage({ onNavigate }: RecentPageProps) {
                     style={{
                       backgroundColor: cat.accentVar,
                       color: '#111111',
-                      border: '1.5px solid #111111',
+                      border: 'var(--border)',
                       borderRadius: '5px'
                     }}
                   >
@@ -70,7 +70,7 @@ export function RecentPage({ onNavigate }: RecentPageProps) {
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <div className="font-extrabold text-sm">{meta.name}</div>
-                <div className="font-mono-jk text-[11px] text-[var(--ink-muted)]">
+                <div className="font-mono-fz text-[11px] text-[var(--ink-muted)]">
                   {new Date(entry.ts).toLocaleString()}
                 </div>
               </button>

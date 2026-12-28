@@ -1070,7 +1070,7 @@ export function generateCssButtonCode(cfg: CssButtonConfig): { css: string; html
     ? `linear-gradient(135deg, ${cfg.bgHex}, ${cfg.bgEndHex})`
     : cfg.bgHex;
   const css = [
-    `.jk-btn {`,
+    `.fz-btn {`,
     `  display: inline-flex;`,
     `  align-items: center;`,
     `  justify-content: center;`,
@@ -1085,12 +1085,12 @@ export function generateCssButtonCode(cfg: CssButtonConfig): { css: string; html
     `  cursor: pointer;`,
     `  transition: transform 120ms ease, box-shadow 120ms ease;`,
     `}`,
-    `.jk-btn:hover {`,
+    `.fz-btn:hover {`,
     `  transform: translate(-1px, -1px);`,
     `}`
   ].join('\n');
   const escapedLabel = cfg.label.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  return { css, html: `<button type="button" class="jk-btn">${escapedLabel}</button>` };
+  return { css, html: `<button type="button" class="fz-btn">${escapedLabel}</button>` };
 }
 
 export interface BlobConfig {
@@ -1861,7 +1861,7 @@ export interface FontPairingItem {
 
 export const LOCAL_FONT_PAIRINGS: readonly FontPairingItem[] = [
   {
-    id: 'jellykit-brutal',
+    id: 'fizzbox-brutal',
     name: 'Space Grotesk + Noto Sans',
     mood: 'neo-brutalist',
     headingFont: "'Space Grotesk Variable', system-ui, sans-serif",
@@ -2202,11 +2202,11 @@ export function createSampleSfntFont(): Uint8Array {
   os2V.setUint16(6, 5, false); // Medium width
 
   const entries: Array<[number, string]> = [
-    [1, 'Jellykit Sans Specimen'],
+    [1, 'fizzbox Sans Specimen'],
     [2, 'Bold'],
-    [4, 'Jellykit Sans Specimen Bold'],
+    [4, 'fizzbox Sans Specimen Bold'],
     [5, 'Version 1.000'],
-    [6, 'JellykitSansSpecimen-Bold'],
+    [6, 'fizzboxSansSpecimen-Bold'],
     [13, 'OFL-1.1 Clean-Room Local Specimen']
   ];
   const encodedStrings = entries.map(([, txt]) => encodeUtf16Be(txt));

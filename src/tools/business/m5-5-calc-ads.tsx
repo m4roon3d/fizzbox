@@ -168,7 +168,7 @@ export function M55CalcAdsPanel({
     ]);
     return (
       <div className="space-y-4">
-        <div className="p-4 jk-surface grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="p-4 fz-surface grid grid-cols-1 sm:grid-cols-3 gap-3">
           <NumField id="m55-cv-visitors" label="Total Visitors / Sessions" value={cvVisitors} onChange={setCvVisitors} />
           <NumField id="m55-cv-conversions" label="Conversions / Orders" value={cvConversions} onChange={setCvConversions} />
           <NumField id="m55-cv-aov" label={`Avg Order Value (${currencySymbol})`} value={cvAov} onChange={setCvAov} />
@@ -206,7 +206,7 @@ export function M55CalcAdsPanel({
     ]);
     return (
       <div className="space-y-4">
-        <div className="p-4 jk-surface grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="p-4 fz-surface grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <NumField id="m55-cpc-spend" label={`Ad Spend (${currencySymbol})`} value={cpcSpend} onChange={setCpcSpend} />
           <NumField id="m55-cpc-clicks" label="Total Clicks" value={cpcClicks} onChange={setCpcClicks} />
           <NumField id="m55-cpc-conv" label="Conversions" value={cpcConv} onChange={setCpcConv} />
@@ -243,7 +243,7 @@ export function M55CalcAdsPanel({
     ]);
     return (
       <div className="space-y-4">
-        <div className="p-4 jk-surface space-y-3">
+        <div className="p-4 fz-surface space-y-3">
           <div className="flex flex-wrap gap-2">
             {[
               { id: 'cpm' as const, label: 'Solve for CPM' },
@@ -254,7 +254,7 @@ export function M55CalcAdsPanel({
                 key={tab.id}
                 type="button"
                 onClick={() => setCpmSolve(tab.id)}
-                className={`px-3 py-1.5 text-xs font-extrabold jk-tactile-sm cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-extrabold fz-tactile-sm cursor-pointer ${
                   cpmSolve === tab.id ? 'bg-[var(--ink)] text-[var(--surface)]' : 'bg-[var(--bg-subtle)] text-[var(--ink)]'
                 }`}
                 style={{ borderRadius: 'var(--radius-sm)' }}
@@ -313,7 +313,7 @@ export function M55CalcAdsPanel({
     ]);
     return (
       <div className="space-y-4">
-        <div className="p-4 jk-surface grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="p-4 fz-surface grid grid-cols-1 sm:grid-cols-3 gap-3">
           <NumField id="m55-ctr-imp" label="Total Impressions" value={ctrImp} onChange={setCtrImp} />
           <NumField id="m55-ctr-clicks" label="Total Clicks" value={ctrClicks} onChange={setCtrClicks} />
           <NumField id="m55-ctr-spend" label={`Ad Spend (${currencySymbol}, optional)`} value={ctrSpend} onChange={setCtrSpend} />
@@ -350,7 +350,7 @@ export function M55CalcAdsPanel({
   ]);
   return (
     <div className="space-y-4">
-      <div className="p-4 jk-surface grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div className="p-4 fz-surface grid grid-cols-1 sm:grid-cols-3 gap-3">
         <NumField id="m55-roas-spend" label={`Ad Spend (${currencySymbol})`} value={roasSpend} onChange={setRoasSpend} />
         <NumField id="m55-roas-rev" label={`Ad-Attributed Revenue (${currencySymbol})`} value={roasRev} onChange={setRoasRev} />
         <NumField id="m55-roas-margin" label="Product Gross Margin (%)" value={roasMargin} onChange={setRoasMargin} />

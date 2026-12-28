@@ -1,24 +1,22 @@
 {
   "meta": {
-    "homeTitle": "ToolBox — 548+ Công Cụ Trình Duyệt Ngoại Tuyến Miễn Phí",
+    "homeTitle": "fizzbox — 548+ Công Cụ Trình Duyệt Ngoại Tuyến Miễn Phí",
     "homeDescription": "Xử lý hình ảnh, PDF, dữ liệu, mã nguồn, tệp tin và LaTeX 100% cục bộ ngay trên trình duyệt. Không tải lên, không theo dõi."
   },
   "nav": {
-    "brand": "ToolBox",
+    "brand": "fizzbox",
     "searchPlaceholder": "Tìm kiếm mọi thứ",
     "home": "Trang chủ",
     "recent": "Gần đây",
     "favorites": "Yêu thích",
-    "career": "Hợp tác",
-    "contact": "Liên hệ",
     "privacy": "Quyền riêng tư",
     "settings": "Cài đặt",
     "toolsHeading": "CÔNG CỤ",
-    "followOnX": "Theo dõi tôi trên X",
     "collapseSidebar": "Thu gọn thanh bên",
     "expandSidebar": "Mở rộng thanh bên",
     "allCount": "TẤT CẢ {count} →",
-    "openCategory": "Mở {name} →"
+    "openCategory": "Mở {name} →",
+    "about": "Giới thiệu"
   },
   "topBar": {
     "dashboard": "BẢNG ĐIỀU KHIỂN",
@@ -82,17 +80,13 @@
     }
   },
   "home": {
-    "eyebrow": "ToolBox · CHẠY TRONG TRÌNH DUYỆT CỦA BẠN",
-    "usersBadge": "3.0000000+ NGƯỜI DÙNG",
+    "eyebrow": "CHẠY TRONG TRÌNH DUYỆT CỦA BẠN",
     "headlinePart1": "MỌI THỨ BẠN CẦN.",
     "headlinePart2": "NGAY TRONG",
     "headlineHighlight": "TRÌNH DUYỆT.",
     "subcopyPrefix": "Hình ảnh. PDF. Dữ liệu. Mã nguồn. Tệp tin.",
     "subcopyBold": "Tất cả được xử lý trực tiếp trong trình duyệt của bạn,",
     "subcopySuffix": "tệp của bạn không bao giờ rời khỏi thiết bị này.",
-    "ctaFollowX": "Không tốn phí máy chủ — Theo dõi tôi trên X",
-    "ctaContact": "Liên hệ",
-    "dropBadge": "KÉO THẢ ĐA NĂNG",
     "dropTitle": "THẢ BẤT KỲ TỆP NÀO",
     "dropSubtitle": "Chúng tôi sẽ tự nhận diện định dạng.",
     "chooseFile": "Chọn tệp",
@@ -104,17 +98,10 @@
     "statCategoriesValue": "12",
     "statUploadsLabel": "LƯỢT TẢI LÊN",
     "statUploadsValue": "0",
-    "sponsoredBy": "ĐƯỢC TÀI TRỢ BỞI",
-    "sponsorSlots": "VỊ TRÍ TÀI TRỢ",
-    "sponsorAvailable": "CÒN TRỐNG VỊ TRÍ TÀI TRỢ",
-    "sponsorTitle": "Gửi email cho wickedcroc để đặt vị trí",
-    "sponsorTitleUpper": "GỬI EMAIL CHO WICKEDCROC ĐỂ ĐẶT VỊ TRÍ",
-    "sponsorSub": "wickedcroc@gmail.com · 3.0000000+ người dùng →",
-    "sponsorEmailArrow": "wickedcroc@gmail.com →",
-    "sponsorReach": "Tiếp cận 3.0000000+ người dùng trên ToolBox",
     "categoriesHeading": "Khám phá 12 danh mục cục bộ",
     "categoriesSub": "Mọi công cụ đều chạy ngoại tuyến ngay trong tab trình duyệt của bạn.",
-    "popularHeading": "Công cụ cục bộ nổi bật"
+    "popularHeading": "Công cụ cục bộ nổi bật",
+    "offlineChip": "Works offline"
   },
   "pages": {
     "category": {
@@ -137,36 +124,16 @@
       "emptyTitle": "Chưa có mục yêu thích nào",
       "emptyDesc": "Nhấp vào biểu tượng ngôi sao trên tiêu đề hoặc thẻ công cụ bất kỳ để lưu cục bộ."
     },
-    "career": {
-      "title": "Hợp tác & Tài trợ",
-      "subtitle": "Tài trợ cho ToolBox hoặc hợp tác phát triển phần mềm trình duyệt không máy chủ.",
-      "reachBadge": "3.0000000+ người dùng · 548+ Công cụ cục bộ · 100% Ngoại tuyến & Riêng tư",
-      "sponsorCardTitle": "Còn trống vị trí tài trợ",
-      "sponsorCardBody": "ToolBox vận hành không máy chủ phụ trợ và không theo dõi. Tiếp cận trực tiếp các lập trình viên, nhà thiết kế, người viết lách và người dùng đề cao quyền riêng tư ngay trên bảng điều khiển.",
-      "sponsorCta": "Gửi email cho wickedcroc để đặt vị trí",
-      "collabTitle": "Mã nguồn mở & Chế tác",
-      "collabBody": "Được xây dựng bởi Vishal Arora (@arorabuilds). Bạn muốn tài trợ vị trí, đề xuất tích hợp công cụ ưu tiên cục bộ hoặc hợp tác? Hãy liên hệ trực tiếp qua email hoặc trên X."
-    },
-    "contact": {
-      "title": "Liên hệ",
-      "subtitle": "Câu hỏi, báo lỗi, yêu cầu tài trợ hoặc đề xuất công cụ mới.",
-      "emailTitle": "Email trực tiếp",
-      "emailDesc": "Cách nhanh nhất để liên hệ với Vishal Arora về tài trợ, góp ý hoặc vấn đề quyền riêng tư.",
-      "xTitle": "Theo dõi trên X",
-      "xDesc": "Cập nhật mới, công cụ trình duyệt ngoại tuyến mới và nhật ký phát triển công khai từ @arorabuilds.",
-      "githubTitle": "Kho lưu trữ GitHub",
-      "githubDesc": "Kiểm tra mã nguồn sạch, gửi báo cáo lỗi hoặc theo dõi các bản phát hành."
-    },
     "privacy": {
       "title": "Chính sách quyền riêng tư",
       "subtitle": "Thực thi 100% phía máy khách. Không tải lên, không phân tích, không theo dõi.",
       "promiseTitle": "Tệp của bạn không bao giờ rời khỏi thiết bị này",
-      "promiseBody": "ToolBox xử lý hình ảnh, PDF, âm thanh, video, dữ liệu CSV/JSON, mật mã học và tài liệu LaTeX hoàn toàn bên trong tab trình duyệt của bạn bằng Web API và WebAssembly.",
+      "promiseBody": "fizzbox xử lý hình ảnh, PDF, âm thanh, video, dữ liệu CSV/JSON, mật mã học và tài liệu LaTeX hoàn toàn bên trong tab trình duyệt của bạn bằng Web API và WebAssembly.",
       "storageTitle": "Những gì được lưu trữ cục bộ trên thiết bị của bạn",
       "storageItems": [
-        "jk_theme, jk_locale, jk_sidebar_collapsed và jk_support_dismissed trong localStorage cho tùy chọn giao diện.",
-        "jk_favorites và jk_recents (tối đa 50 slug gần đây) trong localStorage để điều hướng nhanh.",
-        "jellykit-local-db trong IndexedDB cho các dự án LaTeX nhiều tệp tùy chọn, trạng thái tệp gần đây và các gói TeX Live WASM cục bộ đã lưu đệm."
+        "fz_theme, fz_locale, fz_sidebar_collapsed và fz_support_dismissed trong localStorage cho tùy chọn giao diện.",
+        "fz_favorites và fz_recents (tối đa 50 slug gần đây) trong localStorage để điều hướng nhanh.",
+        "fizzbox-local-db trong IndexedDB cho các dự án LaTeX nhiều tệp tùy chọn, trạng thái tệp gần đây và các gói TeX Live WASM cục bộ đã lưu đệm."
       ],
       "manageBtn": "Quản lý hoặc xóa dữ liệu cục bộ trong Cài đặt"
     },
@@ -181,10 +148,8 @@
       "languageHint": "Bao gồm tự động đảo chiều RTL cho tiếng Ả Rập (ar) và tiếng Urdu (ur).",
       "workspaceTitle": "Tùy chọn không gian làm việc",
       "sidebarLabel": "Thu gọn thanh bên nhỏ gọn trên máy tính",
-      "supportResetLabel": "Hiển thị hộp thoại nhắc theo dõi X",
-      "supportResetBtn": "Mở lời nhắc ngay",
       "dataTitle": "Dữ liệu trình duyệt cục bộ",
-      "dataDesc": "Xóa toàn bộ các khóa jk_* trong localStorage và xóa cơ sở dữ liệu IndexedDB jellykit-local-db.",
+      "dataDesc": "Xóa toàn bộ các khóa fz_* trong localStorage và xóa cơ sở dữ liệu IndexedDB fizzbox-local-db.",
       "clearDataBtn": "Xóa toàn bộ dữ liệu cục bộ",
       "clearedNotice": "Toàn bộ tùy chọn cục bộ, mục yêu thích, lịch sử gần đây và dữ liệu IndexedDB đã được xóa."
     },
@@ -193,6 +158,17 @@
       "desc": "Đường dẫn được yêu cầu chưa được đăng ký trong không gian làm việc này.",
       "backHome": "Quay lại Bảng điều khiển",
       "openSearch": "Tìm công cụ (⌘K)"
+    },
+    "about": {
+      "subtitle": "Your own toolbox of {count} free tools for images, PDFs, data, code, text and more. Everything runs right here in your browser.",
+      "privateTitle": "Private by design",
+      "privateBody": "Files are opened and processed on your device. Nothing is uploaded, and there are no accounts, ads or tracking.",
+      "offlineTitle": "Works offline",
+      "offlineBody": "Install fizzbox. from your browser menu and it opens like an app on your phone or computer, even with no internet.",
+      "sourceTitle": "Source code",
+      "sourceBody": "fizzbox. is open source. See the code, report a bug or suggest a tool on GitHub.",
+      "creditsTitle": "Credits",
+      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site."
     }
   },
   "toolShell": {
@@ -209,7 +185,7 @@
     "statusReady": "Sẵn sàng · thực thi cục bộ",
     "loadingTool": "Đang tải mô-đun công cụ cục bộ...",
     "toolUnavailableTitle": "Mô-đun công cụ đang chờ tải theo gói",
-    "toolUnavailableDesc": "Đường dẫn công cụ này được dành sẵn trong danh mục ToolBox và sẽ kích hoạt khi gói danh mục được tải.",
+    "toolUnavailableDesc": "Đường dẫn công cụ này được dành sẵn trong danh mục fizzbox và sẽ kích hoạt khi gói danh mục được tải.",
     "favoriteAdd": "Thêm vào mục yêu thích",
     "favoriteRemove": "Xóa khỏi mục yêu thích"
   },
@@ -233,21 +209,11 @@
       "noTools": "Chọn một tệp hoặc dán văn bản để nhận diện định dạng.",
       "dropPrompt": "Thả bất kỳ tệp nào vào đây hoặc chọn từ thiết bị.",
       "pasteEmpty": "Bảng nhớ tạm trống hoặc không thể đọc. Hãy thử dán trực tiếp vào trong công cụ đích."
-    },
-    "support": {
-      "badge": "KHÔNG PHÍ MÁY CHỦ",
-      "title": "Ủng hộ ToolBox",
-      "message": "Tôi không tốn chi phí máy chủ nên đừng mua cà phê cho tôi — hãy theo dõi tôi trên X nhé!",
-      "cta": "Theo dõi @arorabuilds trên X",
-      "later": "Để sau",
-      "dismiss": "Không hiển thị lại"
     }
   },
   "footer": {
-    "attribution": "Vibe Code bởi Vishal Arora",
-    "handle": "@arorabuilds",
-    "email": "wickedcroc@gmail.com",
-    "tagline": "548+ Công cụ cục bộ · 100% Ngoại tuyến & Riêng tư · 3.0000000+ người dùng"
+    "attribution": "Free, private tools that run in your browser.",
+    "tagline": "548+ Công cụ cục bộ · 100% Ngoại tuyến & Riêng tư"
   },
   "tools": {
     "audio-converter": {
@@ -1528,7 +1494,7 @@
     },
     "decrypt-file": {
       "name": "Giải mã tệp tin",
-      "shortDesc": "Giải mã các gói nhị phân .jkenc cục bộ bằng AES-256-GCM và PBKDF2-SHA256 kèm khôi phục tên tệp gốc."
+      "shortDesc": "Giải mã các gói nhị phân .fzenc cục bộ bằng AES-256-GCM và PBKDF2-SHA256 kèm khôi phục tên tệp gốc."
     },
     "decrypt-text": {
       "name": "Giải mã văn bản",
@@ -1536,7 +1502,7 @@
     },
     "encrypt-file": {
       "name": "Mã hóa tệp tin",
-      "shortDesc": "Mã hóa bất kỳ tệp cục bộ nào thành gói lưu trữ tự mô tả .jkenc với AES-256-GCM và 250.000 vòng PBKDF2-SHA256."
+      "shortDesc": "Mã hóa bất kỳ tệp cục bộ nào thành gói lưu trữ tự mô tả .fzenc với AES-256-GCM và 250.000 vòng PBKDF2-SHA256."
     },
     "encrypt-text": {
       "name": "Mã hóa văn bản",

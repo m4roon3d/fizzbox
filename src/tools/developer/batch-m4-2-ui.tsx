@@ -171,11 +171,11 @@ export default function BatchM42Ui({ tool, initialFile, onClearInitialFile }: To
         onChange={handleFileChange}
       />
 
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-2.5">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-2.5">
         <button
           type="button"
           onClick={handleLoadSample}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-lavender)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-lavender)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -185,7 +185,7 @@ export default function BatchM42Ui({ tool, initialFile, onClearInitialFile }: To
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -196,7 +196,7 @@ export default function BatchM42Ui({ tool, initialFile, onClearInitialFile }: To
           type="button"
           onClick={() => setInput('')}
           disabled={!input}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer disabled:opacity-45"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer disabled:opacity-45"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -206,7 +206,7 @@ export default function BatchM42Ui({ tool, initialFile, onClearInitialFile }: To
         {has('indent') && (
           <label className="inline-flex items-center gap-1.5 text-xs font-bold ms-1">
             <span>Indent:</span>
-            <select aria-label="Indentation" value={opts.indentChoice} onChange={(e) => setOpt('indentChoice', e.target.value as '2' | '4' | 'tab')} className="jk-select py-1 text-xs">
+            <select aria-label="Indentation" value={opts.indentChoice} onChange={(e) => setOpt('indentChoice', e.target.value as '2' | '4' | 'tab')} className="fz-select py-1 text-xs">
               <option value="2">2 spaces</option>
               <option value="4">4 spaces</option>
               <option value="tab">Tab</option>
@@ -217,7 +217,7 @@ export default function BatchM42Ui({ tool, initialFile, onClearInitialFile }: To
         {has('sqlLang') && (
           <label className="inline-flex items-center gap-1.5 text-xs font-bold">
             <span>Dialect:</span>
-            <select aria-label="SQL dialect" value={opts.sqlLang} onChange={(e) => setOpt('sqlLang', e.target.value as SqlFormatLanguage)} className="jk-select py-1 text-xs">
+            <select aria-label="SQL dialect" value={opts.sqlLang} onChange={(e) => setOpt('sqlLang', e.target.value as SqlFormatLanguage)} className="fz-select py-1 text-xs">
               <option value="sql">Standard SQL</option>
               <option value="postgresql">PostgreSQL</option>
               <option value="mysql">MySQL</option>
@@ -235,7 +235,7 @@ export default function BatchM42Ui({ tool, initialFile, onClearInitialFile }: To
         {has('keywordCase') && (
           <label className="inline-flex items-center gap-1.5 text-xs font-bold">
             <span>Keywords:</span>
-            <select aria-label="Keyword case" value={opts.keywordCase} onChange={(e) => setOpt('keywordCase', e.target.value as 'upper' | 'lower' | 'preserve')} className="jk-select py-1 text-xs">
+            <select aria-label="Keyword case" value={opts.keywordCase} onChange={(e) => setOpt('keywordCase', e.target.value as 'upper' | 'lower' | 'preserve')} className="fz-select py-1 text-xs">
               <option value="upper">UPPERCASE</option>
               <option value="lower">lowercase</option>
               <option value="preserve">Preserve</option>
@@ -246,7 +246,7 @@ export default function BatchM42Ui({ tool, initialFile, onClearInitialFile }: To
         {has('insertDialect') && (
           <label className="inline-flex items-center gap-1.5 text-xs font-bold">
             <span>Dialect:</span>
-            <select aria-label="SQL target dialect" value={opts.insertDialect} onChange={(e) => setOpt('insertDialect', e.target.value as SqlInsertDialect)} className="jk-select py-1 text-xs">
+            <select aria-label="SQL target dialect" value={opts.insertDialect} onChange={(e) => setOpt('insertDialect', e.target.value as SqlInsertDialect)} className="fz-select py-1 text-xs">
               <option value="postgresql">PostgreSQL</option>
               <option value="mysql">MySQL</option>
               <option value="sqlite">SQLite</option>
@@ -259,7 +259,7 @@ export default function BatchM42Ui({ tool, initialFile, onClearInitialFile }: To
         {has('tableName') && (
           <label className="inline-flex items-center gap-1.5 text-xs font-bold">
             <span>Table:</span>
-            <input type="text" aria-label="Table name" value={opts.tableName} onChange={(e) => setOpt('tableName', e.target.value)} className="jk-input py-1 px-2 text-xs w-32 font-mono-jk" />
+            <input type="text" aria-label="Table name" value={opts.tableName} onChange={(e) => setOpt('tableName', e.target.value)} className="fz-input py-1 px-2 text-xs w-32 font-mono-fz" />
           </label>
         )}
 
@@ -269,14 +269,14 @@ export default function BatchM42Ui({ tool, initialFile, onClearInitialFile }: To
         {has('delimiter') && (
           <label className="inline-flex items-center gap-1.5 text-xs font-bold">
             <span>Delimiter:</span>
-            <input type="text" aria-label="Key delimiter" value={opts.delimiter} onChange={(e) => setOpt('delimiter', e.target.value)} className="jk-input py-1 px-2 text-xs w-14 font-mono-jk text-center" />
+            <input type="text" aria-label="Key delimiter" value={opts.delimiter} onChange={(e) => setOpt('delimiter', e.target.value)} className="fz-input py-1 px-2 text-xs w-14 font-mono-fz text-center" />
           </label>
         )}
 
         {has('sortOrder') && (
           <label className="inline-flex items-center gap-1.5 text-xs font-bold">
             <span>Order:</span>
-            <select aria-label="Sort order" value={opts.sortOrder} onChange={(e) => setOpt('sortOrder', e.target.value as 'asc' | 'desc')} className="jk-select py-1 text-xs">
+            <select aria-label="Sort order" value={opts.sortOrder} onChange={(e) => setOpt('sortOrder', e.target.value as 'asc' | 'desc')} className="fz-select py-1 text-xs">
               <option value="asc">A → Z</option>
               <option value="desc">Z → A</option>
             </select>
@@ -293,7 +293,7 @@ export default function BatchM42Ui({ tool, initialFile, onClearInitialFile }: To
           <>
             <label className="inline-flex items-center gap-1.5 text-xs font-bold">
               <span>Root:</span>
-              <input type="text" aria-label="Root interface name" value={opts.tsRootName} onChange={(e) => setOpt('tsRootName', e.target.value)} className="jk-input py-1 px-2 text-xs w-28 font-mono-jk" />
+              <input type="text" aria-label="Root interface name" value={opts.tsRootName} onChange={(e) => setOpt('tsRootName', e.target.value)} className="fz-input py-1 px-2 text-xs w-28 font-mono-fz" />
             </label>
             <ToggleOpt label="Use type aliases" checked={opts.tsUseType} onChange={(v) => setOpt('tsUseType', v)} />
           </>
@@ -302,7 +302,7 @@ export default function BatchM42Ui({ tool, initialFile, onClearInitialFile }: To
         {has('yamlDir') && (
           <label className="inline-flex items-center gap-1.5 text-xs font-bold">
             <span>Mode:</span>
-            <select aria-label="Conversion direction" value={opts.yamlDir} onChange={(e) => setOpt('yamlDir', e.target.value as 'auto' | 'yaml-to-json' | 'json-to-yaml')} className="jk-select py-1 text-xs">
+            <select aria-label="Conversion direction" value={opts.yamlDir} onChange={(e) => setOpt('yamlDir', e.target.value as 'auto' | 'yaml-to-json' | 'json-to-yaml')} className="fz-select py-1 text-xs">
               <option value="auto">Auto-detect</option>
               <option value="yaml-to-json">YAML → JSON</option>
               <option value="json-to-yaml">JSON → YAML</option>
@@ -314,9 +314,9 @@ export default function BatchM42Ui({ tool, initialFile, onClearInitialFile }: To
           <>
             <label className="inline-flex items-center gap-1.5 text-xs font-bold">
               <span>Column:</span>
-              <input type="text" aria-label="SQL column name" value={opts.sqlInColumn} onChange={(e) => setOpt('sqlInColumn', e.target.value)} className="jk-input py-1 px-2 text-xs w-28 font-mono-jk" />
+              <input type="text" aria-label="SQL column name" value={opts.sqlInColumn} onChange={(e) => setOpt('sqlInColumn', e.target.value)} className="fz-input py-1 px-2 text-xs w-28 font-mono-fz" />
             </label>
-            <select aria-label="Value type" value={opts.sqlInValueType} onChange={(e) => setOpt('sqlInValueType', e.target.value as 'auto' | 'string' | 'number')} className="jk-select py-1 text-xs">
+            <select aria-label="Value type" value={opts.sqlInValueType} onChange={(e) => setOpt('sqlInValueType', e.target.value as 'auto' | 'string' | 'number')} className="fz-select py-1 text-xs">
               <option value="auto">Auto type</option>
               <option value="string">Strings</option>
               <option value="number">Numbers</option>
@@ -328,7 +328,7 @@ export default function BatchM42Ui({ tool, initialFile, onClearInitialFile }: To
         )}
 
         {result.savingsPct !== undefined && !result.error && (
-          <span className="jk-pill jk-pill-mint ms-auto">
+          <span className="fz-pill fz-pill-mint ms-auto">
             <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{result.savingsPct >= 0 ? `-${result.savingsPct}% size` : `+${Math.abs(result.savingsPct)}%`}</span>
           </span>
@@ -336,18 +336,18 @@ export default function BatchM42Ui({ tool, initialFile, onClearInitialFile }: To
       </div>
 
       {has('jsonPath') && (
-        <div className="p-3 jk-surface flex flex-wrap items-center gap-2">
-          <label htmlFor="jsonpath-input" className="font-mono-jk text-xs font-extrabold uppercase">JSONPath</label>
+        <div className="p-3 fz-surface flex flex-wrap items-center gap-2">
+          <label htmlFor="jsonpath-input" className="font-mono-fz text-xs font-extrabold">JSONPath</label>
           <input
             id="jsonpath-input"
             type="text"
             value={opts.jsonPathExpr}
             onChange={(e) => setOpt('jsonPathExpr', e.target.value)}
             placeholder="$.store.book[*].title"
-            className="jk-input flex-1 min-w-[220px] py-1.5 font-mono-jk text-xs"
+            className="fz-input flex-1 min-w-[220px] py-1.5 font-mono-fz text-xs"
           />
           {['$.store.book[*].title', '$..price', '$.store.book[0:2]'].map((preset) => (
-            <button key={preset} type="button" onClick={() => setOpt('jsonPathExpr', preset)} className="px-2 py-1 text-[11px] font-mono-jk font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
+            <button key={preset} type="button" onClick={() => setOpt('jsonPathExpr', preset)} className="px-2 py-1 text-[11px] font-mono-fz font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
               {preset}
             </button>
           ))}
@@ -355,7 +355,7 @@ export default function BatchM42Ui({ tool, initialFile, onClearInitialFile }: To
       )}
 
       {tool.slug === 'xml-validator' && result.xmlResult && (
-        <div role="status" className={`p-3 jk-surface flex items-center gap-2.5 text-sm font-bold ${result.xmlResult.valid ? 'bg-[var(--accent-mint)] text-[#111111]' : 'bg-[var(--accent-coral)] text-[#111111]'}`}>
+        <div role="status" className={`p-3 fz-surface flex items-center gap-2.5 text-sm font-bold ${result.xmlResult.valid ? 'bg-[var(--accent-mint)] text-[#111111]' : 'bg-[var(--accent-coral)] text-[#111111]'}`}>
           {result.xmlResult.valid ? (
             <>
               <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
@@ -380,14 +380,14 @@ export default function BatchM42Ui({ tool, initialFile, onClearInitialFile }: To
           }}
           onDragLeave={() => setDragActive(false)}
           onDrop={handlePaneDrop}
-          className={`jk-surface flex flex-col overflow-hidden ${dragActive ? 'ring-4 ring-[var(--accent-yellow)]' : ''}`}
+          className={`fz-surface flex flex-col overflow-hidden ${dragActive ? 'ring-4 ring-[var(--accent-yellow)]' : ''}`}
         >
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2" style={{ borderBlockEnd: 'var(--border)' }}>
-            <label htmlFor="m42-input" className="font-mono-jk text-xs font-extrabold uppercase">{spec.inputLabel}</label>
-            <span className="font-mono-jk text-[11px] text-[var(--ink-muted)]">{inputLineCount} lines · {input.length} chars</span>
+            <label htmlFor="m42-input" className="font-mono-fz text-xs font-extrabold">{spec.inputLabel}</label>
+            <span className="font-mono-fz text-[11px] text-[var(--ink-muted)]">{inputLineCount} lines · {input.length} chars</span>
           </div>
           <div className="flex flex-1 min-h-[340px] max-h-[540px] overflow-auto bg-[var(--surface)]">
-            <div aria-hidden="true" className="select-none py-3 px-2.5 text-end font-mono-jk text-xs leading-6 text-[var(--ink-muted)] bg-[var(--bg-subtle)] shrink-0" style={{ borderInlineEnd: '1px solid var(--bg-subtle)' }}>
+            <div aria-hidden="true" className="select-none py-3 px-2.5 text-end font-mono-fz text-xs leading-6 text-[var(--ink-muted)] bg-[var(--bg-subtle)] shrink-0" style={{ borderInlineEnd: '1px solid var(--bg-subtle)' }}>
               {Array.from({ length: Math.max(1, inputLineCount) }, (_, idx) => (<div key={idx}>{idx + 1}</div>))}
             </div>
             <textarea
@@ -396,23 +396,23 @@ export default function BatchM42Ui({ tool, initialFile, onClearInitialFile }: To
               onChange={(e) => setInput(e.target.value)}
               spellCheck={false}
               placeholder="Paste code, drop a file, or click Load Sample..."
-              className="flex-1 w-full min-h-[340px] p-3 font-mono-jk text-xs leading-6 bg-transparent text-[var(--ink)] resize-none focus:outline-none"
+              className="flex-1 w-full min-h-[340px] p-3 font-mono-fz text-xs leading-6 bg-transparent text-[var(--ink)] resize-none focus:outline-none"
             />
           </div>
         </div>
 
-        <div className="jk-surface flex flex-col overflow-hidden">
+        <div className="fz-surface flex flex-col overflow-hidden">
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex flex-wrap items-center justify-between gap-2" style={{ borderBlockEnd: 'var(--border)' }}>
-            <span className="font-mono-jk text-xs font-extrabold uppercase">{spec.outputLabel}</span>
+            <span className="font-mono-fz text-xs font-extrabold">{spec.outputLabel}</span>
             <div className="flex items-center gap-1.5">
-              <button type="button" onClick={() => setRawOutputMode((v) => !v)} className="px-2 py-1 text-[11px] font-mono-jk font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
+              <button type="button" onClick={() => setRawOutputMode((v) => !v)} className="px-2 py-1 text-[11px] font-mono-fz font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
                 {rawOutputMode ? 'Highlighted' : 'Raw'}
               </button>
-              <button type="button" onClick={() => void handleCopy()} disabled={!result.output} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-45" style={{ borderRadius: 'var(--radius-sm)' }}>
+              <button type="button" onClick={() => void handleCopy()} disabled={!result.output} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-45" style={{ borderRadius: 'var(--radius-sm)' }}>
                 {copied ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
                 <span>{copied ? 'Copied' : 'Copy'}</span>
               </button>
-              <button type="button" onClick={handleDownload} disabled={!result.output} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-45" style={{ borderRadius: 'var(--radius-sm)' }}>
+              <button type="button" onClick={handleDownload} disabled={!result.output} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-45" style={{ borderRadius: 'var(--radius-sm)' }}>
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Download</span>
               </button>
@@ -420,11 +420,11 @@ export default function BatchM42Ui({ tool, initialFile, onClearInitialFile }: To
           </div>
 
           {result.error ? (
-            <div className="p-4 m-3 bg-[var(--accent-coral)] text-[#111111] jk-surface-lg flex items-start gap-2.5">
+            <div className="p-4 m-3 bg-[var(--accent-coral)] text-[#111111] fz-surface-lg flex items-start gap-2.5">
               <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
               <div className="space-y-1">
-                <div className="text-xs font-extrabold uppercase">Processing Error</div>
-                <pre className="font-mono-jk text-xs whitespace-pre-wrap break-words">{result.error}</pre>
+                <div className="text-xs font-extrabold">Processing Error</div>
+                <pre className="font-mono-fz text-xs whitespace-pre-wrap break-words">{result.error}</pre>
               </div>
             </div>
           ) : rawOutputMode ? (
@@ -433,10 +433,10 @@ export default function BatchM42Ui({ tool, initialFile, onClearInitialFile }: To
               readOnly
               value={result.output}
               placeholder="Output appears here automatically..."
-              className="flex-1 w-full min-h-[340px] max-h-[540px] p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] text-[var(--ink)] resize-none focus:outline-none"
+              className="flex-1 w-full min-h-[340px] max-h-[540px] p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] text-[var(--ink)] resize-none focus:outline-none"
             />
           ) : (
-            <div aria-label="Output preview" data-testid="m42-output" className="flex-1 min-h-[340px] max-h-[540px] overflow-auto bg-[var(--surface)] font-mono-jk text-xs leading-6">
+            <div aria-label="Output preview" data-testid="m42-output" className="flex-1 min-h-[340px] max-h-[540px] overflow-auto bg-[var(--surface)] font-mono-fz text-xs leading-6">
               {outputLines.length === 0 ? (
                 <div className="p-4 text-[var(--ink-muted)]">Output appears here automatically...</div>
               ) : (

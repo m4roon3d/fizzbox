@@ -9,7 +9,7 @@ import {
 import { downloadSvgAsPng, readFileText, triggerDownload, useM54ShellSync, type ExportSpec } from './m5-4-shared';
 
 const BARCODE_FORMATS: Array<{ id: SupportedBarcodeFormat; label: string; sample: string }> = [
-  { id: 'CODE128', label: 'CODE 128', sample: 'JELLYKIT-2026' },
+  { id: 'CODE128', label: 'CODE 128', sample: 'FIZZBOX-2026' },
   { id: 'CODE39', label: 'CODE 39', sample: 'HELLO-WORLD' },
   { id: 'ITF', label: 'ITF (Interleaved 2 of 5)', sample: '1234567890' },
   { id: 'MSI', label: 'MSI Plessey', sample: '987654321' }
@@ -22,7 +22,7 @@ export function M54BarcodeUi({
   onClearInitialFile
 }: ToolComponentProps & { mode: M54Mode }) {
   const [barcodeFormat, setBarcodeFormat] = useState<SupportedBarcodeFormat>('CODE128');
-  const [barcodeValue, setBarcodeValue] = useState('JELLYKIT-2026');
+  const [barcodeValue, setBarcodeValue] = useState('FIZZBOX-2026');
   const [eanVariant, setEanVariant] = useState<'EAN13' | 'EAN8'>('EAN13');
   const [eanValue, setEanValue] = useState('590123412345');
   const [upcValue, setUpcValue] = useState('03600029145');
@@ -71,11 +71,11 @@ export function M54BarcodeUi({
 
   return (
     <div className="max-w-4xl mx-auto space-y-4">
-      <div className="p-4 sm:p-5 jk-surface space-y-4">
+      <div className="p-4 sm:p-5 fz-surface space-y-4">
         {mode === 'barcode' && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label htmlFor="m54-bc-format" className="block font-mono-jk text-xs font-extrabold uppercase">
+              <label htmlFor="m54-bc-format" className="block font-mono-fz text-xs font-extrabold">
                 Symbology
               </label>
               <select
@@ -87,7 +87,7 @@ export function M54BarcodeUi({
                   const sample = BARCODE_FORMATS.find((b) => b.id === fmt)?.sample;
                   if (sample) setBarcodeValue(sample);
                 }}
-                className="jk-select w-full"
+                className="fz-select w-full"
               >
                 {BARCODE_FORMATS.map((f) => (
                   <option key={f.id} value={f.id}>
@@ -97,7 +97,7 @@ export function M54BarcodeUi({
               </select>
             </div>
             <div className="space-y-1">
-              <label htmlFor="m54-bc-input" className="block font-mono-jk text-xs font-extrabold uppercase">
+              <label htmlFor="m54-bc-input" className="block font-mono-fz text-xs font-extrabold">
                 Barcode Value
               </label>
               <input
@@ -105,7 +105,7 @@ export function M54BarcodeUi({
                 type="text"
                 value={barcodeValue}
                 onChange={(e) => setBarcodeValue(e.target.value)}
-                className="jk-input font-mono-jk font-bold"
+                className="fz-input font-mono-fz font-bold"
               />
             </div>
           </div>
@@ -114,7 +114,7 @@ export function M54BarcodeUi({
         {mode === 'ean' && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label htmlFor="m54-ean-variant" className="block font-mono-jk text-xs font-extrabold uppercase">
+              <label htmlFor="m54-ean-variant" className="block font-mono-fz text-xs font-extrabold">
                 EAN Variant
               </label>
               <select
@@ -125,14 +125,14 @@ export function M54BarcodeUi({
                   setEanVariant(next);
                   setEanValue(next === 'EAN13' ? '590123412345' : '9638507');
                 }}
-                className="jk-select w-full"
+                className="fz-select w-full"
               >
                 <option value="EAN13">EAN-13 (12 or 13 digits)</option>
                 <option value="EAN8">EAN-8 (7 or 8 digits)</option>
               </select>
             </div>
             <div className="space-y-1">
-              <label htmlFor="m54-ean-input" className="block font-mono-jk text-xs font-extrabold uppercase">
+              <label htmlFor="m54-ean-input" className="block font-mono-fz text-xs font-extrabold">
                 Digits (check digit auto-computed)
               </label>
               <input
@@ -140,7 +140,7 @@ export function M54BarcodeUi({
                 type="text"
                 value={eanValue}
                 onChange={(e) => setEanValue(e.target.value)}
-                className="jk-input font-mono-jk font-bold"
+                className="fz-input font-mono-fz font-bold"
               />
             </div>
           </div>
@@ -148,7 +148,7 @@ export function M54BarcodeUi({
 
         {mode === 'upc' && (
           <div className="space-y-1">
-            <label htmlFor="m54-upc-input" className="block font-mono-jk text-xs font-extrabold uppercase">
+            <label htmlFor="m54-upc-input" className="block font-mono-fz text-xs font-extrabold">
               UPC-A Digits (11 or 12 digits — check digit auto-computed)
             </label>
             <input
@@ -156,7 +156,7 @@ export function M54BarcodeUi({
               type="text"
               value={upcValue}
               onChange={(e) => setUpcValue(e.target.value)}
-              className="jk-input font-mono-jk font-bold"
+              className="fz-input font-mono-fz font-bold"
             />
           </div>
         )}
@@ -172,24 +172,24 @@ export function M54BarcodeUi({
       </div>
 
       {barcodeState.error && (
-        <div role="alert" className="p-3 bg-[var(--accent-coral)] text-[#111111] jk-surface flex items-center gap-2 text-xs font-bold">
+        <div role="alert" className="p-3 bg-[var(--accent-coral)] text-[#111111] fz-surface flex items-center gap-2 text-xs font-bold">
           <AlertTriangle className="w-4 h-4 shrink-0" />
           <span>{barcodeState.error}</span>
         </div>
       )}
 
-      <div data-testid="m54-primary-output" className="p-5 jk-surface flex flex-col items-center gap-4">
+      <div data-testid="m54-primary-output" className="p-5 fz-surface flex flex-col items-center gap-4">
         {barcodeState.res ? (
           <>
             <img
               src={`data:image/svg+xml;utf8,${encodeURIComponent(barcodeState.res.svg)}`}
               alt={`${barcodeState.res.format} barcode for ${barcodeState.res.normalizedValue}`}
-              className="max-w-full bg-white border-2 border-[var(--ink)] p-3"
+              className="max-w-full bg-white border border-[var(--line)] p-3"
             />
-            <div className="font-mono-jk text-xs font-extrabold flex flex-wrap items-center gap-3">
+            <div className="font-mono-fz text-xs font-extrabold flex flex-wrap items-center gap-3">
               <span>Normalized: {barcodeState.res.normalizedValue}</span>
               {barcodeState.res.checkDigit !== null && (
-                <span className="jk-pill jk-pill-mint">Check Digit: {barcodeState.res.checkDigit}</span>
+                <span className="fz-pill fz-pill-mint">Check Digit: {barcodeState.res.checkDigit}</span>
               )}
             </div>
             <div className="flex flex-wrap gap-2">
@@ -202,7 +202,7 @@ export function M54BarcodeUi({
                     mime: 'image/svg+xml;charset=utf-8'
                   })
                 }
-                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -211,7 +211,7 @@ export function M54BarcodeUi({
               <button
                 type="button"
                 onClick={() => void downloadSvgAsPng(barcodeState.res!.svg, `${tool.slug}.png`)}
-                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -220,7 +220,7 @@ export function M54BarcodeUi({
             </div>
           </>
         ) : (
-          <div className="font-mono-jk text-xs text-[var(--ink-muted)]">Enter a valid barcode value to render.</div>
+          <div className="font-mono-fz text-xs text-[var(--ink-muted)]">Enter a valid barcode value to render.</div>
         )}
       </div>
     </div>

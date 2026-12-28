@@ -44,8 +44,8 @@ export function MockupStudioTool({
     gradientEnd: '#ff5c8a',
     gradientAngle: 135,
     theme: 'light',
-    title: 'Jellykit Workspace',
-    url: 'https://jellykitsite.github.io/'
+    title: 'fizzbox Workspace',
+    url: 'https://m4roon3d.github.io/fizzbox/'
   });
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -91,22 +91,22 @@ export function MockupStudioTool({
         />
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-4">
-          <div className="p-4 bg-[var(--bg-subtle)] jk-surface flex items-center justify-center min-h-[360px]">
+          <div className="p-4 bg-[var(--bg-subtle)] fz-surface flex items-center justify-center min-h-[360px]">
             <canvas
               ref={canvasRef}
               data-testid="mockup-canvas"
-              className="max-w-full max-h-[560px] object-contain border-2 border-[#111111]"
+              className="max-w-full max-h-[560px] object-contain border border-[var(--line)]"
             />
           </div>
 
-          <aside className="p-4 bg-[var(--surface)] jk-surface space-y-4 text-xs">
+          <aside className="p-4 bg-[var(--surface)] fz-surface space-y-4 text-xs">
             <div className="space-y-1.5">
-              <div className="font-mono-jk font-bold uppercase">Frame Style</div>
+              <div className="font-mono-fz font-bold">Frame Style</div>
               <select
                 aria-label="Frame style"
                 value={opts.kind}
                 onChange={(e) => setOpts({ ...opts, kind: e.target.value as MockupKind })}
-                className="jk-select w-full text-xs"
+                className="fz-select w-full text-xs"
               >
                 <option value="studio">Screenshot Studio</option>
                 <option value="browser">Browser Window</option>
@@ -126,7 +126,7 @@ export function MockupStudioTool({
                     type="text"
                     value={opts.title}
                     onChange={(e) => setOpts({ ...opts, title: e.target.value })}
-                    className="jk-input text-xs"
+                    className="fz-input text-xs"
                   />
                 </label>
                 {opts.kind === 'browser' && (
@@ -137,7 +137,7 @@ export function MockupStudioTool({
                       type="text"
                       value={opts.url}
                       onChange={(e) => setOpts({ ...opts, url: e.target.value })}
-                      className="jk-input text-xs font-mono-jk"
+                      className="fz-input text-xs font-mono-fz"
                     />
                   </label>
                 )}
@@ -149,7 +149,7 @@ export function MockupStudioTool({
                         key={t}
                         type="button"
                         onClick={() => setOpts({ ...opts, theme: t })}
-                        className={`px-2.5 py-1 font-bold uppercase cursor-pointer ${
+                        className={`px-2.5 py-1 font-bold cursor-pointer ${
                           opts.theme === t ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--bg-subtle)]'
                         }`}
                         style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}
@@ -163,7 +163,7 @@ export function MockupStudioTool({
             )}
 
             <div className="space-y-1.5">
-              <div className="font-mono-jk font-bold uppercase">Backdrop Presets</div>
+              <div className="font-mono-fz font-bold">Backdrop Presets</div>
               <div className="flex flex-wrap gap-1.5">
                 {GRADIENT_PRESETS.map((p) => (
                   <button
@@ -178,7 +178,7 @@ export function MockupStudioTool({
                         gradientAngle: p.angle
                       })
                     }
-                    className="w-8 h-8 cursor-pointer jk-tactile-sm"
+                    className="w-8 h-8 cursor-pointer fz-tactile-sm"
                     style={{
                       background: `linear-gradient(${p.angle}deg, ${p.start}, ${p.end})`,
                       borderRadius: 'var(--radius-sm)'

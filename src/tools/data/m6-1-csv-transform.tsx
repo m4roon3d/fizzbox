@@ -258,12 +258,12 @@ export function CsvTransformTools({ tool, initialFile, onClearInitialFile }: Too
     <div className="max-w-7xl mx-auto space-y-4">
       <input ref={fileRef} type="file" aria-label="Upload CSV file" accept=".csv,.tsv,.txt" className="sr-only" onChange={handleFile} />
 
-      <div className="p-3 sm:p-4 jk-surface space-y-3">
+      <div className="p-3 sm:p-4 fz-surface space-y-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             onClick={() => setInput(SAMPLE_TRANSFORM_CSV)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-lavender)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-lavender)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -272,7 +272,7 @@ export function CsvTransformTools({ tool, initialFile, onClearInitialFile }: Too
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -282,7 +282,7 @@ export function CsvTransformTools({ tool, initialFile, onClearInitialFile }: Too
             type="button"
             onClick={() => setInput('')}
             disabled={!input}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer disabled:opacity-45"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer disabled:opacity-45"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -290,7 +290,7 @@ export function CsvTransformTools({ tool, initialFile, onClearInitialFile }: Too
           </button>
 
           {result.summaryPills.map((pill) => (
-            <span key={pill} className="jk-pill jk-pill-mint text-[11px] ms-auto">{pill}</span>
+            <span key={pill} className="fz-pill fz-pill-mint text-[11px] ms-auto">{pill}</span>
           ))}
         </div>
 
@@ -303,7 +303,7 @@ export function CsvTransformTools({ tool, initialFile, onClearInitialFile }: Too
             <label className="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked={normalizeNulls} onChange={(e) => setNormalizeNulls(e.target.checked)} /><span>Normalize N/A &amp; null</span></label>
             <label className="inline-flex items-center gap-1.5">
               <span>Case:</span>
-              <select aria-label="Text case" value={textCase} onChange={(e) => setTextCase(e.target.value as 'none' | 'lower' | 'upper' | 'title')} className="jk-select py-1 text-xs">
+              <select aria-label="Text case" value={textCase} onChange={(e) => setTextCase(e.target.value as 'none' | 'lower' | 'upper' | 'title')} className="fz-select py-1 text-xs">
                 <option value="none">Preserve</option>
                 <option value="lower">lowercase</option>
                 <option value="upper">UPPERCASE</option>
@@ -317,7 +317,7 @@ export function CsvTransformTools({ tool, initialFile, onClearInitialFile }: Too
           <div className="flex flex-wrap items-center gap-3 text-xs font-bold">
             <label className="inline-flex items-center gap-1.5">
               <span>Mode:</span>
-              <select aria-label="Duplicate mode" value={dupMode} onChange={(e) => setDupMode(e.target.value as 'remove' | 'only-duplicates' | 'mark')} className="jk-select py-1 text-xs">
+              <select aria-label="Duplicate mode" value={dupMode} onChange={(e) => setDupMode(e.target.value as 'remove' | 'only-duplicates' | 'mark')} className="fz-select py-1 text-xs">
                 <option value="remove">Remove duplicates</option>
                 <option value="only-duplicates">Show only duplicates</option>
                 <option value="mark">Mark duplicate rows</option>
@@ -325,7 +325,7 @@ export function CsvTransformTools({ tool, initialFile, onClearInitialFile }: Too
             </label>
             <label className="inline-flex items-center gap-1.5">
               <span>Keep:</span>
-              <select aria-label="Keep occurrence" value={dupKeep} onChange={(e) => setDupKeep(e.target.value as 'first' | 'last')} className="jk-select py-1 text-xs">
+              <select aria-label="Keep occurrence" value={dupKeep} onChange={(e) => setDupKeep(e.target.value as 'first' | 'last')} className="fz-select py-1 text-xs">
                 <option value="first">First</option>
                 <option value="last">Last</option>
               </select>
@@ -338,7 +338,7 @@ export function CsvTransformTools({ tool, initialFile, onClearInitialFile }: Too
           <div className="flex flex-wrap items-center gap-3 text-xs font-bold">
             <label className="inline-flex items-center gap-1.5">
               <span>Strategy:</span>
-              <select aria-label="Missing value strategy" value={missingStrategy} onChange={(e) => setMissingStrategy(e.target.value as typeof missingStrategy)} className="jk-select py-1 text-xs">
+              <select aria-label="Missing value strategy" value={missingStrategy} onChange={(e) => setMissingStrategy(e.target.value as typeof missingStrategy)} className="fz-select py-1 text-xs">
                 <option value="fill-mean">Fill with column mean</option>
                 <option value="fill-median">Fill with column median</option>
                 <option value="fill-mode">Fill with column mode</option>
@@ -351,7 +351,7 @@ export function CsvTransformTools({ tool, initialFile, onClearInitialFile }: Too
             {missingStrategy === 'fill-value' && (
               <label className="inline-flex items-center gap-1.5">
                 <span>Fill:</span>
-                <input type="text" aria-label="Fill value" value={fillValue} onChange={(e) => setFillValue(e.target.value)} className="jk-input py-1 px-2 text-xs w-28 font-mono-jk" />
+                <input type="text" aria-label="Fill value" value={fillValue} onChange={(e) => setFillValue(e.target.value)} className="fz-input py-1 px-2 text-xs w-28 font-mono-fz" />
               </label>
             )}
           </div>
@@ -361,11 +361,11 @@ export function CsvTransformTools({ tool, initialFile, onClearInitialFile }: Too
           <div className="flex flex-wrap items-center gap-2.5 text-xs font-bold">
             <label className="inline-flex items-center gap-1.5">
               <span>Filter:</span>
-              <select aria-label="Filter column" value={filterCol} onChange={(e) => setFilterCol(e.target.value)} className="jk-select py-1 text-xs">
+              <select aria-label="Filter column" value={filterCol} onChange={(e) => setFilterCol(e.target.value)} className="fz-select py-1 text-xs">
                 {headers.map((h) => <option key={h} value={h}>{h}</option>)}
               </select>
             </label>
-            <select aria-label="Filter operator" value={filterOp} onChange={(e) => setFilterOp(e.target.value as CsvFilterOperator)} className="jk-select py-1 text-xs">
+            <select aria-label="Filter operator" value={filterOp} onChange={(e) => setFilterOp(e.target.value as CsvFilterOperator)} className="fz-select py-1 text-xs">
               <option value="none">No filter</option>
               <option value="contains">Contains</option>
               <option value="equals">Equals</option>
@@ -379,15 +379,15 @@ export function CsvTransformTools({ tool, initialFile, onClearInitialFile }: Too
               <option value="regex">Regex</option>
             </select>
             {filterOp !== 'none' && filterOp !== 'is-empty' && filterOp !== 'not-empty' && (
-              <input type="text" aria-label="Filter value" value={filterVal} onChange={(e) => setFilterVal(e.target.value)} placeholder="Value..." className="jk-input py-1 px-2 text-xs w-36 font-mono-jk" />
+              <input type="text" aria-label="Filter value" value={filterVal} onChange={(e) => setFilterVal(e.target.value)} placeholder="Value..." className="fz-input py-1 px-2 text-xs w-36 font-mono-fz" />
             )}
             <label className="inline-flex items-center gap-1.5 ms-2">
               <span>Sort:</span>
-              <select aria-label="Sort column" value={sortCol} onChange={(e) => setSortCol(e.target.value)} className="jk-select py-1 text-xs">
+              <select aria-label="Sort column" value={sortCol} onChange={(e) => setSortCol(e.target.value)} className="fz-select py-1 text-xs">
                 {headers.map((h) => <option key={h} value={h}>{h}</option>)}
               </select>
             </label>
-            <select aria-label="Sort direction" value={sortDir} onChange={(e) => setSortDir(e.target.value as 'none' | 'asc' | 'desc')} className="jk-select py-1 text-xs">
+            <select aria-label="Sort direction" value={sortDir} onChange={(e) => setSortDir(e.target.value as 'none' | 'asc' | 'desc')} className="fz-select py-1 text-xs">
               <option value="asc">Ascending</option>
               <option value="desc">Descending</option>
               <option value="none">Original order</option>
@@ -399,11 +399,11 @@ export function CsvTransformTools({ tool, initialFile, onClearInitialFile }: Too
           <div className="flex flex-wrap items-center gap-3 text-xs font-bold">
             <label className="inline-flex items-center gap-1.5">
               <span>Separator:</span>
-              <input type="text" aria-label="Merge separator" value={mergeSep} onChange={(e) => setMergeSep(e.target.value)} className="jk-input py-1 px-2 text-xs w-20 font-mono-jk" />
+              <input type="text" aria-label="Merge separator" value={mergeSep} onChange={(e) => setMergeSep(e.target.value)} className="fz-input py-1 px-2 text-xs w-20 font-mono-fz" />
             </label>
             <label className="inline-flex items-center gap-1.5">
               <span>New Column:</span>
-              <input type="text" aria-label="Merged column name" value={mergeName} onChange={(e) => setMergeName(e.target.value)} className="jk-input py-1 px-2 text-xs w-36 font-mono-jk" />
+              <input type="text" aria-label="Merged column name" value={mergeName} onChange={(e) => setMergeName(e.target.value)} className="fz-input py-1 px-2 text-xs w-36 font-mono-fz" />
             </label>
             <label className="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked={dropOriginals} onChange={(e) => setDropOriginals(e.target.checked)} /><span>Drop source columns</span></label>
           </div>
@@ -413,17 +413,17 @@ export function CsvTransformTools({ tool, initialFile, onClearInitialFile }: Too
           <div className="flex flex-wrap items-center gap-2.5 text-xs font-bold">
             <label className="inline-flex items-center gap-1.5">
               <span>Column:</span>
-              <select aria-label="Column to split" value={splitCol} onChange={(e) => setSplitCol(e.target.value)} className="jk-select py-1 text-xs">
+              <select aria-label="Column to split" value={splitCol} onChange={(e) => setSplitCol(e.target.value)} className="fz-select py-1 text-xs">
                 {headers.map((h) => <option key={h} value={h}>{h}</option>)}
               </select>
             </label>
             <label className="inline-flex items-center gap-1.5">
               <span>Split by:</span>
-              <input type="text" aria-label="Split delimiter" value={splitBy} onChange={(e) => setSplitBy(e.target.value)} className="jk-input py-1 px-2 text-xs w-20 font-mono-jk" />
+              <input type="text" aria-label="Split delimiter" value={splitBy} onChange={(e) => setSplitBy(e.target.value)} className="fz-input py-1 px-2 text-xs w-20 font-mono-fz" />
             </label>
             <label className="inline-flex items-center gap-1.5">
               <span>New names:</span>
-              <input type="text" aria-label="New column names" value={splitNames} onChange={(e) => setSplitNames(e.target.value)} className="jk-input py-1 px-2 text-xs w-40 font-mono-jk" />
+              <input type="text" aria-label="New column names" value={splitNames} onChange={(e) => setSplitNames(e.target.value)} className="fz-input py-1 px-2 text-xs w-40 font-mono-fz" />
             </label>
             <label className="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked={splitUseRegex} onChange={(e) => setSplitUseRegex(e.target.checked)} /><span>Regex</span></label>
             <label className="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked={splitDropOrig} onChange={(e) => setSplitDropOrig(e.target.checked)} /><span>Drop original</span></label>
@@ -432,7 +432,7 @@ export function CsvTransformTools({ tool, initialFile, onClearInitialFile }: Too
 
         {(tool.slug === 'csv-duplicates' || tool.slug === 'csv-missing' || tool.slug === 'csv-merge-columns') && headers.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            <span className="text-[11px] font-mono-jk font-bold text-[var(--ink-muted)] me-1">Columns:</span>
+            <span className="text-[11px] font-mono-fz font-bold text-[var(--ink-muted)] me-1">Columns:</span>
             {headers.map((h) => {
               const active = selectedCols.includes(h);
               return (
@@ -440,10 +440,10 @@ export function CsvTransformTools({ tool, initialFile, onClearInitialFile }: Too
                   key={h}
                   type="button"
                   onClick={() => toggleCol(h)}
-                  className={`px-2 py-0.5 text-[11px] font-mono-jk font-bold cursor-pointer ${
+                  className={`px-2 py-0.5 text-[11px] font-mono-fz font-bold cursor-pointer ${
                     active ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--bg-subtle)]'
                   }`}
-                  style={{ border: '1.5px solid var(--ink)', borderRadius: 'var(--radius-sm)' }}
+                  style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}
                 >
                   {h}
                 </button>
@@ -454,8 +454,8 @@ export function CsvTransformTools({ tool, initialFile, onClearInitialFile }: Too
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface flex flex-col overflow-hidden">
-          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase" style={{ borderBlockEnd: 'var(--border)' }}>
+        <div className="fz-surface flex flex-col overflow-hidden">
+          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-fz text-xs font-extrabold" style={{ borderBlockEnd: 'var(--border)' }}>
             <label htmlFor="m61-input">CSV Input</label>
           </div>
           <textarea
@@ -464,19 +464,19 @@ export function CsvTransformTools({ tool, initialFile, onClearInitialFile }: Too
             onChange={(e) => setInput(e.target.value)}
             spellCheck={false}
             placeholder="Paste CSV data or click Load Sample..."
-            className="flex-1 w-full min-h-[340px] p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] text-[var(--ink)] resize-none focus:outline-none"
+            className="flex-1 w-full min-h-[340px] p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] text-[var(--ink)] resize-none focus:outline-none"
           />
         </div>
 
-        <div className="jk-surface flex flex-col overflow-hidden">
+        <div className="fz-surface flex flex-col overflow-hidden">
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2" style={{ borderBlockEnd: 'var(--border)' }}>
-            <span className="font-mono-jk text-xs font-extrabold uppercase">Transformed CSV</span>
+            <span className="font-mono-fz text-xs font-extrabold">Transformed CSV</span>
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => void handleCopy()}
                 disabled={!result.output}
-                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-45"
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-45"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
@@ -486,7 +486,7 @@ export function CsvTransformTools({ tool, initialFile, onClearInitialFile }: Too
                 type="button"
                 onClick={handleDownload}
                 disabled={!result.output}
-                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-45"
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-45"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 <Download className="w-3.5 h-3.5" />
@@ -494,7 +494,7 @@ export function CsvTransformTools({ tool, initialFile, onClearInitialFile }: Too
               </button>
             </div>
           </div>
-          <pre data-testid="m61-output" className="flex-1 min-h-[340px] max-h-[520px] overflow-auto p-3 font-mono-jk text-xs leading-6 whitespace-pre bg-[var(--surface)]">
+          <pre data-testid="m61-output" className="flex-1 min-h-[340px] max-h-[520px] overflow-auto p-3 font-mono-fz text-xs leading-6 whitespace-pre bg-[var(--surface)]">
             {result.output || 'Transformed CSV appears here automatically...'}
           </pre>
         </div>

@@ -37,7 +37,7 @@ function createSampleSourceCanvas(): HTMLCanvasElement {
     ctx.font = '800 84px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('JELLYKIT SOCIAL RESIZER', 788, 430);
+    ctx.fillText('FIZZBOX SOCIAL RESIZER', 788, 430);
 
     ctx.font = '600 38px sans-serif';
     ctx.fillStyle = '#4a4740';
@@ -79,7 +79,7 @@ function PresetPreviewThumb({
   return (
     <canvas
       ref={ref}
-      className="max-w-full max-h-36 w-auto h-auto mx-auto block border border-[var(--ink)]"
+      className="max-w-full max-h-36 w-auto h-auto mx-auto block border border-[var(--line)]"
     />
   );
 }
@@ -238,11 +238,11 @@ export function SocialImageResizerWorkspace({
         }}
       />
 
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-2.5">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-2.5">
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <ImagePlus className="w-3.5 h-3.5" aria-hidden="true" />
@@ -253,7 +253,7 @@ export function SocialImageResizerWorkspace({
           <button
             type="button"
             onClick={() => setImageAsset(null)}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
@@ -267,7 +267,7 @@ export function SocialImageResizerWorkspace({
             aria-label="Resize fit mode"
             value={fitMode}
             onChange={(e) => setFitMode(e.target.value as ImageFitMode)}
-            className="jk-select py-1 text-xs"
+            className="fz-select py-1 text-xs"
           >
             <option value="cover">Cover (Crop to Fill)</option>
             <option value="contain">Contain (Letterbox)</option>
@@ -283,7 +283,7 @@ export function SocialImageResizerWorkspace({
               aria-label="Contain backdrop color"
               value={bgColor}
               onChange={(e) => setBgColor(e.target.value)}
-              className="w-8 h-7 border border-[var(--ink)] rounded cursor-pointer"
+              className="w-8 h-7 border border-[var(--line)] rounded cursor-pointer"
             />
           </label>
         )}
@@ -294,7 +294,7 @@ export function SocialImageResizerWorkspace({
             aria-label="Output format"
             value={format}
             onChange={(e) => setFormat(e.target.value as ExportImageFormat)}
-            className="jk-select py-1 text-xs"
+            className="fz-select py-1 text-xs"
           >
             <option value="png">PNG</option>
             <option value="jpeg">JPG</option>
@@ -321,7 +321,7 @@ export function SocialImageResizerWorkspace({
           <button
             type="button"
             onClick={() => setSelectedIds(SOCIAL_CANVAS_PRESETS.map((p) => p.id))}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <CheckSquare className="w-3.5 h-3.5" aria-hidden="true" />
@@ -330,7 +330,7 @@ export function SocialImageResizerWorkspace({
           <button
             type="button"
             onClick={() => setSelectedIds([])}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Square className="w-3.5 h-3.5" aria-hidden="true" />
@@ -341,7 +341,7 @@ export function SocialImageResizerWorkspace({
             data-testid="m72-resizer-zip-btn"
             disabled={activePresets.length === 0 || isExportingZip}
             onClick={() => void handleDownloadZip()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-50"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Archive className="w-3.5 h-3.5" aria-hidden="true" />
@@ -353,19 +353,19 @@ export function SocialImageResizerWorkspace({
       </div>
 
       {errorMsg && (
-        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] text-xs font-bold jk-surface">
+        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] text-xs font-bold fz-surface">
           {errorMsg}
         </div>
       )}
 
       {/* Preset Selection Pills */}
-      <div className="p-3 jk-surface flex flex-wrap gap-2">
+      <div className="p-3 fz-surface flex flex-wrap gap-2">
         {SOCIAL_CANVAS_PRESETS.map((preset) => {
           const checked = selectedIds.includes(preset.id);
           return (
             <label
               key={preset.id}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold cursor-pointer border border-[var(--ink)] rounded ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold cursor-pointer border border-[var(--line)] rounded ${
                 checked ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--bg-subtle)]'
               }`}
             >
@@ -375,7 +375,7 @@ export function SocialImageResizerWorkspace({
                 onChange={() => togglePreset(preset.id)}
               />
               <span>{preset.label}</span>
-              <span className="font-mono-jk text-[10px] opacity-80">
+              <span className="font-mono-fz text-[10px] opacity-80">
                 {preset.width}×{preset.height}
               </span>
             </label>
@@ -385,7 +385,7 @@ export function SocialImageResizerWorkspace({
 
       {/* Resized Preset Grid */}
       {activePresets.length === 0 ? (
-        <div className="p-8 jk-surface text-center text-sm font-bold text-[var(--ink-muted)]">
+        <div className="p-8 fz-surface text-center text-sm font-bold text-[var(--ink-muted)]">
           Select at least one social media preset above to preview and export.
         </div>
       ) : (
@@ -394,18 +394,18 @@ export function SocialImageResizerWorkspace({
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
         >
           {activePresets.map((preset) => (
-            <div key={preset.id} className="jk-surface p-3 flex flex-col gap-3">
+            <div key={preset.id} className="fz-surface p-3 flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <div className="text-xs font-extrabold">{preset.label}</div>
-                  <div className="font-mono-jk text-[11px] text-[var(--ink-muted)]">
+                  <div className="font-mono-fz text-[11px] text-[var(--ink-muted)]">
                     {preset.width}×{preset.height}px · {preset.aspectLabel}
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => void handleDownloadSingle(preset)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer shrink-0"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer shrink-0"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   <Download className="w-3.5 h-3.5" aria-hidden="true" />

@@ -23,7 +23,7 @@ export function MockDataWorkspace({ toolId }: { toolId: MockDataSlug }) {
     MOCK_PRESETS[0].fields.map((f) => ({ ...f }))
   );
   const [rowCount, setRowCount] = useState(25);
-  const [seed, setSeed] = useState('jellykit-42');
+  const [seed, setSeed] = useState('fizzbox-42');
   const [nonce, setNonce] = useState(0);
   const [outputFormat, setOutputFormat] = useState<'json' | 'csv' | 'sql'>(defaultFormat);
   const [jsonPretty, setJsonPretty] = useState(true);
@@ -110,14 +110,14 @@ export function MockDataWorkspace({ toolId }: { toolId: MockDataSlug }) {
 
   return (
     <div className="max-w-7xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-2.5">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-2.5">
         <div className="flex flex-wrap items-center gap-1.5">
           {MOCK_PRESETS.map((preset) => (
             <button
               key={preset.id}
               type="button"
               onClick={() => setFields(preset.fields.map((f) => ({ ...f })))}
-              className="px-2.5 py-1 text-xs font-bold bg-[var(--accent-lavender)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="px-2.5 py-1 text-xs font-bold bg-[var(--accent-lavender)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               {preset.label}
@@ -134,7 +134,7 @@ export function MockDataWorkspace({ toolId }: { toolId: MockDataSlug }) {
             max={5000}
             value={rowCount}
             onChange={(e) => setRowCount(Math.max(1, Math.min(5000, Number(e.target.value) || 1)))}
-            className="jk-input py-1 px-2 text-xs w-20 font-mono-jk"
+            className="fz-input py-1 px-2 text-xs w-20 font-mono-fz"
           />
         </label>
 
@@ -149,14 +149,14 @@ export function MockDataWorkspace({ toolId }: { toolId: MockDataSlug }) {
               setSeed(e.target.value);
               setNonce(0);
             }}
-            className="jk-input py-1 px-2 text-xs w-28 font-mono-jk"
+            className="fz-input py-1 px-2 text-xs w-28 font-mono-fz"
           />
         </label>
 
         <button
           type="button"
           onClick={() => setNonce((n) => n + 1)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -169,10 +169,10 @@ export function MockDataWorkspace({ toolId }: { toolId: MockDataSlug }) {
               key={fmt}
               type="button"
               onClick={() => setOutputFormat(fmt)}
-              className={`px-2.5 py-1 text-xs font-mono-jk font-extrabold uppercase cursor-pointer ${
+              className={`px-2.5 py-1 text-xs font-mono-fz font-extrabold cursor-pointer ${
                 outputFormat === fmt ? 'bg-[var(--ink)] text-[var(--surface)]' : 'bg-[var(--surface)]'
               }`}
-              style={{ border: '1.5px solid var(--ink)', borderRadius: 'var(--radius-sm)' }}
+              style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}
             >
               {fmt}
             </button>
@@ -181,13 +181,13 @@ export function MockDataWorkspace({ toolId }: { toolId: MockDataSlug }) {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-5 jk-surface flex flex-col overflow-hidden">
+        <div className="lg:col-span-5 fz-surface flex flex-col overflow-hidden">
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between" style={{ borderBlockEnd: 'var(--border)' }}>
-            <span className="font-mono-jk text-xs font-extrabold uppercase">Schema Columns ({fields.length})</span>
+            <span className="font-mono-fz text-xs font-extrabold">Schema Columns ({fields.length})</span>
             <button
               type="button"
               onClick={addField}
-              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
@@ -197,20 +197,20 @@ export function MockDataWorkspace({ toolId }: { toolId: MockDataSlug }) {
 
           <div className="p-3 space-y-2 max-h-[420px] overflow-auto">
             {fields.map((field) => (
-              <div key={field.id} className="p-2 rounded border border-[var(--ink)]/30 bg-[var(--bg-subtle)]/40 space-y-1.5">
+              <div key={field.id} className="p-2 rounded border border-[var(--line)]/30 bg-[var(--bg-subtle)]/40 space-y-1.5">
                 <div className="flex items-center gap-2">
                   <input
                     type="text"
                     aria-label="Field name"
                     value={field.name}
                     onChange={(e) => updateField(field.id, { name: e.target.value })}
-                    className="jk-input py-1 px-2 text-xs font-mono-jk flex-1"
+                    className="fz-input py-1 px-2 text-xs font-mono-fz flex-1"
                   />
                   <select
                     aria-label="Field type"
                     value={field.type}
                     onChange={(e) => updateField(field.id, { type: e.target.value as MockFieldType })}
-                    className="jk-select py-1 text-xs flex-1"
+                    className="fz-select py-1 text-xs flex-1"
                   >
                     {Object.entries(MOCK_FIELD_TYPE_LABELS).map(([val, label]) => (
                       <option key={val} value={val}>{label}</option>
@@ -220,7 +220,7 @@ export function MockDataWorkspace({ toolId }: { toolId: MockDataSlug }) {
                     type="button"
                     aria-label={`Remove ${field.name}`}
                     onClick={() => removeField(field.id)}
-                    className="p-1.5 bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+                    className="p-1.5 bg-[var(--surface)] fz-tactile-sm cursor-pointer"
                     style={{ borderRadius: 'var(--radius-sm)' }}
                   >
                     <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -234,7 +234,7 @@ export function MockDataWorkspace({ toolId }: { toolId: MockDataSlug }) {
                     value={field.options ?? ''}
                     placeholder="alpha, beta, gamma"
                     onChange={(e) => updateField(field.id, { options: e.target.value })}
-                    className="jk-input py-1 px-2 text-[11px] font-mono-jk"
+                    className="fz-input py-1 px-2 text-[11px] font-mono-fz"
                   />
                 )}
 
@@ -245,14 +245,14 @@ export function MockDataWorkspace({ toolId }: { toolId: MockDataSlug }) {
                       type="number"
                       value={field.min ?? 0}
                       onChange={(e) => updateField(field.id, { min: Number(e.target.value) })}
-                      className="jk-input py-0.5 px-1.5 text-[11px] w-20 font-mono-jk"
+                      className="fz-input py-0.5 px-1.5 text-[11px] w-20 font-mono-fz"
                     />
                     <span>Max:</span>
                     <input
                       type="number"
                       value={field.max ?? 1000}
                       onChange={(e) => updateField(field.id, { max: Number(e.target.value) })}
-                      className="jk-input py-0.5 px-1.5 text-[11px] w-20 font-mono-jk"
+                      className="fz-input py-0.5 px-1.5 text-[11px] w-20 font-mono-fz"
                     />
                   </div>
                 )}
@@ -274,7 +274,7 @@ export function MockDataWorkspace({ toolId }: { toolId: MockDataSlug }) {
                     placeholder="(array root)"
                     value={jsonWrapper}
                     onChange={(e) => setJsonWrapper(e.target.value)}
-                    className="jk-input py-0.5 px-2 text-xs w-28 font-mono-jk"
+                    className="fz-input py-0.5 px-2 text-xs w-28 font-mono-fz"
                   />
                 </label>
               </>
@@ -283,7 +283,7 @@ export function MockDataWorkspace({ toolId }: { toolId: MockDataSlug }) {
               <>
                 <label className="inline-flex items-center gap-1.5">
                   <span>Delimiter:</span>
-                  <select aria-label="CSV delimiter" value={csvDelimiter} onChange={(e) => setCsvDelimiter(e.target.value)} className="jk-select py-0.5 text-xs">
+                  <select aria-label="CSV delimiter" value={csvDelimiter} onChange={(e) => setCsvDelimiter(e.target.value)} className="fz-select py-0.5 text-xs">
                     <option value=",">Comma (,)</option>
                     <option value=";">Semicolon (;)</option>
                     <option value={'\t'}>Tab (\t)</option>
@@ -302,22 +302,22 @@ export function MockDataWorkspace({ toolId }: { toolId: MockDataSlug }) {
           </div>
         </div>
 
-        <div className="lg:col-span-7 jk-surface flex flex-col overflow-hidden">
+        <div className="lg:col-span-7 fz-surface flex flex-col overflow-hidden">
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex flex-wrap items-center justify-between gap-2" style={{ borderBlockEnd: 'var(--border)' }}>
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setViewMode('raw')}
-                className={`px-2 py-1 text-xs font-mono-jk font-bold cursor-pointer ${viewMode === 'raw' ? 'bg-[var(--ink)] text-[var(--surface)]' : 'bg-[var(--surface)]'}`}
-                style={{ border: '1.5px solid var(--ink)', borderRadius: 'var(--radius-sm)' }}
+                className={`px-2 py-1 text-xs font-mono-fz font-bold cursor-pointer ${viewMode === 'raw' ? 'bg-[var(--ink)] text-[var(--surface)]' : 'bg-[var(--surface)]'}`}
+                style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}
               >
                 Raw {outputFormat.toUpperCase()}
               </button>
               <button
                 type="button"
                 onClick={() => setViewMode('table')}
-                className={`px-2 py-1 text-xs font-mono-jk font-bold cursor-pointer ${viewMode === 'table' ? 'bg-[var(--ink)] text-[var(--surface)]' : 'bg-[var(--surface)]'}`}
-                style={{ border: '1.5px solid var(--ink)', borderRadius: 'var(--radius-sm)' }}
+                className={`px-2 py-1 text-xs font-mono-fz font-bold cursor-pointer ${viewMode === 'table' ? 'bg-[var(--ink)] text-[var(--surface)]' : 'bg-[var(--surface)]'}`}
+                style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}
               >
                 Table Preview
               </button>
@@ -327,7 +327,7 @@ export function MockDataWorkspace({ toolId }: { toolId: MockDataSlug }) {
               <button
                 type="button"
                 onClick={() => void handleCopy()}
-                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 {copied ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
@@ -336,7 +336,7 @@ export function MockDataWorkspace({ toolId }: { toolId: MockDataSlug }) {
               <button
                 type="button"
                 onClick={handleDownloadActive}
-                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -346,7 +346,7 @@ export function MockDataWorkspace({ toolId }: { toolId: MockDataSlug }) {
                 <button
                   type="button"
                   onClick={handleDownloadCsv}
-                  className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   <span>CSV</span>
@@ -356,7 +356,7 @@ export function MockDataWorkspace({ toolId }: { toolId: MockDataSlug }) {
                 <button
                   type="button"
                   onClick={handleDownloadJson}
-                  className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   <span>JSON</span>
@@ -368,17 +368,17 @@ export function MockDataWorkspace({ toolId }: { toolId: MockDataSlug }) {
           {viewMode === 'raw' ? (
             <pre
               data-testid="m45-mock-output"
-              className="p-3 m-0 flex-1 min-h-[380px] max-h-[500px] overflow-auto font-mono-jk text-xs leading-5 bg-[var(--surface)] whitespace-pre-wrap break-all"
+              className="p-3 m-0 flex-1 min-h-[380px] max-h-[500px] overflow-auto font-mono-fz text-xs leading-5 bg-[var(--surface)] whitespace-pre-wrap break-all"
             >
               {outputText}
             </pre>
           ) : (
             <div className="flex-1 min-h-[380px] max-h-[500px] overflow-auto bg-[var(--surface)]">
-              <table className="w-full text-start border-collapse font-mono-jk text-xs">
+              <table className="w-full text-start border-collapse font-mono-fz text-xs">
                 <thead className="bg-[var(--bg-subtle)] sticky top-0">
                   <tr>
                     {dataset.columns.map((col) => (
-                      <th key={col} className="p-2 text-start font-extrabold border-b-2 border-[var(--ink)]">
+                      <th key={col} className="p-2 text-start font-extrabold border-b-2 border-[var(--line)]">
                         {col}
                       </th>
                     ))}
@@ -386,7 +386,7 @@ export function MockDataWorkspace({ toolId }: { toolId: MockDataSlug }) {
                 </thead>
                 <tbody>
                   {dataset.rows.slice(0, 100).map((row, idx) => (
-                    <tr key={idx} className="border-b border-[var(--ink)]/15 hover:bg-[var(--bg-subtle)]/40">
+                    <tr key={idx} className="border-b border-[var(--line)]/15 hover:bg-[var(--bg-subtle)]/40">
                       {dataset.columns.map((col) => (
                         <td key={col} className="p-2 whitespace-nowrap">
                           {String(row[col] ?? '')}

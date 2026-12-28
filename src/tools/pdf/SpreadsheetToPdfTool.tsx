@@ -55,7 +55,7 @@ export default function SpreadsheetToPdfTool({ initialFile, onClearInitialFile }
   }
 
   return (
-    <div className="jk-surface max-w-3xl space-y-5 p-5">
+    <div className="fz-surface max-w-3xl space-y-5 p-5">
       <p>Convert .xlsx or .csv files into a PDF on this device. Choose the sheets and each page fits its columns to the paper width.</p>
       <label className="block">
         <span className="block font-bold">Spreadsheet</span>
@@ -81,16 +81,16 @@ export default function SpreadsheetToPdfTool({ initialFile, onClearInitialFile }
       )}
       <div className="flex flex-wrap items-end gap-4">
         <label>Paper size
-          <select className="jk-select block" value={paper} onChange={event => setPaper(event.target.value === 'letter' ? 'letter' : 'a4')}>
+          <select className="fz-select block" value={paper} onChange={event => setPaper(event.target.value === 'letter' ? 'letter' : 'a4')}>
             <option value="a4">A4</option><option value="letter">US Letter</option>
           </select>
         </label>
         <label>Orientation
-          <select className="jk-select block" value={landscape ? 'landscape' : 'portrait'} onChange={event => setLandscape(event.target.value === 'landscape')}>
+          <select className="fz-select block" value={landscape ? 'landscape' : 'portrait'} onChange={event => setLandscape(event.target.value === 'landscape')}>
             <option value="portrait">Portrait</option><option value="landscape">Landscape</option>
           </select>
         </label>
-        <button className="jk-tactile-sm rounded bg-[var(--accent-yellow)] px-4 py-2 font-bold text-black disabled:opacity-50" type="button"
+        <button className="fz-tactile-sm rounded bg-[var(--accent-yellow)] px-4 py-2 font-bold text-black disabled:opacity-50" type="button"
           disabled={busy || !selected.length} onClick={() => void convert()}>
           {busy ? 'Working…' : 'Download PDF'}
         </button>

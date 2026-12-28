@@ -18,23 +18,23 @@ export function M54QrUi({
   initialFile,
   onClearInitialFile
 }: ToolComponentProps & { mode: M54Mode }) {
-  const [qrText, setQrText] = useState('https://jellykitsite.github.io/');
+  const [qrText, setQrText] = useState('https://m4roon3d.github.io/fizzbox/');
   const [qrLevel, setQrLevel] = useState<QrErrorLevel>('M');
   const [qrMargin, setQrMargin] = useState(2);
   const [qrDark, setQrDark] = useState('#111111');
   const [qrLight, setQrLight] = useState('#ffffff');
 
-  const [wifiSsid, setWifiSsid] = useState('JellykitGuest');
+  const [wifiSsid, setWifiSsid] = useState('fizzboxGuest');
   const [wifiPass, setWifiPass] = useState('local-privacy-2026');
   const [wifiEnc, setWifiEnc] = useState<'WPA' | 'WEP' | 'nopass'>('WPA');
   const [wifiHidden, setWifiHidden] = useState(false);
 
-  const [vcFirst, setVcFirst] = useState('Vishal');
+  const [vcFirst, setVcFirst] = useState('Alex');
   const [vcLast, setVcLast] = useState('Arora');
-  const [vcOrg, setVcOrg] = useState('Jellykit Site');
+  const [vcOrg, setVcOrg] = useState('fizzbox');
   const [vcPhone, setVcPhone] = useState('+1-555-0199');
-  const [vcEmail, setVcEmail] = useState('wickedcroc@gmail.com');
-  const [vcUrl, setVcUrl] = useState('https://jellykitsite.github.io/');
+  const [vcEmail, setVcEmail] = useState('alex@example.com');
+  const [vcUrl, setVcUrl] = useState('https://m4roon3d.github.io/fizzbox/');
 
   const [qrOutput, setQrOutput] = useState<QrRenderResult | null>(null);
   const [qrError, setQrError] = useState<string | null>(null);
@@ -227,10 +227,10 @@ export function M54QrUi({
   if (mode === 'qr-scan') {
     return (
       <div className="max-w-4xl mx-auto space-y-4">
-        <div className="p-4 sm:p-5 jk-surface flex flex-wrap items-center gap-3">
+        <div className="p-4 sm:p-5 fz-surface flex flex-wrap items-center gap-3">
           <label
             htmlFor="m54-qr-upload"
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Upload className="w-4 h-4" aria-hidden="true" />
@@ -250,7 +250,7 @@ export function M54QrUi({
           <button
             type="button"
             onClick={() => (cameraActive ? stopCamera() : void startCamera())}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             {cameraActive ? <CameraOff className="w-4 h-4" /> : <Camera className="w-4 h-4" />}
@@ -259,21 +259,21 @@ export function M54QrUi({
         </div>
 
         {cameraActive && (
-          <div className="p-4 jk-surface">
+          <div className="p-4 fz-surface">
             <video ref={videoRef} className="w-full max-h-72 object-contain bg-black rounded" muted playsInline />
           </div>
         )}
 
-        <div data-testid="m54-primary-output" className="p-5 jk-surface bg-[var(--accent-yellow)] text-[#111111]">
-          <div className="font-mono-jk text-xs font-extrabold uppercase">Decoded QR Payload</div>
-          <div className="font-mono-jk text-base font-extrabold break-all mt-1">
+        <div data-testid="m54-primary-output" className="p-5 fz-surface bg-[var(--accent-yellow)] text-[#111111]">
+          <div className="font-mono-fz text-xs font-extrabold">Decoded QR Payload</div>
+          <div className="font-mono-fz text-base font-extrabold break-all mt-1">
             {scanResult || 'No QR code scanned yet — upload a PNG/JPG/SVG QR image or start your camera.'}
           </div>
-          {scanMeta && <div className="font-mono-jk text-xs font-bold mt-2">{scanMeta}</div>}
+          {scanMeta && <div className="font-mono-fz text-xs font-bold mt-2">{scanMeta}</div>}
         </div>
 
         {scanError && (
-          <div role="alert" className="p-3 bg-[var(--accent-coral)] text-[#111111] jk-surface flex items-center gap-2 text-xs font-bold">
+          <div role="alert" className="p-3 bg-[var(--accent-coral)] text-[#111111] fz-surface flex items-center gap-2 text-xs font-bold">
             <AlertTriangle className="w-4 h-4 shrink-0" />
             <span>{scanError}</span>
           </div>
@@ -284,10 +284,10 @@ export function M54QrUi({
 
   return (
     <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-4">
-      <div className="p-4 sm:p-5 jk-surface space-y-4">
+      <div className="p-4 sm:p-5 fz-surface space-y-4">
         {mode === 'qr' && (
           <div className="space-y-1.5">
-            <label htmlFor="m54-qr-text" className="block font-mono-jk text-xs font-extrabold uppercase">
+            <label htmlFor="m54-qr-text" className="block font-mono-fz text-xs font-extrabold">
               URL or Text Content
             </label>
             <textarea
@@ -295,7 +295,7 @@ export function M54QrUi({
               rows={4}
               value={qrText}
               onChange={(e) => setQrText(e.target.value)}
-              className="jk-input font-mono-jk text-sm"
+              className="fz-input font-mono-fz text-sm"
             />
           </div>
         )}
@@ -303,7 +303,7 @@ export function M54QrUi({
         {mode === 'wifi-qr' && (
           <div className="space-y-3">
             <div className="space-y-1">
-              <label htmlFor="m54-wifi-ssid" className="block font-mono-jk text-xs font-extrabold uppercase">
+              <label htmlFor="m54-wifi-ssid" className="block font-mono-fz text-xs font-extrabold">
                 Network Name (SSID)
               </label>
               <input
@@ -311,19 +311,19 @@ export function M54QrUi({
                 type="text"
                 value={wifiSsid}
                 onChange={(e) => setWifiSsid(e.target.value)}
-                className="jk-input font-mono-jk font-bold"
+                className="fz-input font-mono-fz font-bold"
               />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label htmlFor="m54-wifi-enc" className="block font-mono-jk text-xs font-extrabold uppercase">
+                <label htmlFor="m54-wifi-enc" className="block font-mono-fz text-xs font-extrabold">
                   Security
                 </label>
                 <select
                   id="m54-wifi-enc"
                   value={wifiEnc}
                   onChange={(e) => setWifiEnc(e.target.value as 'WPA' | 'WEP' | 'nopass')}
-                  className="jk-select w-full"
+                  className="fz-select w-full"
                 >
                   <option value="WPA">WPA / WPA2 / WPA3</option>
                   <option value="WEP">WEP</option>
@@ -331,7 +331,7 @@ export function M54QrUi({
                 </select>
               </div>
               <div className="space-y-1">
-                <label htmlFor="m54-wifi-pass" className="block font-mono-jk text-xs font-extrabold uppercase">
+                <label htmlFor="m54-wifi-pass" className="block font-mono-fz text-xs font-extrabold">
                   Password
                 </label>
                 <input
@@ -340,7 +340,7 @@ export function M54QrUi({
                   disabled={wifiEnc === 'nopass'}
                   value={wifiPass}
                   onChange={(e) => setWifiPass(e.target.value)}
-                  className="jk-input font-mono-jk font-bold disabled:opacity-45"
+                  className="fz-input font-mono-fz font-bold disabled:opacity-45"
                 />
               </div>
             </div>
@@ -362,7 +362,7 @@ export function M54QrUi({
               { id: 'm54-vc-url', label: 'Website', val: vcUrl, set: setVcUrl }
             ].map((f) => (
               <div key={f.id} className="space-y-1">
-                <label htmlFor={f.id} className="block font-mono-jk text-[11px] font-extrabold uppercase">
+                <label htmlFor={f.id} className="block font-mono-fz text-[11px] font-extrabold">
                   {f.label}
                 </label>
                 <input
@@ -370,23 +370,23 @@ export function M54QrUi({
                   type="text"
                   value={f.val}
                   onChange={(e) => f.set(e.target.value)}
-                  className="jk-input font-mono-jk text-sm"
+                  className="fz-input font-mono-fz text-sm"
                 />
               </div>
             ))}
           </div>
         )}
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[var(--ink)]">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[var(--line)]">
           <div className="space-y-1">
-            <label htmlFor="m54-qr-ecc" className="block font-mono-jk text-[10px] font-bold uppercase">
+            <label htmlFor="m54-qr-ecc" className="block font-mono-fz text-[10px] font-bold">
               Error Correction
             </label>
             <select
               id="m54-qr-ecc"
               value={qrLevel}
               onChange={(e) => setQrLevel(e.target.value as QrErrorLevel)}
-              className="jk-select w-full text-xs"
+              className="fz-select w-full text-xs"
             >
               <option value="L">L (7%)</option>
               <option value="M">M (15%)</option>
@@ -395,7 +395,7 @@ export function M54QrUi({
             </select>
           </div>
           <div className="space-y-1">
-            <label htmlFor="m54-qr-margin" className="block font-mono-jk text-[10px] font-bold uppercase">
+            <label htmlFor="m54-qr-margin" className="block font-mono-fz text-[10px] font-bold">
               Quiet Margin
             </label>
             <input
@@ -405,11 +405,11 @@ export function M54QrUi({
               max="10"
               value={qrMargin}
               onChange={(e) => setQrMargin(Math.max(0, Math.min(10, Number(e.target.value || 0))))}
-              className="jk-input text-xs font-mono-jk"
+              className="fz-input text-xs font-mono-fz"
             />
           </div>
           <div className="space-y-1">
-            <label htmlFor="m54-qr-dark" className="block font-mono-jk text-[10px] font-bold uppercase">
+            <label htmlFor="m54-qr-dark" className="block font-mono-fz text-[10px] font-bold">
               Foreground
             </label>
             <input
@@ -417,11 +417,11 @@ export function M54QrUi({
               type="color"
               value={qrDark}
               onChange={(e) => setQrDark(e.target.value)}
-              className="w-full h-9 border-2 border-[var(--ink)] rounded cursor-pointer"
+              className="w-full h-9 border border-[var(--line)] rounded cursor-pointer"
             />
           </div>
           <div className="space-y-1">
-            <label htmlFor="m54-qr-light" className="block font-mono-jk text-[10px] font-bold uppercase">
+            <label htmlFor="m54-qr-light" className="block font-mono-fz text-[10px] font-bold">
               Background
             </label>
             <input
@@ -429,19 +429,19 @@ export function M54QrUi({
               type="color"
               value={qrLight}
               onChange={(e) => setQrLight(e.target.value)}
-              className="w-full h-9 border-2 border-[var(--ink)] rounded cursor-pointer"
+              className="w-full h-9 border border-[var(--line)] rounded cursor-pointer"
             />
           </div>
         </div>
       </div>
 
-      <div data-testid="m54-primary-output" className="p-5 jk-surface flex flex-col items-center justify-center gap-4">
+      <div data-testid="m54-primary-output" className="p-5 fz-surface flex flex-col items-center justify-center gap-4">
         {qrOutput ? (
           <>
             <img
               src={qrOutput.pngDataUrl}
               alt="Generated QR Code"
-              className="w-56 h-56 border-2 border-[var(--ink)] bg-white p-2"
+              className="w-56 h-56 border border-[var(--line)] bg-white p-2"
             />
             <div className="flex flex-wrap gap-2">
               <button
@@ -453,7 +453,7 @@ export function M54QrUi({
                     mime: 'image/svg+xml;charset=utf-8'
                   })
                 }
-                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -469,7 +469,7 @@ export function M54QrUi({
                     isDataUrl: true
                   })
                 }
-                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -478,7 +478,7 @@ export function M54QrUi({
             </div>
           </>
         ) : (
-          <div className="text-xs font-mono-jk text-[var(--ink-muted)] flex items-center gap-2">
+          <div className="text-xs font-mono-fz text-[var(--ink-muted)] flex items-center gap-2">
             <QrCode className="w-4 h-4" />
             <span>{qrError ?? 'Generating QR...'}</span>
           </div>

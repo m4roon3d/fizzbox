@@ -142,13 +142,13 @@ export function SvgSuite({
 
   return (
     <div className="space-y-4">
-      <div className="jk-surface p-4 flex flex-wrap items-center justify-between gap-2">
+      <div className="fz-surface p-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <input ref={fileRef} type="file" accept=".svg,image/svg+xml" onChange={handleUpload} className="hidden" />
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
-            className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             Open SVG File
@@ -156,7 +156,7 @@ export function SvgSuite({
           <button
             type="button"
             onClick={() => setSvgInput(SAMPLE_SVG)}
-            className="px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+            className="px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             Load Sample
@@ -164,20 +164,20 @@ export function SvgSuite({
           <button
             type="button"
             onClick={() => setSvgInput('')}
-            className="px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+            className="px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             Clear
           </button>
         </div>
-        <span className="font-mono-jk text-[11px] font-bold text-[var(--ink-muted)]">
+        <span className="font-mono-fz text-[11px] font-bold text-[var(--ink-muted)]">
           Sanitized locally with DOMPurify SVG profile
         </span>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface p-4 space-y-2">
-          <label htmlFor="m71-svg-input" className="block text-xs font-extrabold uppercase tracking-wider text-[var(--ink-muted)]">
+        <div className="fz-surface p-4 space-y-2">
+          <label htmlFor="m71-svg-input" className="block text-xs font-extrabold tracking-wider text-[var(--ink-muted)]">
             SVG Markup Input
           </label>
           <textarea
@@ -186,14 +186,14 @@ export function SvgSuite({
             value={svgInput}
             onChange={(e) => setSvgInput(e.target.value)}
             placeholder="Paste <svg> markup here..."
-            className="jk-input font-mono-jk text-xs"
+            className="fz-input font-mono-fz text-xs"
           />
         </div>
 
-        <div className="jk-surface p-4 space-y-3">
+        <div className="fz-surface p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-[var(--ink-muted)]">Sanitized Preview</span>
-            <span className="font-mono-jk text-xs text-[var(--ink-muted)]">
+            <span className="text-xs font-extrabold tracking-wider text-[var(--ink-muted)]">Sanitized Preview</span>
+            <span className="font-mono-fz text-xs text-[var(--ink-muted)]">
               {dims.width} × {dims.height}
             </span>
           </div>
@@ -219,14 +219,14 @@ export function SvgSuite({
       </div>
 
       {inspection.securityWarnings.length > 0 && (
-        <div className="jk-surface p-3 bg-[var(--accent-yellow)] text-[#111111] text-xs font-bold">
+        <div className="fz-surface p-3 bg-[var(--accent-yellow)] text-[#111111] text-xs font-bold">
           Security notice: {inspection.securityWarnings.join(' ')}
         </div>
       )}
 
       {(currentTool === 'svg-inspector' || currentTool === 'svg-tools') && (
-        <div className="jk-surface p-4 space-y-3" data-testid="svg-inspector-report">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono-jk text-xs">
+        <div className="fz-surface p-4 space-y-3" data-testid="svg-inspector-report">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono-fz text-xs">
             <div className="p-2.5 bg-[var(--bg-subtle)]" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
               <div className="text-[var(--ink-muted)]">ViewBox</div>
               <div className="font-extrabold">{inspection.viewBox || 'none'}</div>
@@ -245,11 +245,11 @@ export function SvgSuite({
             </div>
           </div>
           {inspection.colors.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2 text-xs font-mono-jk">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-mono-fz">
               <span className="font-bold text-[var(--ink-muted)]">Palette:</span>
               {inspection.colors.map((c) => (
                 <span key={c} className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-[var(--bg-subtle)]" style={{ border: 'var(--border)', borderRadius: '4px' }}>
-                  <span className="w-3 h-3 inline-block border border-[#111111]" style={{ backgroundColor: c }} />
+                  <span className="w-3 h-3 inline-block border border-[var(--line)]" style={{ backgroundColor: c }} />
                   {c}
                 </span>
               ))}
@@ -259,7 +259,7 @@ export function SvgSuite({
       )}
 
       {(currentTool === 'svg-optimizer' || currentTool === 'svg-tools') && (
-        <div className="jk-surface p-4 space-y-3">
+        <div className="fz-surface p-4 space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-center">
             <SliderField label="Decimal Precision" value={precision} min={0} max={5} onChange={setPrecision} />
             <label className="text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
@@ -279,14 +279,14 @@ export function SvgSuite({
               Responsive (drop w/h)
             </label>
           </div>
-          <div className="font-mono-jk text-xs font-bold">
+          <div className="font-mono-fz text-xs font-bold">
             Original: {optimized.originalBytes} B → Optimized: {optimized.optimizedBytes} B ({optimized.savingsPercent}% saved)
           </div>
         </div>
       )}
 
       {(currentTool === 'svg-to-png' || currentTool === 'svg-tools') && (
-        <div className="jk-surface p-4 space-y-3">
+        <div className="fz-surface p-4 space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
             <SliderField label="PNG Scale Multiplier" value={pngScale} min={1} max={4} step={0.5} unit="x" onChange={setPngScale} />
             <label className="text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer pb-2">
@@ -297,7 +297,7 @@ export function SvgSuite({
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <ActionButton label={`Rasterize & Download PNG (${Math.round(dims.width * pngScale)}×${Math.round(dims.height * pngScale)})`} accent="var(--accent-mint)" onClick={() => void handleExportPng()} />
-            {pngStatus && <span className="font-mono-jk text-xs font-bold" data-testid="svg-png-status">{pngStatus}</span>}
+            {pngStatus && <span className="font-mono-fz text-xs font-bold" data-testid="svg-png-status">{pngStatus}</span>}
           </div>
         </div>
       )}
@@ -315,7 +315,7 @@ export function SvgSuite({
                   key={id}
                   type="button"
                   onClick={() => setStudioTab(id as typeof studioTab)}
-                  className="px-3 py-1 text-xs font-extrabold jk-tactile-sm cursor-pointer"
+                  className="px-3 py-1 text-xs font-extrabold fz-tactile-sm cursor-pointer"
                   style={{
                     backgroundColor: studioTab === id ? 'var(--accent-yellow)' : 'var(--surface)',
                     color: studioTab === id ? '#111111' : 'var(--ink)',

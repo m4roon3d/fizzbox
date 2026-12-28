@@ -136,14 +136,14 @@ export function GifFramesTool({
       />
 
       {error && (
-        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border-2 border-[#111111]">
+        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border border-[var(--line)]">
           {error}
         </div>
       )}
 
       {dims && frames.length > 0 && (
-        <div className="p-4 jk-surface flex flex-wrap items-center justify-between gap-3">
-          <div className="font-mono-jk text-xs flex flex-wrap gap-4">
+        <div className="p-4 fz-surface flex flex-wrap items-center justify-between gap-3">
+          <div className="font-mono-fz text-xs flex flex-wrap gap-4">
             <span><strong>Dimensions:</strong> {dims.width}×{dims.height}</span>
             <span><strong>Frames:</strong> {frames.length}</span>
             <span><strong>Total Duration:</strong> {(dims.totalMs / 1000).toFixed(2)}s</span>
@@ -152,7 +152,7 @@ export function GifFramesTool({
           <button
             type="button"
             onClick={handleDownloadZip}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Package className="w-3.5 h-3.5" aria-hidden="true" />
@@ -163,22 +163,22 @@ export function GifFramesTool({
 
       <div data-testid="gif-frames-gallery" className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
         {frames.map((frame) => (
-          <div key={frame.index} className="p-3 jk-surface flex flex-col gap-2">
-            <div className="bg-[var(--bg-subtle)] rounded border border-[var(--ink)] p-1 flex items-center justify-center min-h-[96px]">
+          <div key={frame.index} className="p-3 fz-surface flex flex-col gap-2">
+            <div className="bg-[var(--bg-subtle)] rounded border border-[var(--line)] p-1 flex items-center justify-center min-h-[96px]">
               {frame.previewUrl ? (
                 <img src={frame.previewUrl} alt={frame.filename} className="max-h-32 object-contain" />
               ) : (
-                <span className="font-mono-jk text-xs">Frame #{frame.index + 1}</span>
+                <span className="font-mono-fz text-xs">Frame #{frame.index + 1}</span>
               )}
             </div>
-            <div className="font-mono-jk text-[11px] flex items-center justify-between">
+            <div className="font-mono-fz text-[11px] flex items-center justify-between">
               <span className="font-bold">#{frame.index + 1}</span>
               <span className="text-[var(--ink-muted)]">{frame.delayMs} ms</span>
             </div>
             <button
               type="button"
               onClick={() => triggerDownloadBytes(frame.pngBytes, frame.filename, 'image/png')}
-              className="w-full inline-flex items-center justify-center gap-1 px-2 py-1.5 text-[11px] font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-1 px-2 py-1.5 text-[11px] font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <Download className="w-3 h-3" aria-hidden="true" />
@@ -384,7 +384,7 @@ export function GifMakerMediaTool({
         }}
       />
 
-      <div className="p-4 jk-surface flex flex-wrap items-center gap-4">
+      <div className="p-4 fz-surface flex flex-wrap items-center gap-4">
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>FPS:</span>
           <input
@@ -393,7 +393,7 @@ export function GifMakerMediaTool({
             max={30}
             value={fps}
             onChange={(e) => setFps(Math.max(1, Math.min(30, Number(e.target.value) || 6)))}
-            className="jk-input py-1 px-2 text-xs w-16 font-mono-jk"
+            className="fz-input py-1 px-2 text-xs w-16 font-mono-fz"
           />
         </label>
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
@@ -404,12 +404,12 @@ export function GifMakerMediaTool({
             max={800}
             value={targetWidth}
             onChange={(e) => setTargetWidth(Math.max(48, Math.min(800, Number(e.target.value) || 320)))}
-            className="jk-input py-1 px-2 text-xs w-20 font-mono-jk"
+            className="fz-input py-1 px-2 text-xs w-20 font-mono-fz"
           />
         </label>
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>Loop:</span>
-          <select value={repeat} onChange={(e) => setRepeat(Number(e.target.value))} className="jk-select py-1 text-xs">
+          <select value={repeat} onChange={(e) => setRepeat(Number(e.target.value))} className="fz-select py-1 text-xs">
             <option value={0}>Forever</option>
             <option value={-1}>Once</option>
             <option value={3}>3x</option>
@@ -417,7 +417,7 @@ export function GifMakerMediaTool({
         </label>
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>Colors:</span>
-          <select value={maxColors} onChange={(e) => setMaxColors(Number(e.target.value))} className="jk-select py-1 text-xs">
+          <select value={maxColors} onChange={(e) => setMaxColors(Number(e.target.value))} className="fz-select py-1 text-xs">
             <option value={256}>256</option>
             <option value={128}>128</option>
             <option value={64}>64</option>
@@ -429,7 +429,7 @@ export function GifMakerMediaTool({
           <button
             type="button"
             onClick={() => triggerDownloadBytes(gifResult.bytes, 'animated.gif', 'image/gif')}
-            className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -439,34 +439,34 @@ export function GifMakerMediaTool({
       </div>
 
       {error && (
-        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border-2 border-[#111111]">
+        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border border-[var(--line)]">
           {error}
         </div>
       )}
 
       <div data-testid="gif-maker-media-result" className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface p-4 space-y-2">
-          <div className="font-mono-jk text-xs font-bold uppercase">Frame Timeline ({items.length})</div>
+        <div className="fz-surface p-4 space-y-2">
+          <div className="font-mono-fz text-xs font-bold">Frame Timeline ({items.length})</div>
           {items.length === 0 ? (
             <div className="p-6 text-center text-xs text-[var(--ink-muted)]">
               Add multiple images or click Load Sample Frames to compose an animated GIF.
             </div>
           ) : (
-            <div className="space-y-2 max-h-80 overflow-y-auto jk-scroll-area">
+            <div className="space-y-2 max-h-80 overflow-y-auto fz-scroll-area">
               {items.map((item, idx) => (
-                <div key={item.id} className="flex items-center gap-2 p-2 bg-[var(--bg-subtle)] rounded border border-[var(--ink)]">
-                  <img src={item.previewUrl} alt={item.name} className="w-12 h-10 object-contain rounded border border-[var(--ink)] bg-white" />
-                  <div className="min-w-0 flex-1 font-mono-jk text-xs">
+                <div key={item.id} className="flex items-center gap-2 p-2 bg-[var(--bg-subtle)] rounded border border-[var(--line)]">
+                  <img src={item.previewUrl} alt={item.name} className="w-12 h-10 object-contain rounded border border-[var(--line)] bg-white" />
+                  <div className="min-w-0 flex-1 font-mono-fz text-xs">
                     <div className="font-bold truncate">#{idx + 1} · {item.name}</div>
                     <div className="text-[11px] text-[var(--ink-muted)]">{item.width}×{item.height}</div>
                   </div>
-                  <button type="button" onClick={() => moveItem(idx, -1)} aria-label="Move up" className="p-1 jk-tactile-sm bg-[var(--surface)] rounded cursor-pointer">
+                  <button type="button" onClick={() => moveItem(idx, -1)} aria-label="Move up" className="p-1 fz-tactile-sm bg-[var(--surface)] rounded cursor-pointer">
                     <ArrowUp className="w-3.5 h-3.5" />
                   </button>
-                  <button type="button" onClick={() => moveItem(idx, 1)} aria-label="Move down" className="p-1 jk-tactile-sm bg-[var(--surface)] rounded cursor-pointer">
+                  <button type="button" onClick={() => moveItem(idx, 1)} aria-label="Move down" className="p-1 fz-tactile-sm bg-[var(--surface)] rounded cursor-pointer">
                     <ArrowDown className="w-3.5 h-3.5" />
                   </button>
-                  <button type="button" onClick={() => setItems((p) => p.filter((x) => x.id !== item.id))} aria-label="Remove frame" className="p-1 jk-tactile-sm bg-[var(--accent-coral)] text-[#111111] rounded cursor-pointer">
+                  <button type="button" onClick={() => setItems((p) => p.filter((x) => x.id !== item.id))} aria-label="Remove frame" className="p-1 fz-tactile-sm bg-[var(--accent-coral)] text-[#111111] rounded cursor-pointer">
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -475,16 +475,16 @@ export function GifMakerMediaTool({
           )}
         </div>
 
-        <div className="jk-surface p-4 flex flex-col items-center justify-center min-h-[260px] gap-3">
+        <div className="fz-surface p-4 flex flex-col items-center justify-center min-h-[260px] gap-3">
           {gifResult ? (
             <>
-              <img src={gifResult.previewUrl} alt="Animated GIF preview" className="max-h-64 rounded border-2 border-[var(--ink)]" />
-              <div className="font-mono-jk text-xs text-[var(--ink-muted)]">
+              <img src={gifResult.previewUrl} alt="Animated GIF preview" className="max-h-64 rounded border border-[var(--line)]" />
+              <div className="font-mono-fz text-xs text-[var(--ink-muted)]">
                 {gifResult.width}×{gifResult.height} · {items.length} frames · {formatBytes(gifResult.bytes.length)}
               </div>
             </>
           ) : (
-            <div className="font-mono-jk text-xs text-[var(--ink-muted)]">GIF preview appears here</div>
+            <div className="font-mono-fz text-xs text-[var(--ink-muted)]">GIF preview appears here</div>
           )}
         </div>
       </div>
@@ -563,33 +563,33 @@ export function VideoToGifTool({
       />
 
       {(error || convError) && (
-        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border-2 border-[#111111]">
+        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border border-[var(--line)]">
           {error || convError}
         </div>
       )}
 
       {videoState && (
         <>
-          <div className="p-4 jk-surface flex flex-wrap items-center gap-4">
+          <div className="p-4 fz-surface flex flex-wrap items-center gap-4">
             <label className="inline-flex items-center gap-1.5 text-xs font-bold">
               <span>Start (s):</span>
-              <input type="number" min={0} step={0.1} value={startSec} onChange={(e) => setStartSec(Math.max(0, Number(e.target.value) || 0))} className="jk-input py-1 px-2 text-xs w-20 font-mono-jk" />
+              <input type="number" min={0} step={0.1} value={startSec} onChange={(e) => setStartSec(Math.max(0, Number(e.target.value) || 0))} className="fz-input py-1 px-2 text-xs w-20 font-mono-fz" />
             </label>
             <label className="inline-flex items-center gap-1.5 text-xs font-bold">
               <span>End (s):</span>
-              <input type="number" min={0.1} step={0.1} value={endSec} onChange={(e) => setEndSec(Math.max(0.1, Number(e.target.value) || 1))} className="jk-input py-1 px-2 text-xs w-20 font-mono-jk" />
+              <input type="number" min={0.1} step={0.1} value={endSec} onChange={(e) => setEndSec(Math.max(0.1, Number(e.target.value) || 1))} className="fz-input py-1 px-2 text-xs w-20 font-mono-fz" />
             </label>
             <label className="inline-flex items-center gap-1.5 text-xs font-bold">
               <span>FPS:</span>
-              <input type="number" min={2} max={20} value={fps} onChange={(e) => setFps(Math.max(2, Math.min(20, Number(e.target.value) || 8)))} className="jk-input py-1 px-2 text-xs w-16 font-mono-jk" />
+              <input type="number" min={2} max={20} value={fps} onChange={(e) => setFps(Math.max(2, Math.min(20, Number(e.target.value) || 8)))} className="fz-input py-1 px-2 text-xs w-16 font-mono-fz" />
             </label>
             <label className="inline-flex items-center gap-1.5 text-xs font-bold">
               <span>Width (px):</span>
-              <input type="number" min={64} max={800} value={targetWidth} onChange={(e) => setTargetWidth(Math.max(64, Math.min(800, Number(e.target.value) || 320)))} className="jk-input py-1 px-2 text-xs w-20 font-mono-jk" />
+              <input type="number" min={64} max={800} value={targetWidth} onChange={(e) => setTargetWidth(Math.max(64, Math.min(800, Number(e.target.value) || 320)))} className="fz-input py-1 px-2 text-xs w-20 font-mono-fz" />
             </label>
             <label className="inline-flex items-center gap-1.5 text-xs font-bold">
               <span>Colors:</span>
-              <select value={maxColors} onChange={(e) => setMaxColors(Number(e.target.value))} className="jk-select py-1 text-xs">
+              <select value={maxColors} onChange={(e) => setMaxColors(Number(e.target.value))} className="fz-select py-1 text-xs">
                 <option value={256}>256</option>
                 <option value={128}>128</option>
                 <option value={64}>64</option>
@@ -600,7 +600,7 @@ export function VideoToGifTool({
               type="button"
               disabled={busy || !videoState.playable}
               onClick={() => void handleConvert()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-50"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <Film className="w-3.5 h-3.5" aria-hidden="true" />
@@ -611,7 +611,7 @@ export function VideoToGifTool({
               <button
                 type="button"
                 onClick={() => triggerDownloadBytes(gifOut.bytes, replaceExt(videoState.file.name, 'gif'), 'image/gif')}
-                className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+                className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -621,20 +621,20 @@ export function VideoToGifTool({
           </div>
 
           <div data-testid="video-to-gif-result" className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="jk-surface p-4 space-y-2">
-              <div className="font-mono-jk text-xs font-bold uppercase">Source Video</div>
-              <video src={videoState.previewUrl} controls muted className="w-full max-h-64 rounded border border-[var(--ink)] bg-black" />
+            <div className="fz-surface p-4 space-y-2">
+              <div className="font-mono-fz text-xs font-bold">Source Video</div>
+              <video src={videoState.previewUrl} controls muted className="w-full max-h-64 rounded border border-[var(--line)] bg-black" />
             </div>
-            <div className="jk-surface p-4 flex flex-col items-center justify-center min-h-[220px] gap-2">
+            <div className="fz-surface p-4 flex flex-col items-center justify-center min-h-[220px] gap-2">
               {gifOut ? (
                 <>
-                  <img src={gifOut.previewUrl} alt="Converted GIF" className="max-h-60 rounded border-2 border-[var(--ink)]" />
-                  <div className="font-mono-jk text-xs">
+                  <img src={gifOut.previewUrl} alt="Converted GIF" className="max-h-60 rounded border border-[var(--line)]" />
+                  <div className="font-mono-fz text-xs">
                     {gifOut.width}×{gifOut.height} · {gifOut.frameCount} frames · {formatBytes(gifOut.bytes.length)}
                   </div>
                 </>
               ) : (
-                <div className="font-mono-jk text-xs text-[var(--ink-muted)]">
+                <div className="font-mono-fz text-xs text-[var(--ink-muted)]">
                   Click "Convert to GIF" to extract frames and encode an animated GIF.
                 </div>
               )}

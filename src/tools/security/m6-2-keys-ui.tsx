@@ -41,14 +41,14 @@ function KeyPairOutputGrid({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="jk-pill jk-pill-mint">{result.algorithmLabel}</span>
+        <span className="fz-pill fz-pill-mint">{result.algorithmLabel}</span>
         {result.fingerprintSha256 && (
-          <span data-testid="ssh-fingerprint" className="jk-pill bg-[var(--bg-subtle)]">
+          <span data-testid="ssh-fingerprint" className="fz-pill bg-[var(--bg-subtle)]">
             {result.fingerprintSha256}
           </span>
         )}
         {result.fingerprintMd5 && (
-          <span className="jk-pill bg-[var(--bg-subtle)]">MD5: {result.fingerprintMd5}</span>
+          <span className="fz-pill bg-[var(--bg-subtle)]">MD5: {result.fingerprintMd5}</span>
         )}
         <label className="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer ms-auto">
           <input
@@ -61,12 +61,12 @@ function KeyPairOutputGrid({
       </div>
 
       {showSsh && result.sshPublicKey && (
-        <div className="jk-surface overflow-hidden">
+        <div className="fz-surface overflow-hidden">
           <div
             className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2"
             style={{ borderBlockEnd: 'var(--border)' }}
           >
-            <span className="font-mono-jk text-xs font-extrabold uppercase">
+            <span className="font-mono-fz text-xs font-extrabold">
               OpenSSH Public Key (.pub / authorized_keys)
             </span>
             <div className="flex items-center gap-1.5">
@@ -84,18 +84,18 @@ function KeyPairOutputGrid({
             readOnly
             rows={3}
             value={result.sshPublicKey}
-            className="w-full p-3 font-mono-jk text-xs leading-5 bg-[var(--surface)] break-all focus:outline-none"
+            className="w-full p-3 font-mono-fz text-xs leading-5 bg-[var(--surface)] break-all focus:outline-none"
           />
         </div>
       )}
 
       {showSsh && result.sshPrivateKey && (
-        <div className="jk-surface overflow-hidden">
+        <div className="fz-surface overflow-hidden">
           <div
             className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2"
             style={{ borderBlockEnd: 'var(--border)' }}
           >
-            <span className="font-mono-jk text-xs font-extrabold uppercase">
+            <span className="font-mono-fz text-xs font-extrabold">
               OpenSSH Private Key (openssh-key-v1)
             </span>
             <div className="flex items-center gap-1.5">
@@ -113,18 +113,18 @@ function KeyPairOutputGrid({
             readOnly
             rows={8}
             value={result.sshPrivateKey}
-            className="w-full p-3 font-mono-jk text-xs leading-5 bg-[var(--surface)] focus:outline-none"
+            className="w-full p-3 font-mono-fz text-xs leading-5 bg-[var(--surface)] focus:outline-none"
           />
         </div>
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface overflow-hidden">
+        <div className="fz-surface overflow-hidden">
           <div
             className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2"
             style={{ borderBlockEnd: 'var(--border)' }}
           >
-            <span className="font-mono-jk text-xs font-extrabold uppercase">
+            <span className="font-mono-fz text-xs font-extrabold">
               Public Key (SPKI PEM)
             </span>
             <div className="flex items-center gap-1.5">
@@ -142,16 +142,16 @@ function KeyPairOutputGrid({
             readOnly
             rows={9}
             value={result.publicKeyPem}
-            className="w-full p-3 font-mono-jk text-xs leading-5 bg-[var(--surface)] focus:outline-none"
+            className="w-full p-3 font-mono-fz text-xs leading-5 bg-[var(--surface)] focus:outline-none"
           />
         </div>
 
-        <div className="jk-surface overflow-hidden">
+        <div className="fz-surface overflow-hidden">
           <div
             className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2"
             style={{ borderBlockEnd: 'var(--border)' }}
           >
-            <span className="font-mono-jk text-xs font-extrabold uppercase">
+            <span className="font-mono-fz text-xs font-extrabold">
               Private Key (PKCS#8 PEM)
             </span>
             <div className="flex items-center gap-1.5">
@@ -169,32 +169,32 @@ function KeyPairOutputGrid({
             readOnly
             rows={9}
             value={result.privateKeyPem}
-            className="w-full p-3 font-mono-jk text-xs leading-5 bg-[var(--surface)] focus:outline-none"
+            className="w-full p-3 font-mono-fz text-xs leading-5 bg-[var(--surface)] focus:outline-none"
           />
         </div>
       </div>
 
       {showJwk && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div className="jk-surface overflow-hidden">
+          <div className="fz-surface overflow-hidden">
             <div
               className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between"
               style={{ borderBlockEnd: 'var(--border)' }}
             >
-              <span className="font-mono-jk text-xs font-extrabold uppercase">Public JWK</span>
+              <span className="font-mono-fz text-xs font-extrabold">Public JWK</span>
               <CopyButton text={pubJwkJson} label="Copy" />
             </div>
-            <pre className="p-3 font-mono-jk text-xs overflow-auto max-h-64">{pubJwkJson}</pre>
+            <pre className="p-3 font-mono-fz text-xs overflow-auto max-h-64">{pubJwkJson}</pre>
           </div>
-          <div className="jk-surface overflow-hidden">
+          <div className="fz-surface overflow-hidden">
             <div
               className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between"
               style={{ borderBlockEnd: 'var(--border)' }}
             >
-              <span className="font-mono-jk text-xs font-extrabold uppercase">Private JWK</span>
+              <span className="font-mono-fz text-xs font-extrabold">Private JWK</span>
               <CopyButton text={privJwkJson} label="Copy" />
             </div>
-            <pre className="p-3 font-mono-jk text-xs overflow-auto max-h-64">{privJwkJson}</pre>
+            <pre className="p-3 font-mono-fz text-xs overflow-auto max-h-64">{privJwkJson}</pre>
           </div>
         </div>
       )}
@@ -230,14 +230,14 @@ export function KeyPairGeneratorView() {
 
   return (
     <div className="max-w-6xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-3">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-3">
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>Algorithm:</span>
           <select
             aria-label="Key pair algorithm"
             value={algorithm}
             onChange={(e) => setAlgorithm(e.target.value as AsymmetricAlgorithmChoice)}
-            className="jk-select py-1 text-xs"
+            className="fz-select py-1 text-xs"
           >
             <option value="ECDSA-P256">ECDSA (P-256)</option>
             <option value="ECDSA-P384">ECDSA (P-384)</option>
@@ -254,7 +254,7 @@ export function KeyPairGeneratorView() {
               aria-label="RSA modulus size"
               value={modulusBits}
               onChange={(e) => setModulusBits(Number(e.target.value) as RsaModulusBits)}
-              className="jk-select py-1 text-xs"
+              className="fz-select py-1 text-xs"
             >
               <option value={2048}>2048-bit</option>
               <option value={4096}>4096-bit</option>
@@ -303,14 +303,14 @@ export function RsaKeyGeneratorView() {
 
   return (
     <div className="max-w-6xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-3">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-3">
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>Scheme:</span>
           <select
             aria-label="RSA scheme"
             value={algorithm}
             onChange={(e) => setAlgorithm(e.target.value as RsaKeyAlgorithm)}
-            className="jk-select py-1 text-xs"
+            className="fz-select py-1 text-xs"
           >
             <option value="RSA-OAEP">RSA-OAEP (Encrypt/Decrypt)</option>
             <option value="RSA-PSS">RSA-PSS (Sign/Verify)</option>
@@ -323,7 +323,7 @@ export function RsaKeyGeneratorView() {
             aria-label="RSA key size"
             value={modulusBits}
             onChange={(e) => setModulusBits(Number(e.target.value) as RsaModulusBits)}
-            className="jk-select py-1 text-xs"
+            className="fz-select py-1 text-xs"
           >
             <option value={2048}>2048-bit (Fast)</option>
             <option value={4096}>4096-bit (High Security)</option>
@@ -335,7 +335,7 @@ export function RsaKeyGeneratorView() {
             aria-label="RSA hash algorithm"
             value={hash}
             onChange={(e) => setHash(e.target.value as RsaHashAlg)}
-            className="jk-select py-1 text-xs"
+            className="fz-select py-1 text-xs"
           >
             <option value="SHA-256">SHA-256</option>
             <option value="SHA-384">SHA-384</option>
@@ -361,7 +361,7 @@ export function RsaKeyGeneratorView() {
 export function SshKeyGeneratorView() {
   const { setStatusText } = useToolShell();
   const [keyType, setKeyType] = useState<SshKeyTypeChoice>('ed25519');
-  const [comment, setComment] = useState('user@jellykit.local');
+  const [comment, setComment] = useState('user@fizzbox.local');
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<GeneratedKeyPairResult | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -386,14 +386,14 @@ export function SshKeyGeneratorView() {
 
   return (
     <div className="max-w-6xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-3">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-3">
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>SSH Key Type:</span>
           <select
             aria-label="SSH key type"
             value={keyType}
             onChange={(e) => setKeyType(e.target.value as SshKeyTypeChoice)}
-            className="jk-select py-1 text-xs"
+            className="fz-select py-1 text-xs"
           >
             <option value="ed25519">ssh-ed25519 (Recommended)</option>
             <option value="rsa-2048">ssh-rsa (2048-bit)</option>
@@ -410,7 +410,7 @@ export function SshKeyGeneratorView() {
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder="user@host"
-            className="jk-input py-1 font-mono-jk text-xs"
+            className="fz-input py-1 font-mono-fz text-xs"
           />
         </label>
         <ActionBtn
@@ -423,7 +423,7 @@ export function SshKeyGeneratorView() {
         </ActionBtn>
       </div>
 
-      <div className="p-3 bg-[var(--bg-subtle)] font-mono-jk text-xs flex items-center gap-2" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
+      <div className="p-3 bg-[var(--bg-subtle)] font-mono-fz text-xs flex items-center gap-2" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
         <ShieldAlert className="w-4 h-4 shrink-0" aria-hidden="true" />
         <span>
           Keys are generated in-browser with Web Crypto API and never leave this tab. Save your private key securely (`chmod 600`).

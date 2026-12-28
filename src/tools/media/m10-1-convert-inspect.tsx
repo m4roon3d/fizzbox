@@ -36,7 +36,7 @@ const RADIUS_SM = { borderRadius: 'var(--radius-sm)' } as const;
 
 function ActionBtn({ onClick, disabled, tone = 'var(--accent-sky)', children }: { onClick: () => void; disabled?: boolean; tone?: string; children: ReactNode }) {
   return (
-    <button type="button" disabled={disabled} onClick={onClick} className="px-4 py-2 text-xs font-extrabold text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-50" style={{ ...RADIUS_SM, backgroundColor: tone }}>
+    <button type="button" disabled={disabled} onClick={onClick} className="px-4 py-2 text-xs font-extrabold text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-50" style={{ ...RADIUS_SM, backgroundColor: tone }}>
       {children}
     </button>
   );
@@ -96,23 +96,23 @@ export function AudioConverterTool({ initialFile, onClearInitialFile }: Props) {
     <div className="max-w-5xl mx-auto space-y-4">
       <AudioInputPanel state={loader} />
       {loader.buffer && (
-        <div className="jk-surface p-4 space-y-4">
+        <div className="fz-surface p-4 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
             <Field label="Output Format">
-              <select value={format} onChange={(e) => setFormat(e.target.value as 'wav' | 'webm')} className="jk-select w-full">
+              <select value={format} onChange={(e) => setFormat(e.target.value as 'wav' | 'webm')} className="fz-select w-full">
                 <option value="wav">WAV (Lossless PCM)</option>
                 <option value="webm">WebM / Opus (MediaRecorder)</option>
               </select>
             </Field>
             <Field label="WAV Bit Depth">
-              <select value={bitDepth} onChange={(e) => setBitDepth(Number(e.target.value) as 16 | 24 | 32)} className="jk-select w-full" disabled={format === 'webm'}>
+              <select value={bitDepth} onChange={(e) => setBitDepth(Number(e.target.value) as 16 | 24 | 32)} className="fz-select w-full" disabled={format === 'webm'}>
                 <option value={16}>16-bit Signed PCM</option>
                 <option value={24}>24-bit Signed PCM</option>
                 <option value={32}>32-bit IEEE Float</option>
               </select>
             </Field>
             <Field label="Sample Rate">
-              <select value={targetRate} onChange={(e) => setTargetRate(Number(e.target.value))} className="jk-select w-full">
+              <select value={targetRate} onChange={(e) => setTargetRate(Number(e.target.value))} className="fz-select w-full">
                 <option value={0}>Keep Original ({loader.buffer.sampleRate} Hz)</option>
                 <option value={16000}>16,000 Hz (Voice)</option>
                 <option value={22050}>22,050 Hz</option>
@@ -132,10 +132,10 @@ export function AudioConverterTool({ initialFile, onClearInitialFile }: Props) {
         </div>
       )}
       {webmResult && (
-        <div className="jk-surface p-4 space-y-3" data-testid="webm-output-result">
+        <div className="fz-surface p-4 space-y-3" data-testid="webm-output-result">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-extrabold uppercase tracking-wider">WebM/Opus Output</span>
-            <span className="jk-pill jk-pill-mint">{webmResult.mimeType}</span>
+            <span className="text-xs font-extrabold tracking-wider">WebM/Opus Output</span>
+            <span className="fz-pill fz-pill-mint">{webmResult.mimeType}</span>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <audio controls src={webmResult.url} className="flex-1 min-w-[220px]" />
@@ -164,16 +164,16 @@ export function AudioInspectorTool({ initialFile, onClearInitialFile }: Props) {
     <div className="max-w-5xl mx-auto space-y-4">
       <AudioInputPanel state={loader} />
       {info && loader.metrics && (
-        <div className="jk-surface p-4 space-y-4" data-testid="audio-inspector-panel">
+        <div className="fz-surface p-4 space-y-4" data-testid="audio-inspector-panel">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="jk-pill jk-pill-yellow">{info.format}</span>
-              <span className="jk-pill jk-pill-mint">{info.codec}</span>
-              <span className="text-xs font-mono-jk text-[var(--ink-muted)]">{info.container}</span>
+              <span className="fz-pill fz-pill-yellow">{info.format}</span>
+              <span className="fz-pill fz-pill-mint">{info.codec}</span>
+              <span className="text-xs font-mono-fz text-[var(--ink-muted)]">{info.container}</span>
             </div>
             <ActionBtn onClick={exportJson}>Download JSON Report</ActionBtn>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-mono-jk">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-mono-fz">
             {[
               ['Sample Rate', `${loader.metrics.sampleRate} Hz`],
               ['Channels', `${loader.metrics.channelCount}`],
@@ -189,14 +189,14 @@ export function AudioInspectorTool({ initialFile, onClearInitialFile }: Props) {
               ['Bitrate / Depth', info.bitrateKbps ? `${info.bitrateKbps} kbps` : info.bitDepth ? `${info.bitDepth}-bit` : '—']
             ].map(([label, val]) => (
               <div key={label} className="p-2.5 bg-[var(--bg-subtle)]" style={{ border: 'var(--border)', ...RADIUS_SM }}>
-                <div className="text-[10px] font-bold uppercase text-[var(--ink-muted)]">{label}</div>
+                <div className="text-[10px] font-bold text-[var(--ink-muted)]">{label}</div>
                 <div className="font-extrabold mt-0.5">{val}</div>
               </div>
             ))}
           </div>
           {info.details.length > 0 && (
-            <div className="text-xs font-mono-jk space-y-1 p-3 bg-[var(--bg-subtle)]" style={{ border: 'var(--border)', ...RADIUS_SM }}>
-              <div className="font-extrabold uppercase text-[10px] text-[var(--ink-muted)]">Container Details</div>
+            <div className="text-xs font-mono-fz space-y-1 p-3 bg-[var(--bg-subtle)]" style={{ border: 'var(--border)', ...RADIUS_SM }}>
+              <div className="font-extrabold text-[10px] text-[var(--ink-muted)]">Container Details</div>
               {info.details.map((d) => <div key={d}>• {d}</div>)}
             </div>
           )}
@@ -215,15 +215,15 @@ export function AudioPitchTool({ initialFile, onClearInitialFile }: Props) {
     <div className="max-w-5xl mx-auto space-y-4">
       <AudioInputPanel state={loader} />
       {loader.buffer && (
-        <div className="jk-surface p-4 space-y-4">
+        <div className="fz-surface p-4 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-xs font-bold">
-              Pitch Shift: <span className="font-mono-jk">{semitones > 0 ? `+${semitones}` : semitones} semitones</span>
+              Pitch Shift: <span className="font-mono-fz">{semitones > 0 ? `+${semitones}` : semitones} semitones</span>
               <span className="text-[var(--ink-muted)] ml-2">(×{Math.pow(2, semitones / 12).toFixed(3)} freq)</span>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {[-12, -5, -2, 2, 5, 12].map((p) => (
-                <button key={p} type="button" onClick={() => setSemitones(p)} className={`px-2 py-1 text-xs font-mono-jk font-bold jk-tactile-sm cursor-pointer ${semitones === p ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--bg-subtle)]'}`} style={RADIUS_SM}>
+                <button key={p} type="button" onClick={() => setSemitones(p)} className={`px-2 py-1 text-xs font-mono-fz font-bold fz-tactile-sm cursor-pointer ${semitones === p ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--bg-subtle)]'}`} style={RADIUS_SM}>
                   {p > 0 ? `+${p}` : p}
                 </button>
               ))}
@@ -248,15 +248,15 @@ export function AudioSpeedTool({ initialFile, onClearInitialFile }: Props) {
     <div className="max-w-5xl mx-auto space-y-4">
       <AudioInputPanel state={loader} />
       {loader.buffer && (
-        <div className="jk-surface p-4 space-y-4">
+        <div className="fz-surface p-4 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-xs font-bold">
-              Playback Speed: <span className="font-mono-jk">{speed.toFixed(2)}×</span>
+              Playback Speed: <span className="font-mono-fz">{speed.toFixed(2)}×</span>
               <span className="text-[var(--ink-muted)] ml-2">({formatDuration(dur)} → {formatDuration(dur / speed)})</span>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {[0.5, 0.75, 1.25, 1.5, 2.0].map((r) => (
-                <button key={r} type="button" onClick={() => setSpeed(r)} className={`px-2 py-1 text-xs font-mono-jk font-bold jk-tactile-sm cursor-pointer ${speed === r ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--bg-subtle)]'}`} style={RADIUS_SM}>
+                <button key={r} type="button" onClick={() => setSpeed(r)} className={`px-2 py-1 text-xs font-mono-fz font-bold fz-tactile-sm cursor-pointer ${speed === r ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--bg-subtle)]'}`} style={RADIUS_SM}>
                   {r}×
                 </button>
               ))}
@@ -283,16 +283,16 @@ export function AudioTempoTool({ initialFile, onClearInitialFile }: Props) {
     <div className="max-w-5xl mx-auto space-y-4">
       <AudioInputPanel state={loader} />
       {loader.buffer && (
-        <div className="jk-surface p-4 space-y-4">
+        <div className="fz-surface p-4 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
             <Field label={`Tempo Ratio: ${tempo.toFixed(2)}× (${formatDuration(dur / tempo)})`}>
               <input type="range" min={0.4} max={2.5} step={0.05} value={tempo} onChange={(e) => setTempo(Number(e.target.value))} className="w-full" />
             </Field>
             <Field label="Original BPM">
-              <input type="number" min={30} max={300} value={srcBpm} onChange={(e) => { const v = Math.max(30, Number(e.target.value) || 120); setSrcBpm(v); setTempo(Math.max(0.4, Math.min(2.5, Number((dstBpm / v).toFixed(2))))); }} className="jk-input font-mono-jk" />
+              <input type="number" min={30} max={300} value={srcBpm} onChange={(e) => { const v = Math.max(30, Number(e.target.value) || 120); setSrcBpm(v); setTempo(Math.max(0.4, Math.min(2.5, Number((dstBpm / v).toFixed(2))))); }} className="fz-input font-mono-fz" />
             </Field>
             <Field label="Target BPM">
-              <input type="number" min={30} max={300} value={dstBpm} onChange={(e) => { const v = Math.max(30, Number(e.target.value) || 120); setDstBpm(v); setTempo(Math.max(0.4, Math.min(2.5, Number((v / srcBpm).toFixed(2))))); }} className="jk-input font-mono-jk" />
+              <input type="number" min={30} max={300} value={dstBpm} onChange={(e) => { const v = Math.max(30, Number(e.target.value) || 120); setDstBpm(v); setTempo(Math.max(0.4, Math.min(2.5, Number((v / srcBpm).toFixed(2))))); }} className="fz-input font-mono-fz" />
             </Field>
           </div>
           <ActionBtn onClick={() => loader.buffer && setOutput(timeStretchWsola(loader.buffer, tempo))}>Stretch Tempo (Preserve Pitch)</ActionBtn>
@@ -335,17 +335,17 @@ export function AudioSpectrogramTool({ initialFile, onClearInitialFile }: Props)
     <div className="max-w-5xl mx-auto space-y-4">
       <AudioInputPanel state={loader} />
       {spec && (
-        <div className="jk-surface p-4 space-y-4" data-testid="spectrogram-panel">
+        <div className="fz-surface p-4 space-y-4" data-testid="spectrogram-panel">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <Field label="FFT Size">
-              <select value={fftSize} onChange={(e) => setFftSize(Number(e.target.value))} className="jk-select w-full">
+              <select value={fftSize} onChange={(e) => setFftSize(Number(e.target.value))} className="fz-select w-full">
                 <option value={512}>512 (Fast Time)</option>
                 <option value={1024}>1024 (Balanced)</option>
                 <option value={2048}>2048 (Sharp Freq)</option>
               </select>
             </Field>
             <Field label="Color Palette">
-              <select value={colorMap} onChange={(e) => setColorMap(e.target.value as SpectrogramColorMap)} className="jk-select w-full">
+              <select value={colorMap} onChange={(e) => setColorMap(e.target.value as SpectrogramColorMap)} className="fz-select w-full">
                 <option value="viridis">Viridis</option>
                 <option value="magma">Magma</option>
                 <option value="inferno">Inferno</option>
@@ -356,7 +356,7 @@ export function AudioSpectrogramTool({ initialFile, onClearInitialFile }: Props)
             </Field>
           </div>
           <canvas ref={canvasRef} width={760} height={280} className="w-full block" style={{ border: 'var(--border)', ...RADIUS_SM }} />
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-jk">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-fz">
             <span>0 – {Math.round(spec.sampleRate / 2).toLocaleString()} Hz · {spec.frames} FFT frames · {spec.freqStepHz.toFixed(1)} Hz/bin</span>
             <ActionBtn tone="var(--accent-yellow)" onClick={() => downloadCanvasPng(canvasRef.current, 'spectrogram.png')}>Download Spectrogram PNG</ActionBtn>
           </div>
@@ -412,13 +412,13 @@ export function AudioWaveformTool({ initialFile, onClearInitialFile }: Props) {
     <div className="max-w-5xl mx-auto space-y-4">
       <AudioInputPanel state={loader} />
       {loader.buffer && (
-        <div className="jk-surface p-4 space-y-4" data-testid="waveform-render-panel">
+        <div className="fz-surface p-4 space-y-4" data-testid="waveform-render-panel">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
             <Field label={`Resolution (Bars): ${bins}`}>
               <input type="range" min={64} max={480} step={16} value={bins} onChange={(e) => setBins(Number(e.target.value))} className="w-full" />
             </Field>
             <Field label="Color Theme">
-              <select value={theme} onChange={(e) => setTheme(e.target.value as keyof typeof WAVE_THEMES)} className="jk-select w-full">
+              <select value={theme} onChange={(e) => setTheme(e.target.value as keyof typeof WAVE_THEMES)} className="fz-select w-full">
                 {Object.entries(WAVE_THEMES).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
               </select>
             </Field>
@@ -450,11 +450,11 @@ export function ExtractAudioTool({ initialFile, onClearInitialFile }: Props) {
     <div className="max-w-5xl mx-auto space-y-4">
       <AudioInputPanel state={loader} accept="video/*,audio/*,.mp4,.webm,.mov,.mkv,.avi,.wav,.mp3,.ogg,.flac,.m4a" sampleLabel="Load Sample Media" helperText="Drop a video (MP4/WebM/MOV) or audio container to extract its audio track locally." />
       {loader.buffer && (
-        <div className="jk-surface p-4 flex flex-wrap items-center justify-between gap-4">
+        <div className="fz-surface p-4 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-4">
             <label className="flex items-center gap-2 text-xs font-bold">
               <span>Bit Depth</span>
-              <select value={bitDepth} onChange={(e) => setBitDepth(Number(e.target.value) as 16 | 24 | 32)} className="jk-select">
+              <select value={bitDepth} onChange={(e) => setBitDepth(Number(e.target.value) as 16 | 24 | 32)} className="fz-select">
                 <option value={16}>16-bit WAV</option>
                 <option value={24}>24-bit WAV</option>
                 <option value={32}>32-bit Float WAV</option>
@@ -465,7 +465,7 @@ export function ExtractAudioTool({ initialFile, onClearInitialFile }: Props) {
               <span>Downmix Mono</span>
             </label>
           </div>
-          <span className="text-xs font-mono-jk text-[var(--ink-muted)]">Decoded {formatDuration(getDurationSec(loader.buffer))} · {loader.buffer.sampleRate} Hz</span>
+          <span className="text-xs font-mono-fz text-[var(--ink-muted)]">Decoded {formatDuration(getDurationSec(loader.buffer))} · {loader.buffer.sampleRate} Hz</span>
         </div>
       )}
       <AudioOutputPlayer buffer={output} bitDepth={bitDepth} filename="extracted-audio.wav" title="Extracted Audio Track" />
@@ -568,11 +568,11 @@ export function VoiceRecorderTool({ initialFile, onClearInitialFile }: Props) {
 
   return (
     <div className="max-w-5xl mx-auto space-y-4">
-      <div className="jk-surface p-4 space-y-4">
+      <div className="fz-surface p-4 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--ink-muted)]">Local Microphone Studio</div>
-            <div className="text-lg font-mono-jk font-extrabold mt-0.5">
+            <div className="text-xs font-extrabold tracking-wider text-[var(--ink-muted)]">Local Microphone Studio</div>
+            <div className="text-lg font-mono-fz font-extrabold mt-0.5">
               {recording ? `● REC ${elapsedSec.toFixed(1)}s` : recordedBuffer ? `Captured ${formatDuration(getDurationSec(recordedBuffer))}` : 'Ready to Record'}
             </div>
           </div>
@@ -584,7 +584,7 @@ export function VoiceRecorderTool({ initialFile, onClearInitialFile }: Props) {
         </div>
         <canvas ref={canvasRef} width={720} height={76} className="w-full block" style={{ border: 'var(--border)', ...RADIUS_SM, height: '76px' }} />
         {error && <div className="p-2.5 text-xs font-bold bg-[var(--accent-coral)] text-[#111111]" style={{ border: 'var(--border-on-accent)', ...RADIUS_SM }}>{error}</div>}
-        {metrics && <div className="text-xs font-mono-jk text-[var(--ink-muted)]">Peak {metrics.peakDb.toFixed(1)} dBFS · RMS {metrics.rmsDb.toFixed(1)} dBFS · {metrics.sampleRate} Hz</div>}
+        {metrics && <div className="text-xs font-mono-fz text-[var(--ink-muted)]">Peak {metrics.peakDb.toFixed(1)} dBFS · RMS {metrics.rmsDb.toFixed(1)} dBFS · {metrics.sampleRate} Hz</div>}
       </div>
       <AudioOutputPlayer buffer={recordedBuffer} filename="voice-recording.wav" title="Recorded Audio" />
     </div>

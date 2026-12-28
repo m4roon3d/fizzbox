@@ -41,7 +41,7 @@ export function UuidGeneratorView() {
 
   return (
     <div className="max-w-6xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-3">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-3">
         <ActionBtn bg="bg-[var(--accent-yellow)]" onClick={() => setNonce((n) => n + 1)}>
           <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Regenerate</span>
@@ -49,7 +49,7 @@ export function UuidGeneratorView() {
 
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>Version:</span>
-          <select aria-label="UUID version" value={version} onChange={(e) => setVersion(e.target.value as UuidVersion)} className="jk-select py-1 text-xs">
+          <select aria-label="UUID version" value={version} onChange={(e) => setVersion(e.target.value as UuidVersion)} className="fz-select py-1 text-xs">
             <option value="v4">UUID v4 (Random)</option>
             <option value="v7">UUID v7 (Time-ordered RFC 9562)</option>
             <option value="nil">Nil UUID (All zeros)</option>
@@ -58,7 +58,7 @@ export function UuidGeneratorView() {
 
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>Format:</span>
-          <select aria-label="UUID format" value={format} onChange={(e) => setFormat(e.target.value as UuidFormat)} className="jk-select py-1 text-xs">
+          <select aria-label="UUID format" value={format} onChange={(e) => setFormat(e.target.value as UuidFormat)} className="fz-select py-1 text-xs">
             <option value="standard">lowercase</option>
             <option value="uppercase">UPPERCASE</option>
             <option value="no-hyphens">No hyphens</option>
@@ -76,7 +76,7 @@ export function UuidGeneratorView() {
             aria-label="UUID count"
             value={count}
             onChange={(e) => setCount(Math.max(1, Math.min(500, Number(e.target.value) || 1)))}
-            className="jk-input py-1 px-2 text-xs w-20 font-mono-jk"
+            className="fz-input py-1 px-2 text-xs w-20 font-mono-fz"
           />
         </label>
 
@@ -86,8 +86,8 @@ export function UuidGeneratorView() {
         </div>
       </div>
 
-      <div className="jk-surface overflow-hidden">
-        <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase" style={{ borderBlockEnd: 'var(--border)' }}>
+      <div className="fz-surface overflow-hidden">
+        <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-fz text-xs font-extrabold" style={{ borderBlockEnd: 'var(--border)' }}>
           Generated UUIDs
         </div>
         <textarea
@@ -96,13 +96,13 @@ export function UuidGeneratorView() {
           readOnly
           value={output}
           rows={Math.min(14, Math.max(5, count + 1))}
-          className="w-full p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
+          className="w-full p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
         />
       </div>
 
-      <div className="p-4 jk-surface space-y-3">
+      <div className="p-4 fz-surface space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <label htmlFor="uuid-inspect-input" className="text-xs font-extrabold uppercase">
+          <label htmlFor="uuid-inspect-input" className="text-xs font-extrabold">
             Inspect Existing UUID (Detect Version, Variant &amp; v7 Timestamp)
           </label>
           <ActionBtn onClick={() => setInspectInput(uuids[0] ?? '')}>
@@ -115,15 +115,15 @@ export function UuidGeneratorView() {
           value={inspectInput}
           onChange={(e) => setInspectInput(e.target.value)}
           placeholder="Paste a UUID to inspect (e.g. 0193a5... or 550e8400-e29b-41d4-a716-446655440000)"
-          className="jk-input font-mono-jk text-xs"
+          className="fz-input font-mono-fz text-xs"
         />
         {inspected && (
           inspected.valid ? (
-            <div className="flex flex-wrap gap-2 font-mono-jk text-xs">
-              <span className="jk-pill jk-pill-mint">Version: {inspected.version}</span>
-              <span className="jk-pill jk-pill-yellow">Variant: {inspected.variant}</span>
+            <div className="flex flex-wrap gap-2 font-mono-fz text-xs">
+              <span className="fz-pill fz-pill-mint">Version: {inspected.version}</span>
+              <span className="fz-pill fz-pill-yellow">Variant: {inspected.variant}</span>
               {inspected.timestampIso && (
-                <span className="jk-pill bg-[var(--accent-sky)] text-[#111111]">v7 Time: {inspected.timestampIso}</span>
+                <span className="fz-pill bg-[var(--accent-sky)] text-[#111111]">v7 Time: {inspected.timestampIso}</span>
               )}
             </div>
           ) : (
@@ -168,7 +168,7 @@ export function NanoidGeneratorView() {
 
   return (
     <div className="max-w-6xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface space-y-3">
+      <div className="p-3 sm:p-4 fz-surface space-y-3">
         <div className="flex flex-wrap items-center gap-3">
           <ActionBtn bg="bg-[var(--accent-yellow)]" onClick={() => setNonce((n) => n + 1)}>
             <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -184,7 +184,7 @@ export function NanoidGeneratorView() {
               aria-label="NanoID length"
               value={size}
               onChange={(e) => setSize(Math.max(1, Math.min(128, Number(e.target.value) || 21)))}
-              className="jk-input py-1 px-2 text-xs w-20 font-mono-jk"
+              className="fz-input py-1 px-2 text-xs w-20 font-mono-fz"
             />
           </label>
 
@@ -197,13 +197,13 @@ export function NanoidGeneratorView() {
               aria-label="NanoID count"
               value={count}
               onChange={(e) => setCount(Math.max(1, Math.min(500, Number(e.target.value) || 1)))}
-              className="jk-input py-1 px-2 text-xs w-20 font-mono-jk"
+              className="fz-input py-1 px-2 text-xs w-20 font-mono-fz"
             />
           </label>
 
           <label className="inline-flex items-center gap-1.5 text-xs font-bold">
             <span>Alphabet:</span>
-            <select aria-label="NanoID alphabet preset" value={preset} onChange={(e) => setPreset(e.target.value as NanoidPresetId)} className="jk-select py-1 text-xs">
+            <select aria-label="NanoID alphabet preset" value={preset} onChange={(e) => setPreset(e.target.value as NanoidPresetId)} className="fz-select py-1 text-xs">
               <option value="url-safe">Default URL-safe (64 chars)</option>
               <option value="alphanumeric">Alphanumeric (62 chars)</option>
               <option value="no-lookalikes">No lookalikes (49 chars)</option>
@@ -216,7 +216,7 @@ export function NanoidGeneratorView() {
           </label>
 
           {result && (
-            <span className="jk-pill jk-pill-mint ms-auto">{result.entropyBits} bits entropy</span>
+            <span className="fz-pill fz-pill-mint ms-auto">{result.entropyBits} bits entropy</span>
           )}
         </div>
 
@@ -227,10 +227,10 @@ export function NanoidGeneratorView() {
             value={customAlphabetStr}
             onChange={(e) => setCustomAlphabetStr(e.target.value)}
             placeholder="Enter 2–256 unique characters..."
-            className="jk-input font-mono-jk text-xs"
+            className="fz-input font-mono-fz text-xs"
           />
         ) : (
-          <div className="font-mono-jk text-[11px] text-[var(--ink-muted)] break-all">
+          <div className="font-mono-fz text-[11px] text-[var(--ink-muted)] break-all">
             Alphabet ({NANOID_ALPHABETS[preset].length} chars): {NANOID_ALPHABETS[preset]}
           </div>
         )}
@@ -238,9 +238,9 @@ export function NanoidGeneratorView() {
 
       {error && <ErrorBanner message={error} />}
 
-      <div className="jk-surface overflow-hidden">
+      <div className="fz-surface overflow-hidden">
         <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between" style={{ borderBlockEnd: 'var(--border)' }}>
-          <span className="font-mono-jk text-xs font-extrabold uppercase">Generated NanoIDs</span>
+          <span className="font-mono-fz text-xs font-extrabold">Generated NanoIDs</span>
           <div className="flex items-center gap-1.5">
             <CopyButton text={output} label="Copy All" />
             <DownloadButton filename="nanoids.txt" content={output} />
@@ -252,7 +252,7 @@ export function NanoidGeneratorView() {
           readOnly
           value={output}
           rows={Math.min(14, Math.max(5, count + 1))}
-          className="w-full p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
+          className="w-full p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
         />
       </div>
     </div>
@@ -276,7 +276,7 @@ export function TimestampConverterView() {
 
   return (
     <div className="max-w-6xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface space-y-3">
+      <div className="p-3 sm:p-4 fz-surface space-y-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <ActionBtn bg="bg-[var(--accent-yellow)]" onClick={() => { setInput(String(Math.floor(Date.now() / 1000))); setDeltaSec(0); }}>
             <Clock className="w-3.5 h-3.5" aria-hidden="true" />
@@ -287,7 +287,7 @@ export function TimestampConverterView() {
           </ActionBtn>
           <label className="inline-flex items-center gap-1.5 text-xs font-bold">
             <span>Unit:</span>
-            <select aria-label="Timestamp unit" value={unit} onChange={(e) => setUnit(e.target.value as TimestampInputUnit)} className="jk-select py-1 text-xs">
+            <select aria-label="Timestamp unit" value={unit} onChange={(e) => setUnit(e.target.value as TimestampInputUnit)} className="fz-select py-1 text-xs">
               <option value="auto">Auto-detect</option>
               <option value="s">Seconds (s)</option>
               <option value="ms">Milliseconds (ms)</option>
@@ -307,7 +307,7 @@ export function TimestampConverterView() {
                 key={String(label)}
                 type="button"
                 onClick={() => setDeltaSec((prev) => (d === 0 ? 0 : prev + Number(d)))}
-                className="px-2 py-1 text-[11px] font-mono-jk font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
+                className="px-2 py-1 text-[11px] font-mono-fz font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 {label}
@@ -322,7 +322,7 @@ export function TimestampConverterView() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Enter Unix epoch (1700000000) or ISO/RFC date string (2026-12-07T00:00:00Z)..."
-          className="jk-input font-mono-jk text-sm"
+          className="fz-input font-mono-fz text-sm"
         />
       </div>
 
@@ -341,21 +341,21 @@ export function TimestampConverterView() {
               ['RFC 2822 / HTTP', res.rfc2822],
               ['Relative & Calendar', `${res.relative} · Day ${res.dayOfYear} · ISO Week ${res.weekNumber}${res.isLeapYear ? ' (Leap)' : ''}`]
             ].map(([label, value]) => (
-              <div key={label} className="p-3 jk-surface flex items-center justify-between gap-2">
+              <div key={label} className="p-3 fz-surface flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <div className="text-[11px] font-extrabold uppercase text-[var(--ink-muted)]">{label}</div>
-                  <div className="font-mono-jk text-xs font-bold break-all mt-0.5">{value}</div>
+                  <div className="text-[11px] font-extrabold text-[var(--ink-muted)]">{label}</div>
+                  <div className="font-mono-fz text-xs font-bold break-all mt-0.5">{value}</div>
                 </div>
                 <CopyButton text={value} />
               </div>
             ))}
           </div>
 
-          <div className="jk-surface overflow-x-auto">
-            <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase" style={{ borderBlockEnd: 'var(--border)' }}>
+          <div className="fz-surface overflow-x-auto">
+            <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-fz text-xs font-extrabold" style={{ borderBlockEnd: 'var(--border)' }}>
               World Timezones
             </div>
-            <table className="w-full text-start border-collapse font-mono-jk text-xs">
+            <table className="w-full text-start border-collapse font-mono-fz text-xs">
               <tbody>
                 {res.timezoneRows.map((row) => (
                   <tr key={row.zone} style={{ borderBlockStart: '1px solid var(--bg-subtle)' }}>

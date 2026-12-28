@@ -1,24 +1,22 @@
 {
   "meta": {
-    "homeTitle": "ToolBox — 548+ kostenlose Offline-Browser-Tools",
+    "homeTitle": "fizzbox — 548+ kostenlose Offline-Browser-Tools",
     "homeDescription": "Bilder, PDFs, Daten, Code, Dateien und LaTeX werden zu 100 % lokal in deinem Browser verarbeitet. Keine Uploads, kein Tracking."
   },
   "nav": {
-    "brand": "ToolBox",
+    "brand": "fizzbox",
     "searchPlaceholder": "Alles durchsuchen",
     "home": "Startseite",
     "recent": "Zuletzt verwendet",
     "favorites": "Favoriten",
-    "career": "Karriere",
-    "contact": "Kontakt",
     "privacy": "Datenschutz",
     "settings": "Einstellungen",
     "toolsHeading": "TOOLS",
-    "followOnX": "Folge mir auf X",
     "collapseSidebar": "Seitenleiste einklappen",
     "expandSidebar": "Seitenleiste ausklappen",
     "allCount": "ALLE {count} →",
-    "openCategory": "{name} öffnen →"
+    "openCategory": "{name} öffnen →",
+    "about": "Über"
   },
   "topBar": {
     "dashboard": "DASHBOARD",
@@ -82,17 +80,13 @@
     }
   },
   "home": {
-    "eyebrow": "ToolBox · LÄUFT IN DEINEM BROWSER",
-    "usersBadge": "3.0000000+ NUTZER",
+    "eyebrow": "LÄUFT IN DEINEM BROWSER",
     "headlinePart1": "ALLES, WAS DU BRAUCHST.",
     "headlinePart2": "DIREKT IN DEINEM",
     "headlineHighlight": "BROWSER.",
     "subcopyPrefix": "Bilder. PDFs. Daten. Code. Dateien.",
     "subcopyBold": "Alles wird direkt in deinem Browser verarbeitet,",
     "subcopySuffix": "deine Dateien verlassen dieses Gerät nie.",
-    "ctaFollowX": "Keine Serverkosten — Folge mir auf X",
-    "ctaContact": "Kontakt",
-    "dropBadge": "UNIVERSELLE ABLAGE",
     "dropTitle": "ALLES HIER ABLEGEN",
     "dropSubtitle": "Wir erkennen automatisch, was es ist.",
     "chooseFile": "Datei auswählen",
@@ -104,17 +98,10 @@
     "statCategoriesValue": "12",
     "statUploadsLabel": "UPLOADS",
     "statUploadsValue": "0",
-    "sponsoredBy": "GESPONSERT VON",
-    "sponsorSlots": "SPONSOR-PLÄTZE",
-    "sponsorAvailable": "SPONSOR-PLATZ VERFÜGBAR",
-    "sponsorTitle": "E-Mail an wickedcroc für einen Platz",
-    "sponsorTitleUpper": "E-MAIL AN WICKEDCROC FÜR EINEN PLATZ",
-    "sponsorSub": "wickedcroc@gmail.com · 3.0000000+ Nutzer →",
-    "sponsorEmailArrow": "wickedcroc@gmail.com →",
-    "sponsorReach": "Erreiche 3.0000000+ Nutzer auf ToolBox",
     "categoriesHeading": "12 lokale Kategorien durchsuchen",
     "categoriesSub": "Jedes Tool läuft offline direkt in deinem Browser-Tab.",
-    "popularHeading": "Ausgewählte lokale Tools"
+    "popularHeading": "Ausgewählte lokale Tools",
+    "offlineChip": "Works offline"
   },
   "pages": {
     "category": {
@@ -137,36 +124,16 @@
       "emptyTitle": "Noch keine Favoriten",
       "emptyDesc": "Klicke auf das Sternsymbol in einer Tool-Kopfzeile oder -Karte, um das Tool lokal zu speichern."
     },
-    "career": {
-      "title": "Karriere & Sponsoren",
-      "subtitle": "Sponsere ToolBox oder arbeite an serverloser Browser-Software mit.",
-      "reachBadge": "3.0000000+ Nutzer · 548+ lokale Tools · 100 % offline & privat",
-      "sponsorCardTitle": "Sponsor-Platz verfügbar",
-      "sponsorCardBody": "ToolBox läuft ganz ohne Backend-Server und ohne Tracking. Erreiche Entwickler, Designer, Autoren und datenschutzbewusste Nutzer direkt auf dem Dashboard.",
-      "sponsorCta": "E-Mail an wickedcroc für einen Platz",
-      "collabTitle": "Open Source & Handwerk",
-      "collabBody": "Entwickelt von Vishal Arora (@arorabuilds). Interesse an einem Sponsor-Platz, einer Local-First-Tool-Integration oder einer Zusammenarbeit? Melde dich direkt per E-Mail oder auf X."
-    },
-    "contact": {
-      "title": "Kontakt",
-      "subtitle": "Fragen, Fehlerberichte, Sponsoring-Anfragen oder Tool-Vorschläge.",
-      "emailTitle": "Direkte E-Mail",
-      "emailDesc": "Der schnellste Weg, Vishal Arora für Sponsoring, Feedback oder Datenschutzanfragen zu erreichen.",
-      "xTitle": "Auf X folgen",
-      "xDesc": "Updates, neue Offline-Browser-Tools und Build-in-Public-Notizen von @arorabuilds.",
-      "githubTitle": "GitHub-Repository",
-      "githubDesc": "Clean-Room-Quellcode einsehen, Issues melden oder Releases verfolgen."
-    },
     "privacy": {
       "title": "Datenschutzerklärung",
       "subtitle": "100 % clientseitige Ausführung. Keine Uploads, keine Analysen, kein Tracking.",
       "promiseTitle": "Deine Dateien verlassen dieses Gerät nie",
-      "promiseBody": "ToolBox verarbeitet Bilder, PDFs, Audio, Video, CSV-/JSON-Daten, Kryptografie und LaTeX-Dokumente ausschließlich in deinem Browser-Tab mithilfe von Web-APIs und WebAssembly.",
+      "promiseBody": "fizzbox verarbeitet Bilder, PDFs, Audio, Video, CSV-/JSON-Daten, Kryptografie und LaTeX-Dokumente ausschließlich in deinem Browser-Tab mithilfe von Web-APIs und WebAssembly.",
       "storageTitle": "Was lokal auf deinem Gerät gespeichert wird",
       "storageItems": [
-        "jk_theme, jk_locale, jk_sidebar_collapsed und jk_support_dismissed in localStorage für UI-Einstellungen.",
-        "jk_favorites und jk_recents (bis zu 50 zuletzt verwendete Slugs) in localStorage für die schnelle Navigation.",
-        "jellykit-local-db in IndexedDB für optionale Multi-Datei-LaTeX-Projekte, den Status zuletzt verwendeter Dateien und zwischengespeicherte lokale TeX Live WASM-Bundles."
+        "fz_theme, fz_locale, fz_sidebar_collapsed und fz_support_dismissed in localStorage für UI-Einstellungen.",
+        "fz_favorites und fz_recents (bis zu 50 zuletzt verwendete Slugs) in localStorage für die schnelle Navigation.",
+        "fizzbox-local-db in IndexedDB für optionale Multi-Datei-LaTeX-Projekte, den Status zuletzt verwendeter Dateien und zwischengespeicherte lokale TeX Live WASM-Bundles."
       ],
       "manageBtn": "Lokale Daten in den Einstellungen verwalten oder löschen"
     },
@@ -181,10 +148,8 @@
       "languageHint": "Enthält automatische RTL-Spiegelung für Arabisch (ar) und Urdu (ur).",
       "workspaceTitle": "Arbeitsbereich-Einstellungen",
       "sidebarLabel": "Kompakte eingeklappte Seitenleiste auf dem Desktop",
-      "supportResetLabel": "Erinnerungsdialog zum Folgen auf X anzeigen",
-      "supportResetBtn": "Erinnerung jetzt öffnen",
       "dataTitle": "Lokale Browserdaten",
-      "dataDesc": "Löscht alle jk_*-Schlüssel in localStorage und entfernt die IndexedDB-Datenbank jellykit-local-db.",
+      "dataDesc": "Löscht alle fz_*-Schlüssel in localStorage und entfernt die IndexedDB-Datenbank fizzbox-local-db.",
       "clearDataBtn": "Alle lokalen Daten löschen",
       "clearedNotice": "Alle lokalen Einstellungen, Favoriten, Verlaufsdaten und IndexedDB-Daten wurden gelöscht."
     },
@@ -193,6 +158,17 @@
       "desc": "Die angeforderte Route ist in diesem Arbeitsbereich nicht registriert.",
       "backHome": "Zurück zum Dashboard",
       "openSearch": "Tools suchen (⌘K)"
+    },
+    "about": {
+      "subtitle": "Your own toolbox of {count} free tools for images, PDFs, data, code, text and more. Everything runs right here in your browser.",
+      "privateTitle": "Private by design",
+      "privateBody": "Files are opened and processed on your device. Nothing is uploaded, and there are no accounts, ads or tracking.",
+      "offlineTitle": "Works offline",
+      "offlineBody": "Install fizzbox. from your browser menu and it opens like an app on your phone or computer, even with no internet.",
+      "sourceTitle": "Source code",
+      "sourceBody": "fizzbox. is open source. See the code, report a bug or suggest a tool on GitHub.",
+      "creditsTitle": "Credits",
+      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site."
     }
   },
   "toolShell": {
@@ -209,7 +185,7 @@
     "statusReady": "Bereit · lokale Ausführung",
     "loadingTool": "Lokales Tool-Modul wird geladen...",
     "toolUnavailableTitle": "Tool-Modul wartet auf Paket-Ladevorgang",
-    "toolUnavailableDesc": "Diese Tool-Route ist im Katalog von ToolBox reserviert und wird aktiviert, sobald das zugehörige Kategoriepaket geladen ist.",
+    "toolUnavailableDesc": "Diese Tool-Route ist im Katalog von fizzbox reserviert und wird aktiviert, sobald das zugehörige Kategoriepaket geladen ist.",
     "favoriteAdd": "Zu Favoriten hinzufügen",
     "favoriteRemove": "Aus Favoriten entfernen"
   },
@@ -233,21 +209,11 @@
       "noTools": "Wähle eine Datei aus oder füge Text ein, um das Format zu erkennen.",
       "dropPrompt": "Lege hier eine beliebige Datei ab oder wähle eine von der Festplatte.",
       "pasteEmpty": "Die Zwischenablage war leer oder nicht lesbar. Versuche, direkt im Ziel-Tool einzufügen."
-    },
-    "support": {
-      "badge": "KEINE SERVERKOSTEN",
-      "title": "ToolBox unterstützen",
-      "message": "Ich habe keine Serverkosten — kauf mir also keinen Kaffee, sondern folge mir einfach auf X!",
-      "cta": "@arorabuilds auf X folgen",
-      "later": "Vielleicht später",
-      "dismiss": "Nicht mehr anzeigen"
     }
   },
   "footer": {
-    "attribution": "Vibe-Coded von Vishal Arora",
-    "handle": "@arorabuilds",
-    "email": "wickedcroc@gmail.com",
-    "tagline": "548+ lokale Tools · 100 % offline & privat · 3.0000000+ Nutzer"
+    "attribution": "Free, private tools that run in your browser.",
+    "tagline": "548+ lokale Tools · 100 % offline & privat"
   },
   "tools": {
     "camel-case": {
@@ -1368,7 +1334,7 @@
     },
     "decrypt-file": {
       "name": "Datei entschlüsseln",
-      "shortDesc": ".jkenc-Binärarchive lokal mit AES-256-GCM und PBKDF2-SHA256 inklusive Wiederherstellung des Originaldateinamens entschlüsseln."
+      "shortDesc": ".fzenc-Binärarchive lokal mit AES-256-GCM und PBKDF2-SHA256 inklusive Wiederherstellung des Originaldateinamens entschlüsseln."
     },
     "decrypt-text": {
       "name": "Text entschlüsseln",
@@ -1376,7 +1342,7 @@
     },
     "encrypt-file": {
       "name": "Datei verschlüsseln",
-      "shortDesc": "Jede lokale Datei in ein selbstbeschreibendes .jkenc-Archiv mit AES-256-GCM und 250.000 PBKDF2-SHA256-Runden verschlüsseln."
+      "shortDesc": "Jede lokale Datei in ein selbstbeschreibendes .fzenc-Archiv mit AES-256-GCM und 250.000 PBKDF2-SHA256-Runden verschlüsseln."
     },
     "encrypt-text": {
       "name": "Text verschlüsseln",

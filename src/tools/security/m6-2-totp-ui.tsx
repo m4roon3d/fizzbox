@@ -16,7 +16,7 @@ const DEFAULT_SECRET = 'JBSWY3DPEHPK3PXP';
 export function TotpGeneratorView() {
   const { setStatusText } = useToolShell();
   const [secret, setSecret] = useState(DEFAULT_SECRET);
-  const [issuer, setIssuer] = useState('Jellykit Site');
+  const [issuer, setIssuer] = useState('fizzbox');
   const [account, setAccount] = useState('ada@example.com');
   const [algorithm, setAlgorithm] = useState<TotpAlgorithm>('SHA-1');
   const [digits, setDigits] = useState<6 | 7 | 8>(6);
@@ -85,7 +85,7 @@ export function TotpGeneratorView() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface space-y-3">
+      <div className="p-3 sm:p-4 fz-surface space-y-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <label className="inline-flex items-center gap-1.5 text-xs font-bold flex-1 min-w-[230px]">
             <span>Base32 Secret:</span>
@@ -94,7 +94,7 @@ export function TotpGeneratorView() {
               aria-label="Base32 TOTP secret"
               value={secret}
               onChange={(e) => setSecret(e.target.value)}
-              className="jk-input py-1 font-mono-jk text-xs uppercase"
+              className="fz-input py-1 font-mono-fz text-xs"
             />
           </label>
           <ActionBtn
@@ -114,7 +114,7 @@ export function TotpGeneratorView() {
               aria-label="TOTP issuer"
               value={issuer}
               onChange={(e) => setIssuer(e.target.value)}
-              className="jk-input py-1 text-xs"
+              className="fz-input py-1 text-xs"
             />
           </label>
           <label className="inline-flex items-center gap-1.5 text-xs font-bold flex-1 min-w-[180px]">
@@ -124,7 +124,7 @@ export function TotpGeneratorView() {
               aria-label="TOTP account"
               value={account}
               onChange={(e) => setAccount(e.target.value)}
-              className="jk-input py-1 text-xs"
+              className="fz-input py-1 text-xs"
             />
           </label>
           <label className="inline-flex items-center gap-1.5 text-xs font-bold">
@@ -133,7 +133,7 @@ export function TotpGeneratorView() {
               aria-label="TOTP algorithm"
               value={algorithm}
               onChange={(e) => setAlgorithm(e.target.value as TotpAlgorithm)}
-              className="jk-select py-1 text-xs"
+              className="fz-select py-1 text-xs"
             >
               <option value="SHA-1">SHA-1</option>
               <option value="SHA-256">SHA-256</option>
@@ -146,7 +146,7 @@ export function TotpGeneratorView() {
               aria-label="TOTP digits"
               value={digits}
               onChange={(e) => setDigits(Number(e.target.value) as 6 | 7 | 8)}
-              className="jk-select py-1 text-xs"
+              className="fz-select py-1 text-xs"
             >
               <option value={6}>6</option>
               <option value={7}>7</option>
@@ -162,7 +162,7 @@ export function TotpGeneratorView() {
               aria-label="TOTP period seconds"
               value={period}
               onChange={(e) => setPeriod(Math.max(5, Math.min(300, Number(e.target.value) || 30)))}
-              className="jk-input py-1 px-2 text-xs w-20 font-mono-jk"
+              className="fz-input py-1 px-2 text-xs w-20 font-mono-fz"
             />
           </label>
         </div>
@@ -172,10 +172,10 @@ export function TotpGeneratorView() {
 
       {totp && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="md:col-span-2 jk-surface p-5 space-y-4">
+          <div className="md:col-span-2 fz-surface p-5 space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <span className="jk-pill jk-pill-mint">RFC 6238 · {totp.algorithm}</span>
-              <span className="font-mono-jk text-xs font-bold">
+              <span className="fz-pill fz-pill-mint">RFC 6238 · {totp.algorithm}</span>
+              <span className="font-mono-fz text-xs font-bold">
                 Expires in {totp.remainingSeconds}s
               </span>
             </div>
@@ -183,7 +183,7 @@ export function TotpGeneratorView() {
             <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-[var(--bg-subtle)]" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
               <div
                 data-testid="totp-code-output"
-                className="font-mono-jk text-4xl sm:text-5xl font-extrabold tracking-widest select-all"
+                className="font-mono-fz text-4xl sm:text-5xl font-extrabold tracking-widest select-all"
               >
                 {totp.code}
               </div>
@@ -197,7 +197,7 @@ export function TotpGeneratorView() {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3 font-mono-jk text-xs">
+            <div className="grid grid-cols-2 gap-3 font-mono-fz text-xs">
               <div className="p-2.5 bg-[var(--bg-subtle)]" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
                 <div className="text-[var(--ink-muted)]">Previous Window</div>
                 <div className="font-extrabold text-sm">{totp.previousCode}</div>
@@ -210,10 +210,10 @@ export function TotpGeneratorView() {
 
             <div className="space-y-1.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono-jk text-xs font-extrabold uppercase">otpauth:// URI</span>
+                <span className="font-mono-fz text-xs font-extrabold">otpauth:// URI</span>
                 <CopyButton text={totp.otpauthUri} label="Copy URI" />
               </div>
-              <div data-testid="totp-uri-output" className="p-2.5 bg-[var(--bg-subtle)] font-mono-jk text-[11px] break-all" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
+              <div data-testid="totp-uri-output" className="p-2.5 bg-[var(--bg-subtle)] font-mono-fz text-[11px] break-all" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
                 {totp.otpauthUri}
               </div>
             </div>
@@ -227,14 +227,14 @@ export function TotpGeneratorView() {
                   value={verifyInput}
                   onChange={(e) => setVerifyInput(e.target.value)}
                   placeholder="Enter 6-digit code..."
-                  className="jk-input py-1 px-2.5 font-mono-jk text-xs w-40"
+                  className="fz-input py-1 px-2.5 font-mono-fz text-xs w-40"
                 />
               </label>
               {verifyResult && (
                 <span
-                  className={`jk-pill ${
+                  className={`fz-pill ${
                     verifyResult.valid
-                      ? 'jk-pill-mint'
+                      ? 'fz-pill-mint'
                       : 'bg-[var(--accent-coral)] text-[#111111]'
                   }`}
                 >
@@ -254,8 +254,8 @@ export function TotpGeneratorView() {
             </div>
           </div>
 
-          <div className="jk-surface p-4 flex flex-col items-center justify-center gap-3">
-            <div className="font-mono-jk text-xs font-extrabold uppercase">Authenticator QR</div>
+          <div className="fz-surface p-4 flex flex-col items-center justify-center gap-3">
+            <div className="font-mono-fz text-xs font-extrabold">Authenticator QR</div>
             {qrSvg ? (
               <img
                 data-testid="totp-qr-img"
@@ -265,7 +265,7 @@ export function TotpGeneratorView() {
                 style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}
               />
             ) : (
-              <div className="w-48 h-48 grid place-items-center bg-[var(--bg-subtle)] font-mono-jk text-xs">
+              <div className="w-48 h-48 grid place-items-center bg-[var(--bg-subtle)] font-mono-fz text-xs">
                 Generating QR…
               </div>
             )}

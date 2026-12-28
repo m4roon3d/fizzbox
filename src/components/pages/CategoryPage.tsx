@@ -35,26 +35,26 @@ export function CategoryPage({ category, onNavigate }: CategoryPageProps) {
   return (
     <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-6xl mx-auto space-y-6">
       <header
-        className="p-5 sm:p-6 jk-surface flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        className="p-5 sm:p-6 fz-surface flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         style={{
           backgroundColor: catMeta.accentVar,
           color: '#111111',
-          border: '2px solid #111111'
+          border: 'var(--border)'
         }}
       >
         <div className="flex items-start gap-3.5">
           <span
             className="w-12 h-12 shrink-0 inline-flex items-center justify-center bg-white"
             style={{
-              border: '2px solid #111111',
+              border: 'var(--border)',
               borderRadius: 'var(--radius-sm)',
-              boxShadow: '2px 2px 0 #111111'
+              boxShadow: 'var(--shadow-sm)'
             }}
           >
             <CategoryIcon category={category} className="w-6 h-6" />
           </span>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
               {t(`categories.${category}.name`)}
             </h1>
             <p className="text-sm font-semibold opacity-90 mt-1">
@@ -63,8 +63,8 @@ export function CategoryPage({ category, onNavigate }: CategoryPageProps) {
           </div>
         </div>
         <span
-          className="font-mono-jk text-xs font-extrabold px-3 py-1.5 bg-white text-[#111111] self-start sm:self-center shrink-0"
-          style={{ border: '2px solid #111111', borderRadius: 'var(--radius-sm)' }}
+          className="font-mono-fz text-xs font-extrabold px-3 py-1.5 bg-white text-[#111111] self-start sm:self-center shrink-0"
+          style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}
         >
           {t('pages.category.toolsCount', { count: allInCategory.length })}
         </span>
@@ -85,12 +85,12 @@ export function CategoryPage({ category, onNavigate }: CategoryPageProps) {
           aria-label={t('pages.category.filterPlaceholder', {
             category: t(`categories.${category}.name`)
           })}
-          className="jk-input ps-9"
+          className="fz-input ps-9"
         />
       </div>
 
       {filtered.length === 0 ? (
-        <div className="p-8 text-center jk-surface space-y-2">
+        <div className="p-8 text-center fz-surface space-y-2">
           <p className="text-sm font-bold">
             {allInCategory.length === 0
               ? t('pages.category.emptyBatch')
@@ -105,7 +105,7 @@ export function CategoryPage({ category, onNavigate }: CategoryPageProps) {
             return (
               <div
                 key={tool.slug}
-                className="p-4 bg-[var(--surface)] jk-tactile flex flex-col justify-between gap-3"
+                className="p-4 bg-[var(--surface)] fz-tactile flex flex-col justify-between gap-3"
                 style={{ borderRadius: 'var(--radius-md)' }}
               >
                 <div className="space-y-1.5">
@@ -138,7 +138,7 @@ export function CategoryPage({ category, onNavigate }: CategoryPageProps) {
                 </div>
 
                 <div className="flex items-center justify-between pt-2">
-                  <span className="font-mono-jk text-[11px] text-[var(--ink-muted)]">
+                  <span className="font-mono-fz text-[11px] text-[var(--ink-muted)]">
                     /tools/{tool.slug}/
                   </span>
                   <button

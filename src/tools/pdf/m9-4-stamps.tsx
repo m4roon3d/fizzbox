@@ -51,7 +51,7 @@ function PositionGrid({ value, onChange }: { value: StampPosition; onChange: (po
             type="button"
             aria-pressed={value === p.id}
             onClick={() => onChange(p.id)}
-            className={`py-1.5 text-[11px] font-bold border-2 border-[var(--ink)] rounded cursor-pointer ${
+            className={`py-1.5 text-[11px] font-bold border border-[var(--line)] rounded cursor-pointer ${
               value === p.id ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--bg-subtle)]'
             }`}
           >
@@ -97,7 +97,7 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
     footerCenter: 'Page {page} of {total}',
     footerRight: ''
   });
-  const [hfTitle, setHfTitle] = useState('Jellykit Document');
+  const [hfTitle, setHfTitle] = useState('fizzbox Document');
   const [hfDate, setHfDate] = useState(todayIso);
   const [hfDivider, setHfDivider] = useState(true);
 
@@ -274,7 +274,7 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
       />
 
       {pdf.error && (
-        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] jk-surface text-xs font-bold">{pdf.error}</div>
+        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] fz-surface text-xs font-bold">{pdf.error}</div>
       )}
 
       {!pdf.bytes ? (
@@ -282,19 +282,19 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-4 items-start">
           <div className="space-y-2">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[var(--surface)] jk-surface text-xs">
-              <span className="font-extrabold uppercase">Live Preview · Page {pdf.pageIndex + 1} / {pdf.numPages}</span>
-              <span className="jk-pill bg-[var(--bg-subtle)]">{previewBusy ? 'Rendering…' : 'Synced to PDF bytes'}</span>
+            <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[var(--surface)] fz-surface text-xs">
+              <span className="font-extrabold">Live Preview · Page {pdf.pageIndex + 1} / {pdf.numPages}</span>
+              <span className="fz-pill bg-[var(--bg-subtle)]">{previewBusy ? 'Rendering…' : 'Synced to PDF bytes'}</span>
             </div>
-            <div className="p-4 bg-[var(--bg-subtle)] jk-surface overflow-auto flex justify-center">
-              <div data-testid="pdf-stamp-stage" className="relative inline-block border-2 border-[#111111] shadow-[4px_4px_0_#111111]">
+            <div className="p-4 bg-[var(--bg-subtle)] fz-surface overflow-auto flex justify-center">
+              <div data-testid="pdf-stamp-stage" className="relative inline-block border border-[var(--line)] shadow-[var(--shadow-md)]">
                 <PdfPageCanvas pdfBytes={previewBytes ?? pdf.bytes} pageNumber={pdf.pageIndex + 1} scale={1.15} testId="pdf-stamp-canvas" />
               </div>
             </div>
           </div>
 
-          <aside className="p-4 bg-[var(--surface)] jk-surface space-y-3.5">
-            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider">
+          <aside className="p-4 bg-[var(--surface)] fz-surface space-y-3.5">
+            <div className="flex items-center gap-2 text-xs font-extrabold tracking-wider">
               <Icon className="w-4 h-4" aria-hidden="true" />
               <span>{meta.title}</span>
             </div>
@@ -303,10 +303,10 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
               <div className="space-y-3">
                 <div>
                   <label htmlFor="wm-text" className="block text-[11px] font-bold mb-1">Watermark Text</label>
-                  <input id="wm-text" type="text" value={wmText} onChange={(e) => setWmText(e.target.value)} placeholder="CONFIDENTIAL" className="jk-input text-xs py-1.5" />
+                  <input id="wm-text" type="text" value={wmText} onChange={(e) => setWmText(e.target.value)} placeholder="CONFIDENTIAL" className="fz-input text-xs py-1.5" />
                   <div className="flex flex-wrap gap-1 mt-1.5">
                     {['CONFIDENTIAL', 'DRAFT', 'DO NOT COPY', 'SAMPLE'].map((preset) => (
-                      <button key={preset} type="button" onClick={() => setWmText(preset)} className="px-2 py-0.5 text-[10px] font-bold bg-[var(--bg-subtle)] border border-[var(--ink)] rounded cursor-pointer">
+                      <button key={preset} type="button" onClick={() => setWmText(preset)} className="px-2 py-0.5 text-[10px] font-bold bg-[var(--bg-subtle)] border border-[var(--line)] rounded cursor-pointer">
                         {preset}
                       </button>
                     ))}
@@ -321,7 +321,7 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
                         type="button"
                         aria-pressed={wmLayout === mode}
                         onClick={() => { setWmLayout(mode); setWmAngle(mode === 'diagonal' ? 45 : mode === 'tiled' ? 35 : 0); }}
-                        className={`py-1.5 text-xs font-bold capitalize border-2 border-[var(--ink)] rounded cursor-pointer ${wmLayout === mode ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--bg-subtle)]'}`}
+                        className={`py-1.5 text-xs font-bold capitalize border border-[var(--line)] rounded cursor-pointer ${wmLayout === mode ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--bg-subtle)]'}`}
                       >
                         {mode}
                       </button>
@@ -352,7 +352,7 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label htmlFor="pn-format" className="block text-[11px] font-bold mb-1">Format</label>
-                    <select id="pn-format" value={pnFormat} onChange={(e) => setPnFormat(e.target.value as typeof pnFormat)} className="jk-select w-full text-xs">
+                    <select id="pn-format" value={pnFormat} onChange={(e) => setPnFormat(e.target.value as typeof pnFormat)} className="fz-select w-full text-xs">
                       <option value="page-of-total">Page N of Total</option>
                       <option value="n-only">Number Only</option>
                       <option value="n-slash-total">N / Total</option>
@@ -361,7 +361,7 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
                   </div>
                   <div>
                     <label htmlFor="pn-style" className="block text-[11px] font-bold mb-1">Number Style</label>
-                    <select id="pn-style" value={pnStyle} onChange={(e) => setPnStyle(e.target.value as typeof pnStyle)} className="jk-select w-full text-xs">
+                    <select id="pn-style" value={pnStyle} onChange={(e) => setPnStyle(e.target.value as typeof pnStyle)} className="fz-select w-full text-xs">
                       <option value="arabic">Arabic (1, 2, 3)</option>
                       <option value="roman-upper">Roman (I, II, III)</option>
                       <option value="roman-lower">Roman (i, ii, iii)</option>
@@ -371,12 +371,12 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
                 {pnFormat === 'custom' && (
                   <div>
                     <label htmlFor="pn-custom" className="block text-[11px] font-bold mb-1">Custom Template ({'{n}'}, {'{total}'})</label>
-                    <input id="pn-custom" type="text" value={pnCustom} onChange={(e) => setPnCustom(e.target.value)} className="jk-input text-xs py-1.5" />
+                    <input id="pn-custom" type="text" value={pnCustom} onChange={(e) => setPnCustom(e.target.value)} className="fz-input text-xs py-1.5" />
                   </div>
                 )}
                 <div>
                   <label htmlFor="pn-start" className="block text-[11px] font-bold mb-1">Start Number</label>
-                  <input id="pn-start" type="number" min={1} value={pnStart} onChange={(e) => setPnStart(Math.max(1, Number(e.target.value) || 1))} className="jk-input text-xs py-1" />
+                  <input id="pn-start" type="number" min={1} value={pnStart} onChange={(e) => setPnStart(Math.max(1, Number(e.target.value) || 1))} className="fz-input text-xs py-1" />
                 </div>
                 <PositionGrid value={position} onChange={setPosition} />
               </div>
@@ -384,7 +384,7 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
 
             {variant === 'header-footer' && (
               <div className="space-y-2.5">
-                <div className="text-[11px] font-mono-jk px-2 py-1 bg-[var(--bg-subtle)] border border-[var(--ink)] rounded">
+                <div className="text-[11px] font-mono-fz px-2 py-1 bg-[var(--bg-subtle)] border border-[var(--line)] rounded">
                   Tokens: {'{page}'} {'{total}'} {'{date}'} {'{title}'}
                 </div>
                 {(['header', 'footer'] as const).map((band) => (
@@ -400,7 +400,7 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
                             value={hfSlots[key]}
                             onChange={(e) => setHfSlots((s) => ({ ...s, [key]: e.target.value }))}
                             placeholder={side}
-                            className="jk-input text-[11px] py-1 px-1.5"
+                            className="fz-input text-[11px] py-1 px-1.5"
                           />
                         );
                       })}
@@ -410,11 +410,11 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label htmlFor="hf-title" className="block text-[11px] font-bold mb-1">{'{title}'} Value</label>
-                    <input id="hf-title" value={hfTitle} onChange={(e) => setHfTitle(e.target.value)} className="jk-input text-xs py-1" />
+                    <input id="hf-title" value={hfTitle} onChange={(e) => setHfTitle(e.target.value)} className="fz-input text-xs py-1" />
                   </div>
                   <div>
                     <label htmlFor="hf-date" className="block text-[11px] font-bold mb-1">{'{date}'} Value</label>
-                    <input id="hf-date" value={hfDate} onChange={(e) => setHfDate(e.target.value)} className="jk-input text-xs py-1" />
+                    <input id="hf-date" value={hfDate} onChange={(e) => setHfDate(e.target.value)} className="fz-input text-xs py-1" />
                   </div>
                 </div>
                 <label className="flex items-center gap-2 text-xs cursor-pointer">
@@ -429,24 +429,24 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label htmlFor="bates-prefix" className="block text-[11px] font-bold mb-1">Prefix</label>
-                    <input id="bates-prefix" value={batesPrefix} onChange={(e) => setBatesPrefix(e.target.value)} className="jk-input text-xs py-1" />
+                    <input id="bates-prefix" value={batesPrefix} onChange={(e) => setBatesPrefix(e.target.value)} className="fz-input text-xs py-1" />
                   </div>
                   <div>
                     <label htmlFor="bates-suffix" className="block text-[11px] font-bold mb-1">Suffix</label>
-                    <input id="bates-suffix" value={batesSuffix} onChange={(e) => setBatesSuffix(e.target.value)} className="jk-input text-xs py-1" />
+                    <input id="bates-suffix" value={batesSuffix} onChange={(e) => setBatesSuffix(e.target.value)} className="fz-input text-xs py-1" />
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label htmlFor="bates-digits" className="block text-[11px] font-bold mb-1">Digits</label>
-                    <input id="bates-digits" type="number" min={1} max={10} value={batesDigits} onChange={(e) => setBatesDigits(Math.max(1, Math.min(10, Number(e.target.value) || 4)))} className="jk-input text-xs py-1" />
+                    <input id="bates-digits" type="number" min={1} max={10} value={batesDigits} onChange={(e) => setBatesDigits(Math.max(1, Math.min(10, Number(e.target.value) || 4)))} className="fz-input text-xs py-1" />
                   </div>
                   <div>
                     <label htmlFor="bates-start" className="block text-[11px] font-bold mb-1">Start Number</label>
-                    <input id="bates-start" type="number" min={0} value={batesStart} onChange={(e) => setBatesStart(Math.max(0, Number(e.target.value) || 0))} className="jk-input text-xs py-1" />
+                    <input id="bates-start" type="number" min={0} value={batesStart} onChange={(e) => setBatesStart(Math.max(0, Number(e.target.value) || 0))} className="fz-input text-xs py-1" />
                   </div>
                 </div>
-                <div data-testid="bates-preview" className="p-2 bg-[var(--bg-subtle)] border-2 border-[var(--ink)] rounded font-mono-jk text-xs">
+                <div data-testid="bates-preview" className="p-2 bg-[var(--bg-subtle)] border border-[var(--line)] rounded font-mono-fz text-xs">
                   Sequence: <strong>{batesRange.first}</strong> → <strong>{batesRange.last}</strong> ({batesRange.count} pages)
                 </div>
                 <PositionGrid value={position} onChange={setPosition} />
@@ -458,11 +458,11 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label htmlFor="date-val" className="block text-[11px] font-bold mb-1">Date</label>
-                    <input id="date-val" type="date" value={dateValue} onChange={(e) => setDateValue(e.target.value)} className="jk-input text-xs py-1" />
+                    <input id="date-val" type="date" value={dateValue} onChange={(e) => setDateValue(e.target.value)} className="fz-input text-xs py-1" />
                   </div>
                   <div>
                     <label htmlFor="date-fmt" className="block text-[11px] font-bold mb-1">Format</label>
-                    <select id="date-fmt" value={dateFormat} onChange={(e) => setDateFormat(e.target.value as DateStampFormat)} className="jk-select w-full text-xs">
+                    <select id="date-fmt" value={dateFormat} onChange={(e) => setDateFormat(e.target.value as DateStampFormat)} className="fz-select w-full text-xs">
                       <option value="YYYY-MM-DD">YYYY-MM-DD</option>
                       <option value="MM/DD/YYYY">MM/DD/YYYY</option>
                       <option value="DD/MM/YYYY">DD/MM/YYYY</option>
@@ -475,14 +475,14 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
                 {dateFormat === 'custom' && (
                   <div>
                     <label htmlFor="date-custom" className="block text-[11px] font-bold mb-1">Custom Date Text</label>
-                    <input id="date-custom" value={dateCustom} onChange={(e) => setDateCustom(e.target.value)} placeholder="December 2026" className="jk-input text-xs py-1" />
+                    <input id="date-custom" value={dateCustom} onChange={(e) => setDateCustom(e.target.value)} placeholder="December 2026" className="fz-input text-xs py-1" />
                   </div>
                 )}
                 <div>
                   <label htmlFor="date-prefix" className="block text-[11px] font-bold mb-1">Prefix Label</label>
-                  <input id="date-prefix" value={datePrefix} onChange={(e) => setDatePrefix(e.target.value)} placeholder="Signed: " className="jk-input text-xs py-1" />
+                  <input id="date-prefix" value={datePrefix} onChange={(e) => setDatePrefix(e.target.value)} placeholder="Signed: " className="fz-input text-xs py-1" />
                 </div>
-                <div data-testid="date-preview" className="p-2 bg-[var(--bg-subtle)] border-2 border-[var(--ink)] rounded font-mono-jk text-xs">
+                <div data-testid="date-preview" className="p-2 bg-[var(--bg-subtle)] border border-[var(--line)] rounded font-mono-fz text-xs">
                   Stamp: <strong>{dateStampPreview || '—'}</strong>
                 </div>
                 <PositionGrid value={position} onChange={setPosition} />
@@ -493,14 +493,14 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
               </div>
             )}
 
-            <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[var(--ink)]/20">
+            <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[var(--line)]/20">
               <div>
                 <label htmlFor="stamp-size" className="block text-[11px] font-bold mb-1">Font Size ({fontSize}pt)</label>
-                <input id="stamp-size" type="number" min={variant === 'watermark' ? 10 : 7} max={variant === 'watermark' ? 140 : 36} value={fontSize} onChange={(e) => setFontSize(Number(e.target.value) || meta.defaultSize)} className="jk-input text-xs py-1" />
+                <input id="stamp-size" type="number" min={variant === 'watermark' ? 10 : 7} max={variant === 'watermark' ? 140 : 36} value={fontSize} onChange={(e) => setFontSize(Number(e.target.value) || meta.defaultSize)} className="fz-input text-xs py-1" />
               </div>
               <div>
                 <label htmlFor="stamp-color" className="block text-[11px] font-bold mb-1">Color</label>
-                <input id="stamp-color" type="color" value={color} onChange={(e) => setColor(e.target.value)} className="w-full h-8 border-2 border-[var(--ink)] rounded cursor-pointer bg-transparent" />
+                <input id="stamp-color" type="color" value={color} onChange={(e) => setColor(e.target.value)} className="w-full h-8 border border-[var(--line)] rounded cursor-pointer bg-transparent" />
               </div>
             </div>
 
@@ -508,11 +508,11 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label htmlFor="stamp-mx" className="block text-[11px] font-bold mb-1">Margin X ({marginX}pt)</label>
-                  <input id="stamp-mx" type="number" min={8} max={160} value={marginX} onChange={(e) => setMarginX(Number(e.target.value) || 32)} className="jk-input text-xs py-1" />
+                  <input id="stamp-mx" type="number" min={8} max={160} value={marginX} onChange={(e) => setMarginX(Number(e.target.value) || 32)} className="fz-input text-xs py-1" />
                 </div>
                 <div>
                   <label htmlFor="stamp-my" className="block text-[11px] font-bold mb-1">Margin Y ({marginY}pt)</label>
-                  <input id="stamp-my" type="number" min={8} max={160} value={marginY} onChange={(e) => setMarginY(Number(e.target.value) || 24)} className="jk-input text-xs py-1" />
+                  <input id="stamp-my" type="number" min={8} max={160} value={marginY} onChange={(e) => setMarginY(Number(e.target.value) || 24)} className="fz-input text-xs py-1" />
                 </div>
               </div>
             )}
@@ -520,7 +520,7 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
             {(variant === 'watermark' || variant === 'bates' || variant === 'add-date') && (
               <div>
                 <label htmlFor="stamp-range" className="block text-[11px] font-bold mb-1">Page Range (e.g. all, 1, 1-2)</label>
-                <input id="stamp-range" type="text" value={pageRange} onChange={(e) => setPageRange(e.target.value)} placeholder="all" className="jk-input text-xs py-1" />
+                <input id="stamp-range" type="text" value={pageRange} onChange={(e) => setPageRange(e.target.value)} placeholder="all" className="fz-input text-xs py-1" />
               </div>
             )}
 
@@ -535,14 +535,14 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
               type="button"
               disabled={busy}
               onClick={() => void handleDownload()}
-              className="w-full py-2.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-50"
+              className="w-full py-2.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-50"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               {busy ? 'Applying Stamp…' : 'Download PDF'}
             </button>
 
             {exportMsg && (
-              <div data-testid="pdf-stamp-status" className="p-2.5 bg-[var(--accent-yellow)] text-[#111111] border-2 border-[#111111] rounded text-xs font-bold">
+              <div data-testid="pdf-stamp-status" className="p-2.5 bg-[var(--accent-yellow)] text-[#111111] border border-[var(--line)] rounded text-xs font-bold">
                 {exportMsg}
               </div>
             )}

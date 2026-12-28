@@ -223,7 +223,7 @@ export function ImageGeometryTool({
         }}
       />
 
-      <div className="p-4 jk-surface flex flex-wrap items-center gap-3">
+      <div className="p-4 fz-surface flex flex-wrap items-center gap-3">
         {(mode === 'resize' || mode === 'transform') && (
           <>
             <label className="inline-flex items-center gap-1.5 text-xs font-bold">
@@ -232,7 +232,7 @@ export function ImageGeometryTool({
                 aria-label="Resize mode"
                 value={resizeMode}
                 onChange={(e) => setResizeMode(e.target.value as typeof resizeMode)}
-                className="jk-select py-1 text-xs"
+                className="fz-select py-1 text-xs"
               >
                 <option value="width">By Width</option>
                 <option value="height">By Height</option>
@@ -249,7 +249,7 @@ export function ImageGeometryTool({
                   min={1}
                   value={targetW}
                   onChange={(e) => setTargetW(Math.max(1, Number(e.target.value) || 1))}
-                  className="jk-input py-1 px-2 text-xs w-20 font-mono-jk"
+                  className="fz-input py-1 px-2 text-xs w-20 font-mono-fz"
                 />
               </label>
             )}
@@ -262,7 +262,7 @@ export function ImageGeometryTool({
                   min={1}
                   value={targetH}
                   onChange={(e) => setTargetH(Math.max(1, Number(e.target.value) || 1))}
-                  className="jk-input py-1 px-2 text-xs w-20 font-mono-jk"
+                  className="fz-input py-1 px-2 text-xs w-20 font-mono-fz"
                 />
               </label>
             )}
@@ -276,7 +276,7 @@ export function ImageGeometryTool({
                   max={400}
                   value={scalePct}
                   onChange={(e) => setScalePct(Math.max(1, Number(e.target.value) || 50))}
-                  className="jk-input py-1 px-2 text-xs w-20 font-mono-jk"
+                  className="fz-input py-1 px-2 text-xs w-20 font-mono-fz"
                 />
               </label>
             )}
@@ -304,7 +304,7 @@ export function ImageGeometryTool({
                 aria-label="Crop aspect preset"
                 value={cropPreset}
                 onChange={(e) => applyAspectPreset(e.target.value as typeof cropPreset)}
-                className="jk-select py-1 text-xs"
+                className="fz-select py-1 text-xs"
               >
                 <option value="custom">Custom</option>
                 <option value="1:1">1:1 Square</option>
@@ -320,7 +320,7 @@ export function ImageGeometryTool({
                 min={0}
                 value={cropX}
                 onChange={(e) => setCropX(Math.max(0, Number(e.target.value) || 0))}
-                className="jk-input py-1 px-1.5 text-xs w-16 font-mono-jk"
+                className="fz-input py-1 px-1.5 text-xs w-16 font-mono-fz"
               />
             </label>
             <label className="inline-flex items-center gap-1 text-xs font-bold">
@@ -331,7 +331,7 @@ export function ImageGeometryTool({
                 min={0}
                 value={cropY}
                 onChange={(e) => setCropY(Math.max(0, Number(e.target.value) || 0))}
-                className="jk-input py-1 px-1.5 text-xs w-16 font-mono-jk"
+                className="fz-input py-1 px-1.5 text-xs w-16 font-mono-fz"
               />
             </label>
             <label className="inline-flex items-center gap-1 text-xs font-bold">
@@ -342,7 +342,7 @@ export function ImageGeometryTool({
                 min={1}
                 value={cropW}
                 onChange={(e) => setCropW(Math.max(1, Number(e.target.value) || 1))}
-                className="jk-input py-1 px-1.5 text-xs w-16 font-mono-jk"
+                className="fz-input py-1 px-1.5 text-xs w-16 font-mono-fz"
               />
             </label>
             <label className="inline-flex items-center gap-1 text-xs font-bold">
@@ -353,7 +353,7 @@ export function ImageGeometryTool({
                 min={1}
                 value={cropH}
                 onChange={(e) => setCropH(Math.max(1, Number(e.target.value) || 1))}
-                className="jk-input py-1 px-1.5 text-xs w-16 font-mono-jk"
+                className="fz-input py-1 px-1.5 text-xs w-16 font-mono-fz"
               />
             </label>
           </>
@@ -364,7 +364,7 @@ export function ImageGeometryTool({
             <button
               type="button"
               onClick={() => setRotateDeg((d) => (d - 90 + 360) % 360)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -373,7 +373,7 @@ export function ImageGeometryTool({
             <button
               type="button"
               onClick={() => setRotateDeg((d) => (d + 90) % 360)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <RotateCw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -399,7 +399,7 @@ export function ImageGeometryTool({
               type="button"
               onClick={() => setFlipH((v) => !v)}
               aria-pressed={flipH}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold jk-tactile-sm cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold fz-tactile-sm cursor-pointer ${
                 flipH ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--surface)]'
               }`}
               style={{ borderRadius: 'var(--radius-sm)' }}
@@ -411,7 +411,7 @@ export function ImageGeometryTool({
               type="button"
               onClick={() => setFlipV((v) => !v)}
               aria-pressed={flipV}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold jk-tactile-sm cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold fz-tactile-sm cursor-pointer ${
                 flipV ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--surface)]'
               }`}
               style={{ borderRadius: 'var(--radius-sm)' }}
@@ -452,7 +452,7 @@ export function ImageGeometryTool({
                 aria-label="Corner background color"
                 value={bgColor}
                 onChange={(e) => setBgColor(e.target.value)}
-                className="w-8 h-7 border border-[var(--ink)] rounded cursor-pointer"
+                className="w-8 h-7 border border-[var(--line)] rounded cursor-pointer"
               />
             )}
           </>
@@ -464,7 +464,7 @@ export function ImageGeometryTool({
             aria-label="Export format"
             value={outFormat}
             onChange={(e) => setOutFormat(e.target.value as typeof outFormat)}
-            className="jk-select py-1 text-xs"
+            className="fz-select py-1 text-xs"
           >
             <option value="png">PNG</option>
             <option value="webp">WebP</option>
@@ -482,7 +482,7 @@ export function ImageGeometryTool({
                 rendered.mime
               )
             }
-            className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -492,13 +492,13 @@ export function ImageGeometryTool({
       </div>
 
       {error && (
-        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border-2 border-[#111111]">
+        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border border-[var(--line)]">
           {error}
         </div>
       )}
 
-      <div data-testid="geometry-preview" className="jk-surface p-4 space-y-2">
-        <div className="flex items-center justify-between font-mono-jk text-xs font-bold">
+      <div data-testid="geometry-preview" className="fz-surface p-4 space-y-2">
+        <div className="flex items-center justify-between font-mono-fz text-xs font-bold">
           <span>LIVE TRANSFORM PREVIEW</span>
           <span>
             {rendered
@@ -507,7 +507,7 @@ export function ImageGeometryTool({
           </span>
         </div>
         <div
-          className="min-h-[280px] flex items-center justify-center rounded border-2 border-[var(--ink)] p-3 overflow-hidden"
+          className="min-h-[280px] flex items-center justify-center rounded border border-[var(--line)] p-3 overflow-hidden"
           style={CHECKERBOARD_STYLE}
         >
           {rendered ? (

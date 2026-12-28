@@ -47,7 +47,7 @@ export function MobileNav({
               type="button"
               onClick={onClose}
               aria-label="Close navigation menu"
-              className="absolute top-2.5 end-2.5 z-20 p-1.5 bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+              className="absolute top-2.5 end-2.5 z-20 p-1.5 bg-[var(--surface)] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <X className="w-4 h-4" aria-hidden="true" />

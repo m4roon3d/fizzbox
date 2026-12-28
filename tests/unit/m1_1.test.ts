@@ -19,7 +19,7 @@ describe('M1.1 Clean-Room Workspace & Harness', () => {
       fs.readFileSync(path.join(rootDir, 'specs', 'progress.json'), 'utf8')
     );
 
-    expect(routes).toHaveLength(568);
+    expect(routes).toHaveLength(567);
     expect(locales).toHaveLength(21);
 
     const routeToolSlugs = routes
@@ -33,27 +33,7 @@ describe('M1.1 Clean-Room Workspace & Harness', () => {
     expect(progress.milestones['M13.1']).toBeDefined();
   });
 
-  it('contains approved MV3 manifest with zero permissions and strict CSP', () => {
-    const manifest = JSON.parse(
-      fs.readFileSync(path.join(rootDir, 'ext', 'manifest.json'), 'utf8')
-    );
-    expect(manifest.manifest_version).toBe(3);
-    expect(manifest.name).toBe('ToolBox-Jellykit Site Offline');
-    expect(manifest.permissions).toBeUndefined();
-    expect(manifest.host_permissions).toBeUndefined();
-    expect(manifest.sandbox?.pages).toEqual(['playground.html']);
-    expect(manifest.content_security_policy.extension_pages).not.toContain('unsafe-inline');
-    expect(manifest.background?.service_worker).toBe('background.js');
-  });
 
-  it('stages BusyTeX MV3 worker without blob URLs or .raw duplicates', () => {
-    const workerPath = path.join(rootDir, 'public', 'tex', 'tex-worker.js');
-    expect(fs.existsSync(workerPath)).toBe(true);
-    const workerSrc = fs.readFileSync(workerPath, 'utf8');
-    expect(workerSrc).not.toContain('URL.createObjectURL');
-    expect(workerSrc).toContain('importScripts(jsUrl)');
-    expect(fs.existsSync(path.join(rootDir, 'public', 'pdfjs', 'pdf.worker.min.mjs'))).toBe(true);
-  });
 
   it('resolves asset URLs cleanly via BASE_URL', () => {
     expect(resolveAssetUrl('/icon.svg')).toBe('/icon.svg');

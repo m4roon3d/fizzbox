@@ -140,7 +140,7 @@ export function M55CalcCompPanel({
     ]);
     return (
       <div className="space-y-4">
-        <div className="p-4 jk-surface space-y-3">
+        <div className="p-4 fz-surface space-y-3">
           <div className="flex flex-wrap gap-2">
             {[
               { id: 'tiered' as const, label: 'Tiered Progressive Brackets' },
@@ -150,7 +150,7 @@ export function M55CalcCompPanel({
                 key={tab.id}
                 type="button"
                 onClick={() => setCommMode(tab.id)}
-                className={`px-3 py-1.5 text-xs font-extrabold jk-tactile-sm cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-extrabold fz-tactile-sm cursor-pointer ${
                   commMode === tab.id ? 'bg-[var(--ink)] text-[var(--surface)]' : 'bg-[var(--bg-subtle)] text-[var(--ink)]'
                 }`}
                 style={{ borderRadius: 'var(--radius-sm)' }}
@@ -173,7 +173,7 @@ export function M55CalcCompPanel({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               {tiers.map((t, idx) => (
                 <div key={idx} className="p-2.5 bg-[var(--bg-subtle)] space-y-1.5" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
-                  <div className="font-mono-jk text-[11px] font-extrabold">
+                  <div className="font-mono-fz text-[11px] font-extrabold">
                     Tier {idx + 1} ({t.upTo === null ? 'Top Bracket' : `Up to ${currencySymbol}${t.upTo.toLocaleString()}`})
                   </div>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -187,7 +187,7 @@ export function M55CalcCompPanel({
                             prev.map((row, i) => (i === idx ? { ...row, upTo: Math.max(0, parseFloat(e.target.value) || 0) } : row))
                           )
                         }
-                        className="jk-input text-xs font-mono-jk"
+                        className="fz-input text-xs font-mono-fz"
                       />
                     )}
                     <input
@@ -199,7 +199,7 @@ export function M55CalcCompPanel({
                           prev.map((row, i) => (i === idx ? { ...row, ratePct: Math.max(0, parseFloat(e.target.value) || 0) } : row))
                         )
                       }
-                      className="jk-input text-xs font-mono-jk"
+                      className="fz-input text-xs font-mono-fz"
                     />
                   </div>
                 </div>
@@ -239,7 +239,7 @@ export function M55CalcCompPanel({
     ]);
     return (
       <div className="space-y-4">
-        <div className="p-4 jk-surface grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div className="p-4 fz-surface grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <NumField id="m55-fr-net" label={`Target Net Income / Yr (${currencySymbol})`} value={frNet} onChange={setFrNet} />
           <NumField id="m55-fr-exp" label={`Annual Overhead / Yr (${currencySymbol})`} value={frExpenses} onChange={setFrExpenses} />
           <NumField id="m55-fr-tax" label="Effective Tax Rate (%)" value={frTaxPct} onChange={setFrTaxPct} />
@@ -279,17 +279,17 @@ export function M55CalcCompPanel({
   ]);
   return (
     <div className="space-y-4">
-      <div className="p-4 jk-surface grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      <div className="p-4 fz-surface grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         <NumField id="m55-sal-amount" label={`Compensation Amount (${currencySymbol})`} value={salAmount} onChange={setSalAmount} />
         <div className="space-y-1">
-          <label htmlFor="m55-sal-freq" className="block text-xs font-extrabold uppercase">
+          <label htmlFor="m55-sal-freq" className="block text-xs font-extrabold">
             Input Frequency
           </label>
           <select
             id="m55-sal-freq"
             value={salFreq}
             onChange={(e) => setSalFreq(e.target.value as SalaryFrequency)}
-            className="jk-select w-full"
+            className="fz-select w-full"
           >
             <option value="hourly">Hourly</option>
             <option value="daily">Daily</option>

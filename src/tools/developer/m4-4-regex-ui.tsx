@@ -32,7 +32,7 @@ function FlagToggleBar({ flags, onChange }: { flags: string; onChange: (next: st
             type="button"
             onClick={() => toggle(opt.flag)}
             aria-pressed={active}
-            className={`px-2 py-1 text-xs font-mono-jk font-bold jk-tactile-sm cursor-pointer ${
+            className={`px-2 py-1 text-xs font-mono-fz font-bold fz-tactile-sm cursor-pointer ${
               active ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--surface)]'
             }`}
             style={SM_RADIUS}
@@ -50,7 +50,7 @@ export function RegexTesterView({ initialFile, onClearInitialFile }: ToolCompone
   const fileRef = useRef<HTMLInputElement>(null);
   const [pattern, setPattern] = useState('\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b');
   const [flags, setFlags] = useState('gi');
-  const [text, setText] = useState('Contact alice@example.com or support@jellykit.dev for offline builds.');
+  const [text, setText] = useState('Contact alice@example.com or support@fizzbox.dev for offline builds.');
   const [replacement, setReplacement] = useState('[REDACTED]');
   const [showReplace, setShowReplace] = useState(false);
 
@@ -96,14 +96,14 @@ export function RegexTesterView({ initialFile, onClearInitialFile }: ToolCompone
         }}
       />
 
-      <div className="p-3 sm:p-4 jk-surface space-y-3">
+      <div className="p-3 sm:p-4 fz-surface space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <ActionBtn
             bg="bg-[var(--accent-lavender)]"
             onClick={() => {
               setPattern('(?<user>[a-z0-9._-]+)@(?<domain>[a-z0-9.-]+\\.[a-z]{2,})');
               setFlags('gi');
-              setText('Team: ada@jellykit.dev, linus@kernel.org, grace@navy.mil');
+              setText('Team: ada@fizzbox.dev, linus@kernel.org, grace@navy.mil');
             }}
           >
             <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -126,7 +126,7 @@ export function RegexTesterView({ initialFile, onClearInitialFile }: ToolCompone
             <input type="checkbox" checked={showReplace} onChange={(e) => setShowReplace(e.target.checked)} />
             <span>Replace Mode</span>
           </label>
-          <span className="jk-pill jk-pill-mint">
+          <span className="fz-pill fz-pill-mint">
             <ShieldAlert className="w-3.5 h-3.5" aria-hidden="true" />
             <span>ReDoS Guard Active</span>
           </span>
@@ -134,23 +134,23 @@ export function RegexTesterView({ initialFile, onClearInitialFile }: ToolCompone
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-3 items-center">
           <div className="flex items-center gap-2">
-            <span className="font-mono-jk text-sm font-extrabold text-[var(--ink-muted)]">/</span>
+            <span className="font-mono-fz text-sm font-extrabold text-[var(--ink-muted)]">/</span>
             <input
               type="text"
               aria-label="Regex pattern"
               value={pattern}
               onChange={(e) => setPattern(e.target.value)}
               placeholder="Enter regular expression..."
-              className="jk-input font-mono-jk text-xs"
+              className="fz-input font-mono-fz text-xs"
             />
-            <span className="font-mono-jk text-sm font-extrabold text-[var(--ink-muted)]">/{flags}</span>
+            <span className="font-mono-fz text-sm font-extrabold text-[var(--ink-muted)]">/{flags}</span>
           </div>
           <FlagToggleBar flags={flags} onChange={setFlags} />
         </div>
 
         {showReplace && (
           <div className="flex items-center gap-2">
-            <label htmlFor="regex-replace-input" className="text-xs font-extrabold uppercase whitespace-nowrap">
+            <label htmlFor="regex-replace-input" className="text-xs font-extrabold whitespace-nowrap">
               Replace With:
             </label>
             <input
@@ -159,7 +159,7 @@ export function RegexTesterView({ initialFile, onClearInitialFile }: ToolCompone
               value={replacement}
               onChange={(e) => setReplacement(e.target.value)}
               placeholder="Replacement string (supports $1, $<name>)..."
-              className="jk-input font-mono-jk text-xs"
+              className="fz-input font-mono-fz text-xs"
             />
           </div>
         )}
@@ -173,10 +173,10 @@ export function RegexTesterView({ initialFile, onClearInitialFile }: ToolCompone
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface flex flex-col overflow-hidden">
+        <div className="fz-surface flex flex-col overflow-hidden">
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between" style={{ borderBlockEnd: 'var(--border)' }}>
-            <label htmlFor="regex-test-text" className="font-mono-jk text-xs font-extrabold uppercase">Test String</label>
-            <span className="font-mono-jk text-[11px] text-[var(--ink-muted)]">{text.length} chars</span>
+            <label htmlFor="regex-test-text" className="font-mono-fz text-xs font-extrabold">Test String</label>
+            <span className="font-mono-fz text-[11px] text-[var(--ink-muted)]">{text.length} chars</span>
           </div>
           <textarea
             id="regex-test-text"
@@ -185,13 +185,13 @@ export function RegexTesterView({ initialFile, onClearInitialFile }: ToolCompone
             rows={10}
             spellCheck={false}
             placeholder="Paste test input here..."
-            className="w-full p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] text-[var(--ink)] resize-y focus:outline-none"
+            className="w-full p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] text-[var(--ink)] resize-y focus:outline-none"
           />
         </div>
 
-        <div className="jk-surface flex flex-col overflow-hidden">
+        <div className="fz-surface flex flex-col overflow-hidden">
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2" style={{ borderBlockEnd: 'var(--border)' }}>
-            <span className="font-mono-jk text-xs font-extrabold uppercase">
+            <span className="font-mono-fz text-xs font-extrabold">
               {showReplace ? 'Replacement Preview' : `Highlighted Matches (${result.matches.length})`}
             </span>
             <div className="flex items-center gap-1.5">
@@ -206,7 +206,7 @@ export function RegexTesterView({ initialFile, onClearInitialFile }: ToolCompone
 
           <div
             data-testid="regex-output"
-            className="p-3 font-mono-jk text-xs leading-6 whitespace-pre-wrap break-words min-h-[240px] max-h-[340px] overflow-auto bg-[var(--surface)]"
+            className="p-3 font-mono-fz text-xs leading-6 whitespace-pre-wrap break-words min-h-[240px] max-h-[340px] overflow-auto bg-[var(--surface)]"
           >
             {showReplace ? (
               result.replacedText
@@ -217,7 +217,7 @@ export function RegexTesterView({ initialFile, onClearInitialFile }: ToolCompone
                 seg.isMatch ? (
                   <mark
                     key={i}
-                    className="bg-[var(--accent-yellow)] text-[#111111] px-0.5 rounded-sm border border-[#111111] font-bold"
+                    className="bg-[var(--accent-yellow)] text-[#111111] px-0.5 rounded-sm border border-[var(--line)] font-bold"
                   >
                     {seg.text}
                   </mark>
@@ -231,11 +231,11 @@ export function RegexTesterView({ initialFile, onClearInitialFile }: ToolCompone
       </div>
 
       {result.matches.length > 0 && (
-        <div className="jk-surface overflow-x-auto">
-          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase" style={{ borderBlockEnd: 'var(--border)' }}>
+        <div className="fz-surface overflow-x-auto">
+          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-fz text-xs font-extrabold" style={{ borderBlockEnd: 'var(--border)' }}>
             Match Details &amp; Capture Groups
           </div>
-          <table className="w-full text-start border-collapse font-mono-jk text-xs">
+          <table className="w-full text-start border-collapse font-mono-fz text-xs">
             <thead>
               <tr className="bg-[var(--bg-subtle)]/60">
                 <th className="p-2 text-start">#</th>
@@ -269,7 +269,7 @@ export function RegexMatchExtractorView({ initialFile, onClearInitialFile }: Too
   const { setStatusText } = useToolShell();
   const [pattern, setPattern] = useState('https?:\\/\\/[^\\s"\'<>]+');
   const [flags, setFlags] = useState('gi');
-  const [text, setText] = useState('Docs: https://jellykitsite.github.io/tools/ and backup http://127.0.0.1:4179/ and https://jellykitsite.github.io/tools/');
+  const [text, setText] = useState('Docs: https://m4roon3d.github.io/fizzbox/tools/ and backup http://127.0.0.1:4179/ and https://m4roon3d.github.io/fizzbox/tools/');
   const [groupIndex, setGroupIndex] = useState(0);
   const [deduplicate, setDeduplicate] = useState(true);
   const [sort, setSort] = useState(false);
@@ -299,7 +299,7 @@ export function RegexMatchExtractorView({ initialFile, onClearInitialFile }: Too
 
   return (
     <div className="max-w-7xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface space-y-3">
+      <div className="p-3 sm:p-4 fz-surface space-y-3">
         <div className="flex flex-wrap items-center gap-3">
           <ActionBtn
             bg="bg-[var(--accent-lavender)]"
@@ -321,12 +321,12 @@ export function RegexMatchExtractorView({ initialFile, onClearInitialFile }: Too
               aria-label="Capture group index"
               value={groupIndex}
               onChange={(e) => setGroupIndex(Math.max(0, Number(e.target.value) || 0))}
-              className="jk-input py-1 px-2 text-xs w-16 font-mono-jk"
+              className="fz-input py-1 px-2 text-xs w-16 font-mono-fz"
             />
           </label>
           <label className="inline-flex items-center gap-1.5 text-xs font-bold">
             <span>Format:</span>
-            <select aria-label="Output format" value={format} onChange={(e) => setFormat(e.target.value as 'lines' | 'json' | 'csv')} className="jk-select py-1 text-xs">
+            <select aria-label="Output format" value={format} onChange={(e) => setFormat(e.target.value as 'lines' | 'json' | 'csv')} className="fz-select py-1 text-xs">
               <option value="lines">Lines</option>
               <option value="json">JSON Array</option>
               <option value="csv">CSV</option>
@@ -349,7 +349,7 @@ export function RegexMatchExtractorView({ initialFile, onClearInitialFile }: Too
             value={pattern}
             onChange={(e) => setPattern(e.target.value)}
             placeholder="Regex pattern..."
-            className="jk-input font-mono-jk text-xs"
+            className="fz-input font-mono-fz text-xs"
           />
           <FlagToggleBar flags={flags} onChange={setFlags} />
         </div>
@@ -358,8 +358,8 @@ export function RegexMatchExtractorView({ initialFile, onClearInitialFile }: Too
       {res.error && <ErrorBanner title={res.redosBlocked ? 'ReDoS Guard Blocked' : 'Regex Error'} message={res.error} />}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface flex flex-col overflow-hidden">
-          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase" style={{ borderBlockEnd: 'var(--border)' }}>
+        <div className="fz-surface flex flex-col overflow-hidden">
+          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-fz text-xs font-extrabold" style={{ borderBlockEnd: 'var(--border)' }}>
             Source Text
           </div>
           <textarea
@@ -367,13 +367,13 @@ export function RegexMatchExtractorView({ initialFile, onClearInitialFile }: Too
             value={text}
             onChange={(e) => setText(e.target.value)}
             rows={11}
-            className="w-full p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
+            className="w-full p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
           />
         </div>
 
-        <div className="jk-surface flex flex-col overflow-hidden">
+        <div className="fz-surface flex flex-col overflow-hidden">
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2" style={{ borderBlockEnd: 'var(--border)' }}>
-            <span className="font-mono-jk text-xs font-extrabold uppercase">Extracted ({res.items.length})</span>
+            <span className="font-mono-fz text-xs font-extrabold">Extracted ({res.items.length})</span>
             <div className="flex items-center gap-1.5">
               <CopyButton text={res.output} />
               <DownloadButton
@@ -388,7 +388,7 @@ export function RegexMatchExtractorView({ initialFile, onClearInitialFile }: Too
             readOnly
             value={res.output}
             rows={11}
-            className="w-full p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
+            className="w-full p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
           />
         </div>
       </div>
@@ -429,7 +429,7 @@ export function RegexSplitterView({ initialFile, onClearInitialFile }: ToolCompo
 
   return (
     <div className="max-w-7xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface space-y-3">
+      <div className="p-3 sm:p-4 fz-surface space-y-3">
         <div className="flex flex-wrap items-center gap-3">
           <label className="inline-flex items-center gap-1.5 text-xs font-bold flex-1 min-w-[220px]">
             <span>Delimiter Regex:</span>
@@ -438,10 +438,10 @@ export function RegexSplitterView({ initialFile, onClearInitialFile }: ToolCompo
               aria-label="Delimiter regex"
               value={pattern}
               onChange={(e) => setPattern(e.target.value)}
-              className="jk-input font-mono-jk text-xs py-1"
+              className="fz-input font-mono-fz text-xs py-1"
             />
           </label>
-          <select aria-label="Output format" value={format} onChange={(e) => setFormat(e.target.value as 'lines' | 'json' | 'csv')} className="jk-select py-1 text-xs">
+          <select aria-label="Output format" value={format} onChange={(e) => setFormat(e.target.value as 'lines' | 'json' | 'csv')} className="fz-select py-1 text-xs">
             <option value="lines">One per line</option>
             <option value="json">JSON Array</option>
             <option value="csv">CSV Row</option>
@@ -464,8 +464,8 @@ export function RegexSplitterView({ initialFile, onClearInitialFile }: ToolCompo
       {res.error && <ErrorBanner title={res.redosBlocked ? 'ReDoS Guard Blocked' : 'Regex Error'} message={res.error} />}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface flex flex-col overflow-hidden">
-          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase" style={{ borderBlockEnd: 'var(--border)' }}>
+        <div className="fz-surface flex flex-col overflow-hidden">
+          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-fz text-xs font-extrabold" style={{ borderBlockEnd: 'var(--border)' }}>
             Input Text
           </div>
           <textarea
@@ -473,12 +473,12 @@ export function RegexSplitterView({ initialFile, onClearInitialFile }: ToolCompo
             value={text}
             onChange={(e) => setText(e.target.value)}
             rows={10}
-            className="w-full p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
+            className="w-full p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
           />
         </div>
-        <div className="jk-surface flex flex-col overflow-hidden">
+        <div className="fz-surface flex flex-col overflow-hidden">
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2" style={{ borderBlockEnd: 'var(--border)' }}>
-            <span className="font-mono-jk text-xs font-extrabold uppercase">Split Segments ({res.parts.length})</span>
+            <span className="font-mono-fz text-xs font-extrabold">Split Segments ({res.parts.length})</span>
             <div className="flex items-center gap-1.5">
               <CopyButton text={res.output} />
               <DownloadButton filename={`split.${format === 'lines' ? 'txt' : format}`} content={res.output} />
@@ -490,7 +490,7 @@ export function RegexSplitterView({ initialFile, onClearInitialFile }: ToolCompo
             readOnly
             value={res.output}
             rows={10}
-            className="w-full p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
+            className="w-full p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] resize-y focus:outline-none"
           />
         </div>
       </div>

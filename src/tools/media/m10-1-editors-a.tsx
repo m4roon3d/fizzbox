@@ -52,7 +52,7 @@ export function AudioTrimmerTool({ initialFile, onClearInitialFile }: Props) {
       <AudioInputPanel state={loader} />
 
       {loader.buffer && (
-        <div className="jk-surface p-4 space-y-4">
+        <div className="fz-surface p-4 space-y-4">
           <MiniWaveformCanvas
             buffer={loader.buffer}
             highlightStartRatio={totalDur > 0 ? startSec / totalDur : 0}
@@ -70,7 +70,7 @@ export function AudioTrimmerTool({ initialFile, onClearInitialFile }: Props) {
                 max={Math.max(0, endSec - 0.05)}
                 value={startSec}
                 onChange={(e) => setStartSec(Math.max(0, Number(e.target.value) || 0))}
-                className="jk-input font-mono-jk"
+                className="fz-input font-mono-fz"
               />
             </label>
             <label className="block space-y-1 text-xs font-bold">
@@ -82,7 +82,7 @@ export function AudioTrimmerTool({ initialFile, onClearInitialFile }: Props) {
                 max={totalDur}
                 value={endSec}
                 onChange={(e) => setEndSec(Math.min(totalDur, Number(e.target.value) || totalDur))}
-                className="jk-input font-mono-jk"
+                className="fz-input font-mono-fz"
               />
             </label>
           </div>
@@ -90,7 +90,7 @@ export function AudioTrimmerTool({ initialFile, onClearInitialFile }: Props) {
           <button
             type="button"
             onClick={handleTrim}
-            className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             Trim Audio
@@ -174,10 +174,10 @@ export function AudioJoinerTool({ initialFile, onClearInitialFile }: Props) {
 
   return (
     <div className="max-w-5xl mx-auto space-y-4">
-      <div className="jk-surface p-4 space-y-3">
+      <div className="fz-surface p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--ink-muted)]">
+            <div className="text-xs font-extrabold tracking-wider text-[var(--ink-muted)]">
               Audio Tracks Queue
             </div>
             <p className="text-xs text-[var(--ink-muted)] m-0">
@@ -199,7 +199,7 @@ export function AudioJoinerTool({ initialFile, onClearInitialFile }: Props) {
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+              className="px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               Add Audio Files
@@ -207,7 +207,7 @@ export function AudioJoinerTool({ initialFile, onClearInitialFile }: Props) {
             <button
               type="button"
               onClick={() => void loadSamplePair()}
-              className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               Load Sample Audio
@@ -224,7 +224,7 @@ export function AudioJoinerTool({ initialFile, onClearInitialFile }: Props) {
             {tracks.map((t, idx) => (
               <div
                 key={t.id}
-                className="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-[var(--bg-subtle)] text-xs font-mono-jk"
+                className="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-[var(--bg-subtle)] text-xs font-mono-fz"
                 style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}
               >
                 <span className="font-bold">
@@ -234,7 +234,7 @@ export function AudioJoinerTool({ initialFile, onClearInitialFile }: Props) {
                   <button
                     type="button"
                     onClick={() => moveTrack(idx, -1)}
-                    className="px-2 py-1 bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+                    className="px-2 py-1 bg-[var(--surface)] fz-tactile-sm cursor-pointer"
                     aria-label="Move track up"
                   >
                     ↑
@@ -242,7 +242,7 @@ export function AudioJoinerTool({ initialFile, onClearInitialFile }: Props) {
                   <button
                     type="button"
                     onClick={() => moveTrack(idx, 1)}
-                    className="px-2 py-1 bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+                    className="px-2 py-1 bg-[var(--surface)] fz-tactile-sm cursor-pointer"
                     aria-label="Move track down"
                   >
                     ↓
@@ -250,7 +250,7 @@ export function AudioJoinerTool({ initialFile, onClearInitialFile }: Props) {
                   <button
                     type="button"
                     onClick={() => setTracks((prev) => prev.filter((item) => item.id !== t.id))}
-                    className="px-2 py-1 bg-[var(--accent-coral)] text-[#111111] jk-tactile-sm cursor-pointer"
+                    className="px-2 py-1 bg-[var(--accent-coral)] text-[#111111] fz-tactile-sm cursor-pointer"
                   >
                     Remove
                   </button>
@@ -277,7 +277,7 @@ export function AudioJoinerTool({ initialFile, onClearInitialFile }: Props) {
             <button
               type="button"
               onClick={handleJoin}
-              className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               Join Tracks ({tracks.length})
@@ -303,7 +303,7 @@ export function AudioFadeTool({ initialFile, onClearInitialFile }: Props) {
       <AudioInputPanel state={loader} />
 
       {loader.buffer && (
-        <div className="jk-surface p-4 space-y-4">
+        <div className="fz-surface p-4 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <label className="block space-y-1 text-xs font-bold">
               <span>Fade In (s)</span>
@@ -314,7 +314,7 @@ export function AudioFadeTool({ initialFile, onClearInitialFile }: Props) {
                 step={0.1}
                 value={fadeInSec}
                 onChange={(e) => setFadeInSec(Math.max(0, Number(e.target.value) || 0))}
-                className="jk-input font-mono-jk"
+                className="fz-input font-mono-fz"
               />
             </label>
             <label className="block space-y-1 text-xs font-bold">
@@ -326,7 +326,7 @@ export function AudioFadeTool({ initialFile, onClearInitialFile }: Props) {
                 step={0.1}
                 value={fadeOutSec}
                 onChange={(e) => setFadeOutSec(Math.max(0, Number(e.target.value) || 0))}
-                className="jk-input font-mono-jk"
+                className="fz-input font-mono-fz"
               />
             </label>
             <label className="block space-y-1 text-xs font-bold">
@@ -334,7 +334,7 @@ export function AudioFadeTool({ initialFile, onClearInitialFile }: Props) {
               <select
                 value={curve}
                 onChange={(e) => setCurve(e.target.value as FadeCurve)}
-                className="jk-select w-full"
+                className="fz-select w-full"
               >
                 <option value="linear">Linear</option>
                 <option value="exponential">Exponential</option>
@@ -346,7 +346,7 @@ export function AudioFadeTool({ initialFile, onClearInitialFile }: Props) {
           <button
             type="button"
             onClick={() => loader.buffer && setOutput(applyFade(loader.buffer, fadeInSec, fadeOutSec, curve))}
-            className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             Apply Fade
@@ -373,7 +373,7 @@ export function AudioVolumeTool({ initialFile, onClearInitialFile }: Props) {
       <AudioInputPanel state={loader} />
 
       {loader.buffer && (
-        <div className="jk-surface p-4 space-y-4">
+        <div className="fz-surface p-4 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
             <label className="block space-y-1 text-xs font-bold">
               <span>Gain (dB): {gainDb > 0 ? `+${gainDb}` : gainDb} dB</span>
@@ -396,7 +396,7 @@ export function AudioVolumeTool({ initialFile, onClearInitialFile }: Props) {
                 step={0.1}
                 value={ceilingDb}
                 onChange={(e) => setCeilingDb(Number(e.target.value))}
-                className="jk-input font-mono-jk"
+                className="fz-input font-mono-fz"
               />
             </label>
             <label className="flex items-center gap-2 text-xs font-bold pb-2 cursor-pointer">
@@ -416,13 +416,13 @@ export function AudioVolumeTool({ initialFile, onClearInitialFile }: Props) {
                 loader.buffer &&
                 setOutput(applyGainAndLimiter(loader.buffer, gainDb, ceilingDb, enableLimiter))
               }
-              className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               Apply Volume
             </button>
             {outMetrics && (
-              <span className="text-xs font-mono-jk">
+              <span className="text-xs font-mono-fz">
                 Output Peak: {outMetrics.peakDb.toFixed(2)} dBFS · Clipped: {outMetrics.clippedSamples}
               </span>
             )}

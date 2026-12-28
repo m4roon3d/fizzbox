@@ -27,7 +27,7 @@ function ActionBtn({ onClick, disabled, bg = 'bg-[var(--surface)]', children }: 
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`px-2.5 py-1.5 text-xs font-bold inline-flex items-center gap-1 ${bg} ${bg !== 'bg-[var(--surface)]' ? 'text-[#111111]' : ''} jk-tactile-sm cursor-pointer disabled:opacity-50`}
+      className={`px-2.5 py-1.5 text-xs font-bold inline-flex items-center gap-1 ${bg} ${bg !== 'bg-[var(--surface)]' ? 'text-[#111111]' : ''} fz-tactile-sm cursor-pointer disabled:opacity-50`}
       style={SM_RADIUS}
     >
       {children}
@@ -81,7 +81,7 @@ function AsciiTableView() {
 
   return (
     <div className="max-w-6xl mx-auto space-y-4">
-      <div className="p-4 jk-surface flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="p-4 fz-surface flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-md">
           <Search className="w-4 h-4 absolute top-1/2 -translate-y-1/2 start-3 text-[var(--ink-muted)]" aria-hidden="true" />
           <input
@@ -90,7 +90,7 @@ function AsciiTableView() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filter by decimal, hex, symbol, or description..."
             aria-label="Filter ASCII table"
-            className="jk-input ps-9"
+            className="fz-input ps-9"
           />
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
@@ -99,7 +99,7 @@ function AsciiTableView() {
               key={cat}
               type="button"
               onClick={() => setCategory(cat)}
-              className={`px-2.5 py-1 text-xs font-bold font-mono-jk cursor-pointer jk-tactile-sm ${
+              className={`px-2.5 py-1 text-xs font-bold font-mono-fz cursor-pointer fz-tactile-sm ${
                 category === cat ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--surface)]'
               }`}
               style={SM_RADIUS}
@@ -117,10 +117,10 @@ function AsciiTableView() {
         </div>
       </div>
 
-      <div className="jk-surface overflow-x-auto">
+      <div className="fz-surface overflow-x-auto">
         <table className="w-full text-start border-collapse text-xs sm:text-sm">
           <thead>
-            <tr className="bg-[var(--bg-subtle)] font-mono-jk text-xs uppercase" style={{ borderBlockEnd: 'var(--border)' }}>
+            <tr className="bg-[var(--bg-subtle)] font-mono-fz text-xs" style={{ borderBlockEnd: 'var(--border)' }}>
               {['Dec', 'Hex', 'Oct', 'Binary', 'Char', 'Group', 'Description'].map((h) => (
                 <th key={h} className="p-2.5 text-start">{h}</th>
               ))}
@@ -132,22 +132,22 @@ function AsciiTableView() {
               const copyTarget = row.dec >= 32 && row.dec < 127 ? String.fromCharCode(row.dec) : row.symbol;
               return (
                 <tr key={row.dec} className="hover:bg-[var(--bg-subtle)]" style={{ borderBlockEnd: '1px solid var(--bg-subtle)' }}>
-                  <td className="p-2.5 font-mono-jk font-bold">{row.dec}</td>
-                  <td className="p-2.5 font-mono-jk">0x{row.hex}</td>
-                  <td className="p-2.5 font-mono-jk">{row.oct}</td>
-                  <td className="p-2.5 font-mono-jk">{row.bin}</td>
+                  <td className="p-2.5 font-mono-fz font-bold">{row.dec}</td>
+                  <td className="p-2.5 font-mono-fz">0x{row.hex}</td>
+                  <td className="p-2.5 font-mono-fz">{row.oct}</td>
+                  <td className="p-2.5 font-mono-fz">{row.bin}</td>
                   <td className="p-2.5">
                     <button
                       type="button"
                       onClick={() => void copyValue(copyTarget, rowKey)}
                       title="Copy symbol"
-                      className="px-2 py-0.5 font-mono-jk font-extrabold bg-[var(--accent-lavender)] text-[#111111] cursor-pointer"
-                      style={{ border: '1.5px solid #111111', borderRadius: '4px' }}
+                      className="px-2 py-0.5 font-mono-fz font-extrabold bg-[var(--accent-lavender)] text-[#111111] cursor-pointer"
+                      style={{ border: 'var(--border)', borderRadius: '4px' }}
                     >
                       {copiedKey === rowKey ? 'Copied' : row.symbol}
                     </button>
                   </td>
-                  <td className="p-2.5 font-mono-jk text-xs text-[var(--ink-muted)]">{row.category}</td>
+                  <td className="p-2.5 font-mono-fz text-xs text-[var(--ink-muted)]">{row.category}</td>
                   <td className="p-2.5">{row.description}</td>
                 </tr>
               );
@@ -192,21 +192,21 @@ function UnicodeInspectorView({ initialFile, onClearInitialFile }: { initialFile
 
   return (
     <div className="max-w-6xl mx-auto space-y-5">
-      <div className="p-4 jk-surface space-y-3">
+      <div className="p-4 fz-surface space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <label htmlFor="unicode-inspect-input" className="font-mono-jk text-xs font-extrabold uppercase">Input Text to Inspect</label>
+          <label htmlFor="unicode-inspect-input" className="font-mono-fz text-xs font-extrabold">Input Text to Inspect</label>
           <div className="flex items-center gap-2">
             <ActionBtn onClick={() => setText('Hello 🌍 café 日本語')}>Sample</ActionBtn>
             <ActionBtn onClick={() => setText('')}>Clear</ActionBtn>
           </div>
         </div>
-        <textarea id="unicode-inspect-input" rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder="Type or paste any Unicode text, emoji, or symbols..." className="jk-input font-mono-jk" />
+        <textarea id="unicode-inspect-input" rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder="Type or paste any Unicode text, emoji, or symbols..." className="fz-input font-mono-fz" />
       </div>
 
-      <div className="jk-surface overflow-x-auto">
+      <div className="fz-surface overflow-x-auto">
         <table className="w-full text-start border-collapse text-xs sm:text-sm">
           <thead>
-            <tr className="bg-[var(--bg-subtle)] font-mono-jk text-xs uppercase" style={{ borderBlockEnd: 'var(--border)' }}>
+            <tr className="bg-[var(--bg-subtle)] font-mono-fz text-xs" style={{ borderBlockEnd: 'var(--border)' }}>
               {['#', 'Char', 'Code Point', 'UTF-8', 'UTF-16', 'JS Escape', 'HTML', 'Block'].map((h) => (
                 <th key={h} className="p-2.5 text-start">{h}</th>
               ))}
@@ -215,13 +215,13 @@ function UnicodeInspectorView({ initialFile, onClearInitialFile }: { initialFile
           <tbody>
             {inspected.map((row) => (
               <tr key={row.index} style={{ borderBlockEnd: '1px solid var(--bg-subtle)' }}>
-                <td className="p-2.5 font-mono-jk text-[var(--ink-muted)]">{row.index}</td>
+                <td className="p-2.5 font-mono-fz text-[var(--ink-muted)]">{row.index}</td>
                 <td className="p-2.5 text-base font-bold">{row.char}</td>
-                <td className="p-2.5 font-mono-jk font-bold">{row.hex}</td>
-                <td className="p-2.5 font-mono-jk">{row.utf8Bytes}</td>
-                <td className="p-2.5 font-mono-jk">{row.utf16Units}</td>
-                <td className="p-2.5 font-mono-jk">{row.jsEscape}</td>
-                <td className="p-2.5 font-mono-jk">{row.htmlEntity}</td>
+                <td className="p-2.5 font-mono-fz font-bold">{row.hex}</td>
+                <td className="p-2.5 font-mono-fz">{row.utf8Bytes}</td>
+                <td className="p-2.5 font-mono-fz">{row.utf16Units}</td>
+                <td className="p-2.5 font-mono-fz">{row.jsEscape}</td>
+                <td className="p-2.5 font-mono-fz">{row.htmlEntity}</td>
                 <td className="p-2.5 text-xs">{row.block}</td>
               </tr>
             ))}
@@ -229,16 +229,16 @@ function UnicodeInspectorView({ initialFile, onClearInitialFile }: { initialFile
         </table>
       </div>
 
-      <div className="p-4 jk-surface space-y-3">
+      <div className="p-4 fz-surface space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <h2 className="text-sm font-extrabold uppercase">Quick Symbol Reference</h2>
+          <h2 className="text-sm font-extrabold">Quick Symbol Reference</h2>
           <input
             type="search"
             value={refQuery}
             onChange={(e) => setRefQuery(e.target.value)}
             placeholder="Search symbols (arrow, currency, math, emoji)..."
             aria-label="Search Unicode symbol reference"
-            className="jk-input max-w-xs"
+            className="fz-input max-w-xs"
           />
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
@@ -250,12 +250,12 @@ function UnicodeInspectorView({ initialFile, onClearInitialFile }: { initialFile
                 setText((prev) => prev + item.char);
                 void copyStr(item.char, item.code);
               }}
-              className="p-2.5 text-start bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer space-y-0.5"
+              className="p-2.5 text-start bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer space-y-0.5"
               style={SM_RADIUS}
             >
               <div className="flex items-center justify-between">
                 <span className="text-lg">{item.char}</span>
-                <span className="font-mono-jk text-[10px] font-bold text-[var(--ink-muted)]">
+                <span className="font-mono-fz text-[10px] font-bold text-[var(--ink-muted)]">
                   {copiedCode === item.code ? 'Copied' : item.code}
                 </span>
               </div>
@@ -389,7 +389,7 @@ function ConverterWorkspace({ slug, initialFile, onClearInitialFile }: { slug: s
         }}
       />
 
-      <div className="p-3.5 jk-surface flex flex-wrap items-center justify-between gap-3">
+      <div className="p-3.5 fz-surface flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           {slug !== 'rot13' && (
             <div className="inline-flex" role="group" aria-label="Conversion mode">
@@ -435,7 +435,7 @@ function ConverterWorkspace({ slug, initialFile, onClearInitialFile }: { slug: s
           )}
           {(slug === 'hex-encoder' || slug === 'hex-decoder') && direction === 'encode' && (
             <>
-              <select aria-label="Hex separator" value={opts.hexSep} onChange={(e) => patchOpts({ hexSep: e.target.value as HexSeparator })} className="jk-select text-xs">
+              <select aria-label="Hex separator" value={opts.hexSep} onChange={(e) => patchOpts({ hexSep: e.target.value as HexSeparator })} className="fz-select text-xs">
                 <option value="space">Space (48 69)</option>
                 <option value="none">Compact (4869)</option>
                 <option value="colon">Colon (48:69)</option>
@@ -445,7 +445,7 @@ function ConverterWorkspace({ slug, initialFile, onClearInitialFile }: { slug: s
             </>
           )}
           {slug === 'ascii-converter' && (
-            <select aria-label="ASCII code format" value={opts.asciiFmt} onChange={(e) => patchOpts({ asciiFmt: e.target.value as AsciiFormat })} className="jk-select text-xs">
+            <select aria-label="ASCII code format" value={opts.asciiFmt} onChange={(e) => patchOpts({ asciiFmt: e.target.value as AsciiFormat })} className="fz-select text-xs">
               <option value="dec">Decimal (72 105)</option>
               <option value="hex">Hex (48 69)</option>
               <option value="oct">Octal (110 151)</option>
@@ -456,7 +456,7 @@ function ConverterWorkspace({ slug, initialFile, onClearInitialFile }: { slug: s
             <OptionCheck label="Space between bytes" checked={Boolean(opts.binarySpaced)} onChange={(v) => patchOpts({ binarySpaced: v })} />
           )}
           {(slug === 'html-entities' || slug === 'html-decode') && direction === 'encode' && (
-            <select aria-label="HTML escape mode" value={opts.htmlMode} onChange={(e) => patchOpts({ htmlMode: e.target.value as HtmlEncodeMode })} className="jk-select text-xs">
+            <select aria-label="HTML escape mode" value={opts.htmlMode} onChange={(e) => patchOpts({ htmlMode: e.target.value as HtmlEncodeMode })} className="fz-select text-xs">
               <option value="named-and-non-ascii">Named + Non-ASCII</option>
               <option value="minimal">Minimal (&amp; &lt; &gt; &quot; &apos;)</option>
               <option value="numeric-dec">Numeric Decimal (&#38;)</option>
@@ -465,7 +465,7 @@ function ConverterWorkspace({ slug, initialFile, onClearInitialFile }: { slug: s
           )}
           {(slug === 'url-encoder' || slug === 'url-decoder') && (
             <>
-              <select aria-label="URL encoding scope" value={opts.urlMode} onChange={(e) => patchOpts({ urlMode: e.target.value as 'component' | 'full' })} className="jk-select text-xs">
+              <select aria-label="URL encoding scope" value={opts.urlMode} onChange={(e) => patchOpts({ urlMode: e.target.value as 'component' | 'full' })} className="fz-select text-xs">
                 <option value="component">Component (encodeURIComponent)</option>
                 <option value="full">Full URI (encodeURI)</option>
               </select>
@@ -473,13 +473,13 @@ function ConverterWorkspace({ slug, initialFile, onClearInitialFile }: { slug: s
             </>
           )}
           {slug === 'rot13' && (
-            <select aria-label="Rotation cipher variant" value={opts.rotVariant} onChange={(e) => patchOpts({ rotVariant: e.target.value as 'rot13' | 'rot47' })} className="jk-select text-xs">
+            <select aria-label="Rotation cipher variant" value={opts.rotVariant} onChange={(e) => patchOpts({ rotVariant: e.target.value as 'rot13' | 'rot47' })} className="fz-select text-xs">
               <option value="rot13">ROT13 (Letters A–Z)</option>
               <option value="rot47">ROT47 (All ASCII 33–126)</option>
             </select>
           )}
           {slug === 'unicode-converter' && direction === 'encode' && (
-            <select aria-label="Unicode escape format" value={opts.unicodeStyle} onChange={(e) => patchOpts({ unicodeStyle: e.target.value as UnicodeEscapeStyle })} className="jk-select text-xs">
+            <select aria-label="Unicode escape format" value={opts.unicodeStyle} onChange={(e) => patchOpts({ unicodeStyle: e.target.value as UnicodeEscapeStyle })} className="fz-select text-xs">
               <option value="js-es6">JS ES6 (\uXXXX / \u{'{'}XXXXX{'}'})</option>
               <option value="js-utf16">JS UTF-16 Surrogates</option>
               <option value="u-plus">U+XXXX Code Points</option>
@@ -487,7 +487,7 @@ function ConverterWorkspace({ slug, initialFile, onClearInitialFile }: { slug: s
             </select>
           )}
           {slug === 'code-point-converter' && direction === 'encode' && (
-            <select aria-label="Code point radix" value={opts.codePointRadix} onChange={(e) => patchOpts({ codePointRadix: Number(e.target.value) as 16 | 10 })} className="jk-select text-xs">
+            <select aria-label="Code point radix" value={opts.codePointRadix} onChange={(e) => patchOpts({ codePointRadix: Number(e.target.value) as 16 | 10 })} className="fz-select text-xs">
               <option value={16}>Hexadecimal (U+XXXX)</option>
               <option value={10}>Decimal (72 105)</option>
             </select>
@@ -498,7 +498,7 @@ function ConverterWorkspace({ slug, initialFile, onClearInitialFile }: { slug: s
                 {isPlayingMorse ? <Square className="w-3.5 h-3.5" aria-hidden="true" /> : <Play className="w-3.5 h-3.5" aria-hidden="true" />}
                 <span>{isPlayingMorse ? 'Stop' : 'Play Audio'}</span>
               </ActionBtn>
-              <label className="inline-flex items-center gap-1.5 text-xs font-mono-jk font-bold">
+              <label className="inline-flex items-center gap-1.5 text-xs font-mono-fz font-bold">
                 <span>{morseWpm} WPM</span>
                 <input type="range" min={8} max={32} value={morseWpm} onChange={(e) => setMorseWpm(Number(e.target.value))} aria-label="Morse playback speed WPM" />
               </label>
@@ -535,22 +535,22 @@ function ConverterWorkspace({ slug, initialFile, onClearInitialFile }: { slug: s
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="p-4 jk-surface space-y-2">
+        <div className="p-4 fz-surface space-y-2">
           <div className="flex items-center justify-between">
-            <label htmlFor="m41-input" className="font-mono-jk text-xs font-extrabold uppercase">Input</label>
-            <span className="font-mono-jk text-[11px] text-[var(--ink-muted)]">{input.length} chars</span>
+            <label htmlFor="m41-input" className="font-mono-fz text-xs font-extrabold">Input</label>
+            <span className="font-mono-fz text-[11px] text-[var(--ink-muted)]">{input.length} chars</span>
           </div>
           <textarea
             id="m41-input" rows={10} value={input}
             onChange={(e) => { setBinaryFile(null); setInput(e.target.value); }}
             placeholder={direction === 'encode' ? defaults.sampleEncode : defaults.sampleDecode}
-            className="jk-input font-mono-jk text-sm resize-y"
+            className="fz-input font-mono-fz text-sm resize-y"
           />
         </div>
 
-        <div className="p-4 jk-surface space-y-2">
+        <div className="p-4 fz-surface space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <label htmlFor="m41-output" className="font-mono-jk text-xs font-extrabold uppercase">Output</label>
+            <label htmlFor="m41-output" className="font-mono-fz text-xs font-extrabold">Output</label>
             <div className="flex items-center gap-1.5">
               <ActionBtn onClick={() => void handleCopy()} disabled={!output} bg="bg-[var(--accent-yellow)]">
                 {copied ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
@@ -563,7 +563,7 @@ function ConverterWorkspace({ slug, initialFile, onClearInitialFile }: { slug: s
             </div>
           </div>
           {error ? (
-            <div role="alert" className="p-3 bg-[var(--accent-coral)] text-[#111111] font-mono-jk text-xs font-bold" style={{ border: '2px solid #111111', ...SM_RADIUS }}>
+            <div role="alert" className="p-3 bg-[var(--accent-coral)] text-[#111111] font-mono-fz text-xs font-bold" style={{ border: 'var(--border)', ...SM_RADIUS }}>
               {error}
             </div>
           ) : null}
@@ -573,7 +573,7 @@ function ConverterWorkspace({ slug, initialFile, onClearInitialFile }: { slug: s
             readOnly
             value={output}
             placeholder="Converted output appears here..."
-            className="jk-input font-mono-jk text-sm resize-y bg-[var(--bg-subtle)]"
+            className="fz-input font-mono-fz text-sm resize-y bg-[var(--bg-subtle)]"
           />
         </div>
       </div>

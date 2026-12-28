@@ -106,7 +106,7 @@ export default function BatchM53Ui({ tool, initialFile, onClearInitialFile }: To
           type="button"
           onClick={() => void handleCopy()}
           disabled={!resultMeta.copyPayload}
-          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-45"
+          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-45"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           {copied ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
@@ -116,7 +116,7 @@ export default function BatchM53Ui({ tool, initialFile, onClearInitialFile }: To
           type="button"
           onClick={handleExport}
           disabled={!resultMeta.exportData}
-          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-45"
+          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-45"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -144,8 +144,8 @@ export default function BatchM53Ui({ tool, initialFile, onClearInitialFile }: To
   return (
     <div className="max-w-6xl mx-auto space-y-4">
       {spec.mode !== 'amount-in-words' && (
-        <div className="px-3 py-2 jk-surface flex flex-wrap items-center justify-between gap-2">
-          <span className="font-mono-jk text-[11px] font-extrabold uppercase text-[var(--ink-muted)]">
+        <div className="px-3 py-2 fz-surface flex flex-wrap items-center justify-between gap-2">
+          <span className="font-mono-fz text-[11px] font-extrabold text-[var(--ink-muted)]">
             Display Currency
           </span>
           <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Display currency">
@@ -154,7 +154,7 @@ export default function BatchM53Ui({ tool, initialFile, onClearInitialFile }: To
                 key={c.symbol}
                 type="button"
                 onClick={() => setCurrencySymbol(c.symbol)}
-                className={`px-2.5 py-1 text-xs font-mono-jk font-extrabold jk-tactile-sm cursor-pointer ${
+                className={`px-2.5 py-1 text-xs font-mono-fz font-extrabold fz-tactile-sm cursor-pointer ${
                   currencySymbol === c.symbol
                     ? 'bg-[var(--ink)] text-[var(--surface)]'
                     : 'bg-[var(--bg-subtle)] text-[var(--ink)]'

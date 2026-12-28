@@ -67,10 +67,10 @@ export function SocialCanvasWorkspace({
   const [ringColor, setRingColor] = useState('#111111');
   const [showSafeZones, setShowSafeZones] = useState(true);
 
-  const [ogUrl, setOgUrl] = useState('https://jellykitsite.github.io/');
-  const [ogImageUrl, setOgImageUrl] = useState('https://jellykitsite.github.io/og.png');
-  const [ogSiteName, setOgSiteName] = useState('Jellykit Site');
-  const [ogTwitter, setOgTwitter] = useState('@arorabuilds');
+  const [ogUrl, setOgUrl] = useState('https://m4roon3d.github.io/fizzbox/');
+  const [ogImageUrl, setOgImageUrl] = useState('https://m4roon3d.github.io/fizzbox/og.png');
+  const [ogSiteName, setOgSiteName] = useState('fizzbox');
+  const [ogTwitter, setOgTwitter] = useState('@yourhandle');
   const [copiedOg, setCopiedOg] = useState(false);
 
   const isAvatar = toolKind === 'profile-picture-maker';
@@ -223,7 +223,7 @@ export function SocialCanvasWorkspace({
         }}
       />
 
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-2.5">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-2.5">
         {isGeneralMaker && (
           <label className="inline-flex items-center gap-1.5 text-xs font-bold">
             <span>Preset:</span>
@@ -231,7 +231,7 @@ export function SocialCanvasWorkspace({
               aria-label="Canvas preset"
               value={presetId}
               onChange={(e) => handlePresetChange(e.target.value as SocialPresetId)}
-              className="jk-select py-1 text-xs"
+              className="fz-select py-1 text-xs"
             >
               {SOCIAL_CANVAS_PRESETS.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -242,7 +242,7 @@ export function SocialCanvasWorkspace({
           </label>
         )}
 
-        <div className="inline-flex items-center gap-1.5 text-xs font-bold font-mono-jk px-2.5 py-1 bg-[var(--bg-subtle)] rounded border border-[var(--ink)]">
+        <div className="inline-flex items-center gap-1.5 text-xs font-bold font-mono-fz px-2.5 py-1 bg-[var(--bg-subtle)] rounded border border-[var(--line)]">
           <span>{width}×{height}px</span>
           <span className="text-[var(--ink-muted)]">({activePreset.aspectLabel})</span>
         </div>
@@ -250,7 +250,7 @@ export function SocialCanvasWorkspace({
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <ImagePlus className="w-3.5 h-3.5" aria-hidden="true" />
@@ -261,7 +261,7 @@ export function SocialCanvasWorkspace({
           <button
             type="button"
             onClick={() => setImageAsset(null)}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -274,7 +274,7 @@ export function SocialCanvasWorkspace({
           data-testid="m72-safe-guide-toggle"
           onClick={() => setShowSafeZones((v) => !v)}
           aria-pressed={showSafeZones}
-          className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold jk-tactile-sm cursor-pointer ${
+          className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold fz-tactile-sm cursor-pointer ${
             showSafeZones ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--surface)]'
           }`}
           style={{ borderRadius: 'var(--radius-sm)' }}
@@ -292,7 +292,7 @@ export function SocialCanvasWorkspace({
             setSubhead(activePreset.defaultSubhead);
             setBadge(activePreset.defaultBadge);
           }}
-          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -306,7 +306,7 @@ export function SocialCanvasWorkspace({
               type="button"
               data-testid={`m72-export-${fmt}`}
               onClick={() => void handleDownload(fmt)}
-              className={`inline-flex items-center gap-1 px-3 py-1.5 text-xs font-extrabold jk-tactile-sm cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-3 py-1.5 text-xs font-extrabold fz-tactile-sm cursor-pointer ${
                 fmt === 'png' ? 'bg-[var(--accent-mint)] text-[#111111]' : 'bg-[var(--surface)]'
               }`}
               style={{ borderRadius: 'var(--radius-sm)' }}
@@ -319,7 +319,7 @@ export function SocialCanvasWorkspace({
       </div>
 
       {imageError && (
-        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] text-xs font-bold jk-surface">
+        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] text-xs font-bold fz-surface">
           {imageError}
         </div>
       )}
@@ -386,15 +386,15 @@ export function SocialCanvasWorkspace({
         />
 
         <div className="lg:col-span-7 space-y-4">
-          <div className="jk-surface flex flex-col overflow-hidden">
+          <div className="fz-surface flex flex-col overflow-hidden">
             <div
               className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2"
               style={{ borderBlockEnd: 'var(--border)' }}
             >
-              <span className="font-mono-jk text-xs font-extrabold uppercase">
+              <span className="font-mono-fz text-xs font-extrabold">
                 Live Canvas Preview · {activePreset.platform}
               </span>
-              <span className="font-mono-jk text-[11px] text-[var(--ink-muted)]">
+              <span className="font-mono-fz text-[11px] text-[var(--ink-muted)]">
                 Guides are excluded from exported files
               </span>
             </div>
@@ -402,13 +402,13 @@ export function SocialCanvasWorkspace({
               <canvas
                 ref={canvasRef}
                 data-testid="m72-social-canvas"
-                className="max-w-full max-h-[520px] w-auto h-auto block border-2 border-[#111111]"
+                className="max-w-full max-h-[520px] w-auto h-auto block border border-[var(--line)]"
               />
             </div>
 
             {isYoutubeBanner && (
               <div
-                className="px-3 py-2 bg-[var(--surface)] text-xs flex flex-wrap gap-3 font-mono-jk"
+                className="px-3 py-2 bg-[var(--surface)] text-xs flex flex-wrap gap-3 font-mono-fz"
                 style={{ borderBlockStart: 'var(--border)' }}
               >
                 <span className="font-bold">Safe Zones:</span>
@@ -420,9 +420,9 @@ export function SocialCanvasWorkspace({
           </div>
 
           {isOgMaker && (
-            <div className="jk-surface p-4 space-y-3" data-testid="m72-og-meta-panel">
+            <div className="fz-surface p-4 space-y-3" data-testid="m72-og-meta-panel">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="font-mono-jk text-xs font-extrabold uppercase">
+                <h2 className="font-mono-fz text-xs font-extrabold">
                   Open Graph &amp; Twitter Card HTML Snippet
                 </h2>
                 <button
@@ -435,7 +435,7 @@ export function SocialCanvasWorkspace({
                       }
                     });
                   }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   {copiedOg ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
@@ -449,7 +449,7 @@ export function SocialCanvasWorkspace({
                     type="url"
                     value={ogUrl}
                     onChange={(e) => setOgUrl(e.target.value)}
-                    className="jk-input py-1 text-xs font-mono-jk"
+                    className="fz-input py-1 text-xs font-mono-fz"
                   />
                 </label>
                 <label className="block space-y-1">
@@ -458,7 +458,7 @@ export function SocialCanvasWorkspace({
                     type="url"
                     value={ogImageUrl}
                     onChange={(e) => setOgImageUrl(e.target.value)}
-                    className="jk-input py-1 text-xs font-mono-jk"
+                    className="fz-input py-1 text-xs font-mono-fz"
                   />
                 </label>
                 <label className="block space-y-1">
@@ -467,7 +467,7 @@ export function SocialCanvasWorkspace({
                     type="text"
                     value={ogSiteName}
                     onChange={(e) => setOgSiteName(e.target.value)}
-                    className="jk-input py-1 text-xs"
+                    className="fz-input py-1 text-xs"
                   />
                 </label>
                 <label className="block space-y-1">
@@ -476,13 +476,13 @@ export function SocialCanvasWorkspace({
                     type="text"
                     value={ogTwitter}
                     onChange={(e) => setOgTwitter(e.target.value)}
-                    className="jk-input py-1 text-xs font-mono-jk"
+                    className="fz-input py-1 text-xs font-mono-fz"
                   />
                 </label>
               </div>
               <pre
                 data-testid="m72-og-meta-code"
-                className="p-3 bg-[var(--bg-subtle)] font-mono-jk text-[11px] overflow-x-auto rounded border border-[var(--ink)] select-all"
+                className="p-3 bg-[var(--bg-subtle)] font-mono-fz text-[11px] overflow-x-auto rounded border border-[var(--line)] select-all"
               >
                 {ogSnippet}
               </pre>

@@ -59,7 +59,7 @@ export function usePdfInput(
     setIsLoading(true);
     setError(null);
     try {
-      const encBytes = await createSampleEncryptedPdf('jellykit', 'jellykit-owner');
+      const encBytes = await createSampleEncryptedPdf('fizzbox', 'fizzbox-owner');
       setBytes(encBytes);
       setFileName('sample-protected.pdf');
     } catch (err) {
@@ -119,7 +119,7 @@ export function PdfUploadBar({
   const inputRef = useRef<HTMLInputElement>(null);
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 p-3 bg-[var(--surface)] jk-surface">
+    <div className="flex flex-wrap items-center justify-between gap-2 p-3 bg-[var(--surface)] fz-surface">
       <div className="flex flex-wrap items-center gap-2">
         <input
           ref={inputRef}
@@ -135,7 +135,7 @@ export function PdfUploadBar({
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FileUp className="w-4 h-4" aria-hidden="true" />
@@ -145,7 +145,7 @@ export function PdfUploadBar({
         <button
           type="button"
           onClick={onLoadSample}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--bg-subtle)] text-[var(--ink)] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--bg-subtle)] text-[var(--ink)] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
@@ -156,7 +156,7 @@ export function PdfUploadBar({
           <button
             type="button"
             onClick={onLoadSampleEncrypted}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--accent-coral)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--accent-coral)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Lock className="w-3.5 h-3.5" aria-hidden="true" />
@@ -165,7 +165,7 @@ export function PdfUploadBar({
         )}
 
         {hasPdf && fileName && (
-          <span className="jk-pill bg-[var(--bg-subtle)] font-mono-jk text-[11px]">
+          <span className="fz-pill bg-[var(--bg-subtle)] font-mono-fz text-[11px]">
             {fileName} {sizeBytes ? `· ${formatBytes(sizeBytes)}` : ''}
           </span>
         )}
@@ -178,7 +178,7 @@ export function PdfUploadBar({
             type="button"
             disabled={!hasPdf}
             onClick={onDownload}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-50"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Download className="w-4 h-4" aria-hidden="true" />
@@ -222,7 +222,7 @@ export function EmptyPdfDropPrompt({
         const file = e.dataTransfer.files?.[0];
         if (file) onPickFile(file);
       }}
-      className="p-8 text-center bg-[var(--bg-subtle)] jk-surface space-y-4"
+      className="p-8 text-center bg-[var(--bg-subtle)] fz-surface space-y-4"
     >
       <input
         ref={inputRef}
@@ -240,7 +240,7 @@ export function EmptyPdfDropPrompt({
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           Choose PDF File
@@ -248,7 +248,7 @@ export function EmptyPdfDropPrompt({
         <button
           type="button"
           onClick={onLoadSample}
-          className="px-4 py-2 text-xs font-bold bg-[var(--surface)] text-[var(--ink)] jk-tactile-sm cursor-pointer"
+          className="px-4 py-2 text-xs font-bold bg-[var(--surface)] text-[var(--ink)] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           {sampleLabel}
@@ -257,7 +257,7 @@ export function EmptyPdfDropPrompt({
           <button
             type="button"
             onClick={onLoadSampleEncrypted}
-            className="px-4 py-2 text-xs font-bold bg-[var(--accent-coral)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="px-4 py-2 text-xs font-bold bg-[var(--accent-coral)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             {encryptedSampleLabel}

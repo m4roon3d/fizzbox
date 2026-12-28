@@ -96,7 +96,7 @@ export function SpriteSheetTool({
         }}
       />
 
-      <div className="p-4 jk-surface flex flex-wrap items-center gap-4">
+      <div className="p-4 fz-surface flex flex-wrap items-center gap-4">
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <Layers className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Layout:</span>
@@ -104,7 +104,7 @@ export function SpriteSheetTool({
             aria-label="Sprite layout mode"
             value={layoutMode}
             onChange={(e) => setLayoutMode(e.target.value as typeof layoutMode)}
-            className="jk-select py-1 text-xs"
+            className="fz-select py-1 text-xs"
           >
             <option value="grid">Grid</option>
             <option value="horizontal">Horizontal Strip</option>
@@ -122,7 +122,7 @@ export function SpriteSheetTool({
               max={16}
               value={columns}
               onChange={(e) => setColumns(Math.max(1, Number(e.target.value) || 2))}
-              className="jk-input py-1 px-2 text-xs w-16 font-mono-jk"
+              className="fz-input py-1 px-2 text-xs w-16 font-mono-fz"
             />
           </label>
         )}
@@ -136,7 +136,7 @@ export function SpriteSheetTool({
             max={64}
             value={padding}
             onChange={(e) => setPadding(Math.max(0, Number(e.target.value) || 0))}
-            className="jk-input py-1 px-2 text-xs w-16 font-mono-jk"
+            className="fz-input py-1 px-2 text-xs w-16 font-mono-fz"
           />
         </label>
 
@@ -144,7 +144,7 @@ export function SpriteSheetTool({
           <button
             type="button"
             onClick={() => triggerDownloadBytes(sheet.bytes, 'sprite-sheet.png', 'image/png')}
-            className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -154,15 +154,15 @@ export function SpriteSheetTool({
       </div>
 
       {error && (
-        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border-2 border-[#111111]">
+        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border border-[var(--line)]">
           {error}
         </div>
       )}
 
       <div data-testid="sprite-sheet-result" className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface p-4 space-y-2">
-          <div className="font-mono-jk text-xs font-bold uppercase">Packed Sprite Sheet</div>
-          <div className="min-h-[220px] flex items-center justify-center rounded border-2 border-[var(--ink)] p-2" style={CHECKERBOARD_STYLE}>
+        <div className="fz-surface p-4 space-y-2">
+          <div className="font-mono-fz text-xs font-bold">Packed Sprite Sheet</div>
+          <div className="min-h-[220px] flex items-center justify-center rounded border border-[var(--line)] p-2" style={CHECKERBOARD_STYLE}>
             {sheet ? (
               <img src={sheet.previewUrl} alt="Generated sprite sheet" className="max-h-72 max-w-full object-contain" />
             ) : (
@@ -171,9 +171,9 @@ export function SpriteSheetTool({
           </div>
         </div>
 
-        <div className="jk-surface p-4 space-y-3">
+        <div className="fz-surface p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="font-mono-jk text-xs font-bold uppercase">Generated CSS &amp; Frame Map</span>
+            <span className="font-mono-fz text-xs font-bold">Generated CSS &amp; Frame Map</span>
             {sheet && (
               <button
                 type="button"
@@ -182,7 +182,7 @@ export function SpriteSheetTool({
                   setCopiedCss(true);
                   setTimeout(() => setCopiedCss(false), 1500);
                 }}
-                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 {copiedCss ? <Check className="w-3 h-3" aria-hidden="true" /> : <Copy className="w-3 h-3" aria-hidden="true" />}
@@ -190,8 +190,8 @@ export function SpriteSheetTool({
               </button>
             )}
           </div>
-          <textarea readOnly rows={6} aria-label="Generated sprite CSS" value={sheet?.cssText ?? ''} className="jk-input font-mono-jk text-[11px]" />
-          <textarea readOnly rows={5} aria-label="Generated sprite JSON" value={sheet?.jsonText ?? ''} className="jk-input font-mono-jk text-[11px]" />
+          <textarea readOnly rows={6} aria-label="Generated sprite CSS" value={sheet?.cssText ?? ''} className="fz-input font-mono-fz text-[11px]" />
+          <textarea readOnly rows={5} aria-label="Generated sprite JSON" value={sheet?.jsonText ?? ''} className="fz-input font-mono-fz text-[11px]" />
         </div>
       </div>
     </div>
@@ -332,23 +332,23 @@ export function BatchImagePipelineTool({
         }}
       />
 
-      <div className="p-4 jk-surface flex flex-wrap items-center gap-3">
+      <div className="p-4 fz-surface flex flex-wrap items-center gap-3">
         {mode === 'resize' && (
           <>
-            <select aria-label="Batch resize mode" value={resizeMode} onChange={(e) => setResizeMode(e.target.value as typeof resizeMode)} className="jk-select py-1 text-xs">
+            <select aria-label="Batch resize mode" value={resizeMode} onChange={(e) => setResizeMode(e.target.value as typeof resizeMode)} className="fz-select py-1 text-xs">
               <option value="width">Max Width</option>
               <option value="height">Max Height</option>
               <option value="percent">Scale %</option>
               <option value="exact">Exact px</option>
             </select>
             {(resizeMode === 'width' || resizeMode === 'exact') && (
-              <input type="number" aria-label="Target width" min={1} value={targetW} onChange={(e) => setTargetW(Math.max(1, Number(e.target.value) || 100))} className="jk-input py-1 px-2 text-xs w-20 font-mono-jk" />
+              <input type="number" aria-label="Target width" min={1} value={targetW} onChange={(e) => setTargetW(Math.max(1, Number(e.target.value) || 100))} className="fz-input py-1 px-2 text-xs w-20 font-mono-fz" />
             )}
             {(resizeMode === 'height' || resizeMode === 'exact') && (
-              <input type="number" aria-label="Target height" min={1} value={targetH} onChange={(e) => setTargetH(Math.max(1, Number(e.target.value) || 100))} className="jk-input py-1 px-2 text-xs w-20 font-mono-jk" />
+              <input type="number" aria-label="Target height" min={1} value={targetH} onChange={(e) => setTargetH(Math.max(1, Number(e.target.value) || 100))} className="fz-input py-1 px-2 text-xs w-20 font-mono-fz" />
             )}
             {resizeMode === 'percent' && (
-              <input type="number" aria-label="Scale percent" min={1} max={400} value={scalePct} onChange={(e) => setScalePct(Math.max(1, Number(e.target.value) || 50))} className="jk-input py-1 px-2 text-xs w-20 font-mono-jk" />
+              <input type="number" aria-label="Scale percent" min={1} max={400} value={scalePct} onChange={(e) => setScalePct(Math.max(1, Number(e.target.value) || 50))} className="fz-input py-1 px-2 text-xs w-20 font-mono-fz" />
             )}
           </>
         )}
@@ -356,7 +356,7 @@ export function BatchImagePipelineTool({
         {mode === 'crop' && (
           <label className="inline-flex items-center gap-1.5 text-xs font-bold">
             <span>Crop Preset:</span>
-            <select aria-label="Batch crop preset" value={cropRatio} onChange={(e) => setCropRatio(e.target.value as typeof cropRatio)} className="jk-select py-1 text-xs">
+            <select aria-label="Batch crop preset" value={cropRatio} onChange={(e) => setCropRatio(e.target.value as typeof cropRatio)} className="fz-select py-1 text-xs">
               <option value="1:1">Center 1:1 Square</option>
               <option value="4:3">Center 4:3</option>
               <option value="16:9">Center 16:9</option>
@@ -369,7 +369,7 @@ export function BatchImagePipelineTool({
           <>
             <label className="inline-flex items-center gap-1.5 text-xs font-bold">
               <span>Angle:</span>
-              <select aria-label="Batch rotation angle" value={rotateDeg} onChange={(e) => setRotateDeg(Number(e.target.value))} className="jk-select py-1 text-xs">
+              <select aria-label="Batch rotation angle" value={rotateDeg} onChange={(e) => setRotateDeg(Number(e.target.value))} className="fz-select py-1 text-xs">
                 <option value={90}>90° CW</option>
                 <option value={180}>180°</option>
                 <option value={270}>270° (90° CCW)</option>
@@ -384,7 +384,7 @@ export function BatchImagePipelineTool({
 
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>Output:</span>
-          <select aria-label="Batch output format" value={format} onChange={(e) => setFormat(e.target.value as typeof format)} className="jk-select py-1 text-xs">
+          <select aria-label="Batch output format" value={format} onChange={(e) => setFormat(e.target.value as typeof format)} className="fz-select py-1 text-xs">
             <option value="webp">WebP</option>
             <option value="png">PNG</option>
             <option value="jpg">JPG</option>
@@ -394,7 +394,7 @@ export function BatchImagePipelineTool({
         {mode === 'compress' && format === 'png' ? (
           <label className="inline-flex items-center gap-1.5 text-xs font-bold">
             <span>Colors:</span>
-            <select aria-label="PNG palette colors" value={pngColors} onChange={(e) => setPngColors(Number(e.target.value))} className="jk-select py-1 text-xs">
+            <select aria-label="PNG palette colors" value={pngColors} onChange={(e) => setPngColors(Number(e.target.value))} className="fz-select py-1 text-xs">
               <option value={256}>256</option>
               <option value={128}>128</option>
               <option value={64}>64</option>
@@ -411,7 +411,7 @@ export function BatchImagePipelineTool({
           type="button"
           disabled={items.length === 0 || busy}
           onClick={() => void runBatch()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-45"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-45"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           {busy ? <RefreshCw className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : <Play className="w-3.5 h-3.5" aria-hidden="true" />}
@@ -428,7 +428,7 @@ export function BatchImagePipelineTool({
                 'application/zip'
               )
             }
-            className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -438,22 +438,22 @@ export function BatchImagePipelineTool({
       </div>
 
       {error && (
-        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border-2 border-[#111111]">
+        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs rounded border border-[var(--line)]">
           {error}
         </div>
       )}
 
-      <div data-testid="batch-results" className="jk-surface p-4">
+      <div data-testid="batch-results" className="fz-surface p-4">
         {results.length > 0 ? (
           <div className="space-y-2">
             {results.map((r) => (
-              <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-[var(--bg-subtle)] rounded border border-[var(--ink)] font-mono-jk text-xs">
+              <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-[var(--bg-subtle)] rounded border border-[var(--line)] font-mono-fz text-xs">
                 <span className="font-bold">{r.inputName} → {r.outputName}</span>
                 <span>{r.srcDims} → {r.outDims} · {formatSavingsLabel(r.origSize, r.bytes.length)}</span>
                 <button
                   type="button"
                   onClick={() => triggerDownloadBytes(r.bytes, r.outputName, r.mime)}
-                  className="px-2.5 py-1 bg-[var(--surface)] jk-tactile-sm cursor-pointer font-bold"
+                  className="px-2.5 py-1 bg-[var(--surface)] fz-tactile-sm cursor-pointer font-bold"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   Download

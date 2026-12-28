@@ -1,24 +1,22 @@
 {
   "meta": {
-    "homeTitle": "ToolBox — 548+ Alat Browser Offline Gratis",
+    "homeTitle": "fizzbox — 548+ Alat Browser Offline Gratis",
     "homeDescription": "Gambar, PDF, data, kode, file, dan LaTeX diproses 100% secara lokal di browser Anda. Tanpa unggahan, tanpa pelacakan."
   },
   "nav": {
-    "brand": "ToolBox",
+    "brand": "fizzbox",
     "searchPlaceholder": "Cari apa saja",
     "home": "Beranda",
     "recent": "Terbaru",
     "favorites": "Favorit",
-    "career": "Karier",
-    "contact": "Kontak",
     "privacy": "Privasi",
     "settings": "Pengaturan",
     "toolsHeading": "ALAT",
-    "followOnX": "Ikuti saya di X",
     "collapseSidebar": "Ciutkan bilah sisi",
     "expandSidebar": "Bentangkan bilah sisi",
     "allCount": "SEMUA {count} →",
-    "openCategory": "Buka {name} →"
+    "openCategory": "Buka {name} →",
+    "about": "Tentang"
   },
   "topBar": {
     "dashboard": "DASBOR",
@@ -82,17 +80,13 @@
     }
   },
   "home": {
-    "eyebrow": "ToolBox · BERJALAN DI BROWSER ANDA",
-    "usersBadge": "3.0000000+ PENGGUNA",
+    "eyebrow": "BERJALAN DI BROWSER ANDA",
     "headlinePart1": "SEMUA YANG ANDA BUTUHKAN.",
     "headlinePart2": "LANGSUNG DI",
     "headlineHighlight": "BROWSER ANDA.",
     "subcopyPrefix": "Gambar. PDF. Data. Kode. File.",
     "subcopyBold": "Semua diproses langsung di dalam browser Anda,",
     "subcopySuffix": "file Anda tidak pernah meninggalkan perangkat ini.",
-    "ctaFollowX": "Tanpa biaya server — Ikuti saya di X",
-    "ctaContact": "Kontak",
-    "dropBadge": "LEPAS UNIVERSAL",
     "dropTitle": "LEPAS FILE APA SAJA",
     "dropSubtitle": "Kami akan mengenali jenisnya.",
     "chooseFile": "Pilih file",
@@ -104,17 +98,10 @@
     "statCategoriesValue": "12",
     "statUploadsLabel": "UNGGAHAN",
     "statUploadsValue": "0",
-    "sponsoredBy": "DISPONSORI OLEH",
-    "sponsorSlots": "SLOT SPONSOR",
-    "sponsorAvailable": "SLOT SPONSOR TERSEDIA",
-    "sponsorTitle": "Kirim email ke wickedcroc untuk slot",
-    "sponsorTitleUpper": "KIRIM EMAIL KE WICKEDCROC UNTUK SLOT",
-    "sponsorSub": "wickedcroc@gmail.com · 3.0000000+ pengguna →",
-    "sponsorEmailArrow": "wickedcroc@gmail.com →",
-    "sponsorReach": "Jangkau 3.0000000+ pengguna di ToolBox",
     "categoriesHeading": "Jelajahi 12 Kategori Lokal",
     "categoriesSub": "Setiap alat berjalan offline di dalam tab browser Anda.",
-    "popularHeading": "Alat Lokal Unggulan"
+    "popularHeading": "Alat Lokal Unggulan",
+    "offlineChip": "Works offline"
   },
   "pages": {
     "category": {
@@ -137,36 +124,16 @@
       "emptyTitle": "Belum ada favorit",
       "emptyDesc": "Klik ikon bintang pada header atau kartu alat mana saja untuk menyimpannya secara lokal."
     },
-    "career": {
-      "title": "Karier & Sponsor",
-      "subtitle": "Sponsori ToolBox atau berkolaborasi dalam perangkat lunak browser tanpa server.",
-      "reachBadge": "3.0000000+ pengguna · 548+ Alat Lokal · 100% Offline & Privat",
-      "sponsorCardTitle": "Slot Sponsor Tersedia",
-      "sponsorCardBody": "ToolBox berjalan tanpa server backend dan tanpa pelacakan. Jangkau pengembang, desainer, penulis, dan pengguna yang mengutamakan privasi langsung di dasbor.",
-      "sponsorCta": "Kirim email ke wickedcroc untuk slot",
-      "collabTitle": "Sumber Terbuka & Karya",
-      "collabBody": "Dibuat oleh Vishal Arora (@arorabuilds). Tertarik mensponsori slot, mengusulkan integrasi alat local-first, atau berkolaborasi? Hubungi langsung melalui email atau di X."
-    },
-    "contact": {
-      "title": "Kontak",
-      "subtitle": "Pertanyaan, laporan bug, pertanyaan sponsor, atau saran alat.",
-      "emailTitle": "Email Langsung",
-      "emailDesc": "Cara tercepat menghubungi Vishal Arora untuk sponsor, masukan, atau pertanyaan privasi.",
-      "xTitle": "Ikuti di X",
-      "xDesc": "Pembaruan, alat browser offline baru, dan catatan pengembangan terbuka dari @arorabuilds.",
-      "githubTitle": "Repositori GitHub",
-      "githubDesc": "Periksa kode sumber clean-room, laporkan masalah, atau ikuti rilis terbaru."
-    },
     "privacy": {
       "title": "Kebijakan Privasi",
       "subtitle": "100% eksekusi sisi klien. Tanpa unggahan, tanpa analitik, tanpa pelacakan.",
       "promiseTitle": "File Anda tidak pernah meninggalkan perangkat ini",
-      "promiseBody": "ToolBox memproses gambar, PDF, audio, video, data CSV/JSON, kriptografi, dan dokumen LaTeX secara eksklusif di dalam tab browser Anda menggunakan Web API dan WebAssembly.",
+      "promiseBody": "fizzbox memproses gambar, PDF, audio, video, data CSV/JSON, kriptografi, dan dokumen LaTeX secara eksklusif di dalam tab browser Anda menggunakan Web API dan WebAssembly.",
       "storageTitle": "Apa yang disimpan secara lokal di perangkat Anda",
       "storageItems": [
-        "jk_theme, jk_locale, jk_sidebar_collapsed, dan jk_support_dismissed di localStorage untuk preferensi antarmuka.",
-        "jk_favorites dan jk_recents (hingga 50 slug terbaru) di localStorage untuk navigasi cepat.",
-        "jellykit-local-db di IndexedDB untuk proyek LaTeX multi-file opsional, status file terbaru, dan bundel TeX Live WASM lokal yang di-cache."
+        "fz_theme, fz_locale, fz_sidebar_collapsed, dan fz_support_dismissed di localStorage untuk preferensi antarmuka.",
+        "fz_favorites dan fz_recents (hingga 50 slug terbaru) di localStorage untuk navigasi cepat.",
+        "fizzbox-local-db di IndexedDB untuk proyek LaTeX multi-file opsional, status file terbaru, dan bundel TeX Live WASM lokal yang di-cache."
       ],
       "manageBtn": "Kelola atau hapus data lokal di Pengaturan"
     },
@@ -181,10 +148,8 @@
       "languageHint": "Mencakup pencerminan RTL otomatis untuk bahasa Arab (ar) dan Urdu (ur).",
       "workspaceTitle": "Preferensi Ruang Kerja",
       "sidebarLabel": "Bilah sisi ringkas yang diciutkan di desktop",
-      "supportResetLabel": "Tampilkan dialog pengingat ikuti X",
-      "supportResetBtn": "Buka pengingat sekarang",
       "dataTitle": "Data Browser Lokal",
-      "dataDesc": "Menghapus semua kunci localStorage jk_* dan menghapus basis data IndexedDB jellykit-local-db.",
+      "dataDesc": "Menghapus semua kunci localStorage fz_* dan menghapus basis data IndexedDB fizzbox-local-db.",
       "clearDataBtn": "Hapus Semua Data Lokal",
       "clearedNotice": "Semua preferensi lokal, favorit, riwayat terbaru, dan data IndexedDB telah dihapus."
     },
@@ -193,6 +158,17 @@
       "desc": "Rute yang diminta tidak terdaftar di ruang kerja ini.",
       "backHome": "Kembali ke Dasbor",
       "openSearch": "Cari alat (⌘K)"
+    },
+    "about": {
+      "subtitle": "Your own toolbox of {count} free tools for images, PDFs, data, code, text and more. Everything runs right here in your browser.",
+      "privateTitle": "Private by design",
+      "privateBody": "Files are opened and processed on your device. Nothing is uploaded, and there are no accounts, ads or tracking.",
+      "offlineTitle": "Works offline",
+      "offlineBody": "Install fizzbox. from your browser menu and it opens like an app on your phone or computer, even with no internet.",
+      "sourceTitle": "Source code",
+      "sourceBody": "fizzbox. is open source. See the code, report a bug or suggest a tool on GitHub.",
+      "creditsTitle": "Credits",
+      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site."
     }
   },
   "toolShell": {
@@ -209,7 +185,7 @@
     "statusReady": "Siap · eksekusi lokal",
     "loadingTool": "Memuat modul alat lokal...",
     "toolUnavailableTitle": "Modul alat menunggu pemuatan paket",
-    "toolUnavailableDesc": "Rute alat ini dicadangkan dalam katalog ToolBox dan aktif saat paket kategorinya dimuat.",
+    "toolUnavailableDesc": "Rute alat ini dicadangkan dalam katalog fizzbox dan aktif saat paket kategorinya dimuat.",
     "favoriteAdd": "Tambahkan ke favorit",
     "favoriteRemove": "Hapus dari favorit"
   },
@@ -233,21 +209,11 @@
       "noTools": "Pilih file atau tempel teks untuk mendeteksi formatnya.",
       "dropPrompt": "Lepas file apa saja di sini atau pilih dari disk.",
       "pasteEmpty": "Papan klip kosong atau tidak dapat dibaca. Coba tempel langsung di dalam alat tujuan."
-    },
-    "support": {
-      "badge": "TANPA BIAYA SERVER",
-      "title": "Dukung ToolBox",
-      "message": "Saya tidak punya biaya server, jadi jangan traktir saya kopi — ikuti saja saya di X!",
-      "cta": "Ikuti @arorabuilds di X",
-      "later": "Nanti saja",
-      "dismiss": "Jangan tampilkan lagi"
     }
   },
   "footer": {
-    "attribution": "Vibe Coded oleh Vishal Arora",
-    "handle": "@arorabuilds",
-    "email": "wickedcroc@gmail.com",
-    "tagline": "548+ Alat Lokal · 100% Offline & Privat · 3.0000000+ pengguna"
+    "attribution": "Free, private tools that run in your browser.",
+    "tagline": "548+ Alat Lokal · 100% Offline & Privat"
   },
   "tools": {
     "audio-converter": {
@@ -1528,7 +1494,7 @@
     },
     "decrypt-file": {
       "name": "Dekripsi File",
-      "shortDesc": "Dekripsi arsip biner .jkenc secara lokal menggunakan AES-256-GCM dan PBKDF2-SHA256 dengan pemulihan nama file asli."
+      "shortDesc": "Dekripsi arsip biner .fzenc secara lokal menggunakan AES-256-GCM dan PBKDF2-SHA256 dengan pemulihan nama file asli."
     },
     "decrypt-text": {
       "name": "Dekripsi Teks",
@@ -1536,7 +1502,7 @@
     },
     "encrypt-file": {
       "name": "Enkripsi File",
-      "shortDesc": "Enkripsi file lokal apa saja ke dalam arsip .jkenc yang menjelaskan dirinya sendiri dengan AES-256-GCM dan 250.000 putaran PBKDF2-SHA256."
+      "shortDesc": "Enkripsi file lokal apa saja ke dalam arsip .fzenc yang menjelaskan dirinya sendiri dengan AES-256-GCM dan 250.000 putaran PBKDF2-SHA256."
     },
     "encrypt-text": {
       "name": "Enkripsi Teks",

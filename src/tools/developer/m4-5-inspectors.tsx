@@ -69,8 +69,8 @@ export function KeyboardTesterWorkspace() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-3">
-        <span className="jk-pill jk-pill-mint">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-3">
+        <span className="fz-pill fz-pill-mint">
           <Keyboard className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Tested: {testedCodes.length} / {TOTAL_TRACKED_KEYS}</span>
         </span>
@@ -88,7 +88,7 @@ export function KeyboardTesterWorkspace() {
         <button
           type="button"
           onClick={handleReset}
-          className="ms-auto inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="ms-auto inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -105,14 +105,14 @@ export function KeyboardTesterWorkspace() {
           { label: 'Legacy Which', value: lastEvent ? String(lastEvent.legacyWhich) : '—' },
           { label: 'Repeat', value: lastEvent ? (lastEvent.repeat ? 'Yes' : 'No') : '—' }
         ].map((card) => (
-          <div key={card.label} className="p-3 jk-surface">
-            <div className="font-mono-jk text-[10px] font-bold uppercase text-[var(--ink-muted)]">{card.label}</div>
-            <div className="font-mono-jk text-sm font-extrabold mt-1 truncate">{card.value}</div>
+          <div key={card.label} className="p-3 fz-surface">
+            <div className="font-mono-fz text-[10px] font-bold text-[var(--ink-muted)]">{card.label}</div>
+            <div className="font-mono-fz text-sm font-extrabold mt-1 truncate">{card.value}</div>
           </div>
         ))}
       </div>
 
-      <div className="p-4 jk-surface overflow-x-auto" data-testid="m45-keyboard-grid">
+      <div className="p-4 fz-surface overflow-x-auto" data-testid="m45-keyboard-grid">
         <div className="min-w-[680px] space-y-2">
           {KEYBOARD_ROWS.map((row, rowIdx) => (
             <div key={rowIdx} className="flex gap-1.5">
@@ -126,12 +126,12 @@ export function KeyboardTesterWorkspace() {
                     data-tested={isTested ? 'true' : 'false'}
                     style={{
                       flex: `${cap.width ?? 1} 1 0%`,
-                      border: '2px solid var(--ink)',
+                      border: 'var(--border)',
                       borderRadius: 'var(--radius-sm)',
                       boxShadow: isPressed ? 'none' : '2px 2px 0 var(--ink)',
                       transform: isPressed ? 'translate(2px, 2px)' : undefined
                     }}
-                    className={`h-11 px-1.5 flex items-center justify-center font-mono-jk text-xs font-extrabold select-none transition-colors ${
+                    className={`h-11 px-1.5 flex items-center justify-center font-mono-fz text-xs font-extrabold select-none transition-colors ${
                       isPressed
                         ? 'bg-[var(--accent-yellow)] text-[#111111]'
                         : isTested
@@ -148,14 +148,14 @@ export function KeyboardTesterWorkspace() {
         </div>
       </div>
 
-      <div className="p-3 jk-surface">
-        <div className="font-mono-jk text-xs font-extrabold uppercase mb-2">Recent Key History</div>
+      <div className="p-3 fz-surface">
+        <div className="font-mono-fz text-xs font-extrabold mb-2">Recent Key History</div>
         <div className="flex flex-wrap gap-1.5">
           {history.length === 0 ? (
             <span className="text-xs text-[var(--ink-muted)]">Start typing on your keyboard to inspect events locally.</span>
           ) : (
             history.map((item, idx) => (
-              <span key={`${item.code}-${idx}`} className="jk-keycap px-2">
+              <span key={`${item.code}-${idx}`} className="fz-keycap px-2">
                 {item.code}
               </span>
             ))
@@ -197,12 +197,12 @@ export function BrowserInfoWorkspace() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-2.5">
-        <span className="jk-pill jk-pill-mint">100% Local · 0 Network Requests</span>
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-2.5">
+        <span className="fz-pill fz-pill-mint">100% Local · 0 Network Requests</span>
         <button
           type="button"
           onClick={refreshReport}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -213,7 +213,7 @@ export function BrowserInfoWorkspace() {
           <button
             type="button"
             onClick={() => void handleCopy()}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             {copied ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
@@ -222,7 +222,7 @@ export function BrowserInfoWorkspace() {
           <button
             type="button"
             onClick={() => downloadTextFile(jsonReport, 'browser-info.json', 'application/json')}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -232,9 +232,9 @@ export function BrowserInfoWorkspace() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4" data-testid="m45-browser-info">
-        <div className="p-4 jk-surface space-y-2">
-          <h3 className="font-mono-jk text-xs font-extrabold uppercase text-[var(--ink-muted)]">Browser & OS</h3>
-          <dl className="grid grid-cols-2 gap-2 text-xs font-mono-jk">
+        <div className="p-4 fz-surface space-y-2">
+          <h3 className="font-mono-fz text-xs font-extrabold text-[var(--ink-muted)]">Browser & OS</h3>
+          <dl className="grid grid-cols-2 gap-2 text-xs font-mono-fz">
             <dt className="text-[var(--ink-muted)]">Browser</dt>
             <dd className="font-bold">{report.parsedUa.browser.name} {report.parsedUa.browser.version}</dd>
             <dt className="text-[var(--ink-muted)]">Engine</dt>
@@ -248,9 +248,9 @@ export function BrowserInfoWorkspace() {
           </dl>
         </div>
 
-        <div className="p-4 jk-surface space-y-2">
-          <h3 className="font-mono-jk text-xs font-extrabold uppercase text-[var(--ink-muted)]">Display & Viewport</h3>
-          <dl className="grid grid-cols-2 gap-2 text-xs font-mono-jk">
+        <div className="p-4 fz-surface space-y-2">
+          <h3 className="font-mono-fz text-xs font-extrabold text-[var(--ink-muted)]">Display & Viewport</h3>
+          <dl className="grid grid-cols-2 gap-2 text-xs font-mono-fz">
             <dt className="text-[var(--ink-muted)]">Viewport</dt>
             <dd className="font-bold">{report.viewport.width} × {report.viewport.height} px</dd>
             <dt className="text-[var(--ink-muted)]">Screen</dt>
@@ -264,9 +264,9 @@ export function BrowserInfoWorkspace() {
           </dl>
         </div>
 
-        <div className="p-4 jk-surface space-y-2">
-          <h3 className="font-mono-jk text-xs font-extrabold uppercase text-[var(--ink-muted)]">Hardware & Locale</h3>
-          <dl className="grid grid-cols-2 gap-2 text-xs font-mono-jk">
+        <div className="p-4 fz-surface space-y-2">
+          <h3 className="font-mono-fz text-xs font-extrabold text-[var(--ink-muted)]">Hardware & Locale</h3>
+          <dl className="grid grid-cols-2 gap-2 text-xs font-mono-fz">
             <dt className="text-[var(--ink-muted)]">CPU Threads</dt>
             <dd className="font-bold">{report.hardware.cores ?? 'Unavailable'}</dd>
             <dt className="text-[var(--ink-muted)]">Device Memory</dt>
@@ -280,19 +280,19 @@ export function BrowserInfoWorkspace() {
           </dl>
         </div>
 
-        <div className="p-4 jk-surface space-y-2">
-          <h3 className="font-mono-jk text-xs font-extrabold uppercase text-[var(--ink-muted)]">Web Capabilities</h3>
+        <div className="p-4 fz-surface space-y-2">
+          <h3 className="font-mono-fz text-xs font-extrabold text-[var(--ink-muted)]">Web Capabilities</h3>
           <div className="flex flex-wrap gap-2">
             {report.capabilities.map((cap) => (
               <span
                 key={cap.name}
-                className={`jk-pill ${cap.supported ? 'jk-pill-mint' : 'bg-[var(--bg-subtle)]'}`}
+                className={`fz-pill ${cap.supported ? 'fz-pill-mint' : 'bg-[var(--bg-subtle)]'}`}
               >
                 {cap.supported ? '✓' : '✕'} {cap.name}
               </span>
             ))}
           </div>
-          <div className="pt-2 text-xs font-mono-jk text-[var(--ink-muted)] break-all">
+          <div className="pt-2 text-xs font-mono-fz text-[var(--ink-muted)] break-all">
             UA: {report.parsedUa.raw || '(empty)'}
           </div>
         </div>
@@ -344,11 +344,11 @@ export function UserAgentWorkspace({
 
   return (
     <div className="max-w-7xl mx-auto space-y-4">
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-2">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={() => setUaInput(typeof navigator !== 'undefined' ? navigator.userAgent : USER_AGENT_PRESETS[0].ua)}
-          className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           My User-Agent
@@ -359,7 +359,7 @@ export function UserAgentWorkspace({
             key={preset.label}
             type="button"
             onClick={() => setUaInput(preset.ua)}
-            className="px-2.5 py-1 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+            className="px-2.5 py-1 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             {preset.label}
@@ -370,7 +370,7 @@ export function UserAgentWorkspace({
           <button
             type="button"
             onClick={() => void handleCopy()}
-            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             {copied ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
@@ -379,7 +379,7 @@ export function UserAgentWorkspace({
           <button
             type="button"
             onClick={() => downloadTextFile(jsonOutput, 'user-agent-parsed.json', 'application/json')}
-            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -388,8 +388,8 @@ export function UserAgentWorkspace({
         </div>
       </div>
 
-      <div className="p-4 jk-surface space-y-2">
-        <label htmlFor="m45-ua-input" className="font-mono-jk text-xs font-extrabold uppercase block">
+      <div className="p-4 fz-surface space-y-2">
+        <label htmlFor="m45-ua-input" className="font-mono-fz text-xs font-extrabold block">
           User-Agent String
         </label>
         <textarea
@@ -399,37 +399,37 @@ export function UserAgentWorkspace({
           rows={3}
           spellCheck={false}
           placeholder="Paste any User-Agent string..."
-          className="jk-input font-mono-jk text-xs"
+          className="fz-input font-mono-fz text-xs"
         />
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" data-testid="m45-ua-output">
-        <div className="p-4 jk-surface">
-          <div className="font-mono-jk text-[10px] font-bold uppercase text-[var(--ink-muted)]">Browser</div>
+        <div className="p-4 fz-surface">
+          <div className="font-mono-fz text-[10px] font-bold text-[var(--ink-muted)]">Browser</div>
           <div className="text-lg font-extrabold mt-1">{parsed.browser.name}</div>
-          <div className="font-mono-jk text-xs text-[var(--ink-muted)]">Version: {parsed.browser.version}</div>
+          <div className="font-mono-fz text-xs text-[var(--ink-muted)]">Version: {parsed.browser.version}</div>
         </div>
-        <div className="p-4 jk-surface">
-          <div className="font-mono-jk text-[10px] font-bold uppercase text-[var(--ink-muted)]">Rendering Engine</div>
+        <div className="p-4 fz-surface">
+          <div className="font-mono-fz text-[10px] font-bold text-[var(--ink-muted)]">Rendering Engine</div>
           <div className="text-lg font-extrabold mt-1">{parsed.engine.name}</div>
-          <div className="font-mono-jk text-xs text-[var(--ink-muted)]">Version: {parsed.engine.version}</div>
+          <div className="font-mono-fz text-xs text-[var(--ink-muted)]">Version: {parsed.engine.version}</div>
         </div>
-        <div className="p-4 jk-surface">
-          <div className="font-mono-jk text-[10px] font-bold uppercase text-[var(--ink-muted)]">Operating System</div>
+        <div className="p-4 fz-surface">
+          <div className="font-mono-fz text-[10px] font-bold text-[var(--ink-muted)]">Operating System</div>
           <div className="text-lg font-extrabold mt-1">{parsed.os.name}</div>
-          <div className="font-mono-jk text-xs text-[var(--ink-muted)]">Version: {parsed.os.version}</div>
+          <div className="font-mono-fz text-xs text-[var(--ink-muted)]">Version: {parsed.os.version}</div>
         </div>
-        <div className="p-4 jk-surface">
-          <div className="font-mono-jk text-[10px] font-bold uppercase text-[var(--ink-muted)]">Device & Arch</div>
+        <div className="p-4 fz-surface">
+          <div className="font-mono-fz text-[10px] font-bold text-[var(--ink-muted)]">Device & Arch</div>
           <div className="text-lg font-extrabold mt-1">{parsed.device.type}</div>
-          <div className="font-mono-jk text-xs text-[var(--ink-muted)]">Arch: {parsed.device.architecture}</div>
+          <div className="font-mono-fz text-xs text-[var(--ink-muted)]">Arch: {parsed.device.architecture}</div>
         </div>
       </div>
 
-      <div className="p-4 jk-surface flex flex-wrap items-center gap-2">
-        <span className="font-mono-jk text-xs font-extrabold uppercase me-2">Flags:</span>
+      <div className="p-4 fz-surface flex flex-wrap items-center gap-2">
+        <span className="font-mono-fz text-xs font-extrabold me-2">Flags:</span>
         {Object.entries(parsed.flags).map(([flag, val]) => (
-          <span key={flag} className={`jk-pill ${val ? 'jk-pill-mint' : 'bg-[var(--bg-subtle)]'}`}>
+          <span key={flag} className={`fz-pill ${val ? 'fz-pill-mint' : 'bg-[var(--bg-subtle)]'}`}>
             {flag}: {val ? 'true' : 'false'}
           </span>
         ))}

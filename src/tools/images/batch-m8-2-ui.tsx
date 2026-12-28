@@ -246,7 +246,7 @@ export default function BatchM82Ui({
   return (
     <div className="space-y-4">
       {/* Top Action Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 p-3 jk-surface">
+      <div className="flex flex-wrap items-center justify-between gap-2 p-3 fz-surface">
         <div className="flex flex-wrap items-center gap-2">
           <input
             ref={fileInputRef}
@@ -262,7 +262,7 @@ export default function BatchM82Ui({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Upload className="w-3.5 h-3.5" />
@@ -272,7 +272,7 @@ export default function BatchM82Ui({
             type="button"
             data-testid="load-sample-btn"
             onClick={loadSample}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Sparkles className="w-3.5 h-3.5" />
@@ -281,7 +281,7 @@ export default function BatchM82Ui({
           <button
             type="button"
             onClick={() => setParams(DEFAULT_M82_PARAMS)}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -295,14 +295,14 @@ export default function BatchM82Ui({
               aria-label="Export format"
               value={exportFormat}
               onChange={(e) => setExportFormat(e.target.value as 'png' | 'jpeg' | 'webp')}
-              className="jk-select text-xs"
+              className="fz-select text-xs"
             >
               <option value="png">PNG {transparentMode ? '(Transparent)' : ''}</option>
               <option value="jpeg">JPG</option>
               <option value="webp">WebP</option>
             </select>
             {exportFormat !== 'png' && (
-              <label className="inline-flex items-center gap-1.5 text-xs font-mono-jk font-bold">
+              <label className="inline-flex items-center gap-1.5 text-xs font-mono-fz font-bold">
                 <span>Q:{exportQuality}%</span>
                 <input
                   type="range"
@@ -318,7 +318,7 @@ export default function BatchM82Ui({
               type="button"
               disabled={busy}
               onClick={() => void handleCopyPng()}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <Copy className="w-3.5 h-3.5" />
@@ -329,7 +329,7 @@ export default function BatchM82Ui({
               data-testid="download-btn"
               disabled={busy}
               onClick={() => void handleDownload()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <Download className="w-3.5 h-3.5" />
@@ -340,7 +340,7 @@ export default function BatchM82Ui({
       </div>
 
       {errorMsg && (
-        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs jk-surface">
+        <div className="p-3 bg-[var(--accent-coral)] text-[#111111] font-bold text-xs fz-surface">
           {errorMsg}
         </div>
       )}
@@ -348,7 +348,7 @@ export default function BatchM82Ui({
       {/* Workspace Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Preview Column */}
-        <div className="lg:col-span-8 p-4 jk-surface space-y-3">
+        <div className="lg:col-span-8 p-4 fz-surface space-y-3">
           {!previewSrc ? (
             <div
               onDragOver={(e) => {
@@ -363,13 +363,13 @@ export default function BatchM82Ui({
                 if (f) void handleFile(f);
               }}
               data-drag-over={dragOver}
-              className="jk-dropzone-striped p-10 text-center space-y-4"
+              className="fz-dropzone-striped p-10 text-center space-y-4"
             >
-              <div className="w-12 h-12 mx-auto bg-[var(--surface)] border-2 border-[#111111] rounded-md flex items-center justify-center shadow-sm">
+              <div className="w-12 h-12 mx-auto bg-[var(--surface)] border border-[var(--line)] rounded-md flex items-center justify-center shadow-sm">
                 <ImagePlus className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <h2 className="text-lg font-extrabold uppercase tracking-tight">
+                <h2 className="text-lg font-extrabold tracking-tight">
                   Drop an image here
                 </h2>
                 <p className="text-xs font-semibold">
@@ -380,14 +380,14 @@ export default function BatchM82Ui({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-4 py-2 text-xs font-extrabold bg-[#111111] text-white border-2 border-[#111111] rounded cursor-pointer"
+                  className="px-4 py-2 text-xs font-extrabold bg-[var(--brand-2)] text-white border border-[var(--line)] rounded cursor-pointer"
                 >
                   Choose Image
                 </button>
                 <button
                   type="button"
                   onClick={loadSample}
-                  className="px-4 py-2 text-xs font-extrabold bg-white text-[#111111] border-2 border-[#111111] rounded cursor-pointer"
+                  className="px-4 py-2 text-xs font-extrabold bg-white text-[#111111] border border-[var(--line)] rounded cursor-pointer"
                 >
                   Load Sample Image
                 </button>
@@ -396,7 +396,7 @@ export default function BatchM82Ui({
           ) : (
             <>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="font-mono-jk text-xs font-bold truncate">
+                <div className="font-mono-fz text-xs font-bold truncate">
                   {fileName} · {fullSrc?.width}×{fullSrc?.height}px
                 </div>
                 {!paletteMode && (
@@ -406,7 +406,7 @@ export default function BatchM82Ui({
                         key={m}
                         type="button"
                         onClick={() => setViewMode(m)}
-                        className={`px-2.5 py-1 text-[11px] font-bold uppercase jk-tactile-sm cursor-pointer ${
+                        className={`px-2.5 py-1 text-[11px] font-bold fz-tactile-sm cursor-pointer ${
                           viewMode === m ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--surface)]'
                         }`}
                         style={{ borderRadius: 'var(--radius-sm)' }}
@@ -420,7 +420,7 @@ export default function BatchM82Ui({
 
               {viewMode === 'split' && !paletteMode && (
                 <label className="flex items-center gap-3 text-xs font-bold">
-                  <span className="shrink-0 font-mono-jk">Before / After Split</span>
+                  <span className="shrink-0 font-mono-fz">Before / After Split</span>
                   <input
                     type="range"
                     min={5}
@@ -429,12 +429,12 @@ export default function BatchM82Ui({
                     onChange={(e) => setSplitPct(Number(e.target.value))}
                     className="w-full accent-[var(--accent-blue)] cursor-pointer"
                   />
-                  <span className="font-mono-jk w-10 text-end">{splitPct}%</span>
+                  <span className="font-mono-fz w-10 text-end">{splitPct}%</span>
                 </label>
               )}
 
               <div
-                className="relative overflow-hidden border-2 border-[var(--ink)] rounded-md flex items-center justify-center min-h-[260px] p-2"
+                className="relative overflow-hidden border border-[var(--line)] rounded-md flex items-center justify-center min-h-[260px] p-2"
                 style={checkerboardBg}
               >
                 <canvas
@@ -455,8 +455,8 @@ export default function BatchM82Ui({
         </div>
 
         {/* Parameters / Output Inspector Column */}
-        <div className="lg:col-span-4 p-4 jk-surface space-y-4">
-          <div className="font-mono-jk text-xs font-extrabold uppercase tracking-wider pb-2 border-b-2 border-[var(--ink)]">
+        <div className="lg:col-span-4 p-4 fz-surface space-y-4">
+          <div className="font-mono-fz text-xs font-extrabold tracking-wider pb-2 border-b-2 border-[var(--line)]">
             {paletteMode ? 'Color Extraction' : 'Parameters'}
           </div>
           {EXTRACT_PANEL_IDS.has(toolId) ? (

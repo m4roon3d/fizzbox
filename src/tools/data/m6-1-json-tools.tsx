@@ -14,7 +14,7 @@ import {
 } from '../../engines/csv-json-engine';
 
 const SAMPLE_LEFT = `{
-  "service": "jellykit-data",
+  "service": "fizzbox-data",
   "version": 1,
   "features": ["csv", "json"],
   "limits": { "maxMb": 50, "retries": 2 }
@@ -22,7 +22,7 @@ const SAMPLE_LEFT = `{
 
 const SAMPLE_RIGHT = `{
   "limits": { "retries": 3, "maxMb": 100 },
-  "service": "jellykit-data",
+  "service": "fizzbox-data",
   "version": 2,
   "features": ["csv", "json", "stats"],
   "offline": true
@@ -197,11 +197,11 @@ export function JsonSpecializedTools({ tool, initialFile, onClearInitialFile }: 
     <div className="max-w-7xl mx-auto space-y-4">
       <input ref={fileRef} type="file" aria-label="Upload JSON file" accept=".json,.txt" className="sr-only" onChange={handleFile} />
 
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-2.5">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-2.5">
         <button
           type="button"
           onClick={handleLoadSample}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-lavender)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-lavender)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -210,7 +210,7 @@ export function JsonSpecializedTools({ tool, initialFile, onClearInitialFile }: 
         <button
           type="button"
           onClick={() => fileRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -222,7 +222,7 @@ export function JsonSpecializedTools({ tool, initialFile, onClearInitialFile }: 
             setInput('');
             setSecondaryInput('');
           }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -237,7 +237,7 @@ export function JsonSpecializedTools({ tool, initialFile, onClearInitialFile }: 
                 setInput(secondaryInput);
                 setSecondaryInput(input);
               }}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <ArrowLeftRight className="w-3.5 h-3.5" />
@@ -251,7 +251,7 @@ export function JsonSpecializedTools({ tool, initialFile, onClearInitialFile }: 
                 if (!l.error) setInput(l.output);
                 if (!r.error) setSecondaryInput(r.output);
               }}
-              className="px-2.5 py-1.5 text-xs font-bold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="px-2.5 py-1.5 text-xs font-bold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               Format Both
@@ -269,7 +269,7 @@ export function JsonSpecializedTools({ tool, initialFile, onClearInitialFile }: 
 
         {tool.slug === 'json-schema' && (
           <>
-            <select aria-label="Schema draft" value={schemaDraft} onChange={(e) => setSchemaDraft(e.target.value as '2020-12' | 'draft-07')} className="jk-select py-1 text-xs">
+            <select aria-label="Schema draft" value={schemaDraft} onChange={(e) => setSchemaDraft(e.target.value as '2020-12' | 'draft-07')} className="fz-select py-1 text-xs">
               <option value="2020-12">Draft 2020-12</option>
               <option value="draft-07">Draft-07</option>
             </select>
@@ -277,7 +277,7 @@ export function JsonSpecializedTools({ tool, initialFile, onClearInitialFile }: 
               type="button"
               onClick={handleInferSchema}
               disabled={!input.trim()}
-              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-lime)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-45"
+              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-lime)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-45"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <Sparkles className="w-3.5 h-3.5" />
@@ -295,12 +295,12 @@ export function JsonSpecializedTools({ tool, initialFile, onClearInitialFile }: 
             {flattenNested && (
               <label className="inline-flex items-center gap-1.5 text-xs font-bold">
                 <span>Key sep:</span>
-                <input type="text" aria-label="Flatten key separator" value={flatSep} onChange={(e) => setFlatSep(e.target.value || '.')} className="jk-input py-1 px-2 text-xs w-12 font-mono-jk text-center" />
+                <input type="text" aria-label="Flatten key separator" value={flatSep} onChange={(e) => setFlatSep(e.target.value || '.')} className="fz-input py-1 px-2 text-xs w-12 font-mono-fz text-center" />
               </label>
             )}
             <label className="inline-flex items-center gap-1.5 text-xs font-bold">
               <span>Delimiter:</span>
-              <select aria-label="CSV delimiter" value={csvDelim} onChange={(e) => setCsvDelim(e.target.value)} className="jk-select py-1 text-xs">
+              <select aria-label="CSV delimiter" value={csvDelim} onChange={(e) => setCsvDelim(e.target.value)} className="fz-select py-1 text-xs">
                 <option value=",">Comma (,)</option>
                 <option value={'\t'}>Tab (TSV)</option>
                 <option value=";">Semicolon (;)</option>
@@ -309,7 +309,7 @@ export function JsonSpecializedTools({ tool, initialFile, onClearInitialFile }: 
             </label>
             <label className="inline-flex items-center gap-1.5 text-xs font-bold">
               <span>Arrays:</span>
-              <select aria-label="Array handling" value={arrayMode} onChange={(e) => setArrayMode(e.target.value as 'join' | 'json')} className="jk-select py-1 text-xs">
+              <select aria-label="Array handling" value={arrayMode} onChange={(e) => setArrayMode(e.target.value as 'join' | 'json')} className="fz-select py-1 text-xs">
                 <option value="join">Join with ;</option>
                 <option value="json">JSON string</option>
               </select>
@@ -329,7 +329,7 @@ export function JsonSpecializedTools({ tool, initialFile, onClearInitialFile }: 
       {tool.slug === 'json-validator' && validatorResult && (
         <div
           role="status"
-          className={`p-3 jk-surface flex items-center gap-2.5 text-sm font-bold ${
+          className={`p-3 fz-surface flex items-center gap-2.5 text-sm font-bold ${
             validatorResult.valid ? 'bg-[var(--accent-mint)] text-[#111111]' : 'bg-[var(--accent-coral)] text-[#111111]'
           }`}
         >
@@ -345,7 +345,7 @@ export function JsonSpecializedTools({ tool, initialFile, onClearInitialFile }: 
       {tool.slug === 'json-schema' && schemaResult && (
         <div
           role="status"
-          className={`p-3 jk-surface flex items-center gap-2.5 text-sm font-bold ${
+          className={`p-3 fz-surface flex items-center gap-2.5 text-sm font-bold ${
             schemaResult.valid && !schemaResult.error ? 'bg-[var(--accent-mint)] text-[#111111]' : 'bg-[var(--accent-coral)] text-[#111111]'
           }`}
         >
@@ -362,8 +362,8 @@ export function JsonSpecializedTools({ tool, initialFile, onClearInitialFile }: 
 
       {/* Dual or Single Input Panes */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="jk-surface flex flex-col overflow-hidden">
-          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase" style={{ borderBlockEnd: 'var(--border)' }}>
+        <div className="fz-surface flex flex-col overflow-hidden">
+          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-fz text-xs font-extrabold" style={{ borderBlockEnd: 'var(--border)' }}>
             <label htmlFor="m61-input">
               {tool.slug === 'json-diff' ? 'Left JSON (Original)' : tool.slug === 'json-schema' ? 'JSON Data' : 'JSON Input'}
             </label>
@@ -374,21 +374,21 @@ export function JsonSpecializedTools({ tool, initialFile, onClearInitialFile }: 
             onChange={(e) => setInput(e.target.value)}
             spellCheck={false}
             placeholder="Paste JSON here or click Load Sample..."
-            className="flex-1 w-full min-h-[300px] p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] text-[var(--ink)] resize-none focus:outline-none"
+            className="flex-1 w-full min-h-[300px] p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] text-[var(--ink)] resize-none focus:outline-none"
           />
         </div>
 
         {(tool.slug === 'json-diff' || tool.slug === 'json-schema') ? (
-          <div className="jk-surface flex flex-col overflow-hidden">
+          <div className="fz-surface flex flex-col overflow-hidden">
             <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2" style={{ borderBlockEnd: 'var(--border)' }}>
-              <label htmlFor="m61-secondary-input" className="font-mono-jk text-xs font-extrabold uppercase">
+              <label htmlFor="m61-secondary-input" className="font-mono-fz text-xs font-extrabold">
                 {tool.slug === 'json-diff' ? 'Right JSON (Modified)' : 'JSON Schema'}
               </label>
               <button
                 type="button"
                 onClick={() => void handleCopy()}
                 disabled={!exportText}
-                className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-45"
+                className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-45"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
@@ -401,13 +401,13 @@ export function JsonSpecializedTools({ tool, initialFile, onClearInitialFile }: 
               onChange={(e) => setSecondaryInput(e.target.value)}
               spellCheck={false}
               placeholder={tool.slug === 'json-diff' ? 'Paste modified JSON...' : 'Paste JSON Schema or click Infer Schema from Data...'}
-              className="flex-1 w-full min-h-[300px] p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] text-[var(--ink)] resize-none focus:outline-none"
+              className="flex-1 w-full min-h-[300px] p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] text-[var(--ink)] resize-none focus:outline-none"
             />
           </div>
         ) : (
-          <div className="jk-surface flex flex-col overflow-hidden">
+          <div className="fz-surface flex flex-col overflow-hidden">
             <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2" style={{ borderBlockEnd: 'var(--border)' }}>
-              <span className="font-mono-jk text-xs font-extrabold uppercase">
+              <span className="font-mono-fz text-xs font-extrabold">
                 {tool.slug === 'json-to-csv' ? 'CSV Output' : 'Validation Details'}
               </span>
               <div className="flex items-center gap-1.5">
@@ -415,7 +415,7 @@ export function JsonSpecializedTools({ tool, initialFile, onClearInitialFile }: 
                   type="button"
                   onClick={() => void handleCopy()}
                   disabled={!exportText}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-45"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-45"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
@@ -425,7 +425,7 @@ export function JsonSpecializedTools({ tool, initialFile, onClearInitialFile }: 
                   type="button"
                   onClick={handleDownload}
                   disabled={!exportText}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-45"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-45"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   <Download className="w-3.5 h-3.5" />
@@ -433,7 +433,7 @@ export function JsonSpecializedTools({ tool, initialFile, onClearInitialFile }: 
                 </button>
               </div>
             </div>
-            <div data-testid="m61-output" className="flex-1 min-h-[300px] max-h-[480px] overflow-auto p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)]">
+            <div data-testid="m61-output" className="flex-1 min-h-[300px] max-h-[480px] overflow-auto p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)]">
               {tool.slug === 'json-to-csv' ? (
                 csvResult?.error ? (
                   <div className="text-[var(--accent-coral)] font-bold">{csvResult.error}</div>
@@ -443,16 +443,16 @@ export function JsonSpecializedTools({ tool, initialFile, onClearInitialFile }: 
               ) : validatorResult ? (
                 validatorResult.valid ? (
                   <div className="space-y-2">
-                    <div className="p-2.5 bg-[var(--accent-mint)]/35 border border-[var(--ink)] rounded font-bold">Syntax passes RFC 8259 JSON check.</div>
+                    <div className="p-2.5 bg-[var(--accent-mint)]/35 border border-[var(--line)] rounded font-bold">Syntax passes RFC 8259 JSON check.</div>
                     <div className="grid grid-cols-2 gap-2">
-                      <div className="p-2 bg-[var(--bg-subtle)] border border-[var(--ink)] rounded">Objects: <strong>{validatorResult.metrics.objectCount}</strong></div>
-                      <div className="p-2 bg-[var(--bg-subtle)] border border-[var(--ink)] rounded">Arrays: <strong>{validatorResult.metrics.arrayCount}</strong></div>
-                      <div className="p-2 bg-[var(--bg-subtle)] border border-[var(--ink)] rounded">Primitives: <strong>{validatorResult.metrics.primitiveCount}</strong></div>
-                      <div className="p-2 bg-[var(--bg-subtle)] border border-[var(--ink)] rounded">Lines: <strong>{validatorResult.metrics.lineCount}</strong></div>
+                      <div className="p-2 bg-[var(--bg-subtle)] border border-[var(--line)] rounded">Objects: <strong>{validatorResult.metrics.objectCount}</strong></div>
+                      <div className="p-2 bg-[var(--bg-subtle)] border border-[var(--line)] rounded">Arrays: <strong>{validatorResult.metrics.arrayCount}</strong></div>
+                      <div className="p-2 bg-[var(--bg-subtle)] border border-[var(--line)] rounded">Primitives: <strong>{validatorResult.metrics.primitiveCount}</strong></div>
+                      <div className="p-2 bg-[var(--bg-subtle)] border border-[var(--line)] rounded">Lines: <strong>{validatorResult.metrics.lineCount}</strong></div>
                     </div>
                   </div>
                 ) : (
-                  <pre className="p-3 bg-[var(--accent-coral)]/25 border border-[var(--ink)] rounded whitespace-pre-wrap">
+                  <pre className="p-3 bg-[var(--accent-coral)]/25 border border-[var(--line)] rounded whitespace-pre-wrap">
                     {validatorResult.error?.snippet}
                     {'\n\n'}
                     {validatorResult.error?.message}
@@ -468,15 +468,15 @@ export function JsonSpecializedTools({ tool, initialFile, onClearInitialFile }: 
 
       {/* Results panel for json-diff and json-schema */}
       {tool.slug === 'json-diff' && diffResult && (
-        <div className="jk-surface overflow-hidden">
+        <div className="fz-surface overflow-hidden">
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex flex-wrap items-center justify-between gap-2" style={{ borderBlockEnd: 'var(--border)' }}>
-            <div className="flex items-center gap-2 font-mono-jk text-xs font-extrabold">
+            <div className="flex items-center gap-2 font-mono-fz text-xs font-extrabold">
               <span>DIFF RESULT</span>
               {diffResult.valid && (
                 <>
-                  <span className="px-2 py-0.5 bg-[var(--accent-mint)] text-[#111111] border border-[#111111] rounded">+{diffResult.counts.added} added</span>
-                  <span className="px-2 py-0.5 bg-[var(--accent-coral)] text-[#111111] border border-[#111111] rounded">-{diffResult.counts.removed} removed</span>
-                  <span className="px-2 py-0.5 bg-[var(--accent-yellow)] text-[#111111] border border-[#111111] rounded">~{diffResult.counts.changed} changed</span>
+                  <span className="px-2 py-0.5 bg-[var(--accent-mint)] text-[#111111] border border-[var(--line)] rounded">+{diffResult.counts.added} added</span>
+                  <span className="px-2 py-0.5 bg-[var(--accent-coral)] text-[#111111] border border-[var(--line)] rounded">-{diffResult.counts.removed} removed</span>
+                  <span className="px-2 py-0.5 bg-[var(--accent-yellow)] text-[#111111] border border-[var(--line)] rounded">~{diffResult.counts.changed} changed</span>
                 </>
               )}
             </div>
@@ -486,7 +486,7 @@ export function JsonSpecializedTools({ tool, initialFile, onClearInitialFile }: 
                   key={mode}
                   type="button"
                   onClick={() => setDiffView(mode)}
-                  className={`px-2.5 py-1 text-xs font-bold uppercase cursor-pointer ${diffView === mode ? 'bg-[var(--ink)] text-[var(--surface)]' : 'bg-[var(--surface)]'}`}
+                  className={`px-2.5 py-1 text-xs font-bold cursor-pointer ${diffView === mode ? 'bg-[var(--ink)] text-[var(--surface)]' : 'bg-[var(--surface)]'}`}
                   style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}
                 >
                   {mode}
@@ -494,28 +494,28 @@ export function JsonSpecializedTools({ tool, initialFile, onClearInitialFile }: 
               ))}
             </div>
           </div>
-          <div data-testid="m61-output" className="p-3 max-h-[380px] overflow-auto font-mono-jk text-xs">
+          <div data-testid="m61-output" className="p-3 max-h-[380px] overflow-auto font-mono-fz text-xs">
             {!diffResult.valid ? (
               <div className="text-[var(--accent-coral)] font-bold">{diffResult.error}</div>
             ) : diffResult.identical ? (
-              <div className="p-3 bg-[var(--accent-mint)]/35 border border-[var(--ink)] rounded font-bold">Documents are structurally identical.</div>
+              <div className="p-3 bg-[var(--accent-mint)]/35 border border-[var(--line)] rounded font-bold">Documents are structurally identical.</div>
             ) : diffView === 'structural' ? (
               <table className="w-full border-collapse">
                 <thead>
                   <tr className="bg-[var(--bg-subtle)]">
-                    <th className="p-2 text-start border border-[var(--ink)]">Path</th>
-                    <th className="p-2 text-start border border-[var(--ink)]">Change</th>
-                    <th className="p-2 text-start border border-[var(--ink)]">Left</th>
-                    <th className="p-2 text-start border border-[var(--ink)]">Right</th>
+                    <th className="p-2 text-start border border-[var(--line)]">Path</th>
+                    <th className="p-2 text-start border border-[var(--line)]">Change</th>
+                    <th className="p-2 text-start border border-[var(--line)]">Left</th>
+                    <th className="p-2 text-start border border-[var(--line)]">Right</th>
                   </tr>
                 </thead>
                 <tbody>
                   {diffResult.items.map((item, idx) => (
                     <tr key={idx}>
-                      <td className="p-2 border border-[var(--ink)]/30 font-bold">{item.path}</td>
-                      <td className="p-2 border border-[var(--ink)]/30 uppercase font-bold">{item.kind}</td>
-                      <td className="p-2 border border-[var(--ink)]/30">{item.leftValue !== undefined ? JSON.stringify(item.leftValue) : '—'}</td>
-                      <td className="p-2 border border-[var(--ink)]/30">{item.rightValue !== undefined ? JSON.stringify(item.rightValue) : '—'}</td>
+                      <td className="p-2 border border-[var(--line)]/30 font-bold">{item.path}</td>
+                      <td className="p-2 border border-[var(--line)]/30 font-bold">{item.kind}</td>
+                      <td className="p-2 border border-[var(--line)]/30">{item.leftValue !== undefined ? JSON.stringify(item.leftValue) : '—'}</td>
+                      <td className="p-2 border border-[var(--line)]/30">{item.rightValue !== undefined ? JSON.stringify(item.rightValue) : '—'}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -544,10 +544,10 @@ export function JsonSpecializedTools({ tool, initialFile, onClearInitialFile }: 
       )}
 
       {tool.slug === 'json-schema' && schemaResult && !schemaResult.error && !schemaResult.valid && (
-        <div data-testid="m61-output" className="jk-surface p-3 space-y-2 font-mono-jk text-xs">
-          <div className="font-extrabold uppercase">Schema Errors</div>
+        <div data-testid="m61-output" className="fz-surface p-3 space-y-2 font-mono-fz text-xs">
+          <div className="font-extrabold">Schema Errors</div>
           {schemaResult.errors.map((err, i) => (
-            <div key={i} className="p-2 bg-[var(--accent-coral)]/25 border border-[var(--ink)] rounded">
+            <div key={i} className="p-2 bg-[var(--accent-coral)]/25 border border-[var(--line)] rounded">
               <strong>{err.instancePath}</strong> [{err.keyword}]: {err.message}
             </div>
           ))}

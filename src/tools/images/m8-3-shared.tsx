@@ -109,7 +109,7 @@ export async function exportCanvasDownload(
   quality = 0.92
 ): Promise<void> {
   const ext = format === 'image/jpeg' ? 'jpg' : format === 'image/webp' ? 'webp' : 'png';
-  const cleanBase = baseName.replace(/\.[^.]+$/, '') || 'jellykit-image';
+  const cleanBase = baseName.replace(/\.[^.]+$/, '') || 'fizzbox-image';
   const blob = await canvasToBlob(canvas, format, quality);
   downloadBlob(blob, `${cleanBase}.${ext}`);
 }
@@ -142,7 +142,7 @@ export function ImageUploadBar({
   const inputRef = useRef<HTMLInputElement>(null);
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 p-3 bg-[var(--surface)] jk-surface">
+    <div className="flex flex-wrap items-center justify-between gap-2 p-3 bg-[var(--surface)] fz-surface">
       <div className="flex flex-wrap items-center gap-2">
         <input
           ref={inputRef}
@@ -158,7 +158,7 @@ export function ImageUploadBar({
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <ImagePlus className="w-4 h-4" aria-hidden="true" />
@@ -168,7 +168,7 @@ export function ImageUploadBar({
         <button
           type="button"
           onClick={onLoadSample}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--bg-subtle)] text-[var(--ink)] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--bg-subtle)] text-[var(--ink)] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
@@ -176,7 +176,7 @@ export function ImageUploadBar({
         </button>
 
         {dimensionsLabel && (
-          <span className="jk-pill bg-[var(--bg-subtle)]">{dimensionsLabel}</span>
+          <span className="fz-pill bg-[var(--bg-subtle)]">{dimensionsLabel}</span>
         )}
       </div>
 
@@ -187,7 +187,7 @@ export function ImageUploadBar({
             aria-label="Export format"
             value={format}
             onChange={(e) => onFormatChange(e.target.value as ImageExportFormat)}
-            className="jk-select text-xs"
+            className="fz-select text-xs"
           >
             <option value="image/png">PNG</option>
             <option value="image/jpeg">JPG</option>
@@ -199,7 +199,7 @@ export function ImageUploadBar({
             type="button"
             disabled={!hasImage}
             onClick={onDownload}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-50"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Download className="w-4 h-4" aria-hidden="true" />
@@ -239,7 +239,7 @@ export function EmptyImageDropPrompt({
         const file = e.dataTransfer.files?.[0];
         if (file) onPickFile(file);
       }}
-      className="p-8 text-center bg-[var(--bg-subtle)] jk-surface space-y-4"
+      className="p-8 text-center bg-[var(--bg-subtle)] fz-surface space-y-4"
     >
       <input
         ref={inputRef}
@@ -257,7 +257,7 @@ export function EmptyImageDropPrompt({
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="px-4 py-2 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           Choose Image File
@@ -265,7 +265,7 @@ export function EmptyImageDropPrompt({
         <button
           type="button"
           onClick={onLoadSample}
-          className="px-4 py-2 text-xs font-bold bg-[var(--surface)] text-[var(--ink)] jk-tactile-sm cursor-pointer"
+          className="px-4 py-2 text-xs font-bold bg-[var(--surface)] text-[var(--ink)] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           {sampleLabel}

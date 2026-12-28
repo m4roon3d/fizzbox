@@ -26,7 +26,7 @@ export function CodeToImageWorkspace({
 
   const [code, setCode] = useState(CODE_IMAGE_SAMPLE);
   const [language, setLanguage] = useState<CodeImageLanguage>('auto');
-  const [themeId, setThemeId] = useState<CodeImageThemeId>('jellykit-dark');
+  const [themeId, setThemeId] = useState<CodeImageThemeId>('fizzbox-dark');
   const [backgroundId, setBackgroundId] = useState<CodeImageBackgroundId>('sunset');
   const [title, setTitle] = useState('tool-result.ts');
   const [windowStyle, setWindowStyle] = useState<CodeWindowStyle>('macos');
@@ -126,14 +126,14 @@ export function CodeToImageWorkspace({
         }}
       />
 
-      <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-3">
+      <div className="p-3 sm:p-4 fz-surface flex flex-wrap items-center gap-3">
         <button
           type="button"
           onClick={() => {
             setCode(CODE_IMAGE_SAMPLE);
             setTitle('tool-result.ts');
           }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-lavender)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-lavender)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -143,7 +143,7 @@ export function CodeToImageWorkspace({
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -152,7 +152,7 @@ export function CodeToImageWorkspace({
 
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>Theme:</span>
-          <select aria-label="Code theme" value={themeId} onChange={(e) => setThemeId(e.target.value as CodeImageThemeId)} className="jk-select py-1 text-xs">
+          <select aria-label="Code theme" value={themeId} onChange={(e) => setThemeId(e.target.value as CodeImageThemeId)} className="fz-select py-1 text-xs">
             {Object.values(CODE_IMAGE_THEMES).map((t) => (
               <option key={t.id} value={t.id}>{t.label}</option>
             ))}
@@ -161,7 +161,7 @@ export function CodeToImageWorkspace({
 
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>Backdrop:</span>
-          <select aria-label="Background style" value={backgroundId} onChange={(e) => setBackgroundId(e.target.value as CodeImageBackgroundId)} className="jk-select py-1 text-xs">
+          <select aria-label="Background style" value={backgroundId} onChange={(e) => setBackgroundId(e.target.value as CodeImageBackgroundId)} className="fz-select py-1 text-xs">
             {Object.values(CODE_IMAGE_BACKGROUNDS).map((b) => (
               <option key={b.id} value={b.id}>{b.label}</option>
             ))}
@@ -170,7 +170,7 @@ export function CodeToImageWorkspace({
 
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>Titlebar:</span>
-          <select aria-label="Window style" value={windowStyle} onChange={(e) => setWindowStyle(e.target.value as CodeWindowStyle)} className="jk-select py-1 text-xs">
+          <select aria-label="Window style" value={windowStyle} onChange={(e) => setWindowStyle(e.target.value as CodeWindowStyle)} className="fz-select py-1 text-xs">
             <option value="macos">macOS Dots</option>
             <option value="windows">Windows</option>
             <option value="minimal">Minimal</option>
@@ -180,7 +180,7 @@ export function CodeToImageWorkspace({
 
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>Language:</span>
-          <select aria-label="Code language" value={language} onChange={(e) => setLanguage(e.target.value as CodeImageLanguage)} className="jk-select py-1 text-xs">
+          <select aria-label="Code language" value={language} onChange={(e) => setLanguage(e.target.value as CodeImageLanguage)} className="fz-select py-1 text-xs">
             <option value="auto">Auto</option>
             <option value="typescript">TypeScript</option>
             <option value="javascript">JavaScript</option>
@@ -194,7 +194,7 @@ export function CodeToImageWorkspace({
 
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>Padding:</span>
-          <select aria-label="Padding" value={padding} onChange={(e) => setPadding(Number(e.target.value))} className="jk-select py-1 text-xs">
+          <select aria-label="Padding" value={padding} onChange={(e) => setPadding(Number(e.target.value))} className="fz-select py-1 text-xs">
             {[16, 24, 40, 56, 72].map((p) => (
               <option key={p} value={p}>{p}px</option>
             ))}
@@ -203,7 +203,7 @@ export function CodeToImageWorkspace({
 
         <label className="inline-flex items-center gap-1.5 text-xs font-bold">
           <span>Size:</span>
-          <select aria-label="Font size" value={fontSize} onChange={(e) => setFontSize(Number(e.target.value))} className="jk-select py-1 text-xs">
+          <select aria-label="Font size" value={fontSize} onChange={(e) => setFontSize(Number(e.target.value))} className="fz-select py-1 text-xs">
             {[12, 14, 16, 18].map((sz) => (
               <option key={sz} value={sz}>{sz}px</option>
             ))}
@@ -217,7 +217,7 @@ export function CodeToImageWorkspace({
             aria-label="Titlebar filename"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="jk-input py-1 px-2 text-xs w-36 font-mono-jk"
+            className="fz-input py-1 px-2 text-xs w-36 font-mono-fz"
           />
         </label>
 
@@ -230,7 +230,7 @@ export function CodeToImageWorkspace({
           <button
             type="button"
             onClick={() => void handleCopyPng()}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             {copiedImg ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
@@ -239,7 +239,7 @@ export function CodeToImageWorkspace({
           <button
             type="button"
             onClick={handleDownloadPng}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -249,24 +249,24 @@ export function CodeToImageWorkspace({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-5 jk-surface flex flex-col overflow-hidden">
+        <div className="lg:col-span-5 fz-surface flex flex-col overflow-hidden">
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between" style={{ borderBlockEnd: 'var(--border)' }}>
-            <label htmlFor="m45-code-input" className="font-mono-jk text-xs font-extrabold uppercase">Source Code</label>
-            <span className="font-mono-jk text-[11px] text-[var(--ink-muted)]">{code.split(/\r?\n/).length} lines</span>
+            <label htmlFor="m45-code-input" className="font-mono-fz text-xs font-extrabold">Source Code</label>
+            <span className="font-mono-fz text-[11px] text-[var(--ink-muted)]">{code.split(/\r?\n/).length} lines</span>
           </div>
           <textarea
             id="m45-code-input"
             value={code}
             onChange={(e) => setCode(e.target.value)}
             spellCheck={false}
-            className="w-full min-h-[340px] flex-1 p-3 font-mono-jk text-xs leading-6 bg-[var(--surface)] text-[var(--ink)] resize-none focus:outline-none"
+            className="w-full min-h-[340px] flex-1 p-3 font-mono-fz text-xs leading-6 bg-[var(--surface)] text-[var(--ink)] resize-none focus:outline-none"
           />
         </div>
 
-        <div className="lg:col-span-7 jk-surface flex flex-col overflow-hidden">
+        <div className="lg:col-span-7 fz-surface flex flex-col overflow-hidden">
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between" style={{ borderBlockEnd: 'var(--border)' }}>
-            <span className="font-mono-jk text-xs font-extrabold uppercase">Rendered Canvas Preview</span>
-            <span className="font-mono-jk text-[11px] text-[var(--ink-muted)]">
+            <span className="font-mono-fz text-xs font-extrabold">Rendered Canvas Preview</span>
+            <span className="font-mono-fz text-[11px] text-[var(--ink-muted)]">
               {dimensions.width} × {dimensions.height} pt (2x export)
             </span>
           </div>

@@ -177,9 +177,9 @@ export function BatchM53LoansPanel({
     const m = mortgageState?.result;
     return (
       <div className="space-y-4">
-        <div className="p-4 sm:p-5 jk-surface space-y-4">
+        <div className="p-4 sm:p-5 fz-surface space-y-4">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-mono-jk text-[11px] font-bold uppercase text-[var(--ink-muted)] me-1">
+            <span className="font-mono-fz text-[11px] font-bold text-[var(--ink-muted)] me-1">
               Presets:
             </span>
             {[
@@ -197,7 +197,7 @@ export function BatchM53LoansPanel({
                   setMortgageRate(String(p.rate));
                   setMortgageYears(String(p.years));
                 }}
-                className="px-2.5 py-1 text-xs font-mono-jk font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
+                className="px-2.5 py-1 text-xs font-mono-fz font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 {p.label}
@@ -207,7 +207,7 @@ export function BatchM53LoansPanel({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div className="space-y-1.5">
-              <label htmlFor="m53-home-price" className="block font-mono-jk text-xs font-extrabold uppercase">
+              <label htmlFor="m53-home-price" className="block font-mono-fz text-xs font-extrabold">
                 Home Price ({currencySymbol})
               </label>
               <input
@@ -216,13 +216,13 @@ export function BatchM53LoansPanel({
                 min={1}
                 value={homePrice}
                 onChange={(e) => setHomePrice(e.target.value)}
-                className="jk-input font-mono-jk font-bold"
+                className="fz-input font-mono-fz font-bold"
               />
             </div>
 
             <div className="space-y-1.5">
               <div className="flex items-center justify-between gap-1">
-                <label htmlFor="m53-down-payment" className="font-mono-jk text-xs font-extrabold uppercase">
+                <label htmlFor="m53-down-payment" className="font-mono-fz text-xs font-extrabold">
                   Down Payment
                 </label>
                 <div className="inline-flex gap-1">
@@ -231,7 +231,7 @@ export function BatchM53LoansPanel({
                       key={dm}
                       type="button"
                       onClick={() => setDownPaymentMode(dm)}
-                      className={`px-1.5 py-0.5 text-[10px] font-mono-jk font-extrabold border border-[var(--ink)] rounded cursor-pointer ${
+                      className={`px-1.5 py-0.5 text-[10px] font-mono-fz font-extrabold border border-[var(--line)] rounded cursor-pointer ${
                         downPaymentMode === dm ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--bg-subtle)]'
                       }`}
                     >
@@ -246,12 +246,12 @@ export function BatchM53LoansPanel({
                 min={0}
                 value={downPaymentVal}
                 onChange={(e) => setDownPaymentVal(e.target.value)}
-                className="jk-input font-mono-jk font-bold"
+                className="fz-input font-mono-fz font-bold"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="m53-mortgage-rate" className="block font-mono-jk text-xs font-extrabold uppercase">
+              <label htmlFor="m53-mortgage-rate" className="block font-mono-fz text-xs font-extrabold">
                 Interest Rate (% APR)
               </label>
               <input
@@ -261,12 +261,12 @@ export function BatchM53LoansPanel({
                 step="0.05"
                 value={mortgageRate}
                 onChange={(e) => setMortgageRate(e.target.value)}
-                className="jk-input font-mono-jk font-bold"
+                className="fz-input font-mono-fz font-bold"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="m53-mortgage-years" className="block font-mono-jk text-xs font-extrabold uppercase">
+              <label htmlFor="m53-mortgage-years" className="block font-mono-fz text-xs font-extrabold">
                 Loan Term (Years)
               </label>
               <input
@@ -276,12 +276,12 @@ export function BatchM53LoansPanel({
                 max={50}
                 value={mortgageYears}
                 onChange={(e) => setMortgageYears(e.target.value)}
-                className="jk-input font-mono-jk font-bold"
+                className="fz-input font-mono-fz font-bold"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="m53-property-tax" className="block font-mono-jk text-xs font-extrabold uppercase">
+              <label htmlFor="m53-property-tax" className="block font-mono-fz text-xs font-extrabold">
                 Property Tax / Year
               </label>
               <input
@@ -290,12 +290,12 @@ export function BatchM53LoansPanel({
                 min={0}
                 value={annualTax}
                 onChange={(e) => setAnnualTax(e.target.value)}
-                className="jk-input font-mono-jk font-bold"
+                className="fz-input font-mono-fz font-bold"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="m53-home-insurance" className="block font-mono-jk text-xs font-extrabold uppercase">
+              <label htmlFor="m53-home-insurance" className="block font-mono-fz text-xs font-extrabold">
                 Home Insurance / Year
               </label>
               <input
@@ -304,12 +304,12 @@ export function BatchM53LoansPanel({
                 min={0}
                 value={annualInsurance}
                 onChange={(e) => setAnnualInsurance(e.target.value)}
-                className="jk-input font-mono-jk font-bold"
+                className="fz-input font-mono-fz font-bold"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="m53-hoa" className="block font-mono-jk text-xs font-extrabold uppercase">
+              <label htmlFor="m53-hoa" className="block font-mono-fz text-xs font-extrabold">
                 HOA Fee / Month
               </label>
               <input
@@ -318,12 +318,12 @@ export function BatchM53LoansPanel({
                 min={0}
                 value={monthlyHoa}
                 onChange={(e) => setMonthlyHoa(e.target.value)}
-                className="jk-input font-mono-jk font-bold"
+                className="fz-input font-mono-fz font-bold"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="m53-mortgage-extra" className="block font-mono-jk text-xs font-extrabold uppercase">
+              <label htmlFor="m53-mortgage-extra" className="block font-mono-fz text-xs font-extrabold">
                 Extra Monthly Principal
               </label>
               <input
@@ -332,7 +332,7 @@ export function BatchM53LoansPanel({
                 min={0}
                 value={mortgageExtra}
                 onChange={(e) => setMortgageExtra(e.target.value)}
-                className="jk-input font-mono-jk font-bold"
+                className="fz-input font-mono-fz font-bold"
               />
             </div>
           </div>
@@ -395,9 +395,9 @@ export function BatchM53LoansPanel({
 
   return (
     <div className="space-y-4">
-      <div className="p-4 sm:p-5 jk-surface space-y-4">
+      <div className="p-4 sm:p-5 fz-surface space-y-4">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="font-mono-jk text-[11px] font-bold uppercase text-[var(--ink-muted)] me-1">
+          <span className="font-mono-fz text-[11px] font-bold text-[var(--ink-muted)] me-1">
             Presets:
           </span>
           {(mode === 'emi'
@@ -421,7 +421,7 @@ export function BatchM53LoansPanel({
                 setTermValue(String(p.t));
                 setTermUnit(p.u);
               }}
-              className="px-2.5 py-1 text-xs font-mono-jk font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
+              className="px-2.5 py-1 text-xs font-mono-fz font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               {p.label}
@@ -431,7 +431,7 @@ export function BatchM53LoansPanel({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="space-y-1.5">
-            <label htmlFor="m53-loan-principal" className="block font-mono-jk text-xs font-extrabold uppercase">
+            <label htmlFor="m53-loan-principal" className="block font-mono-fz text-xs font-extrabold">
               Loan Principal ({currencySymbol})
             </label>
             <input
@@ -440,12 +440,12 @@ export function BatchM53LoansPanel({
               min={1}
               value={principal}
               onChange={(e) => setPrincipal(e.target.value)}
-              className="jk-input font-mono-jk font-bold"
+              className="fz-input font-mono-fz font-bold"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="m53-loan-rate" className="block font-mono-jk text-xs font-extrabold uppercase">
+            <label htmlFor="m53-loan-rate" className="block font-mono-fz text-xs font-extrabold">
               Interest Rate (% p.a.)
             </label>
             <input
@@ -455,12 +455,12 @@ export function BatchM53LoansPanel({
               step="0.1"
               value={rate}
               onChange={(e) => setRate(e.target.value)}
-              className="jk-input font-mono-jk font-bold"
+              className="fz-input font-mono-fz font-bold"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="m53-loan-term" className="block font-mono-jk text-xs font-extrabold uppercase">
+            <label htmlFor="m53-loan-term" className="block font-mono-fz text-xs font-extrabold">
               Tenure
             </label>
             <div className="flex gap-2">
@@ -470,13 +470,13 @@ export function BatchM53LoansPanel({
                 min={1}
                 value={termValue}
                 onChange={(e) => setTermValue(e.target.value)}
-                className="jk-input font-mono-jk font-bold"
+                className="fz-input font-mono-fz font-bold"
               />
               <select
                 aria-label="Tenure unit"
                 value={termUnit}
                 onChange={(e) => setTermUnit(e.target.value as 'years' | 'months')}
-                className="jk-select"
+                className="fz-select"
               >
                 <option value="years">Years</option>
                 <option value="months">Months</option>
@@ -485,7 +485,7 @@ export function BatchM53LoansPanel({
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="m53-extra-payment" className="block font-mono-jk text-xs font-extrabold uppercase">
+            <label htmlFor="m53-extra-payment" className="block font-mono-fz text-xs font-extrabold">
               Extra Payment / Period
             </label>
             <input
@@ -494,21 +494,21 @@ export function BatchM53LoansPanel({
               min={0}
               value={extraPayment}
               onChange={(e) => setExtraPayment(e.target.value)}
-              className="jk-input font-mono-jk font-bold"
+              className="fz-input font-mono-fz font-bold"
             />
           </div>
 
           {mode === 'loan' && (
             <>
               <div className="space-y-1.5">
-                <label htmlFor="m53-loan-freq" className="block font-mono-jk text-xs font-extrabold uppercase">
+                <label htmlFor="m53-loan-freq" className="block font-mono-fz text-xs font-extrabold">
                   Payment Frequency
                 </label>
                 <select
                   id="m53-loan-freq"
                   value={frequency}
                   onChange={(e) => setFrequency(e.target.value as PaymentFrequency)}
-                  className="jk-select w-full"
+                  className="fz-select w-full"
                 >
                   <option value="monthly">Monthly (12/yr)</option>
                   <option value="biweekly">Biweekly (26/yr)</option>
@@ -516,7 +516,7 @@ export function BatchM53LoansPanel({
                 </select>
               </div>
               <div className="space-y-1.5">
-                <label htmlFor="m53-origination-fee" className="block font-mono-jk text-xs font-extrabold uppercase">
+                <label htmlFor="m53-origination-fee" className="block font-mono-fz text-xs font-extrabold">
                   Origination Fee ({currencySymbol})
                 </label>
                 <input
@@ -525,7 +525,7 @@ export function BatchM53LoansPanel({
                   min={0}
                   value={originationFee}
                   onChange={(e) => setOriginationFee(e.target.value)}
-                  className="jk-input font-mono-jk font-bold"
+                  className="fz-input font-mono-fz font-bold"
                 />
               </div>
             </>

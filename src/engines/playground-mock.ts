@@ -17,7 +17,7 @@ export const PLAYGROUND_SAMPLES: Record<PlaygroundKind, PlaygroundSample> = {
   'html-playground': {
     html: `<main class="card">
   <span class="badge">SANDBOXED</span>
-  <h1>Hello, Jellykit Site!</h1>
+  <h1>Hello, fizzbox!</h1>
   <p>Edit HTML, CSS, or JS and preview it locally inside an isolated iframe.</p>
   <button id="demo-btn" type="button">Click counter: 0</button>
 </main>`,
@@ -172,17 +172,17 @@ function buildConsoleBridgeScript(runId: string, renderInDoc: boolean): string {
   }
   function appendDocEntry(level, text) {
     if (!RENDER_IN_DOC) return;
-    var container = document.getElementById('jk-console-output');
+    var container = document.getElementById('fz-console-output');
     if (!container) return;
-    var empty = document.getElementById('jk-console-empty');
+    var empty = document.getElementById('fz-console-empty');
     if (empty) empty.remove();
     var row = document.createElement('div');
-    row.className = 'jk-log-row jk-log-' + level;
+    row.className = 'fz-log-row fz-log-' + level;
     var badge = document.createElement('span');
-    badge.className = 'jk-log-badge';
+    badge.className = 'fz-log-badge';
     badge.textContent = level.toUpperCase();
     var pre = document.createElement('pre');
-    pre.className = 'jk-log-text';
+    pre.className = 'fz-log-text';
     pre.textContent = text;
     row.appendChild(badge);
     row.appendChild(pre);
@@ -195,7 +195,7 @@ function buildConsoleBridgeScript(runId: string, renderInDoc: boolean): string {
     }
     var text = parts.join(' ');
     appendDocEntry(level, text);
-    postToParent({ type: 'jellykit-playground-console', runId: RUN_ID, level: level, text: text });
+    postToParent({ type: 'fizzbox-playground-console', runId: RUN_ID, level: level, text: text });
   }
   var orig = {
     log: console.log ? console.log.bind(console) : function () {},
@@ -212,23 +212,23 @@ function buildConsoleBridgeScript(runId: string, renderInDoc: boolean): string {
   console.debug = function () { emit('log', arguments); orig.debug.apply(console, arguments); };
   console.clear = function () {
     if (RENDER_IN_DOC) {
-      var container = document.getElementById('jk-console-output');
+      var container = document.getElementById('fz-console-output');
       if (container) container.textContent = '';
     }
-    postToParent({ type: 'jellykit-playground-clear', runId: RUN_ID });
+    postToParent({ type: 'fizzbox-playground-clear', runId: RUN_ID });
     orig.clear();
   };
   window.__jkReportResult = function (val) {
     var text = serializeValue(val);
     if (RENDER_IN_DOC) {
-      var retBox = document.getElementById('jk-return-value');
+      var retBox = document.getElementById('fz-return-value');
       if (retBox) {
         retBox.hidden = false;
-        var valEl = document.getElementById('jk-return-text');
+        var valEl = document.getElementById('fz-return-text');
         if (valEl) valEl.textContent = text;
       }
     }
-    postToParent({ type: 'jellykit-playground-result', runId: RUN_ID, text: text });
+    postToParent({ type: 'fizzbox-playground-result', runId: RUN_ID, text: text });
   };
   window.addEventListener('error', function (event) {
     var msg = event && event.error ? serializeValue(event.error) : (event && event.message ? event.message : 'Script error');
@@ -335,7 +335,7 @@ ${bridge}
     background: #141413;
     color: #f4f0e8;
   }
-  .jk-section-label {
+  .fz-section-label {
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -343,16 +343,16 @@ ${bridge}
     color: #b5afa2;
     margin: 0 0 8px;
   }
-  #jk-console-output {
+  #fz-console-output {
     display: flex;
     flex-direction: column;
     gap: 6px;
   }
-  #jk-console-empty {
+  #fz-console-empty {
     color: #8f8a80;
     font-style: italic;
   }
-  .jk-log-row {
+  .fz-log-row {
     display: flex;
     align-items: flex-start;
     gap: 8px;
@@ -361,9 +361,9 @@ ${bridge}
     border-radius: 6px;
     background: #1f1f1c;
   }
-  .jk-log-warn { border-color: #ffd84d; background: rgba(255, 216, 77, 0.1); }
-  .jk-log-error { border-color: #ff6b5e; background: rgba(255, 107, 94, 0.14); color: #ffb4ad; }
-  .jk-log-badge {
+  .fz-log-warn { border-color: #ffd84d; background: rgba(255, 216, 77, 0.1); }
+  .fz-log-error { border-color: #ff6b5e; background: rgba(255, 107, 94, 0.14); color: #ffb4ad; }
+  .fz-log-badge {
     font-size: 10px;
     font-weight: 800;
     padding: 1px 5px;
@@ -372,23 +372,23 @@ ${bridge}
     color: #f4f0e8;
     flex-shrink: 0;
   }
-  .jk-log-warn .jk-log-badge { background: #ffd84d; color: #111111; }
-  .jk-log-error .jk-log-badge { background: #ff6b5e; color: #111111; }
-  .jk-log-text {
+  .fz-log-warn .fz-log-badge { background: #ffd84d; color: #111111; }
+  .fz-log-error .fz-log-badge { background: #ff6b5e; color: #111111; }
+  .fz-log-text {
     margin: 0;
     white-space: pre-wrap;
     word-break: break-word;
     font-family: inherit;
     flex: 1;
   }
-  #jk-return-value {
+  #fz-return-value {
     margin-top: 12px;
     padding: 8px 10px;
     border: 1.5px solid #6ee7b7;
     border-radius: 6px;
     background: rgba(110, 231, 183, 0.1);
   }
-  #jk-return-text {
+  #fz-return-text {
     margin: 4px 0 0;
     white-space: pre-wrap;
     word-break: break-word;
@@ -397,13 +397,13 @@ ${bridge}
 </style>
 </head>
 <body>
-<div class="jk-section-label">Sandboxed Console</div>
-<div id="jk-console-output">
-  <div id="jk-console-empty">Executed with no console output.</div>
+<div class="fz-section-label">Sandboxed Console</div>
+<div id="fz-console-output">
+  <div id="fz-console-empty">Executed with no console output.</div>
 </div>
-<div id="jk-return-value" hidden>
-  <div class="jk-section-label">Return Value</div>
-  <pre id="jk-return-text"></pre>
+<div id="fz-return-value" hidden>
+  <div class="fz-section-label">Return Value</div>
+  <pre id="fz-return-text"></pre>
 </div>
 <script>
 (async function () {
@@ -428,8 +428,8 @@ ${bridge}
  * ============================================================================ */
 
 export type CodeImageThemeId =
-  | 'jellykit-dark'
-  | 'jellykit-light'
+  | 'fizzbox-dark'
+  | 'fizzbox-light'
   | 'dracula'
   | 'nord'
   | 'monokai'
@@ -474,9 +474,9 @@ export interface CodeImageTheme {
 }
 
 export const CODE_IMAGE_THEMES: Record<CodeImageThemeId, CodeImageTheme> = {
-  'jellykit-dark': {
-    id: 'jellykit-dark',
-    label: 'Jellykit Dark',
+  'fizzbox-dark': {
+    id: 'fizzbox-dark',
+    label: 'fizzbox Dark',
     cardBg: '#18181b',
     titlebarBg: '#222226',
     borderColor: '#111111',
@@ -491,9 +491,9 @@ export const CODE_IMAGE_THEMES: Record<CodeImageThemeId, CodeImageTheme> = {
     operator: '#ffa94d',
     fn: '#7fd8ff'
   },
-  'jellykit-light': {
-    id: 'jellykit-light',
-    label: 'Jellykit Cream',
+  'fizzbox-light': {
+    id: 'fizzbox-light',
+    label: 'fizzbox Cream',
     cardBg: '#fffdf8',
     titlebarBg: '#eae4d7',
     borderColor: '#111111',
@@ -781,7 +781,7 @@ export function renderCodeToCanvas(
   const ctx = typeof canvas.getContext === 'function' ? canvas.getContext('2d') : null;
   if (!ctx) return layout;
 
-  const theme = CODE_IMAGE_THEMES[options.themeId] ?? CODE_IMAGE_THEMES['jellykit-dark'];
+  const theme = CODE_IMAGE_THEMES[options.themeId] ?? CODE_IMAGE_THEMES['fizzbox-dark'];
   const bg = CODE_IMAGE_BACKGROUNDS[options.backgroundId] ?? CODE_IMAGE_BACKGROUNDS.sunset;
 
   ctx.save();

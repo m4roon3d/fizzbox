@@ -1,24 +1,22 @@
 {
   "meta": {
-    "homeTitle": "ToolBox — 548+ मुफ़्त ऑफ़लाइन ब्राउज़र टूल",
+    "homeTitle": "fizzbox — 548+ मुफ़्त ऑफ़लाइन ब्राउज़र टूल",
     "homeDescription": "इमेज, PDF, डेटा, कोड, फ़ाइलें और LaTeX आपके ब्राउज़र में 100% लोकल रूप से प्रोसेस होते हैं। शून्य अपलोड, शून्य ट्रैकिंग।"
   },
   "nav": {
-    "brand": "ToolBox",
+    "brand": "fizzbox",
     "searchPlaceholder": "सब कुछ खोजें",
     "home": "होम",
     "recent": "हाल के टूल",
     "favorites": "पसंदीदा",
-    "career": "करियर",
-    "contact": "संपर्क",
     "privacy": "गोपनीयता",
     "settings": "सेटिंग्स",
     "toolsHeading": "टूल",
-    "followOnX": "X पर फ़ॉलो करें",
     "collapseSidebar": "साइडबार छोटा करें",
     "expandSidebar": "साइडबार बड़ा करें",
     "allCount": "सभी {count} →",
-    "openCategory": "{name} खोलें →"
+    "openCategory": "{name} खोलें →",
+    "about": "परिचय"
   },
   "topBar": {
     "dashboard": "डैशबोर्ड",
@@ -82,17 +80,13 @@
     }
   },
   "home": {
-    "eyebrow": "ToolBox · आपके ब्राउज़र में चलता है",
-    "usersBadge": "3.0000000+ उपयोगकर्ता",
+    "eyebrow": "आपके ब्राउज़र में चलता है",
     "headlinePart1": "जो कुछ आपको चाहिए।",
     "headlinePart2": "सीधे आपके",
     "headlineHighlight": "ब्राउज़र में।",
     "subcopyPrefix": "इमेज। PDF। डेटा। कोड। फ़ाइलें।",
     "subcopyBold": "सब कुछ सीधे आपके ब्राउज़र के भीतर प्रोसेस होता है,",
     "subcopySuffix": "आपकी फ़ाइलें कभी इस डिवाइस से बाहर नहीं जातीं।",
-    "ctaFollowX": "कोई सर्वर लागत नहीं — X पर फ़ॉलो करें",
-    "ctaContact": "संपर्क करें",
-    "dropBadge": "यूनिवर्सल ड्रॉप",
     "dropTitle": "कुछ भी यहाँ ड्रॉप करें",
     "dropSubtitle": "हम खुद पहचान लेंगे कि यह क्या है।",
     "chooseFile": "फ़ाइल चुनें",
@@ -104,17 +98,10 @@
     "statCategoriesValue": "12",
     "statUploadsLabel": "अपलोड",
     "statUploadsValue": "0",
-    "sponsoredBy": "प्रायोजक",
-    "sponsorSlots": "प्रायोजक स्लॉट",
-    "sponsorAvailable": "प्रायोजक स्थान उपलब्ध",
-    "sponsorTitle": "स्थान के लिए wickedcroc को ईमेल करें",
-    "sponsorTitleUpper": "स्थान के लिए WICKEDCROC को ईमेल करें",
-    "sponsorSub": "wickedcroc@gmail.com · 3.0000000+ उपयोगकर्ता →",
-    "sponsorEmailArrow": "wickedcroc@gmail.com →",
-    "sponsorReach": "ToolBox पर 3.0000000+ उपयोगकर्ताओं तक पहुँचें",
     "categoriesHeading": "12 लोकल श्रेणियाँ ब्राउज़ करें",
     "categoriesSub": "हर टूल आपके ब्राउज़र टैब के अंदर ऑफ़लाइन चलता है।",
-    "popularHeading": "प्रमुख लोकल टूल"
+    "popularHeading": "प्रमुख लोकल टूल",
+    "offlineChip": "Works offline"
   },
   "pages": {
     "category": {
@@ -137,36 +124,16 @@
       "emptyTitle": "अभी कोई पसंदीदा टूल नहीं",
       "emptyDesc": "किसी भी टूल को लोकल रूप से सहेजने के लिए उसके हेडर या कार्ड पर स्टार आइकन क्लिक करें।"
     },
-    "career": {
-      "title": "करियर और प्रायोजक",
-      "subtitle": "ToolBox को प्रायोजित करें या बिना-सर्वर ब्राउज़र सॉफ़्टवेयर पर सहयोग करें।",
-      "reachBadge": "3.0000000+ उपयोगकर्ता · 548+ लोकल टूल · 100% ऑफ़लाइन और निजी",
-      "sponsorCardTitle": "प्रायोजक स्थान उपलब्ध",
-      "sponsorCardBody": "ToolBox बिना किसी बैकएंड सर्वर और बिना किसी ट्रैकिंग के चलता है। सीधे डैशबोर्ड पर डेवलपर्स, डिज़ाइनर्स, लेखकों और गोपनीयता-सचेत उपयोगकर्ताओं तक पहुँचें।",
-      "sponsorCta": "स्थान के लिए wickedcroc को ईमेल करें",
-      "collabTitle": "ओपन सोर्स और शिल्प",
-      "collabBody": "Vishal Arora (@arorabuilds) द्वारा निर्मित। स्लॉट प्रायोजित करने, लोकल-फ़र्स्ट टूल एकीकरण का प्रस्ताव देने या सहयोग करने में रुचि है? सीधे ईमेल या X पर संपर्क करें।"
-    },
-    "contact": {
-      "title": "संपर्क",
-      "subtitle": "प्रश्न, बग रिपोर्ट, प्रायोजन पूछताछ या टूल सुझाव।",
-      "emailTitle": "सीधा ईमेल",
-      "emailDesc": "प्रायोजन, फ़ीडबैक या गोपनीयता संबंधी पूछताछ के लिए Vishal Arora तक पहुँचने का सबसे तेज़ तरीका।",
-      "xTitle": "X पर फ़ॉलो करें",
-      "xDesc": "@arorabuilds से अपडेट, नए ऑफ़लाइन ब्राउज़र टूल और बिल्ड-इन-पब्लिक नोट्स।",
-      "githubTitle": "GitHub रिपॉज़िटरी",
-      "githubDesc": "क्लीन-रूम सोर्स कोड देखें, इश्यू दर्ज करें या रिलीज़ फ़ॉलो करें।"
-    },
     "privacy": {
       "title": "गोपनीयता नीति",
       "subtitle": "100% क्लाइंट-साइड निष्पादन। शून्य अपलोड, शून्य एनालिटिक्स, शून्य ट्रैकिंग।",
       "promiseTitle": "आपकी फ़ाइलें कभी इस डिवाइस से बाहर नहीं जातीं",
-      "promiseBody": "ToolBox वेब API और WebAssembly का उपयोग करके इमेज, PDF, ऑडियो, वीडियो, CSV/JSON डेटा, क्रिप्टोग्राफ़ी और LaTeX दस्तावेज़ों को विशेष रूप से आपके ब्राउज़र टैब के अंदर प्रोसेस करता है।",
+      "promiseBody": "fizzbox वेब API और WebAssembly का उपयोग करके इमेज, PDF, ऑडियो, वीडियो, CSV/JSON डेटा, क्रिप्टोग्राफ़ी और LaTeX दस्तावेज़ों को विशेष रूप से आपके ब्राउज़र टैब के अंदर प्रोसेस करता है।",
       "storageTitle": "आपके डिवाइस पर लोकल रूप से क्या संग्रहीत होता है",
       "storageItems": [
-        "UI प्राथमिकताओं के लिए localStorage में jk_theme, jk_locale, jk_sidebar_collapsed और jk_support_dismissed।",
-        "त्वरित नेविगेशन के लिए localStorage में jk_favorites और jk_recents (अधिकतम 50 हालिया स्लग)।",
-        "वैकल्पिक मल्टी-फ़ाइल LaTeX प्रोजेक्ट, हाल की फ़ाइल स्थिति और कैश्ड लोकल TeX Live WASM बंडलों के लिए IndexedDB में jellykit-local-db।"
+        "UI प्राथमिकताओं के लिए localStorage में fz_theme, fz_locale, fz_sidebar_collapsed और fz_support_dismissed।",
+        "त्वरित नेविगेशन के लिए localStorage में fz_favorites और fz_recents (अधिकतम 50 हालिया स्लग)।",
+        "वैकल्पिक मल्टी-फ़ाइल LaTeX प्रोजेक्ट, हाल की फ़ाइल स्थिति और कैश्ड लोकल TeX Live WASM बंडलों के लिए IndexedDB में fizzbox-local-db।"
       ],
       "manageBtn": "सेटिंग्स में लोकल डेटा प्रबंधित या साफ़ करें"
     },
@@ -181,10 +148,8 @@
       "languageHint": "अरबी (ar) और उर्दू (ur) के लिए स्वचालित RTL मिररिंग शामिल है।",
       "workspaceTitle": "वर्कस्पेस प्राथमिकताएँ",
       "sidebarLabel": "डेस्कटॉप पर कॉम्पैक्ट संकुचित साइडबार",
-      "supportResetLabel": "X फ़ॉलो अनुस्मारक संवाद दिखाएँ",
-      "supportResetBtn": "अभी अनुस्मारक खोलें",
       "dataTitle": "लोकल ब्राउज़र डेटा",
-      "dataDesc": "सभी jk_* localStorage कुंजियों को हटाता है और jellykit-local-db IndexedDB डेटाबेस को डिलीट करता है।",
+      "dataDesc": "सभी fz_* localStorage कुंजियों को हटाता है और fizzbox-local-db IndexedDB डेटाबेस को डिलीट करता है।",
       "clearDataBtn": "सभी लोकल डेटा साफ़ करें",
       "clearedNotice": "सभी लोकल प्राथमिकताएँ, पसंदीदा, हाल के टूल और IndexedDB डेटा साफ़ कर दिए गए हैं।"
     },
@@ -193,6 +158,17 @@
       "desc": "अनुरोधित रूट इस वर्कस्पेस में पंजीकृत नहीं है।",
       "backHome": "डैशबोर्ड पर वापस जाएँ",
       "openSearch": "टूल खोजें (⌘K)"
+    },
+    "about": {
+      "subtitle": "Your own toolbox of {count} free tools for images, PDFs, data, code, text and more. Everything runs right here in your browser.",
+      "privateTitle": "Private by design",
+      "privateBody": "Files are opened and processed on your device. Nothing is uploaded, and there are no accounts, ads or tracking.",
+      "offlineTitle": "Works offline",
+      "offlineBody": "Install fizzbox. from your browser menu and it opens like an app on your phone or computer, even with no internet.",
+      "sourceTitle": "Source code",
+      "sourceBody": "fizzbox. is open source. See the code, report a bug or suggest a tool on GitHub.",
+      "creditsTitle": "Credits",
+      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site."
     }
   },
   "toolShell": {
@@ -209,7 +185,7 @@
     "statusReady": "तैयार · लोकल निष्पादन",
     "loadingTool": "लोकल टूल मॉड्यूल लोड हो रहा है...",
     "toolUnavailableTitle": "टूल मॉड्यूल बैच लोड की प्रतीक्षा में है",
-    "toolUnavailableDesc": "यह टूल रूट ToolBox कैटलॉग में आरक्षित है और इसकी श्रेणी का बैच लोड होने पर सक्रिय होता है।",
+    "toolUnavailableDesc": "यह टूल रूट fizzbox कैटलॉग में आरक्षित है और इसकी श्रेणी का बैच लोड होने पर सक्रिय होता है।",
     "favoriteAdd": "पसंदीदा में जोड़ें",
     "favoriteRemove": "पसंदीदा से हटाएँ"
   },
@@ -233,21 +209,11 @@
       "noTools": "फ़ॉर्मेट पहचानने के लिए फ़ाइल चुनें या टेक्स्ट पेस्ट करें।",
       "dropPrompt": "यहाँ कोई भी फ़ाइल ड्रॉप करें या डिस्क से चुनें।",
       "pasteEmpty": "क्लिपबोर्ड खाली या अपठनीय था। लक्षित टूल के अंदर सीधे पेस्ट करने का प्रयास करें।"
-    },
-    "support": {
-      "badge": "कोई सर्वर लागत नहीं",
-      "title": "ToolBox का समर्थन करें",
-      "message": "मेरा कोई सर्वर खर्च नहीं है, इसलिए मुझे कॉफ़ी न दिलाएँ — इसके बजाय X पर मुझे फ़ॉलो करें!",
-      "cta": "X पर @arorabuilds को फ़ॉलो करें",
-      "later": "शायद बाद में",
-      "dismiss": "दोबारा न दिखाएँ"
     }
   },
   "footer": {
-    "attribution": "Vishal Arora द्वारा वाइब कोडेड",
-    "handle": "@arorabuilds",
-    "email": "wickedcroc@gmail.com",
-    "tagline": "548+ लोकल टूल · 100% ऑफ़लाइन और निजी · 3.0000000+ उपयोगकर्ता"
+    "attribution": "Free, private tools that run in your browser.",
+    "tagline": "548+ लोकल टूल · 100% ऑफ़लाइन और निजी"
   },
   "tools": {
     "audio-converter": {
@@ -1528,7 +1494,7 @@
     },
     "decrypt-file": {
       "name": "फ़ाइल डिक्रिप्ट करें",
-      "shortDesc": "मूल फ़ाइल नाम की बहाली के साथ AES-256-GCM और PBKDF2-SHA256 का उपयोग करके .jkenc बाइनरी आर्काइव को लोकल रूप से डिक्रिप्ट करें।"
+      "shortDesc": "मूल फ़ाइल नाम की बहाली के साथ AES-256-GCM और PBKDF2-SHA256 का उपयोग करके .fzenc बाइनरी आर्काइव को लोकल रूप से डिक्रिप्ट करें।"
     },
     "decrypt-text": {
       "name": "टेक्स्ट डिक्रिप्ट करें",
@@ -1536,7 +1502,7 @@
     },
     "encrypt-file": {
       "name": "फ़ाइल एन्क्रिप्ट करें",
-      "shortDesc": "AES-256-GCM और 250,000 PBKDF2-SHA256 राउंड के साथ किसी भी लोकल फ़ाइल को स्व-वर्णनात्मक .jkenc आर्काइव में एन्क्रिप्ट करें।"
+      "shortDesc": "AES-256-GCM और 250,000 PBKDF2-SHA256 राउंड के साथ किसी भी लोकल फ़ाइल को स्व-वर्णनात्मक .fzenc आर्काइव में एन्क्रिप्ट करें।"
     },
     "encrypt-text": {
       "name": "टेक्स्ट एन्क्रिप्ट करें",

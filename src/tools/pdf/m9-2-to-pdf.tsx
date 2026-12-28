@@ -171,12 +171,12 @@ export function ImagesToPdfTool({
         }}
       />
 
-      <div className="p-4 jk-surface flex flex-wrap items-center gap-2.5">
+      <div className="p-4 fz-surface flex flex-wrap items-center gap-2.5">
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={busy}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FilePlus2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -187,7 +187,7 @@ export function ImagesToPdfTool({
           type="button"
           onClick={() => void loadSampleImages()}
           disabled={busy}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -199,7 +199,7 @@ export function ImagesToPdfTool({
             type="button"
             onClick={() => void buildPdf(items, opts)}
             disabled={busy}
-            className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-coral)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-coral)] text-[#111111] fz-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -210,13 +210,13 @@ export function ImagesToPdfTool({
 
       <ErrorAlertBanner error={error} />
 
-      <div className="p-4 jk-surface flex flex-wrap items-end gap-3">
+      <div className="p-4 fz-surface flex flex-wrap items-end gap-3">
         <label className="space-y-1 text-xs font-bold">
-          <span className="block font-mono-jk uppercase text-[11px] text-[var(--ink-muted)]">Page Size</span>
+          <span className="block font-mono-fz text-[11px] text-[var(--ink-muted)]">Page Size</span>
           <select
             value={opts.pageSize}
             onChange={(e) => setOpts((p) => ({ ...p, pageSize: e.target.value as ImagesToPdfOptions['pageSize'] }))}
-            className="jk-select"
+            className="fz-select"
           >
             <option value="a4">A4</option>
             <option value="letter">US Letter</option>
@@ -225,12 +225,12 @@ export function ImagesToPdfTool({
         </label>
 
         <label className="space-y-1 text-xs font-bold">
-          <span className="block font-mono-jk uppercase text-[11px] text-[var(--ink-muted)]">Orientation</span>
+          <span className="block font-mono-fz text-[11px] text-[var(--ink-muted)]">Orientation</span>
           <select
             value={opts.orientation}
             onChange={(e) => setOpts((p) => ({ ...p, orientation: e.target.value as ImagesToPdfOptions['orientation'] }))}
             disabled={opts.pageSize === 'fit'}
-            className="jk-select disabled:opacity-60"
+            className="fz-select disabled:opacity-60"
           >
             <option value="auto">Auto per Image</option>
             <option value="portrait">Portrait</option>
@@ -239,7 +239,7 @@ export function ImagesToPdfTool({
         </label>
 
         <label className="space-y-1 text-xs font-bold min-w-[140px]">
-          <span className="block font-mono-jk uppercase text-[11px] text-[var(--ink-muted)]">
+          <span className="block font-mono-fz text-[11px] text-[var(--ink-muted)]">
             Margin ({opts.marginPt} pt)
           </span>
           <input
@@ -249,7 +249,7 @@ export function ImagesToPdfTool({
             step={6}
             value={opts.marginPt}
             onChange={(e) => setOpts((p) => ({ ...p, marginPt: Number(e.target.value) }))}
-            className="w-full accent-[#111111]"
+            className="w-full accent-[var(--brand-2)]"
           />
         </label>
       </div>
@@ -262,17 +262,17 @@ export function ImagesToPdfTool({
           onLoadSample={() => void loadSampleImages()}
         />
       ) : (
-        <div className="p-4 jk-surface space-y-2">
-          <div className="font-mono-jk text-xs font-extrabold uppercase text-[var(--ink-muted)]">
+        <div className="p-4 fz-surface space-y-2">
+          <div className="font-mono-fz text-xs font-extrabold text-[var(--ink-muted)]">
             Image Queue ({items.length})
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
             {items.map((it, idx) => (
-              <div key={it.id} className="p-2.5 bg-[var(--bg-subtle)] border-2 border-[#111111] rounded flex items-center gap-2.5">
-                <img src={it.previewUrl} alt={it.name} className="w-12 h-12 object-cover border border-[#111111] bg-white shrink-0" />
+              <div key={it.id} className="p-2.5 bg-[var(--bg-subtle)] border border-[var(--line)] rounded flex items-center gap-2.5">
+                <img src={it.previewUrl} alt={it.name} className="w-12 h-12 object-cover border border-[var(--line)] bg-white shrink-0" />
                 <div className="min-w-0 flex-1">
                   <div className="text-xs font-bold truncate">{it.name}</div>
-                  <div className="font-mono-jk text-[11px] text-[var(--ink-muted)]">
+                  <div className="font-mono-fz text-[11px] text-[var(--ink-muted)]">
                     #{idx + 1} · {formatFileBytes(it.bytes.byteLength)}
                   </div>
                 </div>
@@ -282,7 +282,7 @@ export function ImagesToPdfTool({
                     aria-label={`Move ${it.name} up`}
                     onClick={() => moveItem(idx, -1)}
                     disabled={idx === 0}
-                    className="p-1 bg-white border border-[#111111] rounded disabled:opacity-40 cursor-pointer"
+                    className="p-1 bg-white border border-[var(--line)] rounded disabled:opacity-40 cursor-pointer"
                   >
                     <ArrowUp className="w-3 h-3" />
                   </button>
@@ -291,7 +291,7 @@ export function ImagesToPdfTool({
                     aria-label={`Move ${it.name} down`}
                     onClick={() => moveItem(idx, 1)}
                     disabled={idx === items.length - 1}
-                    className="p-1 bg-white border border-[#111111] rounded disabled:opacity-40 cursor-pointer"
+                    className="p-1 bg-white border border-[var(--line)] rounded disabled:opacity-40 cursor-pointer"
                   >
                     <ArrowDown className="w-3 h-3" />
                   </button>
@@ -299,7 +299,7 @@ export function ImagesToPdfTool({
                     type="button"
                     aria-label={`Remove ${it.name}`}
                     onClick={() => removeItem(idx)}
-                    className="p-1 bg-[var(--accent-coral)] border border-[#111111] rounded cursor-pointer"
+                    className="p-1 bg-[var(--accent-coral)] border border-[var(--line)] rounded cursor-pointer"
                   >
                     <Trash2 className="w-3 h-3" />
                   </button>
@@ -446,11 +446,11 @@ export function MarkupTextToPdfTool({
         }}
       />
 
-      <div className="p-4 jk-surface flex flex-wrap items-center gap-2.5">
+      <div className="p-4 fz-surface flex flex-wrap items-center gap-2.5">
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -460,7 +460,7 @@ export function MarkupTextToPdfTool({
         <button
           type="button"
           onClick={handleLoadSample}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -474,7 +474,7 @@ export function MarkupTextToPdfTool({
             setCopied(true);
             setTimeout(() => setCopied(false), 1800);
           }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--surface-raised)] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--surface-raised)] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
@@ -485,7 +485,7 @@ export function MarkupTextToPdfTool({
           type="button"
           onClick={() => void convertNow(sourceText, fileName, opts)}
           disabled={busy}
-          className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-coral)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-60"
+          className="ms-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--accent-coral)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-60"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -495,21 +495,21 @@ export function MarkupTextToPdfTool({
 
       <ErrorAlertBanner error={error} />
 
-      <div className="p-4 jk-surface flex flex-wrap items-end gap-3">
+      <div className="p-4 fz-surface flex flex-wrap items-end gap-3">
         <label className="space-y-1 text-xs font-bold">
-          <span className="block font-mono-jk uppercase text-[11px] text-[var(--ink-muted)]">Page Size</span>
-          <select value={opts.pageSize} onChange={(e) => setOpts((p) => ({ ...p, pageSize: e.target.value as 'a4' | 'letter' }))} className="jk-select">
+          <span className="block font-mono-fz text-[11px] text-[var(--ink-muted)]">Page Size</span>
+          <select value={opts.pageSize} onChange={(e) => setOpts((p) => ({ ...p, pageSize: e.target.value as 'a4' | 'letter' }))} className="fz-select">
             <option value="a4">A4</option>
             <option value="letter">US Letter</option>
           </select>
         </label>
 
         <label className="space-y-1 text-xs font-bold">
-          <span className="block font-mono-jk uppercase text-[11px] text-[var(--ink-muted)]">Font</span>
+          <span className="block font-mono-fz text-[11px] text-[var(--ink-muted)]">Font</span>
           <select
             value={opts.fontFamily}
             onChange={(e) => setOpts((p) => ({ ...p, fontFamily: e.target.value as 'helvetica' | 'times' | 'courier' }))}
-            className="jk-select"
+            className="fz-select"
           >
             <option value="helvetica">Helvetica</option>
             <option value="times">Times Roman</option>
@@ -518,18 +518,18 @@ export function MarkupTextToPdfTool({
         </label>
 
         <label className="space-y-1 text-xs font-bold w-24">
-          <span className="block font-mono-jk uppercase text-[11px] text-[var(--ink-muted)]">Size (pt)</span>
+          <span className="block font-mono-fz text-[11px] text-[var(--ink-muted)]">Size (pt)</span>
           <input
             type="number"
             min={8}
             max={20}
             value={opts.fontSize}
             onChange={(e) => setOpts((p) => ({ ...p, fontSize: Number(e.target.value) || 11 }))}
-            className="jk-input font-mono-jk text-xs"
+            className="fz-input font-mono-fz text-xs"
           />
         </label>
 
-        <label className="inline-flex items-center gap-2 px-3 py-2 text-xs font-bold bg-[var(--bg-subtle)] border-2 border-[#111111] rounded cursor-pointer">
+        <label className="inline-flex items-center gap-2 px-3 py-2 text-xs font-bold bg-[var(--bg-subtle)] border border-[var(--line)] rounded cursor-pointer">
           <input
             type="checkbox"
             checked={opts.showPageNumbers !== false}
@@ -540,8 +540,8 @@ export function MarkupTextToPdfTool({
       </div>
 
       <div className={renderedHtml ? 'grid grid-cols-1 lg:grid-cols-2 gap-4' : 'space-y-4'}>
-        <div className="p-4 jk-surface space-y-2">
-          <div className="flex items-center justify-between font-mono-jk text-xs font-bold">
+        <div className="p-4 fz-surface space-y-2">
+          <div className="flex items-center justify-between font-mono-fz text-xs font-bold">
             <span className="uppercase">{mode} Input</span>
             <span className="text-[var(--ink-muted)]">{sourceText.length} chars</span>
           </div>
@@ -550,16 +550,16 @@ export function MarkupTextToPdfTool({
             onChange={(e) => setSourceText(e.target.value)}
             rows={13}
             aria-label={`${mode} source input`}
-            className="jk-input font-mono-jk text-xs leading-relaxed"
+            className="fz-input font-mono-fz text-xs leading-relaxed"
           />
         </div>
 
         {renderedHtml && (
-          <div className="p-4 jk-surface space-y-2">
-            <div className="font-mono-jk text-xs font-bold uppercase">Sanitized HTML Preview</div>
+          <div className="p-4 fz-surface space-y-2">
+            <div className="font-mono-fz text-xs font-bold">Sanitized HTML Preview</div>
             <div
               data-testid="markup-html-preview"
-              className="p-4 bg-white text-[#111111] border-2 border-[#111111] rounded max-h-[320px] overflow-auto text-sm space-y-2"
+              className="p-4 bg-white text-[#111111] border border-[var(--line)] rounded max-h-[320px] overflow-auto text-sm space-y-2"
               dangerouslySetInnerHTML={{ __html: renderedHtml }}
             />
           </div>

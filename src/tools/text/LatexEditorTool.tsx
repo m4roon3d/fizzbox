@@ -15,8 +15,8 @@ import {
   tokenizeLatexLine, type LatexEngineChoice, type LatexProject
 } from '../../engines/markdown-latex';
 
-const NOTICE_DISMISS_KEY = 'jk_latex_notice_dismissed';
-const ACTIVE_PROJECT_KEY = 'jk_latex_active_project';
+const NOTICE_DISMISS_KEY = 'fz_latex_notice_dismissed';
+const ACTIVE_PROJECT_KEY = 'fz_latex_active_project';
 const TOKEN_CLS = {
   plain: '',
   comment: 'text-emerald-600 dark:text-emerald-400 italic',
@@ -95,8 +95,8 @@ export default function LatexEditorTool({ initialFile, onClearInitialFile }: Too
       setCompileLog('');
       setNoticeDismissed(false);
     };
-    window.addEventListener('jk-local-data-cleared', onCleared);
-    return () => { alive = false; window.removeEventListener('jk-local-data-cleared', onCleared); };
+    window.addEventListener('fz-local-data-cleared', onCleared);
+    return () => { alive = false; window.removeEventListener('fz-local-data-cleared', onCleared); };
   }, []);
 
   useEffect(() => () => { compilerRef.current?.unload(); compilerRef.current = null; }, []);
@@ -237,16 +237,16 @@ export default function LatexEditorTool({ initialFile, onClearInitialFile }: Too
   useEffect(() => {
     setHeaderActions(
       <div className="flex items-center gap-1.5">
-        <button type="button" onClick={() => setProjectsModalOpen(true)} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer rounded">
+        <button type="button" onClick={() => setProjectsModalOpen(true)} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-extrabold bg-[var(--surface)] fz-tactile-sm cursor-pointer rounded">
           <FolderOpen className="w-3.5 h-3.5" aria-hidden="true" /><span>Projects</span>
         </button>
-        <button type="button" onClick={handleNewProject} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer rounded">
+        <button type="button" onClick={handleNewProject} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-extrabold bg-[var(--surface)] fz-tactile-sm cursor-pointer rounded">
           <FilePlus className="w-3.5 h-3.5" aria-hidden="true" /><span>New</span>
         </button>
-        <button type="button" onClick={() => importInputRef.current?.click()} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer rounded">
+        <button type="button" onClick={() => importInputRef.current?.click()} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-extrabold bg-[var(--surface)] fz-tactile-sm cursor-pointer rounded">
           <Upload className="w-3.5 h-3.5" aria-hidden="true" /><span>Import</span>
         </button>
-        <button type="button" onClick={handleExportZip} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer rounded">
+        <button type="button" onClick={handleExportZip} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer rounded">
           <Download className="w-3.5 h-3.5" aria-hidden="true" /><span>Export ZIP</span>
         </button>
       </div>
@@ -291,7 +291,7 @@ export default function LatexEditorTool({ initialFile, onClearInitialFile }: Too
       <input ref={importInputRef} type="file" multiple accept=".tex,.bib,.sty,.cls,.txt,.zip" className="sr-only" onChange={(e) => { void handleImportFiles(e.target.files); e.target.value = ''; }} />
 
       {!noticeDismissed && (
-        <div role="status" className="flex items-center justify-between gap-3 px-4 py-2.5 bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm rounded-lg">
+        <div role="status" className="flex items-center justify-between gap-3 px-4 py-2.5 bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm rounded-lg">
           <p className="text-xs sm:text-sm font-bold">
             {isExt
               ? 'TeX Live assets are bundled locally in this extension. Projects and PDFs never leave this device.'
@@ -304,16 +304,16 @@ export default function LatexEditorTool({ initialFile, onClearInitialFile }: Too
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)_minmax(0,1fr)] gap-3 items-stretch min-h-[72vh]">
-        <aside className="jk-surface flex flex-col overflow-hidden bg-[var(--surface)]">
-          <div className="px-3 py-2 flex items-center justify-between bg-[var(--bg-subtle)] border-b-2 border-[var(--ink)]">
-            <span className="font-mono-jk text-xs font-extrabold uppercase">FILES</span>
-            <button type="button" onClick={() => setAddingFile((v) => !v)} className="inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[11px] font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer rounded">
+        <aside className="fz-surface flex flex-col overflow-hidden bg-[var(--surface)]">
+          <div className="px-3 py-2 flex items-center justify-between bg-[var(--bg-subtle)] border-b-2 border-[var(--line)]">
+            <span className="font-mono-fz text-xs font-extrabold">FILES</span>
+            <button type="button" onClick={() => setAddingFile((v) => !v)} className="inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[11px] font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer rounded">
               <Plus className="w-3 h-3" /> Add
             </button>
           </div>
           {addingFile && (
             <form
-              className="p-2 flex gap-1 bg-[var(--bg-subtle)] border-b-2 border-[var(--ink)]"
+              className="p-2 flex gap-1 bg-[var(--bg-subtle)] border-b-2 border-[var(--line)]"
               onSubmit={(e) => {
                 e.preventDefault();
                 const trimmed = newFileName.trim().replace(/[^a-zA-Z0-9._-]/g, '_');
@@ -325,8 +325,8 @@ export default function LatexEditorTool({ initialFile, onClearInitialFile }: Too
                 setAddingFile(false);
               }}
             >
-              <input type="text" value={newFileName} onChange={(e) => setNewFileName(e.target.value)} placeholder="chapter1.tex" className="jk-input py-1 px-2 text-xs font-mono-jk" aria-label="New file name" />
-              <button type="submit" className="px-2 py-1 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer">OK</button>
+              <input type="text" value={newFileName} onChange={(e) => setNewFileName(e.target.value)} placeholder="chapter1.tex" className="fz-input py-1 px-2 text-xs font-mono-fz" aria-label="New file name" />
+              <button type="submit" className="px-2 py-1 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer">OK</button>
             </form>
           )}
           <ul className="p-2 space-y-1">
@@ -338,8 +338,8 @@ export default function LatexEditorTool({ initialFile, onClearInitialFile }: Too
                   <button
                     type="button"
                     onClick={() => setActiveFile(fname)}
-                    className={`flex-1 flex items-center gap-1.5 px-2 py-1.5 text-start font-mono-jk text-xs font-bold rounded cursor-pointer truncate ${
-                      isActive ? 'bg-[var(--accent-yellow)] text-[#111111] border-2 border-[#111111]' : 'hover:bg-[var(--bg-subtle)]'
+                    className={`flex-1 flex items-center gap-1.5 px-2 py-1.5 text-start font-mono-fz text-xs font-bold rounded cursor-pointer truncate ${
+                      isActive ? 'bg-[var(--accent-yellow)] text-[#111111] border-2 border-[var(--line)]' : 'hover:bg-[var(--bg-subtle)]'
                     }`}
                   >
                     <FileText className="w-3.5 h-3.5 shrink-0" />
@@ -363,8 +363,8 @@ export default function LatexEditorTool({ initialFile, onClearInitialFile }: Too
               );
             })}
           </ul>
-          <div className="px-3 py-2 bg-[var(--bg-subtle)] border-y-2 border-[var(--ink)] font-mono-jk text-xs font-extrabold uppercase">OUTLINE</div>
-          <div className="flex-1 overflow-auto p-2 space-y-1 jk-scroll-area">
+          <div className="px-3 py-2 bg-[var(--bg-subtle)] border-y-2 border-[var(--line)] font-mono-fz text-xs font-extrabold">OUTLINE</div>
+          <div className="flex-1 overflow-auto p-2 space-y-1 fz-scroll-area">
             {outline.length === 0 ? (
               <p className="text-[11px] text-[var(--ink-muted)] px-1">No \section headings yet.</p>
             ) : (
@@ -378,9 +378,9 @@ export default function LatexEditorTool({ initialFile, onClearInitialFile }: Too
           </div>
         </aside>
 
-        <section className="jk-surface flex flex-col overflow-hidden bg-[var(--surface)] min-h-[420px]">
-          <div className="px-3 py-2 flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-subtle)] border-b-2 border-[var(--ink)]">
-            <span className="font-mono-jk text-xs font-extrabold uppercase">{activeFile.toUpperCase()} · {codeLines.length} lines</span>
+        <section className="fz-surface flex flex-col overflow-hidden bg-[var(--surface)] min-h-[420px]">
+          <div className="px-3 py-2 flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-subtle)] border-b-2 border-[var(--line)]">
+            <span className="font-mono-fz text-xs font-extrabold">{activeFile.toUpperCase()} · {codeLines.length} lines</span>
             <div className="flex flex-wrap items-center gap-1">
               {[
                 { label: '\\section', code: '\\section{Section Title}\n' },
@@ -389,24 +389,24 @@ export default function LatexEditorTool({ initialFile, onClearInitialFile }: Too
                 { label: '\\frac', code: '\\frac{a}{b}' },
                 { label: '\\cite', code: '\\cite{knuth1984texbook}' }
               ].map((s) => (
-                <button key={s.label} type="button" onClick={() => insertSnippet(s.code)} className="px-1.5 py-0.5 font-mono-jk text-[11px] font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer rounded">{s.label}</button>
+                <button key={s.label} type="button" onClick={() => insertSnippet(s.code)} className="px-1.5 py-0.5 font-mono-fz text-[11px] font-bold bg-[var(--surface)] fz-tactile-sm cursor-pointer rounded">{s.label}</button>
               ))}
-              <button type="button" onClick={() => setShowMathPreview((v) => !v)} className={`px-1.5 py-0.5 font-mono-jk text-[11px] font-bold jk-tactile-sm cursor-pointer rounded ${showMathPreview ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--surface)]'}`}>KaTeX</button>
+              <button type="button" onClick={() => setShowMathPreview((v) => !v)} className={`px-1.5 py-0.5 font-mono-fz text-[11px] font-bold fz-tactile-sm cursor-pointer rounded ${showMathPreview ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--surface)]'}`}>KaTeX</button>
             </div>
           </div>
 
           {showMathPreview && (
-            <div className="p-2.5 bg-[var(--surface-raised)] border-b-2 border-[var(--ink)] space-y-2">
+            <div className="p-2.5 bg-[var(--surface-raised)] border-b-2 border-[var(--line)] space-y-2">
               <div className="flex items-center gap-2">
-                <input type="text" value={mathExpr} onChange={(e) => setMathExpr(e.target.value)} className="jk-input py-1 px-2 font-mono-jk text-xs" aria-label="Quick KaTeX math preview input" />
-                <button type="button" onClick={() => insertSnippet(`$${mathExpr}$`)} className="px-2 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer shrink-0">Insert</button>
+                <input type="text" value={mathExpr} onChange={(e) => setMathExpr(e.target.value)} className="fz-input py-1 px-2 font-mono-fz text-xs" aria-label="Quick KaTeX math preview input" />
+                <button type="button" onClick={() => insertSnippet(`$${mathExpr}$`)} className="px-2 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer shrink-0">Insert</button>
               </div>
-              <div className="p-2 bg-[var(--surface)] border border-[var(--ink)] rounded text-sm overflow-auto" dangerouslySetInnerHTML={{ __html: renderKatexMath(mathExpr, true) }} />
+              <div className="p-2 bg-[var(--surface)] border border-[var(--line)] rounded text-sm overflow-auto" dangerouslySetInnerHTML={{ __html: renderKatexMath(mathExpr, true) }} />
             </div>
           )}
 
-          <div className="relative flex-1 min-h-[360px] bg-[var(--surface)] font-mono-jk text-[13px] leading-5 overflow-hidden">
-            <pre ref={highlightRef} aria-hidden="true" className="absolute inset-0 m-0 p-3 overflow-hidden whitespace-pre-wrap break-words pointer-events-none select-none font-mono-jk text-[13px] leading-5">
+          <div className="relative flex-1 min-h-[360px] bg-[var(--surface)] font-mono-fz text-[13px] leading-5 overflow-hidden">
+            <pre ref={highlightRef} aria-hidden="true" className="absolute inset-0 m-0 p-3 overflow-hidden whitespace-pre-wrap break-words pointer-events-none select-none font-mono-fz text-[13px] leading-5">
               {codeLines.map((line, i) => (
                 <div key={i}>
                   {tokenizeLatexLine(line).map((tok, k) => (
@@ -431,43 +431,43 @@ export default function LatexEditorTool({ initialFile, onClearInitialFile }: Too
                 else if (e.key === 'Tab') { e.preventDefault(); insertSnippet('  '); }
               }}
               onChange={(e) => updateActiveProject((p) => ({ ...p, files: { ...p.files, [activeFile]: e.target.value } }))}
-              className="relative z-10 w-full h-full min-h-[360px] p-3 bg-transparent text-transparent caret-[var(--ink)] resize-none outline-none font-mono-jk text-[13px] leading-5 whitespace-pre-wrap break-words overflow-auto"
+              className="relative z-10 w-full h-full min-h-[360px] p-3 bg-transparent text-transparent caret-[var(--ink)] resize-none outline-none font-mono-fz text-[13px] leading-5 whitespace-pre-wrap break-words overflow-auto"
             />
           </div>
         </section>
 
-        <section className="jk-surface flex flex-col overflow-hidden bg-[var(--surface)] min-h-[420px]">
-          <div className="px-3 py-2 flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-subtle)] border-b-2 border-[var(--ink)]">
+        <section className="fz-surface flex flex-col overflow-hidden bg-[var(--surface)] min-h-[420px]">
+          <div className="px-3 py-2 flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-subtle)] border-b-2 border-[var(--line)]">
             <div className="flex flex-wrap items-center gap-1.5">
-              <button type="button" disabled={compiling} onClick={() => void handleCompile()} className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-60 rounded">
+              <button type="button" disabled={compiling} onClick={() => void handleCompile()} className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-60 rounded">
                 <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
                 <span>{compiling ? 'Compiling...' : 'Compile'}</span>
               </button>
-              <div className="inline-flex border-2 border-[var(--ink)] rounded overflow-hidden bg-[var(--surface)]">
+              <div className="inline-flex border border-[var(--line)] rounded overflow-hidden bg-[var(--surface)]">
                 {(['pdflatex', 'xelatex', 'bibtex'] as const).map((eng) => (
                   <button key={eng} type="button" onClick={() => setEngine(eng)} className={`px-2 py-1 text-[11px] font-extrabold cursor-pointer ${engine === eng ? 'bg-[var(--ink)] text-[var(--surface)]' : ''}`}>
                     {eng === 'pdflatex' ? 'pdfLaTeX' : eng === 'xelatex' ? 'XeLaTeX' : 'BibTeX'}
                   </button>
                 ))}
               </div>
-              <button type="button" role="switch" aria-checked={autoCompile} onClick={() => setAutoCompile((v) => !v)} className={`px-2 py-1 text-[11px] font-extrabold border-2 border-[var(--ink)] rounded cursor-pointer ${autoCompile ? 'bg-[var(--accent-mint)] text-[#111111]' : 'bg-[var(--surface)]'}`}>
+              <button type="button" role="switch" aria-checked={autoCompile} onClick={() => setAutoCompile((v) => !v)} className={`px-2 py-1 text-[11px] font-extrabold border border-[var(--line)] rounded cursor-pointer ${autoCompile ? 'bg-[var(--accent-mint)] text-[#111111]' : 'bg-[var(--surface)]'}`}>
                 Auto {autoCompile ? 'ON' : 'OFF'}
               </button>
             </div>
             <div className="flex items-center gap-1">
-              <button type="button" aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(0.6, +(z - 0.15).toFixed(2)))} className="p-1 bg-[var(--surface)] jk-tactile-sm cursor-pointer rounded"><ZoomOut className="w-3.5 h-3.5" /></button>
-              <button type="button" onClick={() => setZoom(1)} className="px-1.5 py-0.5 font-mono-jk text-[11px] font-bold bg-[var(--surface)] border border-[var(--ink)] rounded cursor-pointer">{Math.round(zoom * 100)}%</button>
-              <button type="button" aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(2, +(z + 0.15).toFixed(2)))} className="p-1 bg-[var(--surface)] jk-tactile-sm cursor-pointer rounded"><ZoomIn className="w-3.5 h-3.5" /></button>
-              <button type="button" disabled={!pdfBytes} onClick={handleDownloadPdf} aria-label="Download PDF" className="inline-flex items-center gap-1 px-2 py-1 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-40 rounded">
+              <button type="button" aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(0.6, +(z - 0.15).toFixed(2)))} className="p-1 bg-[var(--surface)] fz-tactile-sm cursor-pointer rounded"><ZoomOut className="w-3.5 h-3.5" /></button>
+              <button type="button" onClick={() => setZoom(1)} className="px-1.5 py-0.5 font-mono-fz text-[11px] font-bold bg-[var(--surface)] border border-[var(--line)] rounded cursor-pointer">{Math.round(zoom * 100)}%</button>
+              <button type="button" aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(2, +(z + 0.15).toFixed(2)))} className="p-1 bg-[var(--surface)] fz-tactile-sm cursor-pointer rounded"><ZoomIn className="w-3.5 h-3.5" /></button>
+              <button type="button" disabled={!pdfBytes} onClick={handleDownloadPdf} aria-label="Download PDF" className="inline-flex items-center gap-1 px-2 py-1 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] fz-tactile-sm cursor-pointer disabled:opacity-40 rounded">
                 <Download className="w-3.5 h-3.5" /><span>PDF</span>
               </button>
             </div>
           </div>
 
-          <div className="flex-1 overflow-auto p-4 bg-[var(--bg-subtle)] jk-scroll-area space-y-4">
+          <div className="flex-1 overflow-auto p-4 bg-[var(--bg-subtle)] fz-scroll-area space-y-4">
             {!pdfBytes ? (
               <div className="h-full min-h-[280px] flex flex-col items-center justify-center text-center p-6">
-                <p className="font-mono-jk text-xs font-bold text-[var(--ink-muted)]" data-testid="latex-progress">{progressMsg}</p>
+                <p className="font-mono-fz text-xs font-bold text-[var(--ink-muted)]" data-testid="latex-progress">{progressMsg}</p>
               </div>
             ) : (
               <div ref={previewWrapRef} className="space-y-4" data-testid="latex-pdf-preview" />
@@ -475,38 +475,38 @@ export default function LatexEditorTool({ initialFile, onClearInitialFile }: Too
           </div>
 
           {showRawLog && (
-            <div className="max-h-48 overflow-auto p-3 bg-[#111111] text-[#f4f0e8] font-mono-jk text-[11px] whitespace-pre-wrap border-t-2 border-[var(--ink)]">
+            <div className="max-h-48 overflow-auto p-3 bg-[var(--brand-2)] text-white font-mono-fz text-[11px] whitespace-pre-wrap border-t-2 border-[var(--line)]">
               {compileLog || 'No compiler output yet.'}
             </div>
           )}
 
-          <div className="px-3 py-1.5 flex items-center justify-between gap-2 bg-[var(--surface)] font-mono-jk text-xs border-t-2 border-[var(--ink)]">
+          <div className="px-3 py-1.5 flex items-center justify-between gap-2 bg-[var(--surface)] font-mono-fz text-xs border-t-2 border-[var(--line)]">
             <span className="inline-flex items-center gap-1.5 font-bold">
               {errorCount > 0 && <AlertTriangle className="w-3.5 h-3.5 text-[var(--accent-coral)]" />}
               <span>{errorCount} errors · {warningCount} warnings{pageCount > 0 ? ` · ${pageCount} ${pageCount === 1 ? 'page' : 'pages'}` : ''}</span>
             </span>
-            <button type="button" onClick={() => setShowRawLog((v) => !v)} className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold bg-[var(--bg-subtle)] border border-[var(--ink)] rounded cursor-pointer">
+            <button type="button" onClick={() => setShowRawLog((v) => !v)} className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold bg-[var(--bg-subtle)] border border-[var(--line)] rounded cursor-pointer">
               <Terminal className="w-3 h-3" /><span>{showRawLog ? 'Hide log' : 'Raw log'}</span>
             </button>
           </div>
         </section>
       </div>
 
-      <dialog ref={projectsDialogRef} className="jk-dialog" aria-label="Local LaTeX Projects" onCancel={(e) => { e.preventDefault(); setProjectsModalOpen(false); }} onClick={(e) => { if (e.target === projectsDialogRef.current) setProjectsModalOpen(false); }}>
+      <dialog ref={projectsDialogRef} className="fz-dialog" aria-label="Local LaTeX Projects" onCancel={(e) => { e.preventDefault(); setProjectsModalOpen(false); }} onClick={(e) => { if (e.target === projectsDialogRef.current) setProjectsModalOpen(false); }}>
         <div className="p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-extrabold uppercase">Saved Local Projects</h2>
+            <h2 className="text-base font-extrabold">Saved Local Projects</h2>
             <button type="button" onClick={() => setProjectsModalOpen(false)} className="p-1 rounded hover:bg-[var(--bg-subtle)] cursor-pointer" aria-label="Close projects dialog"><X className="w-4 h-4" /></button>
           </div>
           <ul className="space-y-2 max-h-72 overflow-auto">
             {projects.map((p) => (
-              <li key={p.id} className="p-3 bg-[var(--bg-subtle)] border-2 border-[var(--ink)] rounded flex items-center justify-between gap-2">
+              <li key={p.id} className="p-3 bg-[var(--bg-subtle)] border border-[var(--line)] rounded flex items-center justify-between gap-2">
                 <div className="min-w-0">
                   <div className="font-extrabold text-sm truncate">{p.name}</div>
-                  <div className="font-mono-jk text-[11px] text-[var(--ink-muted)]">{Object.keys(p.files).length} files · main: {p.mainFile}</div>
+                  <div className="font-mono-fz text-[11px] text-[var(--ink-muted)]">{Object.keys(p.files).length} files · main: {p.mainFile}</div>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <button type="button" onClick={() => { setActiveProjectId(p.id); setActiveFile(p.mainFile); setPdfBytes(null); try { localStorage.setItem(ACTIVE_PROJECT_KEY, p.id); } catch { /* ignore */ } setProjectsModalOpen(false); }} className="px-2.5 py-1 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer">Open</button>
+                  <button type="button" onClick={() => { setActiveProjectId(p.id); setActiveFile(p.mainFile); setPdfBytes(null); try { localStorage.setItem(ACTIVE_PROJECT_KEY, p.id); } catch { /* ignore */ } setProjectsModalOpen(false); }} className="px-2.5 py-1 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer">Open</button>
                   {projects.length > 1 && (
                     <button type="button" aria-label={`Delete project ${p.name}`} onClick={() => { void idbDeleteLatexProject(p.id); const rem = projects.filter((x) => x.id !== p.id); setProjects(rem); if (activeProjectId === p.id && rem[0]) { setActiveProjectId(rem[0].id); setActiveFile(rem[0].mainFile); } }} className="p-1.5 text-[var(--accent-coral)] cursor-pointer">
                       <Trash2 className="w-4 h-4" />

@@ -1,24 +1,22 @@
 {
   "meta": {
-    "homeTitle": "ToolBox — 548+ ಉಚಿತ ಆಫ್‌ಲೈನ್ ಬ್ರೌಸರ್ ಉಪಕರಣಗಳು",
+    "homeTitle": "fizzbox — 548+ ಉಚಿತ ಆಫ್‌ಲೈನ್ ಬ್ರೌಸರ್ ಉಪಕರಣಗಳು",
     "homeDescription": "ಚಿತ್ರಗಳು, PDFಗಳು, ಡೇಟಾ, ಕೋಡ್, ಫೈಲ್‌ಗಳು ಮತ್ತು LaTeX ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲೇ 100% ಸ್ಥಳೀಯವಾಗಿ ಸಂಸ್ಕರಿಸಲ್ಪಡುತ್ತವೆ. ಯಾವುದೇ ಅಪ್‌ಲೋಡ್‌ಗಳಿಲ್ಲ, ಯಾವುದೇ ಟ್ರ್ಯಾಕಿಂಗ್ ಇಲ್ಲ."
   },
   "nav": {
-    "brand": "ToolBox",
+    "brand": "fizzbox",
     "searchPlaceholder": "ಎಲ್ಲವನ್ನೂ ಹುಡುಕಿ",
     "home": "ಮುಖಪುಟ",
     "recent": "ಇತ್ತೀಚಿನವು",
     "favorites": "ಮೆಚ್ಚಿನವುಗಳು",
-    "career": "ವೃತ್ತಿ ಮತ್ತು ಪ್ರಾಯೋಜಕತ್ವ",
-    "contact": "ಸಂಪರ್ಕ",
     "privacy": "ಗೌಪ್ಯತೆ",
     "settings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
     "toolsHeading": "ಉಪಕರಣಗಳು",
-    "followOnX": "X ನಲ್ಲಿ ನನ್ನನ್ನು ಅನುಸರಿಸಿ",
     "collapseSidebar": "ಸೈಡ್‌ಬಾರ್ ಕುಗ್ಗಿಸಿ",
     "expandSidebar": "ಸೈಡ್‌ಬಾರ್ ವಿಸ್ತರಿಸಿ",
     "allCount": "ಎಲ್ಲಾ {count} →",
-    "openCategory": "{name} ತೆರೆಯಿರಿ →"
+    "openCategory": "{name} ತೆರೆಯಿರಿ →",
+    "about": "ಕುರಿತು"
   },
   "topBar": {
     "dashboard": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
@@ -82,17 +80,13 @@
     }
   },
   "home": {
-    "eyebrow": "ToolBox · ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿಯೇ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ",
-    "usersBadge": "3.0000000+ ಬಳಕೆದಾರರು",
+    "eyebrow": "ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿಯೇ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ",
     "headlinePart1": "ನಿಮಗೆ ಬೇಕಾದುದೆಲ್ಲವೂ.",
     "headlinePart2": "ನೇರವಾಗಿ ನಿಮ್ಮ",
     "headlineHighlight": "ಬ್ರೌಸರ್‌ನಲ್ಲಿ.",
     "subcopyPrefix": "ಚಿತ್ರಗಳು. PDFಗಳು. ಡೇಟಾ. ಕೋಡ್. ಫೈಲ್‌ಗಳು.",
     "subcopyBold": "ಎಲ್ಲವೂ ನೇರವಾಗಿ ನಿಮ್ಮ ಬ್ರೌಸರ್ ಒಳಗೆಯೇ ಸಂಸ್ಕರಿಸಲ್ಪಡುತ್ತವೆ,",
     "subcopySuffix": "ನಿಮ್ಮ ಫೈಲ್‌ಗಳು ಈ ಸಾಧನವನ್ನು ಎಂದಿಗೂ ಬಿಟ್ಟು ಹೋಗುವುದಿಲ್ಲ.",
-    "ctaFollowX": "ಯಾವುದೇ ಸರ್ವರ್ ವೆಚ್ಚವಿಲ್ಲ — X ನಲ್ಲಿ ನನ್ನನ್ನು ಅನುಸರಿಸಿ",
-    "ctaContact": "ಸಂಪರ್ಕ",
-    "dropBadge": "ಯುನಿವರ್ಸಲ್ ಡ್ರಾಪ್",
     "dropTitle": "ಯಾವುದನ್ನಾದರೂ ಇಲ್ಲಿ ಬಿಡಿ",
     "dropSubtitle": "ಅದು ಏನೆಂದು ನಾವೇ ಗುರುತಿಸುತ್ತೇವೆ.",
     "chooseFile": "ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ",
@@ -104,17 +98,10 @@
     "statCategoriesValue": "12",
     "statUploadsLabel": "ಅಪ್‌ಲೋಡ್‌ಗಳು",
     "statUploadsValue": "0",
-    "sponsoredBy": "ಪ್ರಾಯೋಜಕರು",
-    "sponsorSlots": "ಪ್ರಾಯೋಜಕ ಸ್ಥಾನಗಳು",
-    "sponsorAvailable": "ಪ್ರಾಯೋಜಕ ಸ್ಥಾನ ಲಭ್ಯವಿದೆ",
-    "sponsorTitle": "ಸ್ಥಾನಕ್ಕಾಗಿ wickedcroc ಗೆ ಇಮೇಲ್ ಮಾಡಿ",
-    "sponsorTitleUpper": "ಸ್ಥಾನಕ್ಕಾಗಿ WICKEDCROC ಗೆ ಇಮೇಲ್ ಮಾಡಿ",
-    "sponsorSub": "wickedcroc@gmail.com · 3.0000000+ ಬಳಕೆದಾರರು →",
-    "sponsorEmailArrow": "wickedcroc@gmail.com →",
-    "sponsorReach": "ToolBox ನಲ್ಲಿ 3.0000000+ ಬಳಕೆದಾರರನ್ನು ತಲುಪಿ",
     "categoriesHeading": "12 ಸ್ಥಳೀಯ ವರ್ಗಗಳನ್ನು ಬ್ರೌಸ್ ಮಾಡಿ",
     "categoriesSub": "ಪ್ರತಿ ಉಪಕರಣವು ನಿಮ್ಮ ಬ್ರೌಸರ್ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ.",
-    "popularHeading": "ಪ್ರಮುಖ ಸ್ಥಳೀಯ ಉಪಕರಣಗಳು"
+    "popularHeading": "ಪ್ರಮುಖ ಸ್ಥಳೀಯ ಉಪಕರಣಗಳು",
+    "offlineChip": "Works offline"
   },
   "pages": {
     "category": {
@@ -137,36 +124,16 @@
       "emptyTitle": "ಇನ್ನೂ ಯಾವುದೇ ಮೆಚ್ಚಿನವುಗಳಿಲ್ಲ",
       "emptyDesc": "ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಸಲು ಯಾವುದೇ ಉಪಕರಣದ ಶೀರ್ಷಿಕೆ ಅಥವಾ ಕಾರ್ಡ್ ಮೇಲಿನ ನಕ್ಷತ್ರ ಐಕಾನ್ ಅನ್ನು ಕ್ಲಿಕ್ ಮಾಡಿ."
     },
-    "career": {
-      "title": "ವೃತ್ತಿ ಮತ್ತು ಪ್ರಾಯೋಜಕರು",
-      "subtitle": "ToolBox ಅನ್ನು ಪ್ರಾಯೋಜಿಸಿ ಅಥವಾ ಶೂನ್ಯ-ಸರ್ವರ್ ಬ್ರೌಸರ್ ಸಾಫ್ಟ್‌ವೇರ್‌ನಲ್ಲಿ ಸಹಕರಿಸಿ.",
-      "reachBadge": "3.0000000+ ಬಳಕೆದಾರರು · 548+ ಸ್ಥಳೀಯ ಉಪಕರಣಗಳು · 100% ಆಫ್‌ಲೈನ್ ಮತ್ತು ಖಾಸಗಿ",
-      "sponsorCardTitle": "ಪ್ರಾಯೋಜಕ ಸ್ಥಾನ ಲಭ್ಯವಿದೆ",
-      "sponsorCardBody": "ToolBox ಯಾವುದೇ ಬ್ಯಾಕೆಂಡ್ ಸರ್ವರ್‌ಗಳಿಲ್ಲದೆ ಮತ್ತು ಯಾವುದೇ ಟ್ರ್ಯಾಕಿಂಗ್ ಇಲ್ಲದೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ. ಡೆವಲಪರ್‌ಗಳು, ವಿನ್ಯಾಸಕರು, ಬರಹಗಾರರು ಮತ್ತು ಗೌಪ್ಯತೆಗೆ ಆದ್ಯತೆ ನೀಡುವ ಬಳಕೆದಾರರನ್ನು ನೇರವಾಗಿ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ನಲ್ಲಿ ತಲುಪಿ.",
-      "sponsorCta": "ಸ್ಥಾನಕ್ಕಾಗಿ wickedcroc ಗೆ ಇಮೇಲ್ ಮಾಡಿ",
-      "collabTitle": "ಓಪನ್ ಸೋರ್ಸ್ ಮತ್ತು ಕೌಶಲ್ಯ",
-      "collabBody": "Vishal Arora (@arorabuilds) ಅವರಿಂದ ನಿರ್ಮಿಸಲ್ಪಟ್ಟಿದೆ. ಸ್ಥಾನವನ್ನು ಪ್ರಾಯೋಜಿಸಲು, ಸ್ಥಳೀಯ-ಮೊದಲ ಉಪಕರಣ ಸಂಯೋಜನೆಯನ್ನು ಪ್ರಸ್ತಾಪಿಸಲು ಅಥವಾ ಸಹಕರಿಸಲು ಆಸಕ್ತಿ ಇದೆಯೇ? ಇಮೇಲ್ ಅಥವಾ X ಮೂಲಕ ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ."
-    },
-    "contact": {
-      "title": "ಸಂಪರ್ಕ",
-      "subtitle": "ಪ್ರಶ್ನೆಗಳು, ದೋಷ ವರದಿಗಳು, ಪ್ರಾಯೋಜಕತ್ವದ ವಿಚಾರಣೆಗಳು ಅಥವಾ ಉಪಕರಣ ಸಲಹೆಗಳು.",
-      "emailTitle": "ನೇರ ಇಮೇಲ್",
-      "emailDesc": "ಪ್ರಾಯೋಜಕತ್ವಗಳು, ಪ್ರತಿಕ್ರಿಯೆ ಅಥವಾ ಗೌಪ್ಯತೆಯ ವಿಚಾರಣೆಗಳಿಗಾಗಿ Vishal Arora ಅವರನ್ನು ತಲುಪಲು ವೇಗವಾದ ಮಾರ್ಗ.",
-      "xTitle": "X ನಲ್ಲಿ ಅನುಸರಿಸಿ",
-      "xDesc": "@arorabuilds ಅವರಿಂದ ನವೀಕರಣಗಳು, ಹೊಸ ಆಫ್‌ಲೈನ್ ಬ್ರೌಸರ್ ಉಪಕರಣಗಳು ಮತ್ತು ಬಿಲ್ಡ್-ಇನ್-ಪಬ್ಲಿಕ್ ಟಿಪ್ಪಣಿಗಳು.",
-      "githubTitle": "GitHub ರೆಪೊಸಿಟರಿ",
-      "githubDesc": "ಕ್ಲೀನ್-ರೂಮ್ ಮೂಲ ಕೋಡ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ, ಸಮಸ್ಯೆಗಳನ್ನು ದಾಖಲಿಸಿ ಅಥವಾ ಬಿಡುಗಡೆಗಳನ್ನು ಅನುಸರಿಸಿ."
-    },
     "privacy": {
       "title": "ಗೌಪ್ಯತಾ ನೀತಿ",
       "subtitle": "100% ಕ್ಲೈಂಟ್-ಸೈಡ್ ಕಾರ್ಯನಿರ್ವಹಣೆ. ಶೂನ್ಯ ಅಪ್‌ಲೋಡ್‌ಗಳು, ಶೂನ್ಯ ವಿಶ್ಲೇಷಣೆಗಳು, ಶೂನ್ಯ ಟ್ರ್ಯಾಕಿಂಗ್.",
       "promiseTitle": "ನಿಮ್ಮ ಫೈಲ್‌ಗಳು ಈ ಸಾಧನವನ್ನು ಎಂದಿಗೂ ಬಿಟ್ಟು ಹೋಗುವುದಿಲ್ಲ",
-      "promiseBody": "ToolBox ಚಿತ್ರಗಳು, PDFಗಳು, ಆಡಿಯೋ, ವೀಡಿಯೊ, CSV/JSON ಡೇಟಾ, ಕ್ರಿಪ್ಟೋಗ್ರಫಿ ಮತ್ತು LaTeX ದಾಖಲೆಗಳನ್ನು Web APIಗಳು ಮತ್ತು WebAssembly ಬಳಸಿಕೊಂಡು ಪ್ರತ್ಯೇಕವಾಗಿ ನಿಮ್ಮ ಬ್ರೌಸರ್ ಟ್ಯಾಬ್ ಒಳಗೆಯೇ ಸಂಸ್ಕರಿಸುತ್ತದೆ.",
+      "promiseBody": "fizzbox ಚಿತ್ರಗಳು, PDFಗಳು, ಆಡಿಯೋ, ವೀಡಿಯೊ, CSV/JSON ಡೇಟಾ, ಕ್ರಿಪ್ಟೋಗ್ರಫಿ ಮತ್ತು LaTeX ದಾಖಲೆಗಳನ್ನು Web APIಗಳು ಮತ್ತು WebAssembly ಬಳಸಿಕೊಂಡು ಪ್ರತ್ಯೇಕವಾಗಿ ನಿಮ್ಮ ಬ್ರೌಸರ್ ಟ್ಯಾಬ್ ಒಳಗೆಯೇ ಸಂಸ್ಕರಿಸುತ್ತದೆ.",
       "storageTitle": "ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಸ್ಥಳೀಯವಾಗಿ ಏನು ಸಂಗ್ರಹವಾಗುತ್ತದೆ",
       "storageItems": [
-        "UI ಆದ್ಯತೆಗಳಿಗಾಗಿ localStorage ನಲ್ಲಿ jk_theme, jk_locale, jk_sidebar_collapsed, ಮತ್ತು jk_support_dismissed.",
-        "ತ್ವರಿತ ನ್ಯಾವಿಗೇಷನ್‌ಗಾಗಿ localStorage ನಲ್ಲಿ jk_favorites ಮತ್ತು jk_recents (50 ಇತ್ತೀಚಿನ ಸ್ಲಗ್‌ಗಳವರೆಗೆ).",
-        "ಐಚ್ಛಿಕ ಬಹು-ಫೈಲ್ LaTeX ಪ್ರಾಜೆಕ್ಟ್‌ಗಳು, ಇತ್ತೀಚಿನ ಫೈಲ್ ಸ್ಥಿತಿ ಮತ್ತು ಕ್ಯಾಶ್ ಮಾಡಿದ ಸ್ಥಳೀಯ TeX Live WASM ಬಂಡಲ್‌ಗಳಿಗಾಗಿ IndexedDB ನಲ್ಲಿ jellykit-local-db."
+        "UI ಆದ್ಯತೆಗಳಿಗಾಗಿ localStorage ನಲ್ಲಿ fz_theme, fz_locale, fz_sidebar_collapsed, ಮತ್ತು fz_support_dismissed.",
+        "ತ್ವರಿತ ನ್ಯಾವಿಗೇಷನ್‌ಗಾಗಿ localStorage ನಲ್ಲಿ fz_favorites ಮತ್ತು fz_recents (50 ಇತ್ತೀಚಿನ ಸ್ಲಗ್‌ಗಳವರೆಗೆ).",
+        "ಐಚ್ಛಿಕ ಬಹು-ಫೈಲ್ LaTeX ಪ್ರಾಜೆಕ್ಟ್‌ಗಳು, ಇತ್ತೀಚಿನ ಫೈಲ್ ಸ್ಥಿತಿ ಮತ್ತು ಕ್ಯಾಶ್ ಮಾಡಿದ ಸ್ಥಳೀಯ TeX Live WASM ಬಂಡಲ್‌ಗಳಿಗಾಗಿ IndexedDB ನಲ್ಲಿ fizzbox-local-db."
       ],
       "manageBtn": "ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಸ್ಥಳೀಯ ಡೇಟಾವನ್ನು ನಿರ್ವಹಿಸಿ ಅಥವಾ ತೆರವುಗೊಳಿಸಿ"
     },
@@ -181,10 +148,8 @@
       "languageHint": "ಅರೇಬಿಕ್ (ar) ಮತ್ತು ಉರ್ದು (ur) ಗೆ ಸ್ವಯಂಚಾಲಿತ RTL ಪ್ರತಿಬಿಂಬಿಸುವಿಕೆಯನ್ನು ಒಳಗೊಂಡಿದೆ.",
       "workspaceTitle": "ಕಾರ್ಯಕ್ಷೇತ್ರದ ಆದ್ಯತೆಗಳು",
       "sidebarLabel": "ಡೆಸ್ಕ್‌ಟಾಪ್‌ನಲ್ಲಿ ಸಂಕ್ಷಿಪ್ತ ಕುಗ್ಗಿಸಿದ ಸೈಡ್‌ಬಾರ್",
-      "supportResetLabel": "X ಅನುಸರಿಸುವ ಜ್ಞಾಪನೆ ಸಂವಾದವನ್ನು ತೋರಿಸಿ",
-      "supportResetBtn": "ಜ್ಞಾಪನೆಯನ್ನು ಈಗಲೇ ತೆರೆಯಿರಿ",
       "dataTitle": "ಸ್ಥಳೀಯ ಬ್ರೌಸರ್ ಡೇಟಾ",
-      "dataDesc": "ಎಲ್ಲಾ jk_* localStorage ಕೀಗಳನ್ನು ಅಳಿಸುತ್ತದೆ ಮತ್ತು jellykit-local-db IndexedDB ಡೇಟಾಬೇಸ್ ಅನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ.",
+      "dataDesc": "ಎಲ್ಲಾ fz_* localStorage ಕೀಗಳನ್ನು ಅಳಿಸುತ್ತದೆ ಮತ್ತು fizzbox-local-db IndexedDB ಡೇಟಾಬೇಸ್ ಅನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ.",
       "clearDataBtn": "ಎಲ್ಲಾ ಸ್ಥಳೀಯ ಡೇಟಾವನ್ನು ತೆರವುಗೊಳಿಸಿ",
       "clearedNotice": "ಎಲ್ಲಾ ಸ್ಥಳೀಯ ಆದ್ಯತೆಗಳು, ಮೆಚ್ಚಿನವುಗಳು, ಇತ್ತೀಚಿನವುಗಳು ಮತ್ತು IndexedDB ಡೇಟಾವನ್ನು ತೆರವುಗೊಳಿಸಲಾಗಿದೆ."
     },
@@ -193,6 +158,17 @@
       "desc": "ವಿನಂತಿಸಿದ ಮಾರ್ಗವು ಈ ಕಾರ್ಯಕ್ಷೇತ್ರದಲ್ಲಿ ನೋಂದಾಯಿಸಲ್ಪಟ್ಟಿಲ್ಲ.",
       "backHome": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಹಿಂತಿರುಗಿ",
       "openSearch": "ಉಪಕರಣಗಳನ್ನು ಹುಡುಕಿ (⌘K)"
+    },
+    "about": {
+      "subtitle": "Your own toolbox of {count} free tools for images, PDFs, data, code, text and more. Everything runs right here in your browser.",
+      "privateTitle": "Private by design",
+      "privateBody": "Files are opened and processed on your device. Nothing is uploaded, and there are no accounts, ads or tracking.",
+      "offlineTitle": "Works offline",
+      "offlineBody": "Install fizzbox. from your browser menu and it opens like an app on your phone or computer, even with no internet.",
+      "sourceTitle": "Source code",
+      "sourceBody": "fizzbox. is open source. See the code, report a bug or suggest a tool on GitHub.",
+      "creditsTitle": "Credits",
+      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site."
     }
   },
   "toolShell": {
@@ -209,7 +185,7 @@
     "statusReady": "ಸಿದ್ಧವಾಗಿದೆ · ಸ್ಥಳೀಯ ಕಾರ್ಯನಿರ್ವಹಣೆ",
     "loadingTool": "ಸ್ಥಳೀಯ ಉಪಕರಣ ಮಾಡ್ಯೂಲ್ ಲೋಡ್ ಆಗುತ್ತಿದೆ...",
     "toolUnavailableTitle": "ಉಪಕರಣ ಮಾಡ್ಯೂಲ್ ಬ್ಯಾಚ್ ಲೋಡ್ ಬಾಕಿ ಇದೆ",
-    "toolUnavailableDesc": "ಈ ಉಪಕರಣ ಮಾರ್ಗವು ToolBox ಕ್ಯಾಟಲಾಗ್‌ನಲ್ಲಿ ಕಾಯ್ದಿರಿಸಲ್ಪಟ್ಟಿದೆ ಮತ್ತು ಅದರ ವರ್ಗದ ಬ್ಯಾಚ್ ಲೋಡ್ ಆದಾಗ ಸಕ್ರಿಯಗೊಳ್ಳುತ್ತದೆ.",
+    "toolUnavailableDesc": "ಈ ಉಪಕರಣ ಮಾರ್ಗವು fizzbox ಕ್ಯಾಟಲಾಗ್‌ನಲ್ಲಿ ಕಾಯ್ದಿರಿಸಲ್ಪಟ್ಟಿದೆ ಮತ್ತು ಅದರ ವರ್ಗದ ಬ್ಯಾಚ್ ಲೋಡ್ ಆದಾಗ ಸಕ್ರಿಯಗೊಳ್ಳುತ್ತದೆ.",
     "favoriteAdd": "ಮೆಚ್ಚಿನವುಗಳಿಗೆ ಸೇರಿಸಿ",
     "favoriteRemove": "ಮೆಚ್ಚಿನವುಗಳಿಂದ ತೆಗೆದುಹಾಕಿ"
   },
@@ -233,21 +209,11 @@
       "noTools": "ಅದರ ಸ್ವರೂಪವನ್ನು ಪತ್ತೆಹಚ್ಚಲು ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಪಠ್ಯವನ್ನು ಅಂಟಿಸಿ.",
       "dropPrompt": "ಯಾವುದೇ ಫೈಲ್ ಅನ್ನು ಇಲ್ಲಿ ಬಿಡಿ ಅಥವಾ ಡಿಸ್ಕ್‌ನಿಂದ ಒಂದನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
       "pasteEmpty": "ಕ್ಲಿಪ್‌ಬೋರ್ಡ್ ಖಾಲಿ ಇತ್ತು ಅಥವಾ ಓದಲಾಗಲಿಲ್ಲ. ಗುರಿ ಉಪಕರಣದ ಒಳಗೆಯೇ ನೇರವಾಗಿ ಅಂಟಿಸಲು ಪ್ರಯತ್ನಿಸಿ."
-    },
-    "support": {
-      "badge": "ಸರ್ವರ್ ವೆಚ್ಚವಿಲ್ಲ",
-      "title": "ToolBox ಅನ್ನು ಬೆಂಬಲಿಸಿ",
-      "message": "ನನಗೆ ಯಾವುದೇ ಸರ್ವರ್ ವೆಚ್ಚವಿಲ್ಲ, ಆದ್ದರಿಂದ ನನಗೆ ಕಾಫಿ ಕೊಡಿಸಬೇಡಿ — ಬದಲಿಗೆ X ನಲ್ಲಿ ನನ್ನನ್ನು ಅನುಸರಿಸಿ!",
-      "cta": "X ನಲ್ಲಿ @arorabuilds ಅನ್ನು ಅನುಸರಿಸಿ",
-      "later": "ನಂತರ ನೋಡೋಣ",
-      "dismiss": "ಮತ್ತೆ ತೋರಿಸಬೇಡಿ"
     }
   },
   "footer": {
-    "attribution": "Vishal Arora ಅವರಿಂದ ವೈಬ್ ಕೋಡ್ ಮಾಡಲ್ಪಟ್ಟಿದೆ",
-    "handle": "@arorabuilds",
-    "email": "wickedcroc@gmail.com",
-    "tagline": "548+ ಸ್ಥಳೀಯ ಉಪಕರಣಗಳು · 100% ಆಫ್‌ಲೈನ್ ಮತ್ತು ಖಾಸಗಿ · 3.0000000+ ಬಳಕೆದಾರರು"
+    "attribution": "Free, private tools that run in your browser.",
+    "tagline": "548+ ಸ್ಥಳೀಯ ಉಪಕರಣಗಳು · 100% ಆಫ್‌ಲೈನ್ ಮತ್ತು ಖಾಸಗಿ"
   },
   "tools": {
     "audio-converter": {
@@ -1528,7 +1494,7 @@
     },
     "decrypt-file": {
       "name": "ಫೈಲ್ ಡಿಕ್ರಿಪ್ಟ್ ಮಾಡಿ",
-      "shortDesc": "ಮೂಲ ಫೈಲ್ ಹೆಸರು ಮರುಸ್ಥಾಪನೆಯೊಂದಿಗೆ AES-256-GCM ಮತ್ತು PBKDF2-SHA256 ಬಳಸಿ .jkenc ಬೈನರಿ ಆರ್ಕೈವ್‌ಗಳನ್ನು ಸ್ಥಳೀಯವಾಗಿ ಡಿಕ್ರಿಪ್ಟ್ ಮಾಡಿ."
+      "shortDesc": "ಮೂಲ ಫೈಲ್ ಹೆಸರು ಮರುಸ್ಥಾಪನೆಯೊಂದಿಗೆ AES-256-GCM ಮತ್ತು PBKDF2-SHA256 ಬಳಸಿ .fzenc ಬೈನರಿ ಆರ್ಕೈವ್‌ಗಳನ್ನು ಸ್ಥಳೀಯವಾಗಿ ಡಿಕ್ರಿಪ್ಟ್ ಮಾಡಿ."
     },
     "decrypt-text": {
       "name": "ಪಠ್ಯ ಡಿಕ್ರಿಪ್ಟ್ ಮಾಡಿ",
@@ -1536,7 +1502,7 @@
     },
     "encrypt-file": {
       "name": "ಫೈಲ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ",
-      "shortDesc": "AES-256-GCM ಮತ್ತು 250,000 PBKDF2-SHA256 ಸುತ್ತುಗಳೊಂದಿಗೆ ಯಾವುದೇ ಸ್ಥಳೀಯ ಫೈಲ್ ಅನ್ನು ಸ್ವಯಂ-ವಿವರಣಾತ್ಮಕ .jkenc ಆರ್ಕೈವ್ ಆಗಿ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ."
+      "shortDesc": "AES-256-GCM ಮತ್ತು 250,000 PBKDF2-SHA256 ಸುತ್ತುಗಳೊಂದಿಗೆ ಯಾವುದೇ ಸ್ಥಳೀಯ ಫೈಲ್ ಅನ್ನು ಸ್ವಯಂ-ವಿವರಣಾತ್ಮಕ .fzenc ಆರ್ಕೈವ್ ಆಗಿ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ."
     },
     "encrypt-text": {
       "name": "ಪಠ್ಯ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ",

@@ -271,7 +271,7 @@ export function ImageDropBar({
       onDragLeave={() => setDragOver(false)}
       onDrop={handleDrop}
       data-drag-over={dragOver ? 'true' : 'false'}
-      className="p-3.5 jk-surface flex flex-wrap items-center gap-2.5 transition-colors"
+      className="p-3.5 fz-surface flex flex-wrap items-center gap-2.5 transition-colors"
       style={dragOver ? { backgroundColor: 'var(--accent-yellow)', color: '#111111' } : undefined}
     >
       <input
@@ -292,7 +292,7 @@ export function ImageDropBar({
       <button
         type="button"
         onClick={() => inputRef.current?.click()}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] fz-tactile-sm cursor-pointer"
         style={{ borderRadius: 'var(--radius-sm)' }}
       >
         <Upload className="w-3.5 h-3.5" aria-hidden="true" />
@@ -302,7 +302,7 @@ export function ImageDropBar({
       <button
         type="button"
         onClick={onLoadSample}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] fz-tactile-sm cursor-pointer"
         style={{ borderRadius: 'var(--radius-sm)' }}
       >
         <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -314,7 +314,7 @@ export function ImageDropBar({
       </span>
 
       {fileSummary && (
-        <span className="ms-auto inline-flex items-center gap-2 font-mono-jk text-xs font-bold px-2.5 py-1 bg-[var(--bg-subtle)] rounded border border-[var(--ink)]">
+        <span className="ms-auto inline-flex items-center gap-2 font-mono-fz text-xs font-bold px-2.5 py-1 bg-[var(--bg-subtle)] rounded border border-[var(--line)]">
           <ImageIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span className="truncate max-w-[260px]">{fileSummary}</span>
         </span>
@@ -326,7 +326,7 @@ export function ImageDropBar({
           onClick={onClear}
           title="Clear image"
           aria-label="Clear image"
-          className="p-1.5 bg-[var(--surface)] jk-tactile-sm cursor-pointer"
+          className="p-1.5 bg-[var(--surface)] fz-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
