@@ -168,7 +168,15 @@
       "dataTitle": "Dữ liệu trình duyệt cục bộ",
       "dataDesc": "Xóa toàn bộ các khóa fz_* trong localStorage và xóa cơ sở dữ liệu IndexedDB fizzbox-local-db.",
       "clearDataBtn": "Xóa toàn bộ dữ liệu cục bộ",
-      "clearedNotice": "Toàn bộ tùy chọn cục bộ, mục yêu thích, lịch sử gần đây và dữ liệu IndexedDB đã được xóa."
+      "clearedNotice": "Toàn bộ tùy chọn cục bộ, mục yêu thích, lịch sử gần đây và dữ liệu IndexedDB đã được xóa.",
+      "paletteTitle": "Light theme",
+      "paletteHint": "Pick the colours fizzbox. uses in light mode.",
+      "paletteCream": "Cream",
+      "paletteIvory": "Ivory & Gold",
+      "paletteLinen": "Linen & Navy",
+      "paletteSage": "Sage",
+      "paletteBlush": "Blush & Plum",
+      "palettePorcelain": "Porcelain & Cobalt"
     },
     "notFound": {
       "title": "Không tìm thấy trang",

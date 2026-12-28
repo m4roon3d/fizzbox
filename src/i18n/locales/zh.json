@@ -168,7 +168,15 @@
       "dataTitle": "本地浏览器数据",
       "dataDesc": "清除全部 fz_* localStorage 键值并删除 fizzbox-local-db IndexedDB 数据库。",
       "clearDataBtn": "清除所有本地数据",
-      "clearedNotice": "所有本地偏好设置、收藏夹、最近记录和 IndexedDB 数据均已清除。"
+      "clearedNotice": "所有本地偏好设置、收藏夹、最近记录和 IndexedDB 数据均已清除。",
+      "paletteTitle": "Light theme",
+      "paletteHint": "Pick the colours fizzbox. uses in light mode.",
+      "paletteCream": "Cream",
+      "paletteIvory": "Ivory & Gold",
+      "paletteLinen": "Linen & Navy",
+      "paletteSage": "Sage",
+      "paletteBlush": "Blush & Plum",
+      "palettePorcelain": "Porcelain & Cobalt"
     },
     "notFound": {
       "title": "页面未找到",

@@ -168,7 +168,15 @@
       "dataTitle": "Локальные данные браузера",
       "dataDesc": "Удаляет все ключи fz_* из localStorage и базу данных fizzbox-local-db из IndexedDB.",
       "clearDataBtn": "Очистить все локальные данные",
-      "clearedNotice": "Все локальные настройки, избранное, недавние инструменты и данные IndexedDB очищены."
+      "clearedNotice": "Все локальные настройки, избранное, недавние инструменты и данные IndexedDB очищены.",
+      "paletteTitle": "Light theme",
+      "paletteHint": "Pick the colours fizzbox. uses in light mode.",
+      "paletteCream": "Cream",
+      "paletteIvory": "Ivory & Gold",
+      "paletteLinen": "Linen & Navy",
+      "paletteSage": "Sage",
+      "paletteBlush": "Blush & Plum",
+      "palettePorcelain": "Porcelain & Cobalt"
     },
     "notFound": {
       "title": "Страница не найдена",

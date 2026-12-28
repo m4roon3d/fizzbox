@@ -168,7 +168,15 @@
       "dataTitle": "Lokalne dane przeglądarki",
       "dataDesc": "Usuwa wszystkie klucze fz_* z localStorage oraz bazę danych fizzbox-local-db w IndexedDB.",
       "clearDataBtn": "Wyczyść wszystkie dane lokalne",
-      "clearedNotice": "Wszystkie lokalne preferencje, ulubione, ostatnie narzędzia oraz dane IndexedDB zostały wyczyszczone."
+      "clearedNotice": "Wszystkie lokalne preferencje, ulubione, ostatnie narzędzia oraz dane IndexedDB zostały wyczyszczone.",
+      "paletteTitle": "Light theme",
+      "paletteHint": "Pick the colours fizzbox. uses in light mode.",
+      "paletteCream": "Cream",
+      "paletteIvory": "Ivory & Gold",
+      "paletteLinen": "Linen & Navy",
+      "paletteSage": "Sage",
+      "paletteBlush": "Blush & Plum",
+      "palettePorcelain": "Porcelain & Cobalt"
     },
     "notFound": {
       "title": "Nie znaleziono strony",

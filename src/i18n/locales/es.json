@@ -168,7 +168,15 @@
       "dataTitle": "Datos locales del navegador",
       "dataDesc": "Borra todas las claves fz_* de localStorage y elimina la base de datos fizzbox-local-db de IndexedDB.",
       "clearDataBtn": "Borrar todos los datos locales",
-      "clearedNotice": "Se han borrado todas las preferencias locales, favoritos, recientes y datos de IndexedDB."
+      "clearedNotice": "Se han borrado todas las preferencias locales, favoritos, recientes y datos de IndexedDB.",
+      "paletteTitle": "Light theme",
+      "paletteHint": "Pick the colours fizzbox. uses in light mode.",
+      "paletteCream": "Cream",
+      "paletteIvory": "Ivory & Gold",
+      "paletteLinen": "Linen & Navy",
+      "paletteSage": "Sage",
+      "paletteBlush": "Blush & Plum",
+      "palettePorcelain": "Porcelain & Cobalt"
     },
     "notFound": {
       "title": "Página no encontrada",

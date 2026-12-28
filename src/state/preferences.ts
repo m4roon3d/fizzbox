@@ -8,14 +8,19 @@ export const STORAGE_KEYS = {
   sidebarCollapsed: 'fz_sidebar_collapsed',
   favorites: 'fz_favorites',
   recents: 'fz_recents',
-  supportDismissed: 'fz_support_dismissed'
+  supportDismissed: 'fz_support_dismissed',
+  palette: 'fz_palette'
 } as const;
 
 export const LOCAL_DB_NAME = 'fizzbox-local-db';
 export const LOCAL_DB_VERSION = 1;
 export const LOCAL_DB_STORES = ['recentFiles', 'latexProjects', 'texCache'] as const;
 
+export const LIGHT_PALETTES = ['cream', 'ivory', 'linen', 'sage', 'blush', 'porcelain'] as const;
+export type LightPalette = (typeof LIGHT_PALETTES)[number];
+
 export interface PreferencesSnapshot {
+  palette: LightPalette;
   theme: ThemeMode;
   resolvedTheme: 'light' | 'dark';
   locale: LocaleCode;
@@ -94,9 +99,27 @@ export function isSupportDismissed(): boolean {
   return safeStorageGet(STORAGE_KEYS.supportDismissed) === '1';
 }
 
+export function getPalette(): LightPalette {
+  const saved = safeStorageGet(STORAGE_KEYS.palette);
+  return (LIGHT_PALETTES as readonly string[]).includes(saved ?? '') ? (saved as LightPalette) : 'cream';
+}
+
+export function applyPaletteToDom(palette: LightPalette): void {
+  if (typeof document !== 'undefined') {
+    document.documentElement.dataset.palette = palette;
+  }
+}
+
+export function setPalette(palette: LightPalette): void {
+  safeStorageSet(STORAGE_KEYS.palette, palette);
+  applyPaletteToDom(palette);
+  notifyListeners();
+}
+
 function buildSnapshot(): PreferencesSnapshot {
   const theme = getTheme();
   return {
+    palette: getPalette(),
     theme,
     resolvedTheme: resolveTheme(theme),
     locale: getSavedLocale(),
@@ -168,6 +191,7 @@ let mediaBound = false;
 export function bootPreferences(): PreferencesSnapshot {
   const theme = getTheme();
   applyThemeToDom(theme);
+  applyPaletteToDom(getPalette());
 
   let initialLocale = getSavedLocale();
   if (typeof window !== 'undefined') {
@@ -262,6 +286,7 @@ export async function clearAllLocalData(): Promise<void> {
   }
 
   applyThemeToDom('light');
+  applyPaletteToDom('cream');
   applyLocaleToDom('en');
   notifyListeners();
   if (typeof window !== 'undefined') {

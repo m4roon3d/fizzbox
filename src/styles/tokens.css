@@ -73,6 +73,93 @@
   --cream: #26241f;
 }
 
+
+/* Light theme styles (Settings > Light theme). Only apply in light mode. */
+[data-theme="light"][data-palette="ivory"] {
+  --bg: #faf9f6;
+  --bg-subtle: #f3f1ec;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --ink: #141414;
+  --ink-muted: #5c5a55;
+  --line: #e6e3dc;
+  --line-strong: #d1ccc1;
+  --highlight: #ead39a;
+  --cream: #fbf6e9;
+  --brand: #b08d3c;
+  --brand-3: #6a9c7f;
+  --brand-2: #141414;
+  --brand-gradient: #141414;
+}
+
+[data-theme="light"][data-palette="linen"] {
+  --bg: #f2f1ed;
+  --bg-subtle: #e9e7e1;
+  --surface: #fbfaf7;
+  --surface-raised: #ffffff;
+  --ink: #1c2433;
+  --ink-muted: #5a6273;
+  --line: #dedbd3;
+  --line-strong: #c7c3b8;
+  --highlight: #cddbf1;
+  --cream: #eef2f8;
+  --brand: #2f4b7c;
+  --brand-3: #5b8f7b;
+  --brand-2: #1c2433;
+  --brand-gradient: #1c2433;
+}
+
+[data-theme="light"][data-palette="sage"] {
+  --bg: #eff2ec;
+  --bg-subtle: #e6eae2;
+  --surface: #fafbf8;
+  --surface-raised: #ffffff;
+  --ink: #1d2a22;
+  --ink-muted: #56645a;
+  --line: #d9dfd4;
+  --line-strong: #c1c9bb;
+  --highlight: #d3e6bd;
+  --cream: #eef4e6;
+  --brand: #3f6b4f;
+  --brand-3: #4f9a74;
+  --brand-2: #1d2a22;
+  --brand-gradient: #1d2a22;
+}
+
+[data-theme="light"][data-palette="blush"] {
+  --bg: #f8f2f0;
+  --bg-subtle: #f1e8e5;
+  --surface: #fdfaf9;
+  --surface-raised: #ffffff;
+  --ink: #2b1d24;
+  --ink-muted: #6b5860;
+  --line: #eadcd8;
+  --line-strong: #d8c4be;
+  --highlight: #f2d0d5;
+  --cream: #fbefee;
+  --brand: #9c3d5e;
+  --brand-3: #6aa58a;
+  --brand-2: #2b1d24;
+  --brand-gradient: #2b1d24;
+}
+
+[data-theme="light"][data-palette="porcelain"] {
+  --bg: #f3f5f8;
+  --bg-subtle: #eaeef3;
+  --surface: #fbfcfd;
+  --surface-raised: #ffffff;
+  --ink: #17202e;
+  --ink-muted: #586375;
+  --line: #dde3ea;
+  --line-strong: #c5cdd8;
+  --highlight: #d2e2ff;
+  --cream: #eef3fb;
+  --brand: #2f5bd3;
+  --brand-3: #3aa88a;
+  --brand-2: #17202e;
+  --brand-gradient: #17202e;
+}
+
 @layer base {
   *,
   *::before,

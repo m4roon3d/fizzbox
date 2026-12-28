@@ -168,7 +168,15 @@
       "dataTitle": "Lokale browsergegevens",
       "dataDesc": "Wist alle fz_* localStorage-sleutels en verwijdert de IndexedDB-database fizzbox-local-db.",
       "clearDataBtn": "Alle lokale gegevens wissen",
-      "clearedNotice": "Alle lokale voorkeuren, favorieten, recente items en IndexedDB-gegevens zijn gewist."
+      "clearedNotice": "Alle lokale voorkeuren, favorieten, recente items en IndexedDB-gegevens zijn gewist.",
+      "paletteTitle": "Light theme",
+      "paletteHint": "Pick the colours fizzbox. uses in light mode.",
+      "paletteCream": "Cream",
+      "paletteIvory": "Ivory & Gold",
+      "paletteLinen": "Linen & Navy",
+      "paletteSage": "Sage",
+      "paletteBlush": "Blush & Plum",
+      "palettePorcelain": "Porcelain & Cobalt"
     },
     "notFound": {
       "title": "Pagina niet gevonden",

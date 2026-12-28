@@ -168,7 +168,15 @@
       "dataTitle": "लोकल ब्राउज़र डेटा",
       "dataDesc": "सभे fz_* localStorage की मिटा देला आ fizzbox-local-db IndexedDB डेटाबेस हटा देला।",
       "clearDataBtn": "सभे लोकल डेटा साफ करीं",
-      "clearedNotice": "सभे लोकल पसंद, पसंदीदा, हाल के इतिहास आ IndexedDB डेटा साफ क दिहल गइल बा।"
+      "clearedNotice": "सभे लोकल पसंद, पसंदीदा, हाल के इतिहास आ IndexedDB डेटा साफ क दिहल गइल बा।",
+      "paletteTitle": "Light theme",
+      "paletteHint": "Pick the colours fizzbox. uses in light mode.",
+      "paletteCream": "Cream",
+      "paletteIvory": "Ivory & Gold",
+      "paletteLinen": "Linen & Navy",
+      "paletteSage": "Sage",
+      "paletteBlush": "Blush & Plum",
+      "palettePorcelain": "Porcelain & Cobalt"
     },
     "notFound": {
       "title": "पेज ना मिलल",

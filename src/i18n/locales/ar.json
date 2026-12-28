@@ -168,7 +168,15 @@
       "dataTitle": "بيانات المتصفح المحلية",
       "dataDesc": "يمسح جميع مفاتيح fz_* من localStorage ويحذف قاعدة بيانات fizzbox-local-db في IndexedDB.",
       "clearDataBtn": "مسح جميع البيانات المحلية",
-      "clearedNotice": "تم مسح جميع التفضيلات المحلية والمفضلة والسجل الأخير وبيانات IndexedDB."
+      "clearedNotice": "تم مسح جميع التفضيلات المحلية والمفضلة والسجل الأخير وبيانات IndexedDB.",
+      "paletteTitle": "Light theme",
+      "paletteHint": "Pick the colours fizzbox. uses in light mode.",
+      "paletteCream": "Cream",
+      "paletteIvory": "Ivory & Gold",
+      "paletteLinen": "Linen & Navy",
+      "paletteSage": "Sage",
+      "paletteBlush": "Blush & Plum",
+      "palettePorcelain": "Porcelain & Cobalt"
     },
     "notFound": {
       "title": "الصفحة غير موجودة",

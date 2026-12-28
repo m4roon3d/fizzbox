@@ -3,7 +3,10 @@ import { Monitor, Moon, Sun, Trash2 } from 'lucide-react';
 import type { LocaleCode, ThemeMode } from '../../types/tool';
 import { SUPPORTED_LOCALES, useT } from '../../i18n';
 import {
+  LIGHT_PALETTES,
+  type LightPalette,
   clearAllLocalData,
+  setPalette,
   setSidebarCollapsed,
   setTheme,
   usePreferences
@@ -15,7 +18,7 @@ export interface SettingsPageProps {
 
 export function SettingsPage({ onChangeLocale }: SettingsPageProps) {
   const { t } = useT();
-  const { theme, locale, sidebarCollapsed } = usePreferences();
+  const { theme, locale, sidebarCollapsed, palette, resolvedTheme } = usePreferences();
   const [cleared, setCleared] = useState(false);
 
   const themes: Array<{ mode: ThemeMode; label: string; icon: typeof Sun }> = [
@@ -64,6 +67,56 @@ export function SettingsPage({ onChangeLocale }: SettingsPageProps) {
               >
                 <Icon className="w-4 h-4" aria-hidden="true" />
                 <span>{label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Light theme style */}
+      <section className="p-5 sm:p-6 bg-[var(--surface)] fz-surface space-y-3">
+        <div>
+          <h2 className="text-base font-extrabold tracking-tight">{t('pages.settings.paletteTitle')}</h2>
+          <p className="text-xs text-[var(--ink-muted)]">{t('pages.settings.paletteHint')}</p>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {LIGHT_PALETTES.map((p: LightPalette) => {
+            const active = palette === p;
+            const name = t(`pages.settings.palette${p.charAt(0).toUpperCase()}${p.slice(1)}`);
+            return (
+              <button
+                key={p}
+                type="button"
+                data-palette={p}
+                data-theme="light"
+                onClick={() => {
+                  setPalette(p);
+                  if (resolvedTheme === 'dark') setTheme('light');
+                }}
+                aria-pressed={active}
+                className="fz-tile p-2.5 text-start cursor-pointer"
+                style={{
+                  background: 'var(--bg)',
+                  color: 'var(--ink)',
+                  outline: active ? '2px solid var(--ink)' : 'none',
+                  outlineOffset: 2
+                }}
+              >
+                <span className="block rounded-[8px] p-2.5 space-y-1.5" style={{ background: 'var(--surface)', border: 'var(--border)' }}>
+                  <span className="flex items-center gap-1.5">
+                    <span className="w-3 h-3 rounded-full" style={{ background: 'var(--ink)' }} />
+                    <span className="h-2 rounded-full flex-1" style={{ background: 'var(--line-strong)' }} />
+                  </span>
+                  <span className="block h-3 w-3/4 rounded" style={{ background: 'var(--highlight)' }} />
+                  <span className="flex gap-1">
+                    <span className="h-4 flex-1 rounded" style={{ background: 'var(--ink)' }} />
+                    <span className="h-4 flex-1 rounded" style={{ background: 'var(--cream)', border: 'var(--border)' }} />
+                  </span>
+                </span>
+                <span className="mt-2 flex items-center justify-between gap-2 text-sm font-bold">
+                  {name}
+                  <span className="w-2.5 h-2.5 rounded-full" style={{ background: 'var(--brand)' }} />
+                </span>
               </button>
             );
           })}

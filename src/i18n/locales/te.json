@@ -168,7 +168,15 @@
       "dataTitle": "లోకల్ బ్రౌజర్ డేటా",
       "dataDesc": "అన్ని fz_* localStorage కీలను తొలగిస్తుంది మరియు fizzbox-local-db IndexedDB డేటాబేస్‌ను డిలీట్ చేస్తుంది.",
       "clearDataBtn": "అన్ని లోకల్ డేటాను క్లియర్ చేయండి",
-      "clearedNotice": "అన్ని లోకల్ ప్రాధాన్యతలు, ఇష్టమైనవి, ఇటీవలివి మరియు IndexedDB డేటా క్లియర్ చేయబడ్డాయి."
+      "clearedNotice": "అన్ని లోకల్ ప్రాధాన్యతలు, ఇష్టమైనవి, ఇటీవలివి మరియు IndexedDB డేటా క్లియర్ చేయబడ్డాయి.",
+      "paletteTitle": "Light theme",
+      "paletteHint": "Pick the colours fizzbox. uses in light mode.",
+      "paletteCream": "Cream",
+      "paletteIvory": "Ivory & Gold",
+      "paletteLinen": "Linen & Navy",
+      "paletteSage": "Sage",
+      "paletteBlush": "Blush & Plum",
+      "palettePorcelain": "Porcelain & Cobalt"
     },
     "notFound": {
       "title": "పేజీ కనుగొనబడలేదు",

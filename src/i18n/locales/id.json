@@ -168,7 +168,15 @@
       "dataTitle": "Data Browser Lokal",
       "dataDesc": "Menghapus semua kunci localStorage fz_* dan menghapus basis data IndexedDB fizzbox-local-db.",
       "clearDataBtn": "Hapus Semua Data Lokal",
-      "clearedNotice": "Semua preferensi lokal, favorit, riwayat terbaru, dan data IndexedDB telah dihapus."
+      "clearedNotice": "Semua preferensi lokal, favorit, riwayat terbaru, dan data IndexedDB telah dihapus.",
+      "paletteTitle": "Light theme",
+      "paletteHint": "Pick the colours fizzbox. uses in light mode.",
+      "paletteCream": "Cream",
+      "paletteIvory": "Ivory & Gold",
+      "paletteLinen": "Linen & Navy",
+      "paletteSage": "Sage",
+      "paletteBlush": "Blush & Plum",
+      "palettePorcelain": "Porcelain & Cobalt"
     },
     "notFound": {
       "title": "Halaman tidak ditemukan",

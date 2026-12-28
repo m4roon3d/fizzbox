@@ -168,7 +168,15 @@
       "dataTitle": "ಸ್ಥಳೀಯ ಬ್ರೌಸರ್ ಡೇಟಾ",
       "dataDesc": "ಎಲ್ಲಾ fz_* localStorage ಕೀಗಳನ್ನು ಅಳಿಸುತ್ತದೆ ಮತ್ತು fizzbox-local-db IndexedDB ಡೇಟಾಬೇಸ್ ಅನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ.",
       "clearDataBtn": "ಎಲ್ಲಾ ಸ್ಥಳೀಯ ಡೇಟಾವನ್ನು ತೆರವುಗೊಳಿಸಿ",
-      "clearedNotice": "ಎಲ್ಲಾ ಸ್ಥಳೀಯ ಆದ್ಯತೆಗಳು, ಮೆಚ್ಚಿನವುಗಳು, ಇತ್ತೀಚಿನವುಗಳು ಮತ್ತು IndexedDB ಡೇಟಾವನ್ನು ತೆರವುಗೊಳಿಸಲಾಗಿದೆ."
+      "clearedNotice": "ಎಲ್ಲಾ ಸ್ಥಳೀಯ ಆದ್ಯತೆಗಳು, ಮೆಚ್ಚಿನವುಗಳು, ಇತ್ತೀಚಿನವುಗಳು ಮತ್ತು IndexedDB ಡೇಟಾವನ್ನು ತೆರವುಗೊಳಿಸಲಾಗಿದೆ.",
+      "paletteTitle": "Light theme",
+      "paletteHint": "Pick the colours fizzbox. uses in light mode.",
+      "paletteCream": "Cream",
+      "paletteIvory": "Ivory & Gold",
+      "paletteLinen": "Linen & Navy",
+      "paletteSage": "Sage",
+      "paletteBlush": "Blush & Plum",
+      "palettePorcelain": "Porcelain & Cobalt"
     },
     "notFound": {
       "title": "ಪುಟ ಕಂಡುಬಂದಿಲ್ಲ",

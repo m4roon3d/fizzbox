@@ -168,7 +168,15 @@
       "dataTitle": "ローカルブラウザデータ",
       "dataDesc": "すべての fz_* localStorage キーを削除し、fizzbox-local-db IndexedDB データベースを消去します。",
       "clearDataBtn": "すべてのローカルデータを削除",
-      "clearedNotice": "すべてのローカル設定、お気に入り、履歴、IndexedDB データが削除されました。"
+      "clearedNotice": "すべてのローカル設定、お気に入り、履歴、IndexedDB データが削除されました。",
+      "paletteTitle": "Light theme",
+      "paletteHint": "Pick the colours fizzbox. uses in light mode.",
+      "paletteCream": "Cream",
+      "paletteIvory": "Ivory & Gold",
+      "paletteLinen": "Linen & Navy",
+      "paletteSage": "Sage",
+      "paletteBlush": "Blush & Plum",
+      "palettePorcelain": "Porcelain & Cobalt"
     },
     "notFound": {
       "title": "ページが見つかりません",

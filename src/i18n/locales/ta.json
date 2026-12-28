@@ -168,7 +168,15 @@
       "dataTitle": "உள்ளூர் உலாவி தரவு",
       "dataDesc": "அனைத்து fz_* localStorage விசைகளையும் அழித்து fizzbox-local-db IndexedDB தரவுத்தளத்தை நீக்குகிறது.",
       "clearDataBtn": "அனைத்து உள்ளூர் தரவையும் அழி",
-      "clearedNotice": "அனைத்து உள்ளூர் விருப்பத்தேர்வுகள், பிடித்தவை, சமீபத்தியவை மற்றும் IndexedDB தரவு அழிக்கப்பட்டுவிட்டன."
+      "clearedNotice": "அனைத்து உள்ளூர் விருப்பத்தேர்வுகள், பிடித்தவை, சமீபத்தியவை மற்றும் IndexedDB தரவு அழிக்கப்பட்டுவிட்டன.",
+      "paletteTitle": "Light theme",
+      "paletteHint": "Pick the colours fizzbox. uses in light mode.",
+      "paletteCream": "Cream",
+      "paletteIvory": "Ivory & Gold",
+      "paletteLinen": "Linen & Navy",
+      "paletteSage": "Sage",
+      "paletteBlush": "Blush & Plum",
+      "palettePorcelain": "Porcelain & Cobalt"
     },
     "notFound": {
       "title": "பக்கம் கிடைக்கவில்லை",

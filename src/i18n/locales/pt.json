@@ -168,7 +168,15 @@
       "dataTitle": "Dados locais do navegador",
       "dataDesc": "Apaga todas as chaves fz_* do localStorage e exclui o banco de dados fizzbox-local-db do IndexedDB.",
       "clearDataBtn": "Limpar todos os dados locais",
-      "clearedNotice": "Todas as preferências locais, favoritos, recentes e dados do IndexedDB foram apagados."
+      "clearedNotice": "Todas as preferências locais, favoritos, recentes e dados do IndexedDB foram apagados.",
+      "paletteTitle": "Light theme",
+      "paletteHint": "Pick the colours fizzbox. uses in light mode.",
+      "paletteCream": "Cream",
+      "paletteIvory": "Ivory & Gold",
+      "paletteLinen": "Linen & Navy",
+      "paletteSage": "Sage",
+      "paletteBlush": "Blush & Plum",
+      "palettePorcelain": "Porcelain & Cobalt"
     },
     "notFound": {
       "title": "Página não encontrada",
