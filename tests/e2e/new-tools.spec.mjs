@@ -231,6 +231,14 @@ test('works offline after the first visit', async ({ browser, browserName }, tes
   test.skip(testInfo.project.name !== 'desktop', 'Run once');
   const context = await browser.newContext({ viewport: { width: 1366, height: 900 } });
   const page = await context.newPage();
+  const logs = [];
+  page.on('console', (m) => logs.push(`${m.type()}: ${m.text()}`));
+  page.on('pageerror', (e) => logs.push(`pageerror: ${e.message}`));
+  const explain = async (label) => {
+    const alerts = await page.locator('[role=alert]').allInnerTexts().catch(() => []);
+    console.log(`[offline] ${label}: alerts=${JSON.stringify(alerts)}\n${logs.slice(-25).join('\n')}`);
+    await page.screenshot({ path: path.join(shots, `offline-failed-${label}.png`) }).catch(() => undefined);
+  };
   await page.goto('./#/');
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
@@ -261,12 +269,28 @@ test('works offline after the first visit', async ({ browser, browserName }, tes
   await page.getByTestId('bg-run').click();
   await expect(page.getByTestId('bg-download')).toBeVisible({ timeout: 240_000 });
 
+  const engineCache = await page.evaluate(async () => {
+    const names = await caches.keys();
+    const out = {};
+    for (const n of names) out[n] = (await (await caches.open(n)).keys()).filter((r) => /engines|models|onnx/.test(r.url)).map((r) => r.url.split('/').slice(-2).join('/'));
+    return { controlled: Boolean(navigator.serviceWorker.controller), out };
+  });
+  console.log('[offline] caches before going offline:', JSON.stringify(engineCache));
+
   await context.setOffline(true);
   await page.goto('./#/tools/sql-on-files/');
   await page.reload();
   await page.getByTestId('sql-sample').click();
+  await expect(page.getByTestId('sql-tables')).toContainText('sample_carriers', { timeout: 60_000 }).catch(async (e) => {
+    await explain('sql-sample');
+    throw e;
+  });
+  await expect(page.getByTestId('sql-editor')).toHaveValue(/sample_carriers c USING/);
   await page.getByTestId('sql-run').click();
-  await expect(page.getByTestId('sql-result')).toContainText('Deccan Roadways', { timeout: 60_000 });
+  await expect(page.getByTestId('sql-result')).toContainText('Deccan Roadways', { timeout: 60_000 }).catch(async (e) => {
+    await explain('sql-run');
+    throw e;
+  });
   await page.screenshot({ path: path.join(shots, 'offline-sql.png') });
 
   await page.goto('./#/tools/diagram-maker/');
