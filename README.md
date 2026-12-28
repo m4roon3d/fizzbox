@@ -87,3 +87,5 @@ The web code, the Capacitor setup (`capacitor.config.json`, app id `io.github.m4
 Newer tools use DuckDB-Wasm (MIT), Apache Arrow (Apache-2.0), hyparquet (MIT), Mermaid (MIT), tesseract.js (Apache-2.0), Transformers.js (Apache-2.0), ONNX Runtime Web (MIT), docx (MIT), the ormbg (Apache-2.0) and Whisper base (MIT) models, and heic-to, which bundles libheif (LGPL-3.0) as a separate file loaded only by HEIC to JPG.
 
 fizzbox. is built on [ToolBox](https://github.com/jellykitsite/jellykitsite.github.io) by Vishal Arora, used under the MIT licence. It is an independent project, with its own name and design, and has no link to any other toolbox site. See [LICENSE](./LICENSE).
+
+Tool and category icons come from [Lucide](https://lucide.dev), used under the ISC licence.

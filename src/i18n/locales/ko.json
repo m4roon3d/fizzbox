@@ -7,6 +7,7 @@
     "brand": "fizzbox",
     "searchPlaceholder": "전체 검색",
     "home": "홈",
+    "allTools": "모든 도구",
     "recent": "최근 기록",
     "favorites": "즐겨찾기",
     "privacy": "개인정보 처리방침",
@@ -192,7 +193,22 @@
       "sourceTitle": "Source code",
       "sourceBody": "fizzbox. is open source. See the code, report a bug or suggest a tool on GitHub.",
       "creditsTitle": "Credits",
-      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site."
+      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site.",
+      "iconsCredit": "아이콘은 Lucide(lucide.dev)의 것으로, ISC 라이선스에 따라 사용합니다."
+    },
+    "allTools": {
+      "title": "모든 도구",
+      "subtitle": "{categories}개 카테고리에 {count}개 도구가 있습니다. 모두 브라우저 안에서 바로 실행됩니다.",
+      "jumpLabel": "카테고리로 이동",
+      "glanceTitle": "카테고리 한눈에 보기",
+      "glanceIntro": "각 카테고리에 무엇이 있는지, 도구가 몇 개인지, 먼저 써 보기 좋은 도구를 보여 줍니다.",
+      "colCategory": "카테고리",
+      "colCount": "도구 수",
+      "colCovers": "포함 내용",
+      "colPicks": "먼저 써 보기",
+      "listTitle": "모든 도구 목록",
+      "filterPlaceholder": "도구 {count}개 필터",
+      "emptyFilter": "\"{query}\"와 일치하는 도구가 없습니다."
     }
   },
   "toolShell": {

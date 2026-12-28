@@ -7,6 +7,7 @@
     "brand": "fizzbox",
     "searchPlaceholder": "ہر چیز تلاش کریں",
     "home": "ہوم",
+    "allTools": "تمام ٹولز",
     "recent": "حالیہ",
     "favorites": "پسندیدہ",
     "privacy": "رازداری",
@@ -192,7 +193,22 @@
       "sourceTitle": "Source code",
       "sourceBody": "fizzbox. is open source. See the code, report a bug or suggest a tool on GitHub.",
       "creditsTitle": "Credits",
-      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site."
+      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site.",
+      "iconsCredit": "آئیکن Lucide (lucide.dev) سے، ISC لائسنس کے تحت استعمال کیے گئے۔"
+    },
+    "allTools": {
+      "title": "تمام ٹولز",
+      "subtitle": "{categories} زمروں میں {count} ٹولز۔ ہر ایک آپ کے براؤزر میں ہی چلتا ہے۔",
+      "jumpLabel": "کسی زمرے پر جائیں",
+      "glanceTitle": "زمرے ایک نظر میں",
+      "glanceIntro": "ہر زمرے میں کیا ہے، کتنے ٹولز ہیں، اور شروع کرنے کے لیے چند اچھے ٹولز۔",
+      "colCategory": "زمرہ",
+      "colCount": "ٹولز",
+      "colCovers": "اس میں کیا ہے",
+      "colPicks": "یہاں سے شروع کریں",
+      "listTitle": "تمام ٹولز کی فہرست",
+      "filterPlaceholder": "{count} ٹولز میں تلاش کریں",
+      "emptyFilter": "\"{query}\" سے کوئی ٹول نہیں ملا۔"
     }
   },
   "toolShell": {

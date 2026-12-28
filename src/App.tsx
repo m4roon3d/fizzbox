@@ -25,6 +25,7 @@ import { HomePage } from './components/pages/HomePage';
 import { NotFoundPage } from './components/pages/NotFoundPage';
 import { PrivacyPage } from './components/pages/PrivacyPage';
 import { RecentPage } from './components/pages/RecentPage';
+import { AllToolsPage } from './components/pages/AllToolsPage';
 import { SettingsPage } from './components/pages/SettingsPage';
 import { ToolShell, ToolTopBarHeader } from './components/shell/ToolShell';
 
@@ -303,6 +304,8 @@ export default function App() {
         return t('topBar.dashboard');
       case 'category':
         return t(`categories.${route.category}.name`);
+      case 'all-tools':
+        return t('nav.allTools');
       case 'recent':
         return t('nav.recent');
       case 'favorites':
@@ -327,6 +330,8 @@ export default function App() {
       document.title = `${toolMeta(route.slug).name} — fizzbox`;
     } else if (route.kind === 'category') {
       document.title = `${t(`categories.${route.category}.name`)} — fizzbox`;
+    } else if (route.kind === 'all-tools') {
+      document.title = `${t('nav.allTools')} — fizzbox`;
     } else if (route.kind !== 'not-found') {
       document.title = `${t(`nav.${route.kind}`)} — fizzbox`;
     } else {
@@ -347,6 +352,8 @@ export default function App() {
         );
       case 'category':
         return <CategoryPage category={route.category} onNavigate={navigate} />;
+      case 'all-tools':
+        return <AllToolsPage onNavigate={navigate} />;
       case 'recent':
         return <RecentPage onNavigate={navigate} />;
       case 'favorites':

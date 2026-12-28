@@ -10,7 +10,7 @@ export function AboutPage() {
     { icon: ShieldCheck, accent: 'var(--accent-mint)', title: t('pages.about.privateTitle'), body: t('pages.about.privateBody') },
     { icon: WifiOff, accent: 'var(--accent-sky)', title: t('pages.about.offlineTitle'), body: t('pages.about.offlineBody') },
     { icon: Code2, accent: 'var(--accent-lavender)', title: t('pages.about.sourceTitle'), body: t('pages.about.sourceBody'), href: 'https://github.com/m4roon3d/fizzbox' },
-    { icon: Scale, accent: 'var(--accent-yellow)', title: t('pages.about.creditsTitle'), body: t('pages.about.creditsBody'), href: 'https://github.com/jellykitsite/jellykitsite.github.io' }
+    { icon: Scale, accent: 'var(--accent-yellow)', title: t('pages.about.creditsTitle'), body: `${t('pages.about.creditsBody')} ${t('pages.about.iconsCredit')}`, href: 'https://github.com/jellykitsite/jellykitsite.github.io' }
   ];
 
   return (

@@ -2,7 +2,7 @@ import { ArrowRight, Star, Trash2 } from 'lucide-react';
 import { useT } from '../../i18n';
 import { clearFavorites, toggleFavorite, useFavorites } from '../../state/favorites-recents';
 import { getCategoryMeta, getToolBySlug } from '../../tools/registry';
-import { CategoryIcon } from '../layout/Icons';
+import { ToolIcon } from '../layout/Icons';
 
 export interface FavoritesPageProps {
   onNavigate: (canonicalPath: string) => void;
@@ -64,7 +64,7 @@ export function FavoritesPage({ onNavigate }: FavoritesPageProps) {
                         borderRadius: '5px'
                       }}
                     >
-                      <CategoryIcon category={cat.id} className="w-3.5 h-3.5" />
+                      <ToolIcon slug={slug} category={cat.id} className="w-3.5 h-3.5" />
                     </span>
                     <button
                       type="button"

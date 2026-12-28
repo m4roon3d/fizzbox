@@ -5,6 +5,7 @@ import {
   Clock,
   Home,
   Info,
+  LayoutGrid,
   PanelLeftClose,
   PanelLeftOpen,
   Search,
@@ -233,6 +234,16 @@ export function Sidebar({
           >
             <Home className="w-4 h-4 shrink-0" aria-hidden="true" />
             {!collapsed && <span>{t('nav.home')}</span>}
+          </button>
+          <button
+            type="button"
+            onClick={() => navigateAndClose('/tools/')}
+            className="w-full flex items-center gap-2.5 px-2.5 py-2 text-sm font-bold cursor-pointer"
+            style={primaryBtnStyle(route.kind === 'all-tools')}
+            title={collapsed ? t('nav.allTools') : undefined}
+          >
+            <LayoutGrid className="w-4 h-4 shrink-0" aria-hidden="true" />
+            {!collapsed && <span>{t('nav.allTools')}</span>}
           </button>
           <button
             type="button"

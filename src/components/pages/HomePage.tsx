@@ -4,7 +4,7 @@ import { useT } from '../../i18n';
 import { toggleFavorite, useFavorites, useRecents } from '../../state/favorites-recents';
 import { CATEGORY_METAS, getAllTools, getToolBySlug, getToolsByCategory } from '../../tools/registry';
 import type { ToolDefinition } from '../../types/tool';
-import { CategoryIcon } from '../layout/Icons';
+import { CategoryIcon, ToolIcon } from '../layout/Icons';
 
 export interface HomePageProps {
   onNavigate: (canonicalPath: string) => void;
@@ -105,7 +105,7 @@ export function HomePage({ onNavigate, onFilePicked, onTriggerPaste, onOpenSearc
       >
         {numbered && <span className="fz-row-num">{String(i + 1).padStart(2, '0')}</span>}
         <span className="fz-icon-bubble w-9 h-9" style={{ background: accentFor(tool) }}>
-          <CategoryIcon category={tool.category} className="w-4 h-4" />
+          <ToolIcon slug={tool.slug} category={tool.category} className="w-4 h-4" />
         </span>
         <span className="min-w-0 flex-1">
           <span className="block font-bold text-[0.95rem] truncate">{meta.name}</span>
@@ -247,7 +247,7 @@ export function HomePage({ onNavigate, onFilePicked, onTriggerPaste, onOpenSearc
               style={stagger(i)}
             >
               <span className="fz-icon-bubble w-10 h-10" style={{ background: accentFor(tool) }}>
-                <CategoryIcon category={tool.category} className="w-[18px] h-[18px]" />
+                <ToolIcon slug={tool.slug} category={tool.category} className="w-[18px] h-[18px]" />
               </span>
               <span className="font-bold text-sm leading-tight">{toolMeta(tool.slug).name}</span>
             </button>

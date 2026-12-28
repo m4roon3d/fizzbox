@@ -4,7 +4,7 @@ import type { CategoryId } from '../../types/tool';
 import { useT } from '../../i18n';
 import { toggleFavorite, useFavorites } from '../../state/favorites-recents';
 import { getCategoryMeta, getToolsByCategory } from '../../tools/registry';
-import { CategoryIcon } from '../layout/Icons';
+import { CategoryIcon, ToolIcon } from '../layout/Icons';
 
 export interface CategoryPageProps {
   category: CategoryId;
@@ -85,7 +85,8 @@ export function CategoryPage({ category, onNavigate }: CategoryPageProps) {
           aria-label={t('pages.category.filterPlaceholder', {
             category: t(`categories.${category}.name`)
           })}
-          className="fz-input ps-9"
+          className="fz-input"
+          style={{ paddingInlineStart: '2.25rem' }}
         />
       </div>
 
@@ -110,13 +111,12 @@ export function CategoryPage({ category, onNavigate }: CategoryPageProps) {
               >
                 <div className="space-y-1.5">
                   <div className="flex items-start justify-between gap-2">
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(`/tools/${tool.slug}/`)}
-                      className="text-start font-extrabold text-base hover:underline cursor-pointer"
+                    <span
+                      className="fz-icon-bubble w-10 h-10"
+                      style={{ background: catMeta.accentVar }}
                     >
-                      {meta.name}
-                    </button>
+                      <ToolIcon slug={tool.slug} category={tool.category} className="w-5 h-5" />
+                    </span>
                     <button
                       type="button"
                       onClick={() => toggleFavorite(tool.slug)}
@@ -130,6 +130,15 @@ export function CategoryPage({ category, onNavigate }: CategoryPageProps) {
                         fill={starred ? 'var(--accent-yellow)' : 'none'}
                         aria-hidden="true"
                       />
+                    </button>
+                  </div>
+                  <div>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate(`/tools/${tool.slug}/`)}
+                      className="text-start font-extrabold text-base hover:underline cursor-pointer"
+                    >
+                      {meta.name}
                     </button>
                   </div>
                   <p className="text-xs text-[var(--ink-muted)] leading-relaxed">

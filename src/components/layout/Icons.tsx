@@ -1,18 +1,19 @@
 import type { CategoryId } from '../../types/tool';
 import {
-  Briefcase,
-  Code2,
-  FileSpreadsheet,
+  Braces,
+  BriefcaseBusiness,
+  Calculator,
+  Database,
   FileText,
-  FolderArchive,
+  Film,
+  FolderOpen,
   Image as ImageIcon,
-  Music,
+  Megaphone,
   Palette,
-  Share2,
-  Shield,
-  Type,
-  Wrench
+  ShieldCheck,
+  Type
 } from 'lucide-react';
+import { getToolIcon } from '../../tools/tool-icons';
 
 export function XLogoIcon({ className = 'w-4 h-4' }: { className?: string }) {
   return (
@@ -40,24 +41,39 @@ export function CategoryIcon({
     case 'pdf':
       return <FileText className={className} aria-hidden="true" />;
     case 'data':
-      return <FileSpreadsheet className={className} aria-hidden="true" />;
+      return <Database className={className} aria-hidden="true" />;
     case 'developer':
-      return <Code2 className={className} aria-hidden="true" />;
+      return <Braces className={className} aria-hidden="true" />;
     case 'text':
       return <Type className={className} aria-hidden="true" />;
     case 'design':
       return <Palette className={className} aria-hidden="true" />;
     case 'files':
-      return <FolderArchive className={className} aria-hidden="true" />;
+      return <FolderOpen className={className} aria-hidden="true" />;
     case 'utilities':
-      return <Wrench className={className} aria-hidden="true" />;
+      return <Calculator className={className} aria-hidden="true" />;
     case 'media':
-      return <Music className={className} aria-hidden="true" />;
+      return <Film className={className} aria-hidden="true" />;
     case 'business':
-      return <Briefcase className={className} aria-hidden="true" />;
+      return <BriefcaseBusiness className={className} aria-hidden="true" />;
     case 'security':
-      return <Shield className={className} aria-hidden="true" />;
+      return <ShieldCheck className={className} aria-hidden="true" />;
     case 'social':
-      return <Share2 className={className} aria-hidden="true" />;
+      return <Megaphone className={className} aria-hidden="true" />;
   }
+}
+
+/** The tool's own icon, falling back to its category icon. */
+export function ToolIcon({
+  slug,
+  category,
+  className = 'w-4 h-4'
+}: {
+  slug: string;
+  category: CategoryId;
+  className?: string;
+}) {
+  const Icon = getToolIcon(slug);
+  if (!Icon) return <CategoryIcon category={category} className={className} />;
+  return <Icon className={className} aria-hidden="true" />;
 }

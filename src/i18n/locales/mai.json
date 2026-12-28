@@ -7,6 +7,7 @@
     "brand": "fizzbox",
     "searchPlaceholder": "सभ किछु ताकू",
     "home": "होम",
+    "allTools": "सभ टूल",
     "recent": "हालक",
     "favorites": "पसंदीदा",
     "privacy": "गोपनीयता",
@@ -192,7 +193,22 @@
       "sourceTitle": "Source code",
       "sourceBody": "fizzbox. is open source. See the code, report a bug or suggest a tool on GitHub.",
       "creditsTitle": "Credits",
-      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site."
+      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site.",
+      "iconsCredit": "आइकन Lucide (lucide.dev) सँ, ISC लाइसेंसक अंतर्गत प्रयोग कएल गेल।"
+    },
+    "allTools": {
+      "title": "सभ टूल",
+      "subtitle": "{categories} श्रेणीमे {count} टूल। सभ टूल अहाँक ब्राउज़रमे चलैत अछि।",
+      "jumpLabel": "कोनो श्रेणी पर जाउ",
+      "glanceTitle": "श्रेणी एक नजरिमे",
+      "glanceIntro": "सभ श्रेणीमे की अछि, कतेक टूल अछि, आ शुरू करबाक लेल किछु नीक टूल।",
+      "colCategory": "श्रेणी",
+      "colCount": "टूल",
+      "colCovers": "एहिमे की अछि",
+      "colPicks": "एतयसँ शुरू करू",
+      "listTitle": "सभ टूलक सूची",
+      "filterPlaceholder": "{count} टूलमे खोजू",
+      "emptyFilter": "\"{query}\" सँ कोनो टूल नहि मिलल।"
     }
   },
   "toolShell": {

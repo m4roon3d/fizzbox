@@ -7,6 +7,7 @@
     "brand": "fizzbox",
     "searchPlaceholder": "Tìm kiếm mọi thứ",
     "home": "Trang chủ",
+    "allTools": "Tất cả công cụ",
     "recent": "Gần đây",
     "favorites": "Yêu thích",
     "privacy": "Quyền riêng tư",
@@ -192,7 +193,22 @@
       "sourceTitle": "Source code",
       "sourceBody": "fizzbox. is open source. See the code, report a bug or suggest a tool on GitHub.",
       "creditsTitle": "Credits",
-      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site."
+      "creditsBody": "Built on ToolBox by Vishal Arora, used under the MIT licence. fizzbox. is an independent project with no link to any other toolbox site.",
+      "iconsCredit": "Biểu tượng từ Lucide (lucide.dev), dùng theo giấy phép ISC."
+    },
+    "allTools": {
+      "title": "Tất cả công cụ",
+      "subtitle": "{count} công cụ trong {categories} danh mục. Tất cả đều chạy ngay trong trình duyệt của bạn.",
+      "jumpLabel": "Chuyển đến danh mục",
+      "glanceTitle": "Tổng quan danh mục",
+      "glanceIntro": "Mỗi danh mục có gì, bao nhiêu công cụ và vài công cụ nên dùng thử trước.",
+      "colCategory": "Danh mục",
+      "colCount": "Công cụ",
+      "colCovers": "Bao gồm",
+      "colPicks": "Nên bắt đầu với",
+      "listTitle": "Tất cả công cụ",
+      "filterPlaceholder": "Lọc {count} công cụ",
+      "emptyFilter": "Không có công cụ nào khớp với \"{query}\"."
     }
   },
   "toolShell": {
