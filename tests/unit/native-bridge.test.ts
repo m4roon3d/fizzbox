@@ -3,6 +3,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const save = vi.fn(async () => ({ saved: true }));
 let native = true;
 
+const addListener = vi.fn(async () => ({ remove: async () => undefined }));
+vi.mock('@capacitor/app', () => ({
+  App: { addListener, exitApp: vi.fn() }
+}));
+
 vi.mock('@capacitor/core', () => ({
   Capacitor: { isNativePlatform: () => native },
   registerPlugin: () => ({ save })
@@ -58,5 +63,30 @@ describe('phone app download bridge', () => {
     anchor.href = '#/pdf/';
     anchor.click();
     expect(save).not.toHaveBeenCalled();
+  });
+
+  it('back button closes a dialog, goes back a page, and leaves the app from home', async () => {
+    const { handleBackButton } = await import('../../src/native/app-bridge');
+    const exit = vi.fn();
+
+    const dialog = document.createElement('dialog');
+    dialog.setAttribute('open', '');
+    const cancelled = vi.fn();
+    dialog.addEventListener('cancel', cancelled);
+    document.body.appendChild(dialog);
+    handleBackButton(exit);
+    expect(cancelled).toHaveBeenCalledTimes(1);
+    dialog.remove();
+
+    window.location.hash = '#/';
+    handleBackButton(exit);
+    expect(exit).toHaveBeenCalledTimes(1);
+
+    const back = vi.spyOn(window.history, 'back').mockImplementation(() => undefined);
+    window.location.hash = '#/pdf/';
+    handleBackButton(exit);
+    expect(back).toHaveBeenCalledTimes(1);
+    expect(exit).toHaveBeenCalledTimes(1);
+    back.mockRestore();
   });
 });

@@ -4,6 +4,7 @@
 // data: URL). Android's WebView ignores those, so in the app we catch them and hand the file to
 // the native FileSaver plugin, which opens Android's "Save to" screen. An iPhone version can
 // register a FileSaver plugin with the same `save` method and reuse this file unchanged.
+import { App } from '@capacitor/app';
 import { Capacitor, registerPlugin } from '@capacitor/core';
 
 interface FileSaverPlugin {
@@ -77,6 +78,35 @@ function isFileDownload(anchor: HTMLAnchorElement): boolean {
   return Boolean(href) && !href!.startsWith('#') && !href!.startsWith('javascript:');
 }
 
+function isHome(): boolean {
+  const hash = window.location.hash;
+  return hash === '' || hash === '#' || hash === '#/';
+}
+
+// Android back button: close an open dialog or the menu first, then go back a page,
+// and leave the app from the home page.
+export function handleBackButton(exitApp: () => void): void {
+  const openDialog = document.querySelector('dialog[open]');
+  if (openDialog) {
+    openDialog.dispatchEvent(new Event('cancel', { cancelable: true }));
+    return;
+  }
+  if (document.querySelector('[data-fz-drawer]')) {
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    return;
+  }
+  if (isHome()) {
+    exitApp();
+    return;
+  }
+  const before = window.location.href;
+  window.history.back();
+  // Nothing to go back to (the app was opened straight onto a page): go home instead.
+  setTimeout(() => {
+    if (window.location.href === before) window.location.hash = '#/';
+  }, 300);
+}
+
 let installed = false;
 
 export function installNativeBridge(): void {
@@ -84,6 +114,8 @@ export function installNativeBridge(): void {
   installed = true;
 
   document.documentElement.classList.add('fz-native');
+
+  void App.addListener('backButton', () => handleBackButton(() => void App.exitApp()));
 
   const createObjectURL = URL.createObjectURL.bind(URL);
   const revokeObjectURL = URL.revokeObjectURL.bind(URL);

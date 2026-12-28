@@ -167,6 +167,17 @@ if (!appInFront) failures.push('The back button closed the app instead of going 
 else if (hashAfterBack.includes('pdf')) failures.push('The back button did not go back a page');
 screenshot('06-after-back');
 
+// 5. Back from the home page leaves the app
+if (appInFront && !hashAfterBack.includes('pdf')) {
+  await evaluate(`location.hash = '#/'`);
+  await sleep(600);
+  adbShell('input', 'keyevent', '4');
+  await sleep(2000);
+  const leftApp = !/io\.github\.m4roon3d\.fizzbox/.test(focused());
+  log(`Back button on the home page: ${leftApp ? 'left the app' : 'stayed in the app'}`);
+  if (!leftApp) failures.push('The back button on the home page did not leave the app');
+}
+
 const uniqueExceptions = [...new Map(exceptions.map((e) => [e.text, e])).values()];
 log(`Uncaught script errors: ${uniqueExceptions.length}`);
 for (const e of uniqueExceptions.slice(0, 20)) log(`- ${e.route}: ${e.text}`);
