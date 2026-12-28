@@ -33,7 +33,7 @@ export function MobileNav({
   return (
     <>
       {open && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
+        <div className="fixed inset-0 z-50 lg:hidden flex" data-fz-drawer="">
           <div
             className="fixed inset-0 bg-black/50"
             onClick={onClose}

@@ -1,0 +1,151 @@
+name: Build Android APK
+
+# Every pull request: build the app and check it on a virtual phone.
+# Every push to main (and a hand start): the same, then publish fizzbox.apk as a GitHub release.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      signed_with: ${{ steps.key.outputs.signed_with }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - name: Build the web app (with the offline LaTeX engine)
+        run: npm run build:web
+      - name: Pack it into the Android project
+        run: node scripts/prepare-app.mjs && npx cap sync android
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - id: meta
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Unpack the permanent signing key, if it is set up
+        id: key
+        env:
+          KEYSTORE_B64: ${{ secrets.FIZZBOX_KEYSTORE_B64 }}
+          KEY_PASSWORD: ${{ secrets.FIZZBOX_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEY_PASSWORD" ]; then
+            printf '%s' "$KEYSTORE_B64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/fizzbox.jks"
+            echo "FIZZBOX_KEYSTORE=$RUNNER_TEMP/fizzbox.jks" >> "$GITHUB_ENV"
+            echo "FIZZBOX_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+            echo "signed_with=permanent" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Signed with the test key. Add the FIZZBOX_KEYSTORE_B64 and FIZZBOX_KEY_PASSWORD secrets to use your permanent key (README, Android app)."
+            echo "signed_with=test" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build the APKs
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease assembleDebug
+          tools="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          "$tools/apksigner" verify --print-certs app/build/outputs/apk/release/app-release.apk | grep -E "certificate (DN|SHA-256)"
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/fizzbox.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/fizzbox-debug.apk"
+          ls -lh "$GITHUB_WORKSPACE"/fizzbox*.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fizzbox-apk
+          path: fizzbox.apk
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fizzbox-debug-apk
+          path: fizzbox-debug.apk
+          retention-days: 7
+
+  phone-check:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/scripts
+            specs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/download-artifact@v4
+        with:
+          name: fizzbox-debug-apk
+      - name: Let the emulator use hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Open every page on a virtual phone, offline
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash .github/scripts/android-smoke.sh
+      - name: Print the screenshots (for reviewing from the log)
+        if: always()
+        run: |
+          for f in smoke/*.png; do
+            [ -e "$f" ] || continue
+            echo "SCREENSHOT-BEGIN $(basename "$f")"
+            base64 -w 0 "$f"; echo
+            echo "SCREENSHOT-END"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phone-check
+          path: smoke/
+          retention-days: 14
+
+  release:
+    needs: [build, phone-check]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: fizzbox-apk
+      - name: Publish fizzbox.apk as a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+          SIGNED_WITH: ${{ needs.build.outputs.signed_with }}
+        run: |
+          tag="android-v${VERSION}-${GITHUB_RUN_NUMBER}"
+          if [ "$SIGNED_WITH" = "permanent" ]; then
+            key="Signed with your permanent key: later builds install over it."
+          else
+            key="Signed with the test key. Once the permanent key is set up, uninstall this one before installing the next build."
+          fi
+          printf 'fizzbox. for Android, version %s (build %s).\n\nOn your phone, download **fizzbox.apk** below and open it. Android may ask you to allow installs from your browser.\n\n%s\n\nBuilt from %s.\n' \
+            "$VERSION" "$GITHUB_RUN_NUMBER" "$key" "$GITHUB_SHA" > notes.md
+          gh release create "$tag" fizzbox.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "fizzbox. Android ${VERSION} (build ${GITHUB_RUN_NUMBER})" --notes-file notes.md --latest

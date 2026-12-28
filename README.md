@@ -33,6 +33,37 @@ specs/            tool catalog
 
 The **Deploy to GitHub Pages** workflow only runs when started by hand from the Actions tab.
 
+## Android app
+
+`android/` wraps the same web app with [Capacitor](https://capacitorjs.com). Every file is packed inside the APK, so the app works fully offline.
+
+- `npm run build:app` builds the web app, prepares `dist-app/` (`scripts/prepare-app.mjs` drops the service worker and keeps pages clear of the status bar) and copies it into `android/`.
+- Files that tools make are saved through Android's own "Save to" screen (`src/native/app-bridge.ts` and `FileSaverPlugin.java`), so the app needs no storage permission. Camera and microphone are asked for only by the tools that use them.
+- The **Build Android APK** workflow builds the app on every pull request and opens every page on a virtual phone in airplane mode. On `main` it also publishes `fizzbox.apk` as a GitHub release.
+
+### Signing key
+
+Until the permanent key is set up, builds are signed with the test key in `android/app/test-signing.keystore`, which is public and only for testing. To switch to your own key, once:
+
+1. On a computer with Java (Android Studio includes it), run this and choose a password:
+   ```
+   keytool -genkeypair -keystore fizzbox.jks -storetype PKCS12 -alias fizzbox -keyalg RSA -keysize 4096 -validity 36500 -dname "CN=fizzbox"
+   ```
+2. Copy the key as text. In PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("fizzbox.jks")) | Set-Clipboard`. On a Mac: `base64 -i fizzbox.jks | pbcopy`.
+3. In the repo on GitHub, open **Settings > Secrets and variables > Actions** and add `FIZZBOX_KEYSTORE_B64` (the copied text) and `FIZZBOX_KEY_PASSWORD` (your password).
+4. Run **Actions > Build Android APK > Run workflow**. Uninstall the test-key app once, then install the new build. Later builds install over it.
+
+Keep `fizzbox.jks` and its password somewhere safe. Without them, no update can install over the app.
+
+## iPhone app (later)
+
+The web code, the Capacitor setup (`capacitor.config.json`, app id `io.github.m4roon3d.fizzbox`) and `src/native/app-bridge.ts` are shared, so the iPhone app is mostly a new `ios/` folder:
+
+1. `npm install @capacitor/ios@<same version as @capacitor/android>`, then `npx cap add ios` and `npm run build:web && node scripts/prepare-app.mjs && npx cap sync ios`.
+2. Add a small Swift `FileSaver` plugin with the same `save({ data, filename, mimeType })` method, showing the iOS "Save to Files" sheet.
+3. Building needs a Mac with Xcode, either your own or a macOS runner on GitHub Actions.
+4. Installing on an iPhone needs a paid Apple Developer account for signing, and TestFlight or the App Store to share it with others.
+
 ## Credits
 
 fizzbox. is built on [ToolBox](https://github.com/jellykitsite/jellykitsite.github.io) by Vishal Arora, used under the MIT licence. It is an independent project, with its own name and design, and has no link to any other toolbox site. See [LICENSE](./LICENSE).

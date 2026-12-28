@@ -1,0 +1,84 @@
+apply plugin: 'com.android.application'
+
+def appVersion = new groovy.json.JsonSlurper().parse(rootProject.file("../package.json")).version
+def buildNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1") as Integer
+def releaseKeystore = System.getenv("FIZZBOX_KEYSTORE")
+
+android {
+    namespace = "io.github.m4roon3d.fizzbox"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "io.github.m4roon3d.fizzbox"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        // The version comes from package.json; each GitHub build gets a higher versionCode,
+        // so a new APK installs over the old one.
+        versionCode buildNumber
+        versionName "${appVersion}"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        // Test key, kept in the repo on purpose so every build until the real key is set up
+        // installs over the last one. Not a secret, and never meant for a store release.
+        test {
+            storeFile file("test-signing.keystore")
+            storePassword "fizzbox-test"
+            keyAlias "fizzbox-test"
+            keyPassword "fizzbox-test"
+        }
+        // The owner's permanent key, only when GitHub's FIZZBOX_KEYSTORE_B64 and
+        // FIZZBOX_KEY_PASSWORD secrets are set (see README, "Android app").
+        if (releaseKeystore) {
+            release {
+                storeFile file(releaseKeystore)
+                storePassword System.getenv("FIZZBOX_KEY_PASSWORD")
+                keyAlias "fizzbox"
+                keyPassword System.getenv("FIZZBOX_KEY_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.test
+        }
+        release {
+            signingConfig releaseKeystore ? signingConfigs.release : signingConfigs.test
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}
