@@ -41,7 +41,7 @@
   },
   "invoice-generator": {
     "name": "Invoice Generator",
-    "shortDesc": "Design printable neo-brutalist A4 invoices with line items, taxes, discounts, and client-side PDF export."
+    "shortDesc": "Design clean, printable A4 invoices with line items, taxes, discounts, and client-side PDF export."
   },
   "invoice-hours": {
     "name": "Hourly Invoice Generator",

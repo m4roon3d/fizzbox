@@ -249,7 +249,7 @@ export function ImagesToPdfTool({
             step={6}
             value={opts.marginPt}
             onChange={(e) => setOpts((p) => ({ ...p, marginPt: Number(e.target.value) }))}
-            className="w-full accent-[var(--brand-2)]"
+            className="w-full accent-[var(--brand)]"
           />
         </label>
       </div>

@@ -475,7 +475,7 @@ export default function LatexEditorTool({ initialFile, onClearInitialFile }: Too
           </div>
 
           {showRawLog && (
-            <div className="max-h-48 overflow-auto p-3 bg-[var(--brand-2)] text-white font-mono-fz text-[11px] whitespace-pre-wrap border-t-2 border-[var(--line)]">
+            <div className="max-h-48 overflow-auto p-3 bg-[var(--ink)] text-[var(--bg)] font-mono-fz text-[11px] whitespace-pre-wrap border-t-2 border-[var(--line)]">
               {compileLog || 'No compiler output yet.'}
             </div>
           )}

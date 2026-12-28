@@ -44,7 +44,7 @@ export function M55A4Preview({ doc }: { doc: BusinessDocumentData }) {
         >
           <div>
             <div className="text-xl sm:text-2xl font-extrabold tracking-tight leading-none">{tpl.title}</div>
-            <div className="mt-1.5 inline-block px-2 py-0.5 bg-[var(--brand-2)] text-white font-mono-fz text-[10px] font-bold tracking-wider">
+            <div className="mt-1.5 inline-block px-2 py-0.5 bg-[var(--ink)] text-[var(--bg)] font-mono-fz text-[10px] font-bold tracking-wider">
               {tpl.badge}
             </div>
           </div>
@@ -96,7 +96,7 @@ export function M55A4Preview({ doc }: { doc: BusinessDocumentData }) {
         <div className="border border-[var(--line)] overflow-x-auto">
           <table className="w-full text-start border-collapse text-xs">
             <thead>
-              <tr className="bg-[var(--brand-2)] text-white font-mono-fz text-[10px]">
+              <tr className="bg-[var(--ink)] text-[var(--bg)] font-mono-fz text-[10px]">
                 <th className="px-3 py-2 text-start">Description</th>
                 <th className="px-2.5 py-2 text-end">{tpl.qtyLabel}</th>
                 <th className="px-2.5 py-2 text-end">{tpl.priceLabel}</th>

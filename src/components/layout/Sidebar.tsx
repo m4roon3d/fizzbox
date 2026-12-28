@@ -170,7 +170,7 @@ export function Sidebar({
             alt="fizzbox"
             width={30}
             height={30}
-            className="w-[30px] h-[30px] shrink-0 rounded-[9px]"
+            className="w-[30px] h-[30px] shrink-0 rounded-[8px] ring-1 ring-[var(--line-strong)]"
           />
           {!collapsed && (
             <span className="fz-wordmark text-xl truncate">

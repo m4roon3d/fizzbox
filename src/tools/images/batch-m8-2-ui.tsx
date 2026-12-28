@@ -380,7 +380,7 @@ export default function BatchM82Ui({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-4 py-2 text-xs font-extrabold bg-[var(--brand-2)] text-white border border-[var(--line)] rounded cursor-pointer"
+                  className="px-4 py-2 text-xs font-extrabold bg-[var(--ink)] text-[var(--bg)] border border-[var(--line)] rounded cursor-pointer"
                 >
                   Choose Image
                 </button>

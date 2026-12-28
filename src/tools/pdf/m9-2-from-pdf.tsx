@@ -257,7 +257,7 @@ export function PdfRenderImagesTool({
                   step={0.04}
                   value={quality}
                   onChange={(e) => setQuality(Number(e.target.value))}
-                  className="w-full accent-[var(--brand-2)]"
+                  className="w-full accent-[var(--brand)]"
                 />
               </label>
             )}

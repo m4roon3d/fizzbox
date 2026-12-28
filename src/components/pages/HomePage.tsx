@@ -17,16 +17,6 @@ export interface HomePageProps {
   onOpenSearch: () => void;
 }
 
-const BUBBLES = [
-  { size: 46, left: '6%', delay: '0s', dur: '9s' },
-  { size: 18, left: '18%', delay: '2.2s', dur: '7s' },
-  { size: 30, left: '33%', delay: '4s', dur: '10s' },
-  { size: 12, left: '47%', delay: '1s', dur: '6s' },
-  { size: 38, left: '63%', delay: '3.1s', dur: '11s' },
-  { size: 16, left: '76%', delay: '0.6s', dur: '7.5s' },
-  { size: 26, left: '88%', delay: '5s', dur: '9.5s' }
-];
-
 export function HomePage({ onNavigate, onFilePicked, onTriggerPaste, onOpenSearch }: HomePageProps) {
   const { t, toolMeta } = useT();
   const favorites = useFavorites();
@@ -37,36 +27,19 @@ export function HomePage({ onNavigate, onFilePicked, onTriggerPaste, onOpenSearc
   const toolCount = getAllTools().length;
 
   return (
-    <div className="px-4 sm:px-8 py-5 sm:py-8 max-w-6xl mx-auto space-y-10">
+    <div className="px-4 sm:px-8 py-5 sm:py-10 max-w-6xl mx-auto space-y-12">
       {/* Hero */}
-      <section className="fz-hero relative overflow-hidden p-6 sm:p-10">
-        <div className="fz-bubbles" aria-hidden="true">
-          {BUBBLES.map((b, i) => (
-            <span
-              key={i}
-              className="fz-bubble"
-              style={{
-                width: b.size,
-                height: b.size,
-                left: b.left,
-                animationDelay: b.delay,
-                animationDuration: b.dur
-              }}
-            />
-          ))}
-        </div>
+      <section className="fz-hero fz-fade-in relative overflow-hidden px-6 py-8 sm:px-12 sm:py-14">
 
-        <div className="relative space-y-5 max-w-2xl">
+        <div className="relative space-y-6 max-w-2xl">
           <span className="fz-chip">
             <span className="fz-dot" aria-hidden="true" />
             {t('home.eyebrow')}
           </span>
 
-          <h1 className="fz-display text-4xl sm:text-6xl leading-[1.02]">
-            {t('home.headlinePart1')}{' '}
-            <span className="fz-gradient-text">
-              {t('home.headlinePart2')} {t('home.headlineHighlight')}
-            </span>
+          <h1 className="fz-display text-4xl sm:text-[3.4rem] leading-[1.05]">
+            {t('home.headlinePart1')} {t('home.headlinePart2')}{' '}
+            <span className="fz-highlight">{t('home.headlineHighlight')}</span>
           </h1>
 
           <p className="text-base sm:text-lg leading-relaxed text-[var(--ink-muted)]">
@@ -82,10 +55,10 @@ export function HomePage({ onNavigate, onFilePicked, onTriggerPaste, onOpenSearc
 
           <div className="flex flex-wrap gap-2 text-xs font-semibold">
             <span className="fz-chip">
-              <span className="fz-display text-sm">{toolCount}</span> {t('home.statToolsLabel').toLowerCase()}
+              <strong>{toolCount}</strong> {t('home.statToolsLabel').toLowerCase()}
             </span>
             <span className="fz-chip">
-              <span className="fz-display text-sm">{CATEGORY_METAS.length}</span>{' '}
+              <strong>{CATEGORY_METAS.length}</strong>{' '}
               {t('home.statCategoriesLabel').toLowerCase()}
             </span>
             <span className="fz-chip">
@@ -126,7 +99,7 @@ export function HomePage({ onNavigate, onFilePicked, onTriggerPaste, onOpenSearc
           }}
         />
         <div className="flex items-center gap-4">
-          <span className="fz-icon-bubble w-12 h-12" style={{ background: 'var(--accent-yellow)' }}>
+          <span className="fz-icon-bubble w-12 h-12" style={{ background: 'var(--brand-soft)', color: 'var(--brand)' }}>
             <FolderOpen className="w-6 h-6" aria-hidden="true" />
           </span>
           <div>
@@ -148,6 +121,7 @@ export function HomePage({ onNavigate, onFilePicked, onTriggerPaste, onOpenSearc
       {/* Categories */}
       <section aria-labelledby="categories-overview-heading" className="space-y-4">
         <div>
+          <div className="fz-label mb-1">01 · Categories</div>
           <h2 id="categories-overview-heading" className="fz-display text-2xl">
             {t('home.categoriesHeading')}
           </h2>
@@ -185,9 +159,12 @@ export function HomePage({ onNavigate, onFilePicked, onTriggerPaste, onOpenSearc
       {/* Featured tools */}
       {featuredTools.length > 0 && (
         <section aria-labelledby="featured-tools-heading" className="space-y-4">
-          <h2 id="featured-tools-heading" className="fz-display text-2xl">
-            {t('home.popularHeading')}
-          </h2>
+          <div>
+            <div className="fz-label mb-1">02 · Popular</div>
+            <h2 id="featured-tools-heading" className="fz-display text-2xl">
+              {t('home.popularHeading')}
+            </h2>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {featuredTools.map((tool) => {
               const cat = CATEGORY_METAS.find((c) => c.id === tool.category) ?? CATEGORY_METAS[0];

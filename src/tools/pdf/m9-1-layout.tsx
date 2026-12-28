@@ -167,7 +167,7 @@ function PdfBoxEdgesTool({ mode, ...props }: ToolProps & { mode: 'crop' | 'margi
             </label>
             {isCrop ? (
               <label className="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
-                <input type="checkbox" checked={syncMediaBox} onChange={(e) => setSyncMediaBox(e.target.checked)} className="w-4 h-4 accent-[var(--brand-2)]" />
+                <input type="checkbox" checked={syncMediaBox} onChange={(e) => setSyncMediaBox(e.target.checked)} className="w-4 h-4 accent-[var(--brand)]" />
                 <span>Sync MediaBox</span>
               </label>
             ) : (
@@ -376,7 +376,7 @@ export function PdfNUpTool(props: ToolProps) {
             </label>
           </div>
           <label className="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
-            <input type="checkbox" checked={drawBorders} onChange={(e) => setDrawBorders(e.target.checked)} className="w-4 h-4 accent-[var(--brand-2)]" />
+            <input type="checkbox" checked={drawBorders} onChange={(e) => setDrawBorders(e.target.checked)} className="w-4 h-4 accent-[var(--brand)]" />
             <span>Draw subtle cell borders</span>
           </label>
         </div>
@@ -441,7 +441,7 @@ export function PdfBookletTool(props: ToolProps) {
               <input type="number" min={0} value={marginPt} onChange={(e) => setMarginPt(Math.max(0, Number(e.target.value) || 0))} className="fz-input !w-20 !py-1 font-mono-fz" />
             </label>
             <label className="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
-              <input type="checkbox" checked={drawFoldLine} onChange={(e) => setDrawFoldLine(e.target.checked)} className="w-4 h-4 accent-[var(--brand-2)]" />
+              <input type="checkbox" checked={drawFoldLine} onChange={(e) => setDrawFoldLine(e.target.checked)} className="w-4 h-4 accent-[var(--brand)]" />
               <span>Fold Line</span>
             </label>
             <span className="fz-pill bg-[var(--bg-subtle)] ms-auto">{plan.sheetCount} folded sheet(s) · {plan.paddedCount}-page signature</span>

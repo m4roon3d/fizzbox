@@ -337,7 +337,7 @@ export function ImageCompareTool() {
               <img src={beforeUrl} alt="Before comparison" className="block w-full h-auto" />
             </div>
             <div
-              className="absolute inset-y-0 w-1 bg-[var(--brand-2)]"
+              className="absolute inset-y-0 w-1 bg-[var(--ink)]"
               style={{ left: `${splitPct}%` }}
             />
           </div>

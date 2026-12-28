@@ -112,7 +112,7 @@ export function TopBar({
 
         <span className="fz-pill fz-pill-mint" title="100% local execution">
           <span
-            className="w-2 h-2 rounded-full bg-[var(--brand-2)] inline-block"
+            className="w-2 h-2 rounded-full bg-[var(--ink)] inline-block"
             aria-hidden="true"
           />
           <span>{t('topBar.localPill')}</span>

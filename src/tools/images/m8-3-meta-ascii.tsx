@@ -273,7 +273,7 @@ export function ImageToAsciiTool({
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-4">
           <pre
             data-testid="ascii-output"
-            className="p-4 bg-[var(--brand-2)] text-[#6ee7b7] font-mono-fz text-[9px] leading-[1.05] overflow-auto border border-[var(--line)] max-h-[540px]"
+            className="p-4 bg-[var(--ink)] text-[#6ee7b7] font-mono-fz text-[9px] leading-[1.05] overflow-auto border border-[var(--line)] max-h-[540px]"
           >
             {ascii.text}
           </pre>

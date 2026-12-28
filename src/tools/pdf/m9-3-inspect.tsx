@@ -264,7 +264,7 @@ export function PdfWordCounterTool({ initialFile, onClearInitialFile }: PdfToolP
         <div className="space-y-4">
           <StatRow cols="grid-cols-2 sm:grid-cols-5" items={[st('Words', String(data.totalWords), 'var(--accent-yellow)'), st('Characters', String(data.totalCharacters)), st('No Spaces', String(data.totalCharactersNoSpaces)), st('Lines', String(data.totalLines)), st(`Read Time (${wpm} WPM)`, readingLabel, 'var(--accent-mint)')]} />
           <div className="p-3 bg-[var(--surface)] fz-surface flex flex-wrap items-center justify-between gap-3">
-            <label className="flex items-center gap-2 text-xs font-bold"><span>WPM: {wpm}</span><input type="range" min={120} max={350} step={10} value={wpm} onChange={(e) => setWpm(Number(e.target.value))} className="accent-[var(--brand-2)]" /></label>
+            <label className="flex items-center gap-2 text-xs font-bold"><span>WPM: {wpm}</span><input type="range" min={120} max={350} step={10} value={wpm} onChange={(e) => setWpm(Number(e.target.value))} className="accent-[var(--brand)]" /></label>
             <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Filter pages by text..." aria-label="Filter pages by text" className="fz-input text-xs max-w-xs" />
             <button type="button" onClick={() => setShowText((s) => !s)} className="px-3 py-1 text-xs font-bold bg-[var(--bg-subtle)] fz-tactile-sm cursor-pointer" style={SM}>{showText ? 'Hide Excerpts' : 'Show Excerpts'}</button>
           </div>
@@ -528,13 +528,13 @@ export function PdfCompareTool({ initialFile, onClearInitialFile }: PdfToolProps
             <PillTabs value={mode} onChange={setMode} items={[{ id: 'text', label: 'Text Diff' }, { id: 'visual', label: 'Visual Pixel Diff' }]} />
             {mode === 'text' ? (
               <label className="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
-                <input type="checkbox" checked={changesOnly} onChange={(e) => setChangesOnly(e.target.checked)} className="w-4 h-4 accent-[var(--brand-2)]" />
+                <input type="checkbox" checked={changesOnly} onChange={(e) => setChangesOnly(e.target.checked)} className="w-4 h-4 accent-[var(--brand)]" />
                 <span>Changes Only</span>
               </label>
             ) : (
               <div className="flex flex-wrap items-center gap-3 text-xs font-bold">
                 <label className="flex items-center gap-1.5"><span>Page:</span><input type="number" min={1} max={maxPages} value={pageNum} onChange={(e) => setPageNum(Math.max(1, Math.min(maxPages, Number(e.target.value) || 1)))} className="w-14 px-1.5 py-0.5 border border-[var(--line)] bg-[var(--surface)]" /></label>
-                <label className="flex items-center gap-1.5"><span>Sensitivity ({threshold}):</span><input type="range" min={5} max={60} value={threshold} onChange={(e) => setThreshold(Number(e.target.value))} className="accent-[var(--brand-2)]" /></label>
+                <label className="flex items-center gap-1.5"><span>Sensitivity ({threshold}):</span><input type="range" min={5} max={60} value={threshold} onChange={(e) => setThreshold(Number(e.target.value))} className="accent-[var(--brand)]" /></label>
                 {pixelStats && <span className="fz-pill fz-pill-yellow">{pixelStats.pct}% diff ({pixelStats.changed} px)</span>}
               </div>
             )}

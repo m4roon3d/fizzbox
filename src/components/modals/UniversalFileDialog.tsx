@@ -161,7 +161,7 @@ export function UniversalFileDialog({
               <button
                 type="button"
                 onClick={() => inputRef.current?.click()}
-                className="px-4 py-2 text-xs font-extrabold bg-[var(--brand-2)] text-white rounded cursor-pointer fz-tactile-sm"
+                className="px-4 py-2 text-xs font-extrabold bg-[var(--ink)] text-[var(--bg)] rounded cursor-pointer fz-tactile-sm"
               >
                 {t('home.chooseFile')}
               </button>

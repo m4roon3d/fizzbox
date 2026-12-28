@@ -75,7 +75,7 @@ function PermissionGrid({ perms, onChange }: { perms: PdfPermissionsOptions; onC
     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
       {PERM_LABELS.map(({ key, label }) => (
         <label key={key} className="flex items-center gap-2 p-2 bg-[var(--bg-subtle)] text-xs font-bold cursor-pointer select-none" style={{ border: 'var(--border)', ...SM }}>
-          <input type="checkbox" checked={perms[key]} onChange={(e) => onChange({ ...perms, [key]: e.target.checked })} className="w-3.5 h-3.5 accent-[var(--brand-2)]" />
+          <input type="checkbox" checked={perms[key]} onChange={(e) => onChange({ ...perms, [key]: e.target.checked })} className="w-3.5 h-3.5 accent-[var(--brand)]" />
           <span className="truncate">{label}</span>
         </label>
       ))}
@@ -389,18 +389,18 @@ export function PdfCompressTool({ initialFile, onClearInitialFile }: PdfToolProp
           </div>
           {preset === 'lossless' ? (
             <label className="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
-              <input type="checkbox" checked={pruneMetadata} onChange={(e) => setPruneMetadata(e.target.checked)} className="w-4 h-4 accent-[var(--brand-2)]" />
+              <input type="checkbox" checked={pruneMetadata} onChange={(e) => setPruneMetadata(e.target.checked)} className="w-4 h-4 accent-[var(--brand)]" />
               <span>Prune XMP /Metadata stream for extra savings</span>
             </label>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <label className="space-y-1 text-xs font-bold">
                 <div className="flex justify-between font-mono-fz"><span>Target DPI</span><span>{dpi} DPI</span></div>
-                <input type="range" min={60} max={240} step={6} value={dpi} onChange={(e) => setDpi(Number(e.target.value))} className="w-full accent-[var(--brand-2)]" />
+                <input type="range" min={60} max={240} step={6} value={dpi} onChange={(e) => setDpi(Number(e.target.value))} className="w-full accent-[var(--brand)]" />
               </label>
               <label className="space-y-1 text-xs font-bold">
                 <div className="flex justify-between font-mono-fz"><span>JPEG Quality</span><span>{Math.round(quality * 100)}%</span></div>
-                <input type="range" min={0.3} max={0.95} step={0.05} value={quality} onChange={(e) => setQuality(Number(e.target.value))} className="w-full accent-[var(--brand-2)]" />
+                <input type="range" min={0.3} max={0.95} step={0.05} value={quality} onChange={(e) => setQuality(Number(e.target.value))} className="w-full accent-[var(--brand)]" />
               </label>
             </div>
           )}

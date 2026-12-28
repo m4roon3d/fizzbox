@@ -102,7 +102,7 @@ export function SettingsPage({ onChangeLocale }: SettingsPageProps) {
             type="checkbox"
             checked={sidebarCollapsed}
             onChange={(e) => setSidebarCollapsed(e.target.checked)}
-            className="w-5 h-5 accent-[var(--brand-2)] cursor-pointer"
+            className="w-5 h-5 accent-[var(--brand)] cursor-pointer"
           />
         </label>
 

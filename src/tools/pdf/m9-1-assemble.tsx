@@ -566,7 +566,7 @@ export function PdfInterleaveTool({
             type="checkbox"
             checked={reverseB}
             onChange={(e) => setReverseB(e.target.checked)}
-            className="w-4 h-4 accent-[var(--brand-2)]"
+            className="w-4 h-4 accent-[var(--brand)]"
           />
           <span>Reverse PDF B (duplex scan order)</span>
         </label>
