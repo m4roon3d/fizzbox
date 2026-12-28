@@ -11,9 +11,9 @@ export const CATEGORY_METAS: readonly CategoryMeta[] = [
   { id: 'files', accent: '#6ee7b7', accentVar: 'var(--accent-mint)', order: 7 },
   { id: 'utilities', accent: '#ffa94d', accentVar: 'var(--accent-orange)', order: 8 },
   { id: 'media', accent: '#7fd8ff', accentVar: 'var(--accent-sky)', order: 9 },
-  { id: 'business', accent: '#ffd84d', accentVar: 'var(--accent-yellow)', order: 10 },
-  { id: 'security', accent: '#6ee7b7', accentVar: 'var(--accent-mint)', order: 11 },
-  { id: 'social', accent: '#7fd8ff', accentVar: 'var(--accent-sky)', order: 12 }
+  { id: 'business', accent: '#d9bf95', accentVar: 'var(--accent-tan)', order: 10 },
+  { id: 'security', accent: '#9fd6d3', accentVar: 'var(--accent-teal)', order: 11 },
+  { id: 'social', accent: '#eeb4c0', accentVar: 'var(--accent-rose)', order: 12 }
 ] as const;
 
 const CATEGORY_MAP = new Map<CategoryId, CategoryMeta>(

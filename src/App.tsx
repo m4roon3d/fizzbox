@@ -403,7 +403,13 @@ export default function App() {
         onOpenFilePicker={() => hiddenFileInputRef.current?.click()}
         onTriggerPaste={() => void triggerClipboardPaste()}
       >
-        {renderPage()}
+        {route.kind === 'tool' ? (
+          renderPage()
+        ) : (
+          <div key={rawPath} className="fz-fade-in">
+            {renderPage()}
+          </div>
+        )}
       </AppLayout>
 
       <CommandPaletteDialog

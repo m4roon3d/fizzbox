@@ -16,9 +16,9 @@
     "preview": "vite preview --outDir dist-web"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "6.0.1",
     "@fontsource-variable/jetbrains-mono": "latest",
     "@fontsource-variable/noto-sans": "latest",
-    "@fontsource-variable/outfit": "6.0.0",
     "@fontsource-variable/space-grotesk": "latest",
     "@pdfsmaller/pdf-encrypt-lite": "latest",
     "@siglum/engine": "latest",

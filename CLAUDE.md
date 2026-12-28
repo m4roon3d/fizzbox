@@ -4,7 +4,7 @@ Browser toolbox web app (React + Vite + TypeScript + Tailwind), installable PWA.
 
 - Hash routing only (`useHashMode()` returns true); vite `base: './'`. Never reintroduce root-absolute paths: use `resolveAssetUrl()`.
 - Brand: display name "fizzbox." (lowercase, pink full stop via `.fz-wordmark-dot`); plain "fizzbox" in code, package and storage keys (`fz_*`, IndexedDB `fizzbox-local-db`).
-- Design tokens live in `src/styles/tokens.css` (soft "soda" theme, Outfit display font). Don't bring back thick black borders or hard offset shadows.
+- Design tokens live in `src/styles/tokens.css` (warm paper palette, Inter, colour-coded tool tiles, gentle motion that respects reduced-motion). Keep fizzbox.'s own name, logo and wording; never copy jellykit.site branding or text.
 - Keep the MIT credit to Vishal Arora (LICENSE, About page, README).
 - Translations: every key must exist in all 22 files in `src/i18n/locales/` (`npm run check:i18n`).
 

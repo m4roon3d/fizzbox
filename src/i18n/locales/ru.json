@@ -101,7 +101,24 @@
     "categoriesHeading": "12 локальных категорий",
     "categoriesSub": "Каждый инструмент работает офлайн прямо во вкладке вашего браузера.",
     "popularHeading": "Популярные локальные инструменты",
-    "offlineChip": "Works offline"
+    "offlineChip": "Works offline",
+    "ctaSearch": "Search {count} tools",
+    "ctaBrowse": "Browse categories",
+    "dropTag": "Drop zone",
+    "picksTitle": "Start here",
+    "tryLabel": "Try",
+    "installTip": "Tip: install it from your browser menu and it works offline too.",
+    "quickTitle": "Quick picks",
+    "recentTitle": "Recently used",
+    "seeAll": "See all",
+    "recentEmptyTitle": "No tools yet",
+    "recentEmptyBody": "Tools you open show up here so you can jump straight back in. The list stays in this browser.",
+    "favTitle": "Starred",
+    "favEmptyTitle": "Star the ones you love",
+    "favEmptyBody": "Tap the star on any tool to keep it here. Stars stay in this browser.",
+    "startLabel": "Hand-picked",
+    "startTitle": "Good places to start",
+    "startBody": "Twelve tools that cover most everyday jobs, from photos and PDFs to code."
   },
   "pages": {
     "category": {
