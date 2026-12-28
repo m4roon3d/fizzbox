@@ -25,6 +25,16 @@ const EXTENSION_MIME_MAP: Record<string, { kind: DetectedFileKind; mime: string;
   m4v: { kind: 'mp4', mime: 'video/mp4', label: 'MP4 Video', isText: false },
   webm: { kind: 'webm', mime: 'video/webm', label: 'WebM Video', isText: false },
   zip: { kind: 'zip', mime: 'application/zip', label: 'ZIP Archive', isText: false },
+  xlsx: { kind: 'zip', mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', label: 'Excel Workbook (XLSX)', isText: false },
+  heic: { kind: 'heic', mime: 'image/heic', label: 'HEIC Photo', isText: false },
+  heif: { kind: 'heic', mime: 'image/heif', label: 'HEIF Photo', isText: false },
+  parquet: { kind: 'parquet', mime: 'application/vnd.apache.parquet', label: 'Parquet Data', isText: false },
+  m4a: { kind: 'mp4', mime: 'audio/mp4', label: 'M4A Audio', isText: false },
+  aac: { kind: 'mp3', mime: 'audio/aac', label: 'AAC Audio', isText: false },
+  srt: { kind: 'text', mime: 'application/x-subrip', label: 'SRT Subtitles', isText: true },
+  vtt: { kind: 'text', mime: 'text/vtt', label: 'WebVTT Subtitles', isText: true },
+  jsonl: { kind: 'text', mime: 'application/x-ndjson', label: 'JSON Lines', isText: true },
+  ndjson: { kind: 'text', mime: 'application/x-ndjson', label: 'JSON Lines', isText: true },
   docx: { kind: 'zip', mime: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', label: 'Word Document (DOCX)', isText: false },
   pptx: { kind: 'zip', mime: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', label: 'PowerPoint (PPTX)', isText: false },
   json: { kind: 'json', mime: 'application/json', label: 'JSON Data', isText: true },
@@ -115,13 +125,22 @@ export function detectBytes(
   }
   if (matchesBytes(bytes, [0x50, 0x4b, 0x03, 0x04]) || matchesBytes(bytes, [0x50, 0x4b, 0x05, 0x06])) {
     const extMeta = EXTENSION_MIME_MAP[ext];
-    if (ext === 'docx' || ext === 'pptx') {
+    if (ext === 'docx' || ext === 'pptx' || ext === 'xlsx') {
       return { kind: 'zip', mime: extMeta.mime, extension: ext, confidence: 'magic', label: extMeta.label, isText: false };
     }
     return { kind: 'zip', mime: 'application/zip', extension: ext || 'zip', confidence: 'magic', label: 'ZIP Archive', isText: false };
   }
+  if (asciiAt(bytes, 0, 4) === 'PAR1') {
+    return { kind: 'parquet', mime: 'application/vnd.apache.parquet', extension: ext || 'parquet', confidence: 'magic', label: 'Parquet Data', isText: false };
+  }
   if (asciiAt(bytes, 4, 4) === 'ftyp') {
     const major = asciiAt(bytes, 8, 4);
+    if (['heic', 'heix', 'hevc', 'hevx', 'heim', 'heis', 'mif1', 'msf1'].includes(major)) {
+      return { kind: 'heic', mime: 'image/heic', extension: ext || 'heic', confidence: 'magic', label: 'HEIC Photo', isText: false };
+    }
+    if (major === 'M4A ') {
+      return { kind: 'mp4', mime: 'audio/mp4', extension: ext || 'm4a', confidence: 'magic', label: 'M4A Audio', isText: false };
+    }
     if (major === 'avif' || major === 'avis') {
       return { kind: 'avif', mime: 'image/avif', extension: ext || 'avif', confidence: 'magic', label: 'AVIF Image', isText: false };
     }
@@ -278,6 +297,13 @@ export interface SuggestedRouteMatch {
 }
 
 const FALLBACK_RECOMMENDATIONS: Record<DetectedFileKind, Array<{ slug: string; category: string; reason: string }>> = {
+  heic: [
+    { slug: 'heic-to-jpg', category: 'images', reason: 'Convert HEIC to JPG or PNG' }
+  ],
+  parquet: [
+    { slug: 'parquet-converter', category: 'data', reason: 'Preview and convert Parquet' },
+    { slug: 'sql-on-files', category: 'data', reason: 'Query it with SQL' }
+  ],
   pdf: [
     { slug: 'pdf-viewer', category: 'pdf', reason: 'Inspect & read PDF' },
     { slug: 'pdf-merge', category: 'pdf', reason: 'Merge PDFs' },

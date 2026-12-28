@@ -1,6 +1,6 @@
 {
   "meta": {
-    "homeTitle": "fizzbox — 548種類以上の無料オフラインブラウザツール",
+    "homeTitle": "fizzbox — 560種類以上の無料オフラインブラウザツール",
     "homeDescription": "画像、PDF、データ、コード、ファイル、LaTeX をブラウザ内で100%ローカル処理。アップロードなし、トラッキングなし。"
   },
   "nav": {
@@ -93,7 +93,7 @@
     "pasteBtn": "貼り付け",
     "nothingLeaves": "データはこの端末から一切送信されません",
     "statToolsLabel": "ツール数",
-    "statToolsValue": "548+",
+    "statToolsValue": "560+",
     "statCategoriesLabel": "カテゴリー",
     "statCategoriesValue": "12",
     "statUploadsLabel": "アップロード",
@@ -150,7 +150,8 @@
       "storageItems": [
         "UI 設定のため localStorage に fz_theme、fz_locale、fz_sidebar_collapsed、fz_support_dismissed を保存します。",
         "素早い移動のため localStorage に fz_favorites と fz_recents（最近使ったスラッグ最大50件）を保存します。",
-        "任意の複数ファイル LaTeX プロジェクト、最近のファイル状態、キャッシュされたローカル TeX Live WASM バンドルのために IndexedDB に fizzbox-local-db を保存します。"
+        "任意の複数ファイル LaTeX プロジェクト、最近のファイル状態、キャッシュされたローカル TeX Live WASM バンドルのために IndexedDB に fizzbox-local-db を保存します。",
+        "ツールがダウンロードした AI モデルと文字認識言語用の transformers-cache（Cache Storage）と keyval-store（IndexedDB）、最後に作ったダイアグラム用の localStorage の fz_diagram_draft。"
       ],
       "manageBtn": "設定でローカルデータを管理・削除する"
     },
@@ -231,12 +232,15 @@
       "suggestedTools": "対応するローカルツール",
       "noTools": "形式を判別するにはファイルを選択するかテキストを貼り付けてください。",
       "dropPrompt": "ここにファイルをドロップするか、端末から選択してください。",
-      "pasteEmpty": "クリップボードが空か読み取れませんでした。対象のツール内に直接貼り付けてみてください。"
+      "pasteEmpty": "クリップボードが空か読み取れませんでした。対象のツール内に直接貼り付けてみてください。",
+      "sharedMany": "{count} 個のファイルが共有されました。これは 1 つ目です。残りはツールの中から開いてください。",
+      "sharedTooLarge": "このファイルは大きすぎてここでは開けません（512 MB 超）。",
+      "sharedUnreadable": "共有されたファイルを読み込めませんでした。もう一度共有してみてください。"
     }
   },
   "footer": {
     "attribution": "Free, private tools that run in your browser.",
-    "tagline": "548+ ローカルツール · 100% オフライン＆プライベート"
+    "tagline": "560+ ローカルツール · 100% オフライン＆プライベート"
   },
   "tools": {
     "camel-case": {
@@ -2430,6 +2434,54 @@
     "webcam-recorder": {
       "name": "Web カメラ動画レコーダー",
       "shortDesc": "反転プレビュー付きで Web カメラ映像とマイク音声をブラウザ内で直接録画し、WebM ファイルとしてダウンロードします。"
+    },
+    "sql-on-files": {
+      "name": "ファイルで SQL",
+      "shortDesc": "CSV、Excel、JSON、Parquet ファイルをブラウザ内で SQL で検索し、結合して結果を書き出します。"
+    },
+    "parquet-converter": {
+      "name": "Parquet・Excel 変換",
+      "shortDesc": "Parquet、Excel、CSV、JSON ファイルを開き、行をプレビューして相互に変換します。"
+    },
+    "diagram-maker": {
+      "name": "ダイアグラムメーカー",
+      "shortDesc": "フローチャート、シーケンス図、ER 図、ガントチャートをテキストで書き、SVG や PNG で書き出します。"
+    },
+    "text-from-scans": {
+      "name": "スキャンから文字起こし (OCR)",
+      "shortDesc": "写真やスキャンした PDF から英語、ヒンディー語、カンナダ語、タミル語、テルグ語の文字を取り出し、検索できる PDF を作ります。"
+    },
+    "heic-to-jpg": {
+      "name": "HEIC を JPG に",
+      "shortDesc": "iPhone の HEIC 写真を端末上で JPG や PNG に変換します。1 枚ずつでもまとめてでも。"
+    },
+    "ai-background-remover": {
+      "name": "スマート背景削除",
+      "shortDesc": "端末上で動く AI モデルで人物、ペット、商品を切り抜き、透過 PNG で保存します。"
+    },
+    "pdf-to-word": {
+      "name": "PDF を Word に",
+      "shortDesc": "本物のテキストを含む PDF を編集できる Word ファイルにし、見出し、太字、箇条書きを残します。"
+    },
+    "subtitle-tools": {
+      "name": "字幕のずらし・変換",
+      "shortDesc": "SRT と WebVTT の字幕ファイルをずらし、タイミングを合わせ、修正して変換します。"
+    },
+    "speech-to-text": {
+      "name": "音声をテキストに",
+      "shortDesc": "端末上で動く Whisper AI で録音や動画を文字起こしし、テキストや字幕として保存します。"
+    },
+    "upi-qr-generator": {
+      "name": "UPI 支払い QR",
+      "shortDesc": "UPI ID、名前、任意の固定金額でスキャン払いの UPI QR コードを作ります。"
+    },
+    "gst-calculator": {
+      "name": "GST 計算機（インド）",
+      "shortDesc": "現行税率で GST を加算・除外し、CGST、SGST、IGST に分けます。"
+    },
+    "income-tax-calculator": {
+      "name": "所得税計算機（インド）",
+      "shortDesc": "2026-27 課税年度の新旧制度を、税率区分、控除、追加税、教育税込みで比べます。"
     }
   }
 }

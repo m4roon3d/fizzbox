@@ -27,6 +27,8 @@ jobs:
       - run: npm run check:progress
       - run: npm run check:i18n
       - run: npm run build:web
+      - name: Add the on-device AI models (served by the site itself)
+        run: node scripts/stage-models.mjs dist-web/models
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-web

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "homeTitle": "fizzbox — 548+ मुफ़्त ऑफ़लाइन ब्राउज़र टूल",
+    "homeTitle": "fizzbox — 560+ मुफ़्त ऑफ़लाइन ब्राउज़र टूल",
     "homeDescription": "इमेज, PDF, डेटा, कोड, फ़ाइलें और LaTeX आपके ब्राउज़र में 100% लोकल रूप से प्रोसेस होते हैं। शून्य अपलोड, शून्य ट्रैकिंग।"
   },
   "nav": {
@@ -93,7 +93,7 @@
     "pasteBtn": "पेस्ट करें",
     "nothingLeaves": "कुछ भी इस डिवाइस से बाहर नहीं जाता",
     "statToolsLabel": "टूल",
-    "statToolsValue": "548+",
+    "statToolsValue": "560+",
     "statCategoriesLabel": "श्रेणियाँ",
     "statCategoriesValue": "12",
     "statUploadsLabel": "अपलोड",
@@ -150,7 +150,8 @@
       "storageItems": [
         "UI प्राथमिकताओं के लिए localStorage में fz_theme, fz_locale, fz_sidebar_collapsed और fz_support_dismissed।",
         "त्वरित नेविगेशन के लिए localStorage में fz_favorites और fz_recents (अधिकतम 50 हालिया स्लग)।",
-        "वैकल्पिक मल्टी-फ़ाइल LaTeX प्रोजेक्ट, हाल की फ़ाइल स्थिति और कैश्ड लोकल TeX Live WASM बंडलों के लिए IndexedDB में fizzbox-local-db।"
+        "वैकल्पिक मल्टी-फ़ाइल LaTeX प्रोजेक्ट, हाल की फ़ाइल स्थिति और कैश्ड लोकल TeX Live WASM बंडलों के लिए IndexedDB में fizzbox-local-db।",
+        "टूल द्वारा डाउनलोड किए गए AI मॉडल और टेक्स्ट पहचान भाषाओं के लिए transformers-cache (Cache Storage) और keyval-store (IndexedDB), और आपके पिछले डायग्राम के लिए localStorage में fz_diagram_draft।"
       ],
       "manageBtn": "सेटिंग्स में लोकल डेटा प्रबंधित या साफ़ करें"
     },
@@ -231,12 +232,15 @@
       "suggestedTools": "मेल खाने वाले लोकल टूल",
       "noTools": "फ़ॉर्मेट पहचानने के लिए फ़ाइल चुनें या टेक्स्ट पेस्ट करें।",
       "dropPrompt": "यहाँ कोई भी फ़ाइल ड्रॉप करें या डिस्क से चुनें।",
-      "pasteEmpty": "क्लिपबोर्ड खाली या अपठनीय था। लक्षित टूल के अंदर सीधे पेस्ट करने का प्रयास करें।"
+      "pasteEmpty": "क्लिपबोर्ड खाली या अपठनीय था। लक्षित टूल के अंदर सीधे पेस्ट करने का प्रयास करें।",
+      "sharedMany": "आपने {count} फ़ाइलें साझा कीं। यह पहली है; बाकी को टूल के अंदर से खोलें।",
+      "sharedTooLarge": "यह फ़ाइल यहाँ खोलने के लिए बहुत बड़ी है (512 MB से ज़्यादा)।",
+      "sharedUnreadable": "साझा की गई फ़ाइल पढ़ी नहीं जा सकी। उसे फिर से साझा करके देखें।"
     }
   },
   "footer": {
     "attribution": "Free, private tools that run in your browser.",
-    "tagline": "548+ लोकल टूल · 100% ऑफ़लाइन और निजी"
+    "tagline": "560+ लोकल टूल · 100% ऑफ़लाइन और निजी"
   },
   "tools": {
     "audio-converter": {
@@ -2430,6 +2434,54 @@
     "pdf-watermark": {
       "name": "PDF वॉटरमार्क",
       "shortDesc": "कस्टम अपारदर्शिता, रंग, रोटेशन और पृष्ठ सीमा के साथ PDF पृष्ठों पर विकर्ण, केंद्रित या टाइल किए गए टेक्स्ट वॉटरमार्क स्टैम्प करें।"
+    },
+    "sql-on-files": {
+      "name": "फ़ाइलों पर SQL",
+      "shortDesc": "CSV, Excel, JSON और Parquet फ़ाइलों पर ब्राउज़र में ही SQL चलाएँ, उन्हें जोड़ें और नतीजे निर्यात करें।"
+    },
+    "parquet-converter": {
+      "name": "Parquet और Excel कनवर्टर",
+      "shortDesc": "Parquet, Excel, CSV और JSON फ़ाइलें खोलें, पंक्तियाँ देखें और इनमें से किसी भी प्रारूप में बदलें।"
+    },
+    "diagram-maker": {
+      "name": "डायग्राम मेकर",
+      "shortDesc": "फ़्लोचार्ट, सीक्वेंस, ER या Gantt डायग्राम टेक्स्ट में लिखें और SVG या PNG के रूप में निर्यात करें।"
+    },
+    "text-from-scans": {
+      "name": "स्कैन से टेक्स्ट (OCR)",
+      "shortDesc": "फ़ोटो और स्कैन किए गए PDF से अंग्रेज़ी, हिंदी, कन्नड़, तमिल या तेलुगु टेक्स्ट निकालें और खोजने योग्य PDF बनाएँ।"
+    },
+    "heic-to-jpg": {
+      "name": "HEIC से JPG",
+      "shortDesc": "iPhone की HEIC फ़ोटो को अपने डिवाइस पर ही JPG या PNG में बदलें, एक-एक करके या एक साथ।"
+    },
+    "ai-background-remover": {
+      "name": "स्मार्ट बैकग्राउंड रिमूवर",
+      "shortDesc": "डिवाइस पर चलने वाले AI मॉडल से लोगों, पालतू जानवरों और उत्पादों को अलग करें और पारदर्शी PNG सहेजें।"
+    },
+    "pdf-to-word": {
+      "name": "PDF से Word",
+      "shortDesc": "असली टेक्स्ट वाले PDF को संपादन योग्य Word फ़ाइल में बदलें, शीर्षक, बोल्ड टेक्स्ट और सूचियाँ बनी रहती हैं।"
+    },
+    "subtitle-tools": {
+      "name": "सबटाइटल शिफ़्टर और कनवर्टर",
+      "shortDesc": "SRT और WebVTT सबटाइटल फ़ाइलों का समय खिसकाएँ, फिर से मिलाएँ, ठीक करें और बदलें।"
+    },
+    "speech-to-text": {
+      "name": "बोली से टेक्स्ट",
+      "shortDesc": "डिवाइस पर चलने वाले Whisper AI से रिकॉर्डिंग और वीडियो को लिखित रूप में बदलें, फिर टेक्स्ट या सबटाइटल सहेजें।"
+    },
+    "upi-qr-generator": {
+      "name": "UPI भुगतान QR",
+      "shortDesc": "अपनी UPI ID, नाम और चाहें तो तय राशि के साथ स्कैन करके भुगतान करने वाला UPI QR कोड बनाएँ।"
+    },
+    "gst-calculator": {
+      "name": "GST कैलकुलेटर (भारत)",
+      "shortDesc": "मौजूदा दरों पर GST जोड़ें या घटाएँ और उसे CGST, SGST या IGST में बाँटें।"
+    },
+    "income-tax-calculator": {
+      "name": "आयकर कैलकुलेटर (भारत)",
+      "shortDesc": "कर वर्ष 2026-27 के लिए नई और पुरानी व्यवस्था की तुलना करें, स्लैब, छूट, सरचार्ज और सेस के साथ।"
     }
   }
 }

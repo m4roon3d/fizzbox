@@ -5,6 +5,7 @@ import {
   consumePendingHandoff,
   createFileFromPastedText
 } from './state/file-handoff';
+import { onShared } from './state/shared-files';
 import {
   setSavedLocale,
   usePreferences
@@ -132,6 +133,26 @@ export default function App() {
       setFileDialogOpen(true);
     },
     []
+  );
+
+  // Files shared to fizzbox. from Android's Share menu or the installed web app's share sheet
+  useEffect(
+    () =>
+      onShared((shared) => {
+        if (shared.files.length > 0) {
+          openFileInRouter(shared.files[0], 'drop');
+          if (shared.files.length > 1) {
+            setFileNotice(t('dialogs.universalFile.sharedMany', { count: shared.files.length }));
+          }
+        } else if (shared.text && shared.text.trim()) {
+          openFileInRouter(createFileFromPastedText(shared.text).file, 'paste');
+        } else if (shared.error) {
+          setRoutedFile(null);
+          setFileNotice(t(shared.error === 'too_large' ? 'dialogs.universalFile.sharedTooLarge' : 'dialogs.universalFile.sharedUnreadable'));
+          setFileDialogOpen(true);
+        }
+      }),
+    [openFileInRouter, t]
   );
 
   const triggerClipboardPaste = useCallback(async () => {

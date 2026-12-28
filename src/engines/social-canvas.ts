@@ -119,7 +119,7 @@ export const SOCIAL_CANVAS_PRESETS: readonly SocialCanvasPreset[] = [
     width: 1200,
     height: 630,
     aspectLabel: '1.91:1',
-    defaultHeadline: 'fizzbox — 548+ Local Browser Tools',
+    defaultHeadline: 'fizzbox — 560+ Local Browser Tools',
     defaultSubhead: 'Images, PDFs, Data, Code & Social graphics with zero uploads.',
     defaultBadge: 'FIZZBOX',
     safeZones: [
@@ -197,7 +197,7 @@ export const SOCIAL_CANVAS_PRESETS: readonly SocialCanvasPreset[] = [
     width: 1280,
     height: 720,
     aspectLabel: '16:9',
-    defaultHeadline: '548 TOOLS IN ONE BROWSER APP',
+    defaultHeadline: '560 TOOLS IN ONE BROWSER APP',
     defaultSubhead: 'No backend. No tracking. Pure speed.',
     defaultBadge: 'LOCAL-FIRST',
     safeZones: [

@@ -93,7 +93,7 @@
     "pasteBtn": "পেস্ট করুন",
     "nothingLeaves": "কোনো কিছুই এই ডিভাইসের বাইরে যায় না",
     "statToolsLabel": "টুলস",
-    "statToolsValue": "548+",
+    "statToolsValue": "560+",
     "statCategoriesLabel": "বিভাগ",
     "statCategoriesValue": "12",
     "statUploadsLabel": "আপলোড",
@@ -150,7 +150,8 @@
       "storageItems": [
         "UI পছন্দের জন্য localStorage-এ fz_theme, fz_locale, fz_sidebar_collapsed এবং fz_support_dismissed।",
         "দ্রুত নেভিগেশনের জন্য localStorage-এ fz_favorites এবং fz_recents (সর্বোচ্চ ৫০টি সাম্প্রতিক স্লাগ)।",
-        "ঐচ্ছিক মাল্টি-ফাইল LaTeX প্রজেক্ট, সাম্প্রতিক ফাইলের অবস্থা এবং ক্যাশ করা লোকাল TeX Live WASM বান্ডেলের জন্য IndexedDB-তে fizzbox-local-db।"
+        "ঐচ্ছিক মাল্টি-ফাইল LaTeX প্রজেক্ট, সাম্প্রতিক ফাইলের অবস্থা এবং ক্যাশ করা লোকাল TeX Live WASM বান্ডেলের জন্য IndexedDB-তে fizzbox-local-db।",
+        "টুলের ডাউনলোড করা AI মডেল ও লেখা শনাক্তকরণের ভাষার জন্য transformers-cache (Cache Storage) ও keyval-store (IndexedDB), এবং আপনার শেষ ডায়াগ্রামের জন্য localStorage-এ fz_diagram_draft।"
       ],
       "manageBtn": "সেটিংসে গিয়ে লোকাল ডেটা পরিচালনা বা পরিষ্কার করুন"
     },
@@ -231,12 +232,15 @@
       "suggestedTools": "উপযোগী লোকাল টুলস",
       "noTools": "ফরম্যাট শনাক্ত করতে একটি ফাইল নির্বাচন করুন বা টেক্সট পেস্ট করুন।",
       "dropPrompt": "যেকোনো ফাইল এখানে ছাড়ুন বা ডিস্ক থেকে বেছে নিন।",
-      "pasteEmpty": "ক্লিপবোর্ড খালি ছিল অথবা পড়া যায়নি। সরাসরি কাঙ্ক্ষিত টুলের ভেতরে পেস্ট করার চেষ্টা করুন।"
+      "pasteEmpty": "ক্লিপবোর্ড খালি ছিল অথবা পড়া যায়নি। সরাসরি কাঙ্ক্ষিত টুলের ভেতরে পেস্ট করার চেষ্টা করুন।",
+      "sharedMany": "আপনি {count}টি ফাইল শেয়ার করেছেন। এটি প্রথমটি; বাকিগুলো টুলের ভেতর থেকে খুলুন।",
+      "sharedTooLarge": "এই ফাইলটি এখানে খোলার জন্য খুব বড় (512 MB-এর বেশি)।",
+      "sharedUnreadable": "শেয়ার করা ফাইলটি পড়া যায়নি। আবার শেয়ার করে দেখুন।"
     }
   },
   "footer": {
     "attribution": "Free, private tools that run in your browser.",
-    "tagline": "548+ লোকাল টুল · ১০০% অফলাইন ও ব্যক্তিগত"
+    "tagline": "560+ লোকাল টুল · ১০০% অফলাইন ও ব্যক্তিগত"
   },
   "tools": {
     "audio-converter": {
@@ -2430,6 +2434,54 @@
     "pdf-watermark": {
       "name": "PDF ওয়াটারমার্ক",
       "shortDesc": "কাস্টম স্বচ্ছতা, রঙ, ঘূর্ণন এবং পৃষ্ঠার পরিসরসহ PDF পৃষ্ঠায় কোণাকুণি, কেন্দ্রীভূত বা টাইল করা টেক্সট ওয়াটারমার্ক বসান।"
+    },
+    "sql-on-files": {
+      "name": "ফাইলে SQL",
+      "shortDesc": "CSV, Excel, JSON ও Parquet ফাইলে ব্রাউজারেই SQL চালান, সেগুলো জুড়ুন এবং ফলাফল রপ্তানি করুন।"
+    },
+    "parquet-converter": {
+      "name": "Parquet ও Excel কনভার্টার",
+      "shortDesc": "Parquet, Excel, CSV ও JSON ফাইল খুলুন, সারিগুলো দেখুন এবং যেকোনো ফরম্যাটে রূপান্তর করুন।"
+    },
+    "diagram-maker": {
+      "name": "ডায়াগ্রাম মেকার",
+      "shortDesc": "ফ্লোচার্ট, সিকোয়েন্স, ER বা Gantt ডায়াগ্রাম লেখা হিসেবে টাইপ করুন এবং SVG বা PNG হিসেবে রপ্তানি করুন।"
+    },
+    "text-from-scans": {
+      "name": "স্ক্যান থেকে লেখা (OCR)",
+      "shortDesc": "ছবি ও স্ক্যান করা PDF থেকে ইংরেজি, হিন্দি, কন্নড়, তামিল বা তেলুগু লেখা বের করুন এবং খোঁজাযোগ্য PDF বানান।"
+    },
+    "heic-to-jpg": {
+      "name": "HEIC থেকে JPG",
+      "shortDesc": "iPhone-এর HEIC ছবি আপনার ডিভাইসেই JPG বা PNG-তে রূপান্তর করুন, একটি করে বা একসাথে।"
+    },
+    "ai-background-remover": {
+      "name": "স্মার্ট ব্যাকগ্রাউন্ড রিমুভার",
+      "shortDesc": "ডিভাইসে চলা AI মডেল দিয়ে মানুষ, পোষা প্রাণী ও পণ্য আলাদা করুন এবং স্বচ্ছ PNG সংরক্ষণ করুন।"
+    },
+    "pdf-to-word": {
+      "name": "PDF থেকে Word",
+      "shortDesc": "আসল লেখাযুক্ত PDF-কে সম্পাদনাযোগ্য Word ফাইলে পরিণত করুন; শিরোনাম, বোল্ড লেখা ও তালিকা বজায় থাকে।"
+    },
+    "subtitle-tools": {
+      "name": "সাবটাইটেল শিফটার ও কনভার্টার",
+      "shortDesc": "SRT ও WebVTT সাবটাইটেল ফাইলের সময় সরান, আবার মেলান, ঠিক করুন এবং রূপান্তর করুন।"
+    },
+    "speech-to-text": {
+      "name": "কথা থেকে লেখা",
+      "shortDesc": "ডিভাইসে চলা Whisper AI দিয়ে রেকর্ডিং ও ভিডিও লিখিত রূপে আনুন, তারপর লেখা বা সাবটাইটেল সংরক্ষণ করুন।"
+    },
+    "upi-qr-generator": {
+      "name": "UPI পেমেন্ট QR",
+      "shortDesc": "আপনার UPI ID, নাম এবং চাইলে নির্দিষ্ট অঙ্কসহ স্ক্যান করে পেমেন্টের UPI QR কোড বানান।"
+    },
+    "gst-calculator": {
+      "name": "GST ক্যালকুলেটর (ভারত)",
+      "shortDesc": "বর্তমান হারে GST যোগ করুন বা বাদ দিন এবং তা CGST, SGST বা IGST-তে ভাগ করুন।"
+    },
+    "income-tax-calculator": {
+      "name": "আয়কর ক্যালকুলেটর (ভারত)",
+      "shortDesc": "কর বছর 2026-27-এর জন্য নতুন ও পুরোনো ব্যবস্থার তুলনা করুন, স্ল্যাব, রিবেট, সারচার্জ ও সেস সহ।"
     }
   }
 }

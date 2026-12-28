@@ -1,0 +1,50 @@
+{
+  "sql-on-files": {
+    "name": "SQL on Files",
+    "shortDesc": "Query CSV, Excel, JSON and Parquet files with SQL right in your browser, join them and export the results."
+  },
+  "parquet-converter": {
+    "name": "Parquet & Excel Converter",
+    "shortDesc": "Open Parquet, Excel, CSV and JSON files, preview the rows and convert between any of them."
+  },
+  "diagram-maker": {
+    "name": "Diagram Maker",
+    "shortDesc": "Type a flowchart, sequence, ER or Gantt diagram as text and export it as SVG or PNG."
+  },
+  "text-from-scans": {
+    "name": "Text from Scans (OCR)",
+    "shortDesc": "Pull text from photos and scanned PDFs in English, Hindi, Kannada, Tamil or Telugu, and make searchable PDFs."
+  },
+  "heic-to-jpg": {
+    "name": "HEIC to JPG",
+    "shortDesc": "Convert iPhone HEIC photos to JPG or PNG on your device, one at a time or in bulk."
+  },
+  "ai-background-remover": {
+    "name": "Smart Background Remover",
+    "shortDesc": "Cut out people, pets and products with an on-device AI model and save a transparent PNG."
+  },
+  "pdf-to-word": {
+    "name": "PDF to Word",
+    "shortDesc": "Turn PDFs with real text into editable Word files, keeping headings, bold text and lists."
+  },
+  "subtitle-tools": {
+    "name": "Subtitle Shifter & Converter",
+    "shortDesc": "Shift, re-time, fix and convert SRT and WebVTT subtitle files."
+  },
+  "speech-to-text": {
+    "name": "Speech to Text",
+    "shortDesc": "Transcribe recordings and videos with on-device Whisper AI, then save text or subtitles."
+  },
+  "upi-qr-generator": {
+    "name": "UPI Payment QR",
+    "shortDesc": "Make a scan-to-pay UPI QR code with your UPI ID, name and an optional fixed amount."
+  },
+  "gst-calculator": {
+    "name": "GST Calculator (India)",
+    "shortDesc": "Add or remove GST at the current rates and split it into CGST, SGST or IGST."
+  },
+  "income-tax-calculator": {
+    "name": "Income Tax Calculator (India)",
+    "shortDesc": "Compare the new and old regimes for tax year 2026-27, with slabs, rebate, surcharge and cess."
+  }
+}

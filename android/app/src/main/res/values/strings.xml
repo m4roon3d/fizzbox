@@ -3,5 +3,6 @@
     <string name="app_name">fizzbox.</string>
     <string name="title_activity_main">fizzbox.</string>
     <string name="package_name">io.github.m4roon3d.fizzbox</string>
+    <string name="share_label">fizzbox.</string>
     <string name="custom_url_scheme">io.github.m4roon3d.fizzbox</string>
 </resources>

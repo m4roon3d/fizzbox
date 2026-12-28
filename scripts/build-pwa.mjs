@@ -27,8 +27,25 @@ for (const f of fs.readdirSync(assetsDir).sort()) {
 }
 const version = hash.digest('hex').slice(0, 12);
 
+// The big engines (DuckDB, Tesseract, ONNX Runtime) get a cache of their own that survives app
+// updates, so nobody downloads them again unless the engines themselves change.
+const enginesDir = path.join(distDir, 'engines');
+const engineHash = crypto.createHash('sha256');
+const walkEngines = (dir) => {
+  if (!fs.existsSync(dir)) return;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkEngines(full);
+    else engineHash.update(`${path.relative(enginesDir, full)}:${fs.statSync(full).size}`);
+  }
+};
+walkEngines(enginesDir);
+const engineVersion = engineHash.digest('hex').slice(0, 12);
+
 const sw = `// fizzbox. offline service worker (build ${version})
 const CACHE = 'fizzbox-${version}';
+const ENGINE_CACHE = 'fz-engines-${engineVersion}';
+const SHARE_CACHE = 'fz-shared';
 const PRECACHE = ${JSON.stringify(precache)};
 const SCOPE_PATH = new URL('./', self.registration.scope).pathname;
 
@@ -39,7 +56,13 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('fizzbox-') && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => (k.startsWith('fizzbox-') && k !== CACHE) || (k.startsWith('fz-engines-') && k !== ENGINE_CACHE))
+            .map((k) => caches.delete(k))
+        )
+      )
       .then(() => self.clients.claim())
   );
 });
@@ -48,12 +71,57 @@ function relPath(url) {
   return url.pathname.startsWith(SCOPE_PATH) ? url.pathname.slice(SCOPE_PATH.length) : url.pathname;
 }
 
+// Web Share Target (manifest.webmanifest): keep what was shared, then open the app to pick it up.
+async function receiveShare(req) {
+  try {
+    const form = await req.formData();
+    const cache = await caches.open(SHARE_CACHE);
+    for (const old of await cache.keys()) await cache.delete(old);
+    let i = 0;
+    for (const file of form.getAll('files')) {
+      if (typeof file === 'string') continue;
+      i += 1;
+      await cache.put(
+        new Request(new URL('__shared/file-' + i, self.registration.scope).href),
+        new Response(file, { headers: { 'content-type': file.type || 'application/octet-stream', 'x-fz-name': encodeURIComponent(file.name || 'shared-file') } })
+      );
+    }
+    const text = [form.get('title'), form.get('text'), form.get('url')].filter((v) => typeof v === 'string' && v.trim()).join('\n');
+    if (text && i === 0) {
+      await cache.put(new Request(new URL('__shared/text', self.registration.scope).href), new Response(text, { headers: { 'content-type': 'text/plain' } }));
+    }
+  } catch (err) {
+    // Fall through to opening the app.
+  }
+  return Response.redirect(new URL('./?shared=1#/', self.registration.scope).href, 303);
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
-  if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   const rel = relPath(url);
+  if (req.method === 'POST' && rel === 'share-target') {
+    event.respondWith(receiveShare(req));
+    return;
+  }
+  if (req.method !== 'GET') return;
+
+  if (rel.startsWith('engines/')) {
+    event.respondWith(
+      caches.open(ENGINE_CACHE).then((cache) =>
+        cache.match(req).then(
+          (cached) =>
+            cached ||
+            fetch(req).then((res) => {
+              if (res && res.ok) cache.put(req, res.clone());
+              return res;
+            })
+        )
+      )
+    );
+    return;
+  }
 
   if (req.mode === 'navigate') {
     event.respondWith(
@@ -87,4 +155,4 @@ self.addEventListener('fetch', (event) => {
 });
 `;
 fs.writeFileSync(path.join(distDir, 'sw.js'), sw, 'utf8');
-console.log(`[build-pwa] sw.js (${precache.length} files precached, build ${version}), 404.html, .nojekyll`);
+console.log(`[build-pwa] sw.js (${precache.length} files precached, build ${version}, engines ${engineVersion}), 404.html, .nojekyll`);

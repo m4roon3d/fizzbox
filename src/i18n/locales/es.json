@@ -1,6 +1,6 @@
 {
   "meta": {
-    "homeTitle": "fizzbox — Más de 548 herramientas gratuitas sin conexión en el navegador",
+    "homeTitle": "fizzbox — Más de 560 herramientas gratuitas sin conexión en el navegador",
     "homeDescription": "Imágenes, PDF, datos, código, archivos y LaTeX procesados 100 % en local en tu navegador. Cero subidas, cero rastreo."
   },
   "nav": {
@@ -93,7 +93,7 @@
     "pasteBtn": "Pegar",
     "nothingLeaves": "NADA SALE DE ESTE DISPOSITIVO",
     "statToolsLabel": "HERRAMIENTAS",
-    "statToolsValue": "548+",
+    "statToolsValue": "560+",
     "statCategoriesLabel": "CATEGORÍAS",
     "statCategoriesValue": "12",
     "statUploadsLabel": "SUBIDAS",
@@ -150,7 +150,8 @@
       "storageItems": [
         "fz_theme, fz_locale, fz_sidebar_collapsed y fz_support_dismissed en localStorage para las preferencias de interfaz.",
         "fz_favorites y fz_recents (hasta 50 slugs recientes) en localStorage para una navegación rápida.",
-        "fizzbox-local-db en IndexedDB para proyectos LaTeX multiarchivo opcionales, estado de archivos recientes y paquetes locales en caché de TeX Live WASM."
+        "fizzbox-local-db en IndexedDB para proyectos LaTeX multiarchivo opcionales, estado de archivos recientes y paquetes locales en caché de TeX Live WASM.",
+        "transformers-cache (Cache Storage) y keyval-store (IndexedDB) para los modelos de IA y los idiomas de reconocimiento de texto que han descargado las herramientas, y fz_diagram_draft en localStorage para tu último diagrama."
       ],
       "manageBtn": "Administrar o borrar datos locales en Ajustes"
     },
@@ -231,12 +232,15 @@
       "suggestedTools": "Herramientas locales compatibles",
       "noTools": "Selecciona un archivo o pega texto para detectar su formato.",
       "dropPrompt": "Suelta cualquier archivo aquí o elige uno del disco.",
-      "pasteEmpty": "El portapapeles estaba vacío o no se pudo leer. Prueba pegar directamente dentro de la herramienta de destino."
+      "pasteEmpty": "El portapapeles estaba vacío o no se pudo leer. Prueba pegar directamente dentro de la herramienta de destino.",
+      "sharedMany": "Compartiste {count} archivos. Este es el primero; abre los demás desde la herramienta.",
+      "sharedTooLarge": "Ese archivo es demasiado grande para abrirlo aquí (más de 512 MB).",
+      "sharedUnreadable": "No se pudo leer el archivo compartido. Prueba a compartirlo de nuevo."
     }
   },
   "footer": {
     "attribution": "Free, private tools that run in your browser.",
-    "tagline": "Más de 548 herramientas locales · 100 % sin conexión y privado"
+    "tagline": "Más de 560 herramientas locales · 100 % sin conexión y privado"
   },
   "tools": {
     "camel-case": {
@@ -2430,6 +2434,54 @@
     "webcam-recorder": {
       "name": "Grabadora de video con cámara web",
       "shortDesc": "Graba video y audio de micrófono desde tu webcam directamente en tu navegador con vista previa en espejo y descarga WebM."
+    },
+    "sql-on-files": {
+      "name": "SQL sobre archivos",
+      "shortDesc": "Consulta archivos CSV, Excel, JSON y Parquet con SQL en tu navegador, únelos y exporta los resultados."
+    },
+    "parquet-converter": {
+      "name": "Conversor de Parquet y Excel",
+      "shortDesc": "Abre archivos Parquet, Excel, CSV y JSON, revisa las filas y convierte entre cualquiera de ellos."
+    },
+    "diagram-maker": {
+      "name": "Creador de diagramas",
+      "shortDesc": "Escribe un diagrama de flujo, de secuencia, ER o de Gantt como texto y expórtalo en SVG o PNG."
+    },
+    "text-from-scans": {
+      "name": "Texto de escaneos (OCR)",
+      "shortDesc": "Extrae texto de fotos y PDF escaneados en inglés, hindi, canarés, tamil o telugu, y crea PDF con búsqueda."
+    },
+    "heic-to-jpg": {
+      "name": "HEIC a JPG",
+      "shortDesc": "Convierte fotos HEIC del iPhone a JPG o PNG en tu dispositivo, de una en una o por lotes."
+    },
+    "ai-background-remover": {
+      "name": "Eliminador de fondo inteligente",
+      "shortDesc": "Recorta personas, mascotas y productos con un modelo de IA que funciona en tu dispositivo y guarda un PNG transparente."
+    },
+    "pdf-to-word": {
+      "name": "PDF a Word",
+      "shortDesc": "Convierte PDF con texto real en archivos de Word editables, conservando títulos, negritas y listas."
+    },
+    "subtitle-tools": {
+      "name": "Ajustador y conversor de subtítulos",
+      "shortDesc": "Desplaza, resincroniza, corrige y convierte archivos de subtítulos SRT y WebVTT."
+    },
+    "speech-to-text": {
+      "name": "Voz a texto",
+      "shortDesc": "Transcribe grabaciones y vídeos con Whisper AI en tu dispositivo y guarda el texto o los subtítulos."
+    },
+    "upi-qr-generator": {
+      "name": "QR de pago UPI",
+      "shortDesc": "Crea un código QR de UPI para pagar escaneando, con tu ID de UPI, tu nombre y un importe fijo opcional."
+    },
+    "gst-calculator": {
+      "name": "Calculadora de GST (India)",
+      "shortDesc": "Suma o quita el GST con las tasas actuales y divídelo en CGST, SGST o IGST."
+    },
+    "income-tax-calculator": {
+      "name": "Calculadora del impuesto sobre la renta (India)",
+      "shortDesc": "Compara el régimen nuevo y el antiguo del año fiscal 2026-27, con tramos, deducción, recargo y cess."
     }
   }
 }

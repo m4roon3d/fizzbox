@@ -93,7 +93,7 @@
     "pasteBtn": "Paste",
     "nothingLeaves": "Nothing leaves your device",
     "statToolsLabel": "Tools",
-    "statToolsValue": "548+",
+    "statToolsValue": "560+",
     "statCategoriesLabel": "Categories",
     "statCategoriesValue": "12",
     "statUploadsLabel": "UPLOADS",
@@ -150,7 +150,8 @@
       "storageItems": [
         "fz_theme, fz_locale, fz_sidebar_collapsed, and fz_support_dismissed in localStorage for UI preferences.",
         "fz_favorites and fz_recents (up to 50 recent slugs) in localStorage for quick navigation.",
-        "fizzbox-local-db in IndexedDB for optional multi-file LaTeX projects, recent file state, and cached local TeX Live WASM bundles."
+        "fizzbox-local-db in IndexedDB for optional multi-file LaTeX projects, recent file state, and cached local TeX Live WASM bundles.",
+        "transformers-cache (Cache Storage) and keyval-store (IndexedDB) for AI models and text-recognition languages that tools have downloaded, and fz_diagram_draft in localStorage for your last diagram."
       ],
       "manageBtn": "Manage or clear local data in Settings"
     },
@@ -231,12 +232,15 @@
       "suggestedTools": "Matching local tools",
       "noTools": "Select a file or paste text to detect its format.",
       "dropPrompt": "Drop any file here or pick one from disk.",
-      "pasteEmpty": "Clipboard was empty or unreadable. Try pasting directly inside the target tool."
+      "pasteEmpty": "Clipboard was empty or unreadable. Try pasting directly inside the target tool.",
+      "sharedMany": "You shared {count} files. Here is the first one; open the others from inside the tool.",
+      "sharedTooLarge": "That file is too large to open here (over 512 MB).",
+      "sharedUnreadable": "The shared file couldn't be read. Try sharing it again."
     }
   },
   "footer": {
     "attribution": "Free, private tools that run in your browser.",
-    "tagline": "548+ Local Tools · 100% Offline & Private"
+    "tagline": "560+ Local Tools · 100% Offline & Private"
   },
   "tools": {}
 }
