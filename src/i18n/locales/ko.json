@@ -171,9 +171,7 @@
       "clearedNotice": "모든 로컬 환경설정, 즐겨찾기, 최근 기록 및 IndexedDB 데이터가 삭제되었습니다.",
       "paletteTitle": "Light theme",
       "paletteHint": "Pick the colours fizzbox. uses in light mode.",
-      "paletteCream": "Cream",
       "paletteIvory": "Ivory & Gold",
-      "paletteLinen": "Linen & Navy",
       "paletteSage": "Sage",
       "paletteBlush": "Blush & Plum",
       "palettePorcelain": "Porcelain & Cobalt"

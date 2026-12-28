@@ -16,7 +16,7 @@ export const LOCAL_DB_NAME = 'fizzbox-local-db';
 export const LOCAL_DB_VERSION = 1;
 export const LOCAL_DB_STORES = ['recentFiles', 'latexProjects', 'texCache'] as const;
 
-export const LIGHT_PALETTES = ['cream', 'ivory', 'linen', 'sage', 'blush', 'porcelain'] as const;
+export const LIGHT_PALETTES = ['ivory', 'sage', 'blush', 'porcelain'] as const;
 export type LightPalette = (typeof LIGHT_PALETTES)[number];
 
 export interface PreferencesSnapshot {
@@ -101,7 +101,7 @@ export function isSupportDismissed(): boolean {
 
 export function getPalette(): LightPalette {
   const saved = safeStorageGet(STORAGE_KEYS.palette);
-  return (LIGHT_PALETTES as readonly string[]).includes(saved ?? '') ? (saved as LightPalette) : 'cream';
+  return (LIGHT_PALETTES as readonly string[]).includes(saved ?? '') ? (saved as LightPalette) : 'ivory';
 }
 
 export function applyPaletteToDom(palette: LightPalette): void {
@@ -286,7 +286,7 @@ export async function clearAllLocalData(): Promise<void> {
   }
 
   applyThemeToDom('light');
-  applyPaletteToDom('cream');
+  applyPaletteToDom('ivory');
   applyLocaleToDom('en');
   notifyListeners();
   if (typeof window !== 'undefined') {
