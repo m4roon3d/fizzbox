@@ -9,6 +9,9 @@ PKG=io.github.m4roon3d.fizzbox
 
 adb install -r fizzbox-debug.apk
 adb shell cmd connectivity airplane-mode enable || adb shell settings put global airplane_mode_on 1
+adb shell svc wifi disable || true
+adb shell svc data disable || true
+echo "Airplane mode: $(adb shell settings get global airplane_mode_on | tr -d '\r')"
 adb logcat -c
 adb shell am start -W -n "$PKG/.MainActivity"
 sleep 15

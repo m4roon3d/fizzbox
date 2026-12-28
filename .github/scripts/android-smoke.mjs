@@ -76,24 +76,30 @@ cdp.on((msg) => {
 });
 await cdp.send('Runtime.enable');
 
-const evaluate = async (expression) => {
-  const { result, exceptionDetails } = await cdp.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+const evaluate = async (expression, timeoutMs = 15000) => {
+  const reply = cdp.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  const timeout = sleep(timeoutMs).then(() => {
+    throw new Error(`The app did not answer within ${timeoutMs / 1000} s`);
+  });
+  const { result, exceptionDetails } = await Promise.race([reply, timeout]);
   if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
   return result.value;
 };
 
 // 1. Start-up, offline
-const start = await evaluate(`({
+const start = await evaluate(`(async () => ({
   native: document.documentElement.classList.contains('fz-native'),
   isNative: Boolean(window.Capacitor && window.Capacitor.isNativePlatform()),
   online: navigator.onLine,
   viewport: document.querySelector('meta[name=viewport]').content,
-  links: document.querySelectorAll('a[href^="#/"]').length,
-  title: document.title
-})`);
-log(`Start-up (airplane mode on, online=${start.online}): "${start.title}", ${start.links} links on the home page, native=${start.isNative}`);
+  buttons: document.querySelectorAll('button').length,
+  textLength: document.body.innerText.length,
+  title: document.title,
+  internet: await fetch('https://www.gstatic.com/generate_204', { mode: 'no-cors', cache: 'no-store' }).then(() => 'reachable', () => 'unreachable')
+}))()`);
+log(`Start-up: "${start.title}", ${start.buttons} buttons and ${start.textLength} characters on the home page, native=${start.isNative}, internet ${start.internet}`);
 if (!start.native || !start.isNative) failures.push('The app did not detect that it runs as a phone app');
-if (start.links < 10) failures.push('The home page did not render');
+if (start.buttons < 10 || start.textLength < 200) failures.push('The home page did not render');
 screenshot('01-home');
 
 // 2. Every page
@@ -140,18 +146,26 @@ for (let i = 0; i < 20 && !/documentsui/i.test(picker); i += 1) {
 screenshot('05-save-to-screen');
 if (/documentsui/i.test(picker)) log('Saving a file opened Android\'s "Save to" screen');
 else failures.push(`Saving a file did not open the "Save to" screen (focus: ${picker.trim()})`);
-adbShell('input', 'keyevent', '4');
-await sleep(1500);
+const focused = () =>
+  adbShell('dumpsys', 'window', 'displays').split('\n').filter((l) => /mCurrentFocus/.test(l)).join(' ');
+for (let i = 0; i < 10 && /documentsui/i.test(focused()); i += 1) {
+  adbShell('input', 'keyevent', '4');
+  await sleep(1000);
+}
 
 // 4. Back button goes back a page instead of closing the app
+await evaluate(`location.hash = '#/'`);
+await sleep(600);
 await evaluate(`location.hash = '#/pdf/'`);
 await sleep(800);
 adbShell('input', 'keyevent', '4');
-await sleep(1200);
-const afterBack = adbShell('pidof', 'io.github.m4roon3d.fizzbox').trim();
-const hashAfterBack = afterBack ? await evaluate('location.hash') : '';
-log(`Back button: app ${afterBack ? 'still open' : 'closed'}, now at "${hashAfterBack}"`);
-if (!afterBack) failures.push('The back button closed the app instead of going back');
+await sleep(1500);
+const appInFront = /io\.github\.m4roon3d\.fizzbox/.test(focused());
+const hashAfterBack = appInFront ? await evaluate('location.hash', 5000).catch(() => '(no answer)') : '';
+log(`Back button from the PDF page: app ${appInFront ? 'still open' : 'closed'}, now at "${hashAfterBack}"`);
+if (!appInFront) failures.push('The back button closed the app instead of going back a page');
+else if (hashAfterBack.includes('pdf')) failures.push('The back button did not go back a page');
+screenshot('06-after-back');
 
 const uniqueExceptions = [...new Map(exceptions.map((e) => [e.text, e])).values()];
 log(`Uncaught script errors: ${uniqueExceptions.length}`);

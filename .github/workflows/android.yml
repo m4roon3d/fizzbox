@@ -33,7 +33,7 @@ jobs:
         run: npm run build:web
       - name: Pack it into the Android project
         run: node scripts/prepare-app.mjs && npx cap sync android
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
@@ -107,6 +107,16 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: bash .github/scripts/android-smoke.sh
+      - name: Print small copies of the screenshots (for reviewing from the log)
+        if: always()
+        run: |
+          for f in smoke/*.png; do
+            [ -e "$f" ] || continue
+            convert "$f" -resize 432x -quality 70 "${f%.png}.jpg"
+            echo "SCREENSHOT-BEGIN $(basename "$f")"
+            base64 -w 0 "${f%.png}.jpg"; echo
+            echo "SCREENSHOT-END"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
