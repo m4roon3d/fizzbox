@@ -1,5 +1,6 @@
 // Finishes the web build: offline service worker, GitHub Pages files and a 404 fallback.
 // fizzbox. uses hash routing (#/tools/...), so one index.html serves every page from any folder.
+import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -86,7 +87,7 @@ async function receiveShare(req) {
         new Response(file, { headers: { 'content-type': file.type || 'application/octet-stream', 'x-fz-name': encodeURIComponent(file.name || 'shared-file') } })
       );
     }
-    const text = [form.get('title'), form.get('text'), form.get('url')].filter((v) => typeof v === 'string' && v.trim()).join('\n');
+    const text = [form.get('title'), form.get('text'), form.get('url')].filter((v) => typeof v === 'string' && v.trim()).join(String.fromCharCode(10));
     if (text && i === 0) {
       await cache.put(new Request(new URL('__shared/text', self.registration.scope).href), new Response(text, { headers: { 'content-type': 'text/plain' } }));
     }
@@ -155,4 +156,6 @@ self.addEventListener('fetch', (event) => {
 });
 `;
 fs.writeFileSync(path.join(distDir, 'sw.js'), sw, 'utf8');
+// A syntax error here would silently stop the site working offline, so check the script.
+execFileSync(process.execPath, ['--check', path.join(distDir, 'sw.js')], { stdio: 'inherit' });
 console.log(`[build-pwa] sw.js (${precache.length} files precached, build ${version}, engines ${engineVersion}), 404.html, .nojekyll`);
