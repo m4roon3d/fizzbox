@@ -187,7 +187,7 @@ export function CommandPaletteDialog({
                         backgroundColor: item.accent,
                         color: '#111111',
                         border: 'var(--border)',
-                        borderRadius: '5px'
+                        borderRadius: '9999px'
                       }}
                     >
                       {item.id.startsWith('cat:') ? (

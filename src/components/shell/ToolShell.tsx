@@ -94,7 +94,7 @@ export function ToolTopBarHeader({ tool, onNavigate }: ToolHeaderBarProps) {
           backgroundColor: catMeta.accentVar,
           color: '#111111',
           border: 'var(--border)',
-          borderRadius: 'var(--radius-sm)'
+          borderRadius: '9999px'
         }}
       >
         <ToolIcon slug={tool.slug} category={tool.category} className="w-4 h-4" />
@@ -300,7 +300,7 @@ export function ToolShell({
                             backgroundColor: relCat.accentVar,
                             color: '#111111',
                             border: 'var(--border)',
-                            borderRadius: '5px'
+                            borderRadius: '9999px'
                           }}
                         >
                           <ToolIcon slug={rel.slug} category={rel.category} className="w-3.5 h-3.5" />

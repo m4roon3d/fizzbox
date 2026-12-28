@@ -608,7 +608,7 @@ h1, h2, h3, .fz-display {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border-radius: 9px;
+  border-radius: 9999px;
   color: #1f1d1a;
   border: 1px solid rgba(31, 29, 26, 0.22);
   transition: transform 320ms var(--ease-spring);

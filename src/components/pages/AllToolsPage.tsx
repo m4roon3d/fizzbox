@@ -93,7 +93,7 @@ export function AllToolsPage({ onNavigate }: AllToolsPageProps) {
             >
               <span
                 className="fz-icon-bubble w-5 h-5"
-                style={{ background: meta.accentVar, borderRadius: '6px' }}
+                style={{ background: meta.accentVar }}
               >
                 <CategoryIcon category={meta.id} className="w-3 h-3" />
               </span>

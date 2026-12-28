@@ -47,7 +47,7 @@ export function CategoryPage({ category, onNavigate }: CategoryPageProps) {
             className="w-12 h-12 shrink-0 inline-flex items-center justify-center bg-white"
             style={{
               border: 'var(--border)',
-              borderRadius: 'var(--radius-sm)',
+              borderRadius: '9999px',
               boxShadow: 'var(--shadow-sm)'
             }}
           >

@@ -83,7 +83,7 @@ export function Sidebar({
                 backgroundColor: accent,
                 color: '#111111',
                 border: 'var(--border)',
-                borderRadius: '5px'
+                borderRadius: '9999px'
               }}
             >
               <CategoryIcon category={catId} className="w-3.5 h-3.5" />

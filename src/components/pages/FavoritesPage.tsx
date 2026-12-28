@@ -61,7 +61,7 @@ export function FavoritesPage({ onNavigate }: FavoritesPageProps) {
                         backgroundColor: cat.accentVar,
                         color: '#111111',
                         border: 'var(--border)',
-                        borderRadius: '5px'
+                        borderRadius: '9999px'
                       }}
                     >
                       <ToolIcon slug={slug} category={cat.id} className="w-3.5 h-3.5" />
